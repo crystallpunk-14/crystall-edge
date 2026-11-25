@@ -2,6 +2,7 @@ using Content.Server._CE.Humanoid;
 using Content.Server._CE.JoinRestrictions;
 using System.Linq;
 using System.Numerics;
+using System.Text;
 using Content.Server._CE.Roles;
 using Content.Server.Announcements;
 using Content.Server.Discord;
@@ -1017,12 +1018,13 @@ namespace Content.Server.GameTicking
     /// </summary>
     public sealed class RoundEndTextAppendEvent
     {
+        private readonly StringBuilder _text = new();
         private bool _doNewLine;
 
         /// <summary>
         ///     Text to display in the round end summary screen.
         /// </summary>
-        public string Text { get; private set; } = string.Empty;
+        public string Text => _text.ToString();
 
         /// <summary>
         ///     Invoke this method to add text to the round end summary screen.
@@ -1031,9 +1033,9 @@ namespace Content.Server.GameTicking
         public void AddLine(string text)
         {
             if (_doNewLine)
-                Text += "\n";
+                _text.Append('\n');
 
-            Text += text;
+            _text.Append(text);
             _doNewLine = true;
         }
     }
