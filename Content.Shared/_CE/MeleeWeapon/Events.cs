@@ -127,6 +127,22 @@ public sealed class CEWeaponUseAttemptEvent : CancellableEntityEventArgs
 }
 
 /// <summary>
+/// Raised on the weapon entity to sum the stamina a single use of it would spend.
+/// </summary>
+public sealed class CEGetWeaponStaminaCostEvent : EntityEventArgs
+{
+    public EntityUid User;
+    public CEUseType UseType;
+    public float Cost;
+
+    public CEGetWeaponStaminaCostEvent(EntityUid user, CEUseType useType)
+    {
+        User = user;
+        UseType = useType;
+    }
+}
+
+/// <summary>
 /// Raised on the weapon entity after a weapon use is committed.
 /// Extensibility hook for cost-style components to consume resources.
 /// No subscribers are ported in this trimmed build.
