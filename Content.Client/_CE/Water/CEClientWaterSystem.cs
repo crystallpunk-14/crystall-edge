@@ -15,6 +15,13 @@ public sealed partial class CEClientWaterSystem : EntitySystem
 
     private readonly Dictionary<NetEntity, Dictionary<Vector2i, CEWaterChunk>> _grids = new();
 
+    /// <summary>
+    /// Grids whose water changed since <see cref="TakeChangedGrids"/> was last called.
+    /// </summary>
+    private readonly HashSet<NetEntity> _changed = new();
+
+    private readonly List<EntityUid> _changedBuffer = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -47,12 +54,36 @@ public sealed partial class CEClientWaterSystem : EntitySystem
             else
                 chunks[indices] = chunk;
         }
+
+        _changed.Add(ev.Grid);
     }
 
     [SubscribeNetworkEvent]
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
         _grids.Clear();
+        _changed.Clear();
+    }
+
+    /// <summary>
+    /// Grids whose water changed since the last call (or every grid with water, if <paramref name="all"/>),
+    /// skipping those the client doesn't know yet.
+    /// </summary>
+    public List<EntityUid> TakeChangedGrids(bool all)
+    {
+        _changedBuffer.Clear();
+
+        if (all)
+            _changed.UnionWith(_grids.Keys);
+
+        foreach (var netGrid in _changed)
+        {
+            if (TryGetEntity(netGrid, out var grid))
+                _changedBuffer.Add(grid.Value);
+        }
+
+        _changed.Clear();
+        return _changedBuffer;
     }
 
     public Dictionary<Vector2i, CEWaterChunk>? GetChunks(EntityUid grid)

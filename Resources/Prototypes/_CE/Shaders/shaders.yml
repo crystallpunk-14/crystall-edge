@@ -78,3 +78,8 @@
   id: CEUnderwater
   kind: source
   path: "/Textures/_CE/Shaders/water_underwater.swsl"
+
+- type: shader
+  id: CEWaterOpenSurface
+  kind: source
+  path: "/Textures/_CE/Shaders/water_open_surface.swsl"

@@ -161,7 +161,8 @@ public sealed partial class CEWaterStatsCommand : LocalizedEntityCommands
             return;
 
         var total = _water.GetTotalMass(grid);
-        shell.WriteLine($"Water on this grid (full tiles): {total:0.##}, endless sources: {_water.GetSourceCount(grid)}");
+        var sources = _water.GetSourceCount(grid);
+        shell.WriteLine($"Water on this grid (full tiles): {total:0.##}, endless sources: {sources}");
         var source = _water.IsSource(grid, tile) ? ", endless source" : "";
         var mass = _water.GetMass(grid, tile);
         shell.WriteLine($"Under you: mass {mass:0.###}, depth {_water.GetDepth(grid, tile)}/7{source}");

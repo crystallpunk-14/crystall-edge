@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._CE.Water;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.Movement.Components;
 using Robust.Shared.Audio;
@@ -17,6 +18,7 @@ public sealed partial class CEWaterRippleSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private CEClientWaterSystem _water = default!;
+    [Dependency] private CEWaterSurfaceSystem _surfaces = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedMapSystem _map = default!;
 
@@ -90,7 +92,7 @@ public sealed partial class CEWaterRippleSystem : EntitySystem
                 || xform.Anchored
                 || xform.GridUid is not { } gridUid
                 || xform.ParentUid != gridUid
-                || _water.GetChunks(gridUid) is not { Count: > 0 }
+                || !HasWaterOrSurface(gridUid)
                 || !_gridQuery.TryComp(gridUid, out var grid))
                 continue;
 
@@ -114,7 +116,12 @@ public sealed partial class CEWaterRippleSystem : EntitySystem
     private void Watch(EntityUid uid, Entity<MapGridComponent> grid, TransformComponent xform, TimeSpan now)
     {
         var position = xform.LocalPosition;
-        var depth = _water.GetDepth(grid, _map.TileIndicesFor(grid, grid.Comp, xform.Coordinates));
+        var tile = _map.TileIndicesFor(grid, grid.Comp, xform.Coordinates);
+        var depth = _water.GetDepth(grid, tile);
+
+        // On the surface of full water below, it swims as in deep water.
+        if (depth == 0 && _surfaces.TryGetSurface(grid, tile, out _))
+            depth = CEWaterChunk.MaxDepth;
 
         if (!_tracked.TryGetValue(uid, out var tracked) || tracked.Grid != grid.Owner)
         {
@@ -186,5 +193,13 @@ public sealed partial class CEWaterRippleSystem : EntitySystem
         }
 
         return count;
+    }
+
+    /// <summary>
+    /// The grid has water of its own or the surface of full water from the level below.
+    /// </summary>
+    private bool HasWaterOrSurface(EntityUid grid)
+    {
+        return _water.GetChunks(grid) is { Count: > 0 } || _surfaces.GetSurfaces(grid) is { Count: > 0 };
     }
 }

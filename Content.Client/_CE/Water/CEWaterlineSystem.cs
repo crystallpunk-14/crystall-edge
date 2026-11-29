@@ -29,6 +29,7 @@ public sealed partial class CEWaterlineSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private CEClientWaterSystem _water = default!;
+    [Dependency] private CEWaterSurfaceSystem _surfaces = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SpriteSystem _sprite = default!;
 
@@ -44,6 +45,11 @@ public sealed partial class CEWaterlineSystem : EntitySystem
     private const float PostShadeScale = 1.25f;
 
     private static readonly Vector3 WaterTint = new(0.45f, 0.75f, 0.95f);
+
+    /// <summary>
+    /// How deep something floating on the surface of full water below looks sunk.
+    /// </summary>
+    private const byte SurfaceDepth = 4;
 
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(0.1);
     private TimeSpan _nextCheck;
@@ -68,12 +74,17 @@ public sealed partial class CEWaterlineSystem : EntitySystem
                 || xform.Anchored
                 || xform.GridUid is not { } gridUid
                 || xform.ParentUid != gridUid
-                || _water.GetChunks(gridUid) is not { Count: > 0 }
+                || !HasWaterOrSurface(gridUid)
                 || !_gridQuery.TryComp(gridUid, out var grid)
                 || !_spriteQuery.HasComp(uid))
                 continue;
 
-            var depth = _water.GetDepth(gridUid, _map.TileIndicesFor(gridUid, grid, xform.Coordinates));
+            var tile = _map.TileIndicesFor(gridUid, grid, xform.Coordinates);
+            var depth = _water.GetDepth(gridUid, tile);
+
+            // Floating on the surface of full water below: sunk to about the waist.
+            if (depth == 0 && _surfaces.TryGetSurface(gridUid, tile, out _))
+                depth = SurfaceDepth;
             if (depth == 0)
                 continue;
 
@@ -132,6 +143,14 @@ public sealed partial class CEWaterlineSystem : EntitySystem
         var surface = depth / (float) CEWaterChunk.MaxDepth * CESharedZLevelsSystem.ZLevelOffset;
 
         return 0.5f + (surface - center) / height;
+    }
+
+    /// <summary>
+    /// The grid has water of its own or the surface of full water from the level below.
+    /// </summary>
+    private bool HasWaterOrSurface(EntityUid grid)
+    {
+        return _water.GetChunks(grid) is { Count: > 0 } || _surfaces.GetSurfaces(grid) is { Count: > 0 };
     }
 
     private void SetShader(Entity<SpriteComponent?> entity, bool enabled)

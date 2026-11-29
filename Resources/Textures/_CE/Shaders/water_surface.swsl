@@ -2,7 +2,8 @@
 // Each tile quad is drawn with the 1x1 white texture, and its UV carries the tile's data instead of texture
 // coordinates (the quad is a zero-size region of that texture, so UV is constant over it):
 //   UV.x - water depth, 0..7;
-//   UV.y - 0..15: bit mask of dry sides of a surface quad (1 east, 2 west, 4 north, 8 south), 16: side face quad.
+//   UV.y - 0..255: bit mask of dry neighbours of a surface quad (1 east, 2 west, 4 north, 8 south,
+//          16 north-east, 32 north-west, 64 south-east, 128 south-west); 256: side face quad.
 // The floor under the water comes from SCREEN_TEXTURE, already lit, so lighting is applied by hand to the water's
 // own colour only and the engine's lighting is turned off at the end (lightSample), like outline.swsl does.
 
@@ -74,7 +75,7 @@ void fragment()
     highp vec2 world = worldOrigin + screenUv.x * worldAxisX + screenUv.y * worldAxisY;
 
     highp float depth = clamp(UV.x / maxDepth, 0.0, 1.0);
-    highp float isFace = step(15.5, UV.y);
+    highp float isFace = step(255.5, UV.y);
     // Rounded: the value went through float maths on its way here, and 3.9999 must still read as 4.
     highp float dryMask = floor(UV.y + 0.5) * (1.0 - isFace);
     highp float t = TIME;
@@ -132,6 +133,11 @@ void fragment()
     edge = mix(edge, min(edge, inTile.x), maskBit(dryMask, 2.0));
     edge = mix(edge, min(edge, 1.0 - inTile.y), maskBit(dryMask, 4.0));
     edge = mix(edge, min(edge, inTile.y), maskBit(dryMask, 8.0));
+    // Corners: a dry neighbour touching only diagonally rounds the foam around that corner of the tile.
+    edge = mix(edge, min(edge, length(vec2(1.0 - inTile.x, 1.0 - inTile.y))), maskBit(dryMask, 16.0));
+    edge = mix(edge, min(edge, length(vec2(inTile.x, 1.0 - inTile.y))), maskBit(dryMask, 32.0));
+    edge = mix(edge, min(edge, length(vec2(1.0 - inTile.x, inTile.y))), maskBit(dryMask, 64.0));
+    edge = mix(edge, min(edge, length(inTile)), maskBit(dryMask, 128.0));
     highp float foamNoise = waterNoise(surface * 7.0 + vec2(t * 0.5, -t * 0.4));
     highp float foam = (1.0 - smoothstep(0.03, 0.2 + foamNoise * 0.12, edge)) * (0.55 + 0.45 * foamNoise);
     col = mix(col, vec3(0.88, 0.95, 1.0) * lit, foam * 0.75 * (1.0 - isFace));
