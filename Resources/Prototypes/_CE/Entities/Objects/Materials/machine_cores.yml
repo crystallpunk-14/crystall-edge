@@ -109,7 +109,7 @@
   - type: MachineBoard
     prototype: CEEngineeringTable
   - type: StaticPrice
-    price: 150
+    price: 50
 
 - type: entity
   id: CEMachineCoreDispenser

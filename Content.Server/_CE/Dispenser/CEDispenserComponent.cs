@@ -34,7 +34,7 @@ public sealed partial class CEDispenserComponent : Component
     /// Played on every cycle that finds nothing to throw.
     /// </summary>
     [DataField]
-    public SoundSpecifier EmptySound = new SoundPathSpecifier("/Audio/Weapons/Guns/Empty/empty.ogg");
+    public SoundSpecifier EmptySound = new SoundPathSpecifier("/Audio/Weapons/Guns/Empty/lmg_empty.ogg", AudioParams.Default.WithVolume(-8f));
 
     [DataField]
     public float ThrowSpeed = 10f;
