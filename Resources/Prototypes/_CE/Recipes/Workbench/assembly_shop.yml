@@ -7,6 +7,36 @@
 #MARK: Materials
 
 - type: workbenchRecipe
+  id: IronRod1
+  parent: BaseAssemblyShopRecipe
+  category: Materials
+  craftTime: 2.5
+  requirements:
+  - !type:MaterialResource
+    material: CEIron
+    count: 10
+  - !type:StackResource
+    stack: CECoal
+    count: 1
+  result: CEIronRod1
+  resultCount: 5
+
+- type: workbenchRecipe
+  id: BrassRod1
+  parent: BaseAssemblyShopRecipe
+  category: Materials
+  craftTime: 2.5
+  requirements:
+  - !type:MaterialResource
+    material: CEBrass
+    count: 10
+  - !type:StackResource
+    stack: CECoal
+    count: 1
+  result: CEBrassRod1
+  resultCount: 5
+
+- type: workbenchRecipe
   id: MachinePartCoalDiffuser
   parent: BaseAssemblyShopRecipe
   category: Materials
@@ -572,6 +602,21 @@
     stack: CEIronBar
     count: 10
   result: CEMachineCoreAssemblyShop
+  resultCount: 1
+
+- type: workbenchRecipe
+  id: MachineCoreEngineeringTable
+  parent: BaseAssemblyShopRecipe
+  category: MachineCore
+  craftTime: 2.0
+  requirements:
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 3
+  - !type:StackResource
+    stack: CEIronBar
+    count: 5
+  result: CEMachineCoreEngineeringTable
   resultCount: 1
 
 - type: workbenchRecipe

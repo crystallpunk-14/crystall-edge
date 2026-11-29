@@ -33,6 +33,15 @@ public sealed partial class CEWorkbenchSystem
 
 
     [SubscribeLocalEvent]
+    private void OnGetUserContainersResource(Entity<CEWorkbenchUserContainersProviderComponent> ent, ref CEWorkbenchGetResourcesEvent args)
+    {
+        if (args.User is not { } user || TerminatingOrDeleted(user))
+            return;
+
+        args.AddResources(_trade.CollectTradeableItems(user));
+    }
+
+    [SubscribeLocalEvent]
     private void OnGetContainerResource(Entity<CEWorkbenchContainerProviderComponent> ent, ref CEWorkbenchGetResourcesEvent args)
     {
         if (!_container.TryGetContainer(ent, ent.Comp.ContainerName, out var container))
@@ -54,8 +63,11 @@ public sealed partial class CEWorkbenchSystem
     }
 }
 
-public sealed class CEWorkbenchGetResourcesEvent : EntityEventArgs
+/// <param name="user">The player crafting on the workbench, null for automated crafting.</param>
+public sealed class CEWorkbenchGetResourcesEvent(EntityUid? user = null) : EntityEventArgs
 {
+    public readonly EntityUid? User = user;
+
     public HashSet<EntityUid> Resources { get; private set; } = new();
 
     public void AddResource(EntityUid resource)

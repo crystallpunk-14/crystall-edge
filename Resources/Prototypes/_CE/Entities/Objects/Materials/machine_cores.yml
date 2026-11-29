@@ -102,6 +102,16 @@
     price: 150
 
 - type: entity
+  id: CEMachineCoreEngineeringTable
+  parent: CEBaseMachineCore
+  name: engineering table machine core
+  components:
+  - type: MachineBoard
+    prototype: CEEngineeringTable
+  - type: StaticPrice
+    price: 150
+
+- type: entity
   id: CEMachineCoreDistributionUnit
   parent: CEBaseMachineCore
   name: distribution unit machine core

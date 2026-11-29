@@ -65,7 +65,7 @@ public sealed partial class CEWorkbenchSystem
         if (!_workbenchQuery.TryComp(ent, out var workbench))
             return;
 
-        var getResource = new CEWorkbenchGetResourcesEvent();
+        var getResource = new CEWorkbenchGetResourcesEvent(args.User);
         RaiseLocalEvent(ent.Owner, getResource);
 
         var resources = getResource.Resources;
