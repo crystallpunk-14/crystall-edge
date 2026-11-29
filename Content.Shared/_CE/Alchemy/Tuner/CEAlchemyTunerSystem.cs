@@ -78,6 +78,7 @@ public sealed partial class CEAlchemyTunerSystem : EntitySystem
             Message = Loc.GetString(GetModeDescription(mode)),
             Disabled = ent.Comp.Mode == mode,
             Priority = priority,
+            Category = VerbCategory.CEDeviceSettings,
             Act = () => SetMode(ent, mode, user),
         });
     }

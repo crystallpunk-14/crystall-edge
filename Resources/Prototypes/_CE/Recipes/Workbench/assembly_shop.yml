@@ -620,6 +620,21 @@
   resultCount: 1
 
 - type: workbenchRecipe
+  id: MachineCoreDispenser
+  parent: BaseAssemblyShopRecipe
+  category: MachineCore
+  craftTime: 2.0
+  requirements:
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 2
+  - !type:StackResource
+    stack: CEIronRod
+    count: 5
+  result: CEMachineCoreDispenser
+  resultCount: 1
+
+- type: workbenchRecipe
   id: MachineCoreDrillAdvanced
   parent: BaseAssemblyShopRecipe
   category: MachineCore

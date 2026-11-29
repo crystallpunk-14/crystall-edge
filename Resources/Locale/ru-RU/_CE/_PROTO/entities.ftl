@@ -1976,9 +1976,6 @@ ent-CEMachineCoreGridProjector = ядро проектора энергосет�
 ent-CEMachineCoreMurkShieldGenerator = ядро генератора щита от мрака
     .desc = { ent-CEBaseMachineCore.desc }
 
-ent-CEMachineCoreEngineeringTable = ядро инженерного стола
-    .desc = { ent-CEBaseMachineCore.desc }
-
 ent-CEMachinePartEnergyLine1 = энерголиния
     .desc = Усиленные энергоячейки, соединённые в линию. Механический компонент, часто используемый для создания крупных машин.
     .suffix = 1
