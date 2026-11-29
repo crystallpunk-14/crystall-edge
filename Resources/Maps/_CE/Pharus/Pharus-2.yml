@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 11/25/2026 12:28:57
-  entityCount: 1677
+  time: 11/29/2026 20:16:56
+  entityCount: 1675
 maps:
 - 1
 grids:
@@ -273,13 +273,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.5,-10.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 151
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.5,-20.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 539
@@ -2585,11 +2578,6 @@ entities:
       currentZLevel: -2
 - proto: CEConveyorBelt
   entities:
-  - uid: 177
-    components:
-    - type: Transform
-      parent: 1
-      pos: 16.5,-20.5
   - uid: 253
     components:
     - type: Transform
@@ -2607,11 +2595,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 11.5,-22.5
-  - uid: 764
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.5,-20.5
   - uid: 790
     components:
     - type: Transform
@@ -2809,6 +2792,29 @@ entities:
     - type: Transform
       parent: 1
       pos: 13.665157,-34.492115
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CEEngineeringTable
+  entities:
+  - uid: 151
+    components:
+    - type: Transform
+      parent: 1
+      pos: 16.5,-20.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 177
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,-20.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 880
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-11.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEFenceBigBrass
@@ -3213,34 +3219,13 @@ entities:
       pos: -1.7288768,-28.918358
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEFunnel
+- proto: CEFunnelItem5
   entities:
-  - uid: 873
+  - uid: 588
     components:
     - type: Transform
       parent: 1
-      pos: 16.5,-8.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 880
-    components:
-    - type: Transform
-      parent: 1
-      pos: 15.5,-8.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1070
-    components:
-    - type: Transform
-      parent: 1
-      pos: 17.5,-8.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1074
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.5,-8.5
+      pos: 15.926026,-8.8021345
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEGuidebookAlchemy
@@ -3278,13 +3263,6 @@ entities:
       currentZLevel: -2
 - proto: CEIndustrialPress
   entities:
-  - uid: 63
-    components:
-    - type: Transform
-      parent: 1
-      pos: 16.5,-20.5
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 572
     components:
     - type: Transform
@@ -4270,6 +4248,13 @@ entities:
       pos: 10.5,-14.5
 - proto: CEPipeBrassMedium
   entities:
+  - uid: 63
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,-20.5
+    - type: Fixtures
+      fixtures: {}
   - uid: 86
     components:
     - type: Transform
@@ -4893,13 +4878,6 @@ entities:
       pos: 11.5,-10.5
     - type: Fixtures
       fixtures: {}
-  - uid: 588
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.5,-20.5
-    - type: Fixtures
-      fixtures: {}
   - uid: 593
     components:
     - type: Transform
@@ -4933,6 +4911,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.5,-20.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 764
+    components:
+    - type: Transform
+      parent: 1
+      pos: 16.5,-20.5
     - type: Fixtures
       fixtures: {}
   - uid: 783
@@ -5010,6 +4995,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 22.5,-17.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 873
+    components:
+    - type: Transform
+      parent: 1
+      pos: 13.5,-20.5
     - type: Fixtures
       fixtures: {}
   - uid: 882

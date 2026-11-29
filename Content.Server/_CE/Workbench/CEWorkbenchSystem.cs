@@ -4,6 +4,7 @@ using Content.Server.DoAfter;
 using Content.Server.Popups;
 using Content.Server.Stack;
 using Content.Shared._CE.Skill;
+using Content.Shared._CE.Trade;
 using Content.Shared._CE.Workbench;
 using Content.Shared._CE.Workbench.Prototypes;
 using Content.Shared.UserInterface;
@@ -31,6 +32,7 @@ public sealed partial class CEWorkbenchSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PhysicsSystem _physics = default!;
     [Dependency] private CESharedSkillSystem _skill = default!;
+    [Dependency] private CESharedTradeSystem _trade = default!;
 
     private EntityQuery<CEWorkbenchComponent> _workbenchQuery;
 
@@ -81,7 +83,7 @@ public sealed partial class CEWorkbenchSystem : EntitySystem
         if (!Resolve(entity, ref entity.Comp, false))
             return;
 
-        var getResource = new CEWorkbenchGetResourcesEvent();
+        var getResource = new CEWorkbenchGetResourcesEvent(entity.Comp.CurrentUser);
         RaiseLocalEvent(entity, getResource);
 
         var resources = getResource.Resources;

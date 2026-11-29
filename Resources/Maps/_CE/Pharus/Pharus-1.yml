@@ -4,7 +4,7 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 11/25/2026 12:28:57
+  time: 11/29/2026 20:16:56
   entityCount: 1684
 maps:
 - 1
@@ -2529,6 +2529,15 @@ entities:
     - type: Transform
       parent: 1
       pos: 4.5,-8.5
+- proto: CEEngineeringTable
+  entities:
+  - uid: 67
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-20.5
+    - type: CEZPhysics
+      currentZLevel: -1
 - proto: CEFenceBigBrass
   entities:
   - uid: 104
@@ -6190,11 +6199,6 @@ entities:
       currentZLevel: -1
 - proto: CESmallWoodenCrateFilled
   entities:
-  - uid: 67
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-20.5
   - uid: 134
     components:
     - type: Transform
