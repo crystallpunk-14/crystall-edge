@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared._CE.Water;
 using Content.Shared.GameTicking;
 using Robust.Client.Graphics;
@@ -21,6 +22,11 @@ public sealed partial class CEClientWaterSystem : EntitySystem
     private readonly HashSet<NetEntity> _changed = new();
 
     private readonly List<EntityUid> _changedBuffer = new();
+
+    /// <summary>
+    /// Number of chunks with flowing water, by grid.
+    /// </summary>
+    private readonly Dictionary<NetEntity, int> _currentChunks = new();
 
     public override void Initialize()
     {
@@ -47,15 +53,32 @@ public sealed partial class CEClientWaterSystem : EntitySystem
             _grids[ev.Grid] = chunks;
         }
 
+        var depthChanged = false;
+        var currentChunks = _currentChunks.GetValueOrDefault(ev.Grid);
+
         foreach (var (indices, chunk) in ev.Chunks)
         {
+            chunks.TryGetValue(indices, out var old);
+            if (old?.Current != null)
+                currentChunks--;
+
+            if (chunk?.Current != null)
+                currentChunks++;
+
+            // A chunk whose currents alone changed needn't redraw surfaces.
+            depthChanged |= old == null || chunk == null
+                || old.Bit0 != chunk.Bit0 || old.Bit1 != chunk.Bit1 || old.Bit2 != chunk.Bit2;
+
             if (chunk == null)
                 chunks.Remove(indices);
             else
                 chunks[indices] = chunk;
         }
 
-        _changed.Add(ev.Grid);
+        _currentChunks[ev.Grid] = currentChunks;
+
+        if (depthChanged)
+            _changed.Add(ev.Grid);
     }
 
     [SubscribeNetworkEvent]
@@ -63,6 +86,7 @@ public sealed partial class CEClientWaterSystem : EntitySystem
     {
         _grids.Clear();
         _changed.Clear();
+        _currentChunks.Clear();
     }
 
     /// <summary>
@@ -89,6 +113,30 @@ public sealed partial class CEClientWaterSystem : EntitySystem
     public Dictionary<Vector2i, CEWaterChunk>? GetChunks(EntityUid grid)
     {
         return _grids.GetValueOrDefault(GetNetEntity(grid));
+    }
+
+    public bool HasCurrents(EntityUid grid)
+    {
+        return _currentChunks.GetValueOrDefault(GetNetEntity(grid)) > 0;
+    }
+
+    /// <summary>
+    /// Current of a tile in tiles per second, and its water mass guessed from its visible depth.
+    /// </summary>
+    public bool TryGetCurrent(EntityUid grid, Vector2i tile, out Vector2 current, out float mass)
+    {
+        current = Vector2.Zero;
+        mass = 0f;
+
+        if (GetChunks(grid) is not { } chunks
+            || !chunks.TryGetValue(CEWaterChunk.GetChunkIndices(tile), out var chunk)
+            || chunk.Current == null)
+            return false;
+
+        var index = CEWaterChunk.GetIndex(tile);
+        current = chunk.GetCurrent(index);
+        mass = chunk.Get(index) / (float) CEWaterChunk.MaxDepth;
+        return current != Vector2.Zero;
     }
 
     public byte GetDepth(EntityUid grid, Vector2i tile)

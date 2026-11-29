@@ -26,7 +26,9 @@ public sealed partial class CEWaterSystem
             var chunks = new Dictionary<Vector2i, CEWaterChunk?>(water.DirtyChunks.Count);
             foreach (var chunkIndices in water.DirtyChunks)
             {
-                chunks[chunkIndices] = water.Chunks.TryGetValue(chunkIndices, out var chunk) ? ToDepths(chunk) : null;
+                chunks[chunkIndices] = water.Chunks.TryGetValue(chunkIndices, out var chunk)
+                    ? ToDepths(water, chunkIndices, chunk)
+                    : null;
             }
 
             water.DirtyChunks.Clear();
@@ -48,7 +50,7 @@ public sealed partial class CEWaterSystem
             var chunks = new Dictionary<Vector2i, CEWaterChunk?>(water.Chunks.Count);
             foreach (var (chunkIndices, chunk) in water.Chunks)
             {
-                chunks[chunkIndices] = ToDepths(chunk);
+                chunks[chunkIndices] = ToDepths(water, chunkIndices, chunk);
             }
 
             RaiseNetworkEvent(new CEWaterChunksUpdateEvent(GetNetEntity(uid), chunks), args.Session);
@@ -56,14 +58,17 @@ public sealed partial class CEWaterSystem
     }
 
     /// <summary>
-    /// Clients only need the visible depth of every tile.
+    /// Clients only need the visible depth of every tile, and the currents rounded off.
     /// </summary>
-    private static CEWaterChunk? ToDepths(CEWaterMassChunk chunk)
+    private static CEWaterChunk? ToDepths(CEWaterGridComponent water, Vector2i chunkIndices, CEWaterMassChunk chunk)
     {
         var depths = new CEWaterChunk();
         for (var i = 0; i < chunk.Mass.Length; i++)
         {
             depths.Set(i, CEWaterChunk.DepthFromMass(chunk.Mass[i]));
+
+            if (water.Currents.TryGetValue(CEWaterChunk.GetTile(chunkIndices, i), out var current))
+                depths.SetCurrent(i, current);
         }
 
         return depths.IsEmpty ? null : depths;

@@ -167,6 +167,7 @@ public sealed partial class CEWaterSystem
         }
 
         _deltas.Clear();
+        UpdateCurrents();
     }
 
     private void ProcessTile(EntityUid gridUid, Vector2i tile)
@@ -316,6 +317,11 @@ public sealed partial class CEWaterSystem
         AddDelta(fromGrid, from, -flow);
         AddDelta(toGrid, to, flow);
         remaining -= flow;
+
+        // Water moving sideways on one level makes a current; falling and rising water doesn't.
+        if (fromGrid == toGrid && from != to)
+            AddFlux(fromGrid, from, to, flow);
+
         return true;
     }
 

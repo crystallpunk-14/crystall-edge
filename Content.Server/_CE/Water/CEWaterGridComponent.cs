@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared._CE.Water;
 
 namespace Content.Server._CE.Water;
@@ -18,6 +19,12 @@ public sealed partial class CEWaterGridComponent : Component
     /// </summary>
     [DataField]
     public Dictionary<Vector2i, float> Sources = new();
+
+    /// <summary>
+    /// Currents of flowing water, in tiles per second, by tile. Not saved: they die away within seconds anyway.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<Vector2i, Vector2> Currents = new();
 
     /// <summary>
     /// Tiles processed every simulation step. A tile falls asleep after a few steps without flow.

@@ -1,3 +1,4 @@
+using System.Numerics;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._CE.Water;
@@ -25,6 +26,12 @@ public sealed partial class CEWaterChunk
     [DataField]
     public ulong Bit2;
 
+    /// <summary>
+    /// Currents of the tiles as x, y pairs scaled so that ±127 is <see cref="CESharedWaterCurrentController.MaxCurrent"/>.
+    /// Null while the water of the whole chunk is still. Only sent to clients, never saved.
+    /// </summary>
+    public sbyte[]? Current;
+
     public bool IsEmpty => (Bit0 | Bit1 | Bit2) == 0;
 
     public CEWaterChunk()
@@ -36,6 +43,7 @@ public sealed partial class CEWaterChunk
         Bit0 = other.Bit0;
         Bit1 = other.Bit1;
         Bit2 = other.Bit2;
+        Current = other.Current == null ? null : (sbyte[]) other.Current.Clone();
     }
 
     public byte Get(int index)
@@ -49,6 +57,37 @@ public sealed partial class CEWaterChunk
         Bit0 = (depth & 1) != 0 ? Bit0 | mask : Bit0 & ~mask;
         Bit1 = (depth & 2) != 0 ? Bit1 | mask : Bit1 & ~mask;
         Bit2 = (depth & 4) != 0 ? Bit2 | mask : Bit2 & ~mask;
+    }
+
+    public Vector2 GetCurrent(int index)
+    {
+        if (Current == null)
+            return Vector2.Zero;
+
+        return new Vector2(Current[index * 2], Current[index * 2 + 1]) * CurrentScale;
+    }
+
+    public void SetCurrent(int index, Vector2 current)
+    {
+        var (x, y) = QuantizeCurrent(current);
+        if (x == 0 && y == 0 && Current == null)
+            return;
+
+        Current ??= new sbyte[Size * Size * 2];
+        Current[index * 2] = x;
+        Current[index * 2 + 1] = y;
+    }
+
+    private const float CurrentScale = CESharedWaterCurrentController.MaxCurrent / 127f;
+
+    /// <summary>
+    /// A current as it is sent to clients.
+    /// </summary>
+    public static (sbyte X, sbyte Y) QuantizeCurrent(Vector2 current)
+    {
+        var x = (int) MathF.Round(current.X / CurrentScale);
+        var y = (int) MathF.Round(current.Y / CurrentScale);
+        return ((sbyte) Math.Clamp(x, -127, 127), (sbyte) Math.Clamp(y, -127, 127));
     }
 
     /// <summary>
