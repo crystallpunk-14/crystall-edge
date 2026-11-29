@@ -1,8 +1,11 @@
+using System.Numerics;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Destructible;
+using Content.Shared.Projectiles;
 using Content.Shared.Stacks;
 using Content.Shared.Throwing;
 using Content.Shared.Verbs;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
@@ -17,6 +20,7 @@ public sealed partial class CEDispenserSystem : EntitySystem
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedGunSystem _gun = default!;
 
     public override void Update(float frameTime)
     {
@@ -63,9 +67,20 @@ public sealed partial class CEDispenserSystem : EntitySystem
             return;
         }
 
-        var direction = _transform.GetWorldRotation(xform).ToWorldVec() * ent.Comp.Range;
-        _throwing.TryThrow(item, direction, ent.Comp.ThrowSpeed, compensateFriction: true, recoil: false);
+        Launch(ent, item, _transform.GetWorldRotation(xform).ToWorldVec());
         _audio.PlayPvs(ent.Comp.ShootSound, ent);
+    }
+
+    private void Launch(Entity<CEDispenserComponent> ent, EntityUid item, Vector2 direction)
+    {
+        // Arrows and bolts only deal damage when shot, so they fly until they hit something, ignoring the range
+        if (TryComp<ProjectileComponent>(item, out var projectile) && projectile.OnlyCollideWhenShot)
+        {
+            _gun.ShootProjectile(item, direction, Vector2.Zero, ent);
+            return;
+        }
+
+        _throwing.TryThrow(item, direction * ent.Comp.Range, ent.Comp.ThrowSpeed, compensateFriction: true, recoil: false);
     }
 
     [SubscribeLocalEvent]
