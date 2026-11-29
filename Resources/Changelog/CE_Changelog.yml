@@ -1997,3 +1997,16 @@
   id: 1165
   time: '2026-11-27T21:12:25.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/614
+- author: TheShuEd
+  changes:
+  - message: Added engineering table back!
+    type: Add
+  - message: Added dispencer machine. Automaticly throws any items inside. Can shoot
+      arrows or throw bomb, just like in minecraft!
+    type: Add
+  - message: 'Using weapons or kicking can no longer cause a player to become stunned:
+      They simply cannot be used if the player''s stamina is insufficient.'
+    type: Tweak
+  id: 1166
+  time: '2026-11-29T22:52:09.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/616
