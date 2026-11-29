@@ -1,0 +1,144 @@
+// Simulated water surface, drawn per tile by CEWaterOverlay under entities.
+// Each tile quad is drawn with the 1x1 white texture, and its UV carries the tile's data instead of texture
+// coordinates (the quad is a zero-size region of that texture, so UV is constant over it):
+//   UV.x - water depth, 0..7;
+//   UV.y - 0..15: bit mask of dry sides of a surface quad (1 east, 2 west, 4 north, 8 south), 16: side face quad.
+// The floor under the water comes from SCREEN_TEXTURE, already lit, so lighting is applied by hand to the water's
+// own colour only and the engine's lighting is turned off at the end (lightSample), like outline.swsl does.
+
+uniform sampler2D SCREEN_TEXTURE;
+
+// Grid-local position of the screen's bottom-left corner, and the grid-local offsets across the whole screen width
+// and height. Turns a screen position into a position on the grid the water belongs to.
+uniform highp vec2 worldOrigin;
+uniform highp vec2 worldAxisX;
+uniform highp vec2 worldAxisY;
+
+// Grid-local direction of the top of the screen: raised water surfaces are shifted that way.
+uniform highp vec2 viewUp;
+
+uniform highp vec3 shallowColor;
+uniform highp vec3 deepColor;
+
+// Rings spreading from mobs and items moving in the water. Kept small (16): see the uniform budget notes in CLAUDE.md.
+uniform lowp int rippleCount;
+uniform highp vec2[16] ripplePosition;
+// Seconds since each ripple appeared, computed on the CPU.
+uniform highp float[16] rippleAge;
+uniform highp float[16] rippleStrength;
+
+const highp float maxDepth = 7.0;
+// Height of a full tile of water on screen, in tiles (CESharedZLevelsSystem.ZLevelOffset).
+const highp float levelHeight = 0.7;
+const highp float rippleSpeed = 0.9;
+const highp float rippleWidth = 0.1;
+const highp float rippleLife = 1.6;
+
+highp float waterHash(highp vec2 p)
+{
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+highp float waterNoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+
+    highp float a = waterHash(i);
+    highp float b = waterHash(i + vec2(1.0, 0.0));
+    highp float c = waterHash(i + vec2(0.0, 1.0));
+    highp float d = waterHash(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+// Two noise layers drifting in different directions make the gentle waves.
+highp float waveHeight(highp vec2 p, highp float t)
+{
+    return waterNoise(p * 1.6 + vec2(t * 0.35, t * 0.22)) * 0.6
+        + waterNoise(p * 3.1 - vec2(t * 0.28, -t * 0.31)) * 0.4;
+}
+
+// 1.0 if the given bit of the dry-side mask is set. GLES2 has no bitwise operators.
+highp float maskBit(highp float mask, highp float bitValue)
+{
+    return mod(floor(mask / bitValue), 2.0);
+}
+
+void fragment()
+{
+    highp vec2 screenUv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 world = worldOrigin + screenUv.x * worldAxisX + screenUv.y * worldAxisY;
+
+    highp float depth = clamp(UV.x / maxDepth, 0.0, 1.0);
+    highp float isFace = step(15.5, UV.y);
+    // Rounded: the value went through float maths on its way here, and 3.9999 must still read as 4.
+    highp float dryMask = floor(UV.y + 0.5) * (1.0 - isFace);
+    highp float t = TIME;
+
+    // The point of the water plane under this pixel: surfaces are raised towards the top of the screen.
+    highp vec2 surface = world - viewUp * depth * levelHeight;
+
+    // Slope of the waves, by finite differences.
+    highp float eps = 0.05;
+    highp float h0 = waveHeight(surface, t);
+    highp vec2 slope = vec2(
+        waveHeight(surface + vec2(eps, 0.0), t) - h0,
+        waveHeight(surface + vec2(0.0, eps), t) - h0) / eps * 0.08;
+
+    highp float rippleLight = 0.0;
+    for (lowp int i = 0; i < rippleCount; ++i)
+    {
+        highp vec2 fromRipple = surface - ripplePosition[i];
+        highp float dist = length(fromRipple);
+        highp float radius = 0.1 + rippleAge[i] * rippleSpeed;
+        highp float x = (dist - radius) / rippleWidth;
+        highp float fade = 1.0 - clamp(rippleAge[i] / rippleLife, 0.0, 1.0);
+        highp float ring = exp(-x * x * 0.5) * fade * fade * rippleStrength[i];
+        highp float wave = sin(x * 2.2);
+        slope += fromRipple / max(dist, 0.001) * wave * ring * 0.7;
+        rippleLight += max(wave, 0.0) * ring;
+    }
+
+    highp vec3 lit = lightSample;
+
+    // Refraction: the floor seen through the water wobbles with the waves, more where it is deep.
+    highp vec2 refractUv = screenUv + slope * SCREEN_PIXEL_SIZE * (5.0 + 9.0 * depth) * (1.0 - isFace);
+    highp vec3 below = zTextureSpec(SCREEN_TEXTURE, refractUv).rgb;
+
+    highp vec3 waterColor = mix(shallowColor, deepColor, depth) * lit;
+    highp float opacity = mix(0.3, 0.82, depth);
+    highp vec3 col = mix(below, waterColor, opacity);
+
+    // Caustics: bright wavy lines on the bottom, seen best through shallow water.
+    highp float c1 = waterNoise(surface * 2.6 + vec2(t * 0.4, t * 0.3));
+    highp float c2 = waterNoise(surface * 3.56 - vec2(t * 0.33, -t * 0.27));
+    highp float caustic = pow(1.0 - abs(c1 - c2), 8.0);
+    col += caustic * 0.2 * (1.0 - depth) * lit * (1.0 - isFace);
+
+    // Glints where the waves tilt towards the light.
+    highp vec3 waveNormal = normalize(vec3(-slope, 1.0));
+    highp float glint = pow(max(dot(waveNormal, normalize(vec3(-0.35, 0.55, 0.75))), 0.0), 48.0);
+    col += glint * 0.4 * lit;
+    col += rippleLight * 0.22 * lit;
+
+    // Foam along the dry sides of the tile, broken up by noise and slowly moving.
+    highp vec2 inTile = fract(surface);
+    highp float edge = 1.0;
+    edge = mix(edge, min(edge, 1.0 - inTile.x), maskBit(dryMask, 1.0));
+    edge = mix(edge, min(edge, inTile.x), maskBit(dryMask, 2.0));
+    edge = mix(edge, min(edge, 1.0 - inTile.y), maskBit(dryMask, 4.0));
+    edge = mix(edge, min(edge, inTile.y), maskBit(dryMask, 8.0));
+    highp float foamNoise = waterNoise(surface * 7.0 + vec2(t * 0.5, -t * 0.4));
+    highp float foam = (1.0 - smoothstep(0.03, 0.2 + foamNoise * 0.12, edge)) * (0.55 + 0.45 * foamNoise);
+    col = mix(col, vec3(0.88, 0.95, 1.0) * lit, foam * 0.75 * (1.0 - isFace));
+
+    // Side face: the water body seen from the side, darker and denser than the surface.
+    col = mix(col, deepColor * 0.55 * lit, isFace * 0.55);
+
+    COLOR = vec4(col, 1.0);
+    lightSample = vec3(1.0);
+}

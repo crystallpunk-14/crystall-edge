@@ -63,3 +63,18 @@
   id: CEDarkSide
   kind: source
   path: "/Textures/_CE/Shaders/dark_side.swsl"
+
+- type: shader
+  id: CEWaterSurface
+  kind: source
+  path: "/Textures/_CE/Shaders/water_surface.swsl"
+
+- type: shader
+  id: CEWaterline
+  kind: source
+  path: "/Textures/_CE/Shaders/water_waterline.swsl"
+
+- type: shader
+  id: CEUnderwater
+  kind: source
+  path: "/Textures/_CE/Shaders/water_underwater.swsl"

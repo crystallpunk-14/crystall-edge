@@ -1,0 +1,99 @@
+using Robust.Shared.Serialization;
+
+namespace Content.Shared._CE.Water;
+
+/// <summary>
+/// Water depth (0..<see cref="MaxDepth"/>) of an 8x8 block of tiles. Depth is stored as three bit planes,
+/// so a chunk is three numbers both in a saved map and on the network.
+/// </summary>
+[DataDefinition, Serializable, NetSerializable]
+public sealed partial class CEWaterChunk
+{
+    public const int Size = 8;
+
+    /// <summary>
+    /// A tile filled with water up to the full height of its z-level.
+    /// </summary>
+    public const byte MaxDepth = 7;
+
+    [DataField]
+    public ulong Bit0;
+
+    [DataField]
+    public ulong Bit1;
+
+    [DataField]
+    public ulong Bit2;
+
+    public bool IsEmpty => (Bit0 | Bit1 | Bit2) == 0;
+
+    public CEWaterChunk()
+    {
+    }
+
+    public CEWaterChunk(CEWaterChunk other)
+    {
+        Bit0 = other.Bit0;
+        Bit1 = other.Bit1;
+        Bit2 = other.Bit2;
+    }
+
+    public byte Get(int index)
+    {
+        return (byte) (((Bit0 >> index) & 1) | (((Bit1 >> index) & 1) << 1) | (((Bit2 >> index) & 1) << 2));
+    }
+
+    public void Set(int index, byte depth)
+    {
+        var mask = 1UL << index;
+        Bit0 = (depth & 1) != 0 ? Bit0 | mask : Bit0 & ~mask;
+        Bit1 = (depth & 2) != 0 ? Bit1 | mask : Bit1 & ~mask;
+        Bit2 = (depth & 4) != 0 ? Bit2 | mask : Bit2 & ~mask;
+    }
+
+    /// <summary>
+    /// Water thinner than this doesn't show.
+    /// </summary>
+    public const float MinVisibleMass = 0.04f;
+
+    /// <summary>
+    /// Visible depth (0..7) of a tile holding this much water,
+    /// where 1 fills the tile up to the full height of its z-level.
+    /// </summary>
+    public static byte DepthFromMass(float mass)
+    {
+        if (mass < MinVisibleMass)
+            return 0;
+
+        var depth = (int) MathF.Round(mass * MaxDepth, MidpointRounding.AwayFromZero);
+        return (byte) Math.Clamp(depth, 1, MaxDepth);
+    }
+
+    public static Vector2i GetChunkIndices(Vector2i tile)
+    {
+        return new Vector2i((int) MathF.Floor(tile.X / (float) Size), (int) MathF.Floor(tile.Y / (float) Size));
+    }
+
+    public static int GetIndex(Vector2i tile)
+    {
+        var x = ((tile.X % Size) + Size) % Size;
+        var y = ((tile.Y % Size) + Size) % Size;
+        return x + y * Size;
+    }
+
+    public static Vector2i GetTile(Vector2i chunkIndices, int index)
+    {
+        return chunkIndices * Size + new Vector2i(index % Size, index / Size);
+    }
+}
+
+/// <summary>
+/// Server → client: new depths of water chunks on a grid. A null chunk means it became empty.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class CEWaterChunksUpdateEvent(NetEntity grid, Dictionary<Vector2i, CEWaterChunk?> chunks)
+    : EntityEventArgs
+{
+    public NetEntity Grid = grid;
+    public Dictionary<Vector2i, CEWaterChunk?> Chunks = chunks;
+}

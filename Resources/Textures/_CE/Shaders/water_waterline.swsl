@@ -1,0 +1,39 @@
+// Sprite post-shader for mobs and items standing in water: the part below the water surface is tinted, a little
+// transparent and wobbling, with a bright line where the surface crosses the sprite.
+// The sprite is already lit in its render target, so this shader is unshaded and tints multiplicatively.
+light_mode unshaded;
+
+// Height of the water surface on the sprite, in the render target's UV (0 at the bottom, 1 at the top).
+uniform highp float waterline;
+uniform highp vec3 waterTint;
+
+void fragment()
+{
+    highp float t = TIME;
+    highp float line = waterline
+        + sin(UV.x * 38.0 + t * 3.1) * 0.006
+        + sin(UV.x * 15.0 - t * 2.3) * 0.004;
+
+    highp float under = 1.0 - step(line, UV.y);
+
+    highp vec2 uv = UV;
+    uv.x += under * sin(UV.y * 55.0 + t * 4.0) * 0.004;
+
+    highp vec4 sprite = zTexture(uv);
+    if (sprite.a == 0.0)
+    {
+        discard;
+    }
+
+    // Deeper under the surface: stronger tint and more see-through.
+    highp float deep = clamp((line - UV.y) * 5.0, 0.0, 1.0);
+    highp vec3 tinted = sprite.rgb * waterTint;
+    highp vec3 col = mix(sprite.rgb, tinted, under * (0.45 + 0.4 * deep));
+    highp float alpha = sprite.a * (1.0 - under * (0.2 + 0.45 * deep));
+
+    // Bright line where the surface meets the sprite.
+    highp float rim = 1.0 - smoothstep(0.0, 0.018, abs(UV.y - line));
+    col = mix(col, min(sprite.rgb * 1.6 + vec3(0.15), vec3(1.0)), rim * 0.6);
+
+    COLOR = vec4(col, alpha);
+}
