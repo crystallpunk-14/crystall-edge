@@ -14,6 +14,8 @@
   - type: Stack
     stackType: CEIsolator
     count: 1
+  - type: StackPrice
+    price: 4
   - type: CEPlaceable
     prototype: CEIsolator
     delay: 0.5
