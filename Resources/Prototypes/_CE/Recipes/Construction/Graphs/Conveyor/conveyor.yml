@@ -1,12 +1,8 @@
-# A screwdriver cycles the belt variants, a crowbar takes any variant back into the item.
+# A screwdriver cycles the belt variants.
 - type: constructionGraph
   id: CEConveyorBelt
-  start: start
+  start: CEConveyorBelt
   graph:
-    - node: start
-      actions:
-        - !type:DestroyEntity {}
-
     - node: CEConveyorBelt
       entity: CEConveyorBelt
       edges:
@@ -14,14 +10,6 @@
           steps:
             - tool: Screwing
               doAfter: 1
-        - to: start
-          steps:
-            - tool: Prying
-              doAfter: 0.5
-          completed:
-            - !type:SpawnPrototype
-              prototype: CEConveyorBeltItem
-              amount: 1
 
     - node: CEConveyorStairs
       entity: CEConveyorStairs
@@ -30,14 +18,6 @@
           steps:
             - tool: Screwing
               doAfter: 1
-        - to: start
-          steps:
-            - tool: Prying
-              doAfter: 0.5
-          completed:
-            - !type:SpawnPrototype
-              prototype: CEConveyorBeltItem
-              amount: 1
 
     - node: CEConveyorStairsReverse
       entity: CEConveyorStairsReverse
@@ -46,11 +26,3 @@
           steps:
             - tool: Screwing
               doAfter: 1
-        - to: start
-          steps:
-            - tool: Prying
-              doAfter: 0.5
-          completed:
-            - !type:SpawnPrototype
-              prototype: CEConveyorBeltItem
-              amount: 1

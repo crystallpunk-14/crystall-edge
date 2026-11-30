@@ -4,8 +4,8 @@
   name: industrial press
   description: A heavy powered press that automatically stamps metal into sheets.
   components:
-  - type: Machine
-    board: CEMachineCoreIndustrialPress
+  - type: CEPackable
+    result: CEMachineCoreIndustrialPress
   - type: Sprite
     drawdepth: Mobs
     offset: 0, 0.45

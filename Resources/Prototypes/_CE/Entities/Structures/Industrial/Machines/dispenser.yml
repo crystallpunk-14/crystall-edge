@@ -10,8 +10,8 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: Machine
-    board: CEMachineCoreDispenser
+  - type: CEPackable
+    result: CEMachineCoreDispenser
   - type: Transform
     anchored: true
     noRot: false
@@ -67,8 +67,3 @@
     containers:
       storagebase: !type:Container
         ents: [ ]
-      machine_board: !type:Container
-      machine_parts: !type:Container
-  - type: EmptyOnMachineDeconstruct
-    containers:
-    - storagebase

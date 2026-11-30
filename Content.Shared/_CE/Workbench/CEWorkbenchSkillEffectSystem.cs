@@ -27,7 +27,7 @@ public sealed partial class CEWorkbenchSkillEffectSystem : EntitySystem
             if (recipe.RequiredSkill is not { } required || required != args.Skill)
                 continue;
 
-            if (!_proto.TryIndex(recipe.Result, out var result))
+            if (!_proto.TryIndex(recipe.DisplayPrototype, out var result))
                 continue;
 
             var station = recipe.Workbench is { } workbenchId && _proto.TryIndex(workbenchId, out var workbench)

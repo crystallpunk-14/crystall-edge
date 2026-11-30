@@ -1922,59 +1922,96 @@ ent-CELeather10 = { ent-CELeather1 }
     .desc = { ent-CELeather1.desc }
     .suffix = 10
 
-ent-CEBaseMachineCore = ядро машины
-    .desc = Модульное управляющее ядро со схемами и логикой, необходимыми для сборки и работы сложных машин.
+ent-CEBaseMachineCore = машинное ядро
+    .desc = Машина, свёрнутая в управляющее ядро. Поставьте на свободный тайл, чтобы развернуть.
 
-ent-CEMachineCoreMeltingFurnace = ядро плавильной печи
+ent-CEMachineCoreMeltingFurnace = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = плавильная печь
 
-ent-CEMachineCoreRecycler = ядро переработчика
+ent-CEMachineCoreRecycler = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = переработчик
 
-ent-CEMachineCoreDrill = ядро бура
+ent-CEMachineCoreDrill = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = бур
 
-ent-CEMachineCoreDrillAdvanced = ядро улучшенного бура
+ent-CEMachineCoreDrillAdvanced = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = улучшенный бур
 
-ent-CEMachineCoreCharger = ядро зарядника
+ent-CEMachineCoreCharger = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = зарядник
 
-ent-CEMachineCoreFunnel = ядро воронки
+ent-CEMachineCoreHeater = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = нагреватель
 
-ent-CEMachineCoreHeater = ядро нагревателя
+ent-CEMachineCoreIndustrialPress = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = промышленный пресс
 
-ent-CEMachineCorePress = ядро пресса
+ent-CEMachineCoreAssemblyShop = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = сборочный цех
 
-ent-CEMachineCoreDistributionUnit = ядро блока распределения
+ent-CEMachineCoreEngineeringTable = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = инженерный стол
 
-ent-CEMachineCoreEnergyExtractor = ядро извлекателя энергии
+ent-CEMachineCoreDispenser = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = раздатчик
 
-ent-CEMachineCoreAccumulatorVessel = ядро аккумулирующего сосуда
+ent-CEMachineCoreDistributionUnit = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = блок распределения
 
-ent-CEMachineCoreTerminal = ядро терминала
+ent-CEMachineCoreEnergyExtractor = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = извлекатель энергии
 
-ent-CEMachineCoreGeneratorMagicCapacitor = ядро магического конденсатора
+ent-CEMachineCoreAccumulatorVessel = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = аккумулирующий сосуд
 
-ent-CEMachineCoreMapProjector = ядро проектора карты
+ent-CEMachineCoreTerminal = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = терминал
 
-ent-CEMachineCorePulseProjector = ядро проектора пульса
+ent-CEMachineCoreGeneratorMagicCapacitor = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = магический конденсатор
 
-ent-CEMachineCoreGridProjector = ядро проектора энергосети острова
+ent-CEMachineCoreMapProjector = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = проектор карты
 
-ent-CEMachineCoreMurkShieldGenerator = ядро генератора щита от мрака
+ent-CEMachineCoreGridProjector = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = проектор энергосети острова
+
+ent-CEMachineCorePulseProjector = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = проектор пульса
+
+ent-CEMachineCoreMurkShieldGenerator = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = генератор щита от мрака
+
+ent-CEMachineCoreKeyForge = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = кузница ключей
+
+ent-CEMachineCoreLockForge = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = кузница замков
+
+ent-CEMachineCoreRevivalTable = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = стол воскрешения
 
 ent-CEMachinePartEnergyLine1 = энерголиния
     .desc = Усиленные энергоячейки, соединённые в линию. Механический компонент, часто используемый для создания крупных машин.
@@ -3922,6 +3959,14 @@ ent-CEGridStabilityCoreNatural = природное ядро левитации
 ent-CEIsolator = изолирующая петля
     .desc = Предотвращает нежелательные соединения между трубами.
 
+ent-CEIsolatorItem = изолирующая петля
+    .desc = Снятая изолирующая петля. Установите на трубу, чтобы предотвратить нежелательные соединения.
+    .suffix = 1
+
+ent-CEIsolatorItem10 = { ent-CEIsolatorItem }
+    .desc = { ent-CEIsolatorItem.desc }
+    .suffix = 10
+
 ent-CELamppostBase = фонарный столб
     .desc = Высокий столб с фонарём, освещающий окружающие территории.
 
@@ -3987,12 +4032,6 @@ ent-CEWallLightRed = { ent-CEWallLightBase }
 
 ent-CEDrillAdvanced = улучшенный стационарный бур
     .desc = Промышленный бур, перестроенный с усиленными компонентами, бьёт вдвое сильнее стандартной модели.
-
-ent-CEMachineFrameBase = каркас машины
-    .desc = { "" }
-
-ent-CEMachineFrame = { ent-CEMachineFrameBase }
-    .desc = { "" }
 
 ent-CEMachineFrameDestroyed = разрушенный каркас машины
     .desc = { "" }

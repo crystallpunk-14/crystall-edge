@@ -9,8 +9,8 @@
   name: murk shield generator
   description: Kindles the murk shield at every dawn, if it has power. Only one shield burns at a time, no matter how many generators there are.
   components:
-  - type: Machine
-    board: CEMachineCoreMurkShieldGenerator
+  - type: CEPackable
+    result: CEMachineCoreMurkShieldGenerator
   - type: LitOnPowered
   - type: Fixtures
     fixtures:
@@ -71,6 +71,17 @@
   - type: Rotatable
   - type: Appearance
   - type: CEMurkShieldGenerator
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMachinePartEnergyLine1:
+            min: 1
+            max: 2
 
 - type: entity
   id: CEMurkShieldSpawnFailureVFX

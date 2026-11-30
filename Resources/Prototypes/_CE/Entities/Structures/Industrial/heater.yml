@@ -8,8 +8,8 @@
   name: heater
   description: a mechanism that converts energy into a controlled burning flame
   components:
-  - type: Machine
-    board: CEMachineCoreHeater
+  - type: CEPackable
+    result: CEMachineCoreHeater
   - type: AmbientSound
     enabled: false
     volume: -8

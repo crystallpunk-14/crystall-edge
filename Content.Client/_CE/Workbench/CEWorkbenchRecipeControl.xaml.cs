@@ -64,6 +64,6 @@ public sealed partial class CEWorkbenchRecipeControl : Control
 
     private void UpdateView()
     {
-        View.SetPrototype(_recipePrototype.Result);
+        View.SetPrototype(_recipePrototype.DisplayPrototype);
     }
 }

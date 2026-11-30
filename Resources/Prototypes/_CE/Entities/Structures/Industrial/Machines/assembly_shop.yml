@@ -4,8 +4,8 @@
   name: assembly shop
   description: An automated workshop that assembles tools, machine parts and machine cores.
   components:
-  - type: Machine
-    board: CEMachineCoreAssemblyShop
+  - type: CEPackable
+    result: CEMachineCoreAssemblyShop
   - type: Sprite
     snapCardinals: true
     drawdepth: Mobs

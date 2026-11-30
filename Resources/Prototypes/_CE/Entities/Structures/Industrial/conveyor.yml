@@ -61,6 +61,11 @@
   - type: Construction
     graph: CEConveyorBelt
     node: CEConveyorBelt
+    deconstructionTarget: null # taken apart through CEPackable, the graph only cycles variants
+  - type: CEPackable
+    result: CEConveyorBeltItem
+    qualities: [ Prying, CEMatterManipulation ]
+    delay: 0.5
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable

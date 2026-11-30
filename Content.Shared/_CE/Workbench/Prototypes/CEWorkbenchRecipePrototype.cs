@@ -50,6 +50,17 @@ public sealed partial class CEWorkbenchRecipePrototype : IPrototype, IInheriting
     [DataField]
     public int ResultCount = 1;
 
+    /// <summary>
+    /// Entity shown to players instead of <see cref="Result"/>: its icon, name and description.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Preview;
+
+    /// <summary>
+    /// Entity representing this recipe in UI.
+    /// </summary>
+    public EntProtoId DisplayPrototype => Preview ?? Result;
+
     [DataField]
     public ProtoId<CEWorkbenchRecipeCategoryPrototype>? Category;
 

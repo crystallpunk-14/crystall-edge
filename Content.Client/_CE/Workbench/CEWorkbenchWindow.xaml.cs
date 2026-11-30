@@ -210,7 +210,7 @@ public sealed partial class CEWorkbenchWindow : DefaultWindow
             return true;
 
         // Skip the iteration, because the desired result does not match the filter
-        if (_prototype.TryIndex(indexedEntry.Result, out var indexedResult))
+        if (_prototype.TryIndex(indexedEntry.DisplayPrototype, out var indexedResult))
             return indexedResult.Name.Contains(_searchFilter);
 
         Sawmill.Error($"No result entity prototype {entry.ProtoId} retrieved from cache found");
@@ -245,12 +245,12 @@ public sealed partial class CEWorkbenchWindow : DefaultWindow
     {
         _selectedEntry = entry;
 
-        var result = _prototype.Index(recipe.Result);
+        var result = _prototype.Index(recipe.DisplayPrototype);
 
         // TODO: Make it through the localization?
         var counter = recipe.ResultCount > 1 ? $" x{recipe.ResultCount}" : string.Empty;
 
-        ItemView.SetPrototype(recipe.Result);
+        ItemView.SetPrototype(recipe.DisplayPrototype);
         ItemName.Text = result.Name + counter;
         ItemDescription.Text = result.Description;
         ItemRequirements.RemoveAllChildren();

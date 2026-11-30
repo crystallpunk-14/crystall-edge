@@ -62,9 +62,10 @@
     containers:
       storagebase: !type:Container
         ents: [ ]
-  - type: Construction
-    graph: CEFunnel
-    node: CEFunnel
+  - type: CEPackable
+    result: CEFunnelItem
+    qualities: [ Prying, CEMatterManipulation ]
+    delay: 1.5
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable
