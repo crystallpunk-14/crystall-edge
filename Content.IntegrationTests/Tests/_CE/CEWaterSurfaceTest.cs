@@ -1,4 +1,5 @@
 #nullable enable
+using System.Numerics;
 using Content.Client._CE.Water;
 using Content.Server._CE.Water;
 using Robust.Shared.GameObjects;
@@ -82,6 +83,75 @@ public sealed class CEWaterSurfaceTest
         Assert.That(sea, "A 21x21 body of water isn't sea");
         Assert.That(lakeSea, Is.False, "A 3x3 body of water isn't a lake");
         Assert.That(floorSurface, Is.False, "A water surface shows on a floor tile");
+
+        await CEWaterTest.ResetFlow(server);
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// A river looks like a lake even where it runs through the sea, and the client knows its current.
+    /// </summary>
+    [Test]
+    public async Task RiverLooksLikeLake()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var server = pair.Server;
+        var client = pair.Client;
+        var entMan = server.EntMan;
+        var water = entMan.System<CEWaterSystem>();
+
+        Entity<MapGridComponent> upper = default;
+        Entity<MapGridComponent> lower = default;
+        var seaTile = new Vector2i(10, 10);
+        var riverTile = new Vector2i(10, 0);
+
+        await server.WaitPost(() =>
+        {
+            CEWaterTest.DisableFlow(server.CfgMan);
+            var levels = CEWaterTest.CreateZLevels(entMan, 2);
+            upper = levels[0];
+            lower = levels[1];
+
+            // A 21x21 pool whose bottom row is a river running east.
+            CEWaterTest.BuildRoom(entMan, lower, new Box2i(-1, -1, 21, 21));
+            for (var x = 0; x <= 20; x++)
+            {
+                for (var y = 0; y <= 20; y++)
+                {
+                    if (y == 0)
+                        water.SetRiver(lower, new Vector2i(x, y), CEWaterSystem.MaxMass, new Vector2(1.5f, 0f));
+                    else
+                        water.SetDepth(lower, new Vector2i(x, y), 7);
+                }
+            }
+        });
+
+        var seen = false;
+        var sea = false;
+        var riverSea = true;
+        var riverCurrent = Vector2.Zero;
+
+        for (var attempt = 0; attempt < 50 && !seen; attempt++)
+        {
+            await pair.RunTicksSync(10);
+            await Task.Delay(100);
+
+            await client.WaitPost(() =>
+            {
+                var surfaces = client.EntMan.System<CEWaterSurfaceSystem>();
+                var clientWater = client.EntMan.System<CEClientWaterSystem>();
+                var clientUpper = client.EntMan.GetEntity(server.EntMan.GetNetEntity(upper.Owner));
+                var clientLower = client.EntMan.GetEntity(server.EntMan.GetNetEntity(lower.Owner));
+                seen = surfaces.TryGetSurface(clientUpper, seaTile, out sea)
+                       && surfaces.TryGetSurface(clientUpper, riverTile, out riverSea);
+                clientWater.TryGetCurrent(clientLower, riverTile, out riverCurrent, out _);
+            });
+        }
+
+        Assert.That(seen, "The client shows no water surface over the river and the sea");
+        Assert.That(sea, "The 21x20 body of water next to the river isn't sea");
+        Assert.That(riverSea, Is.False, "The river looks like the sea");
+        Assert.That(riverCurrent.X, Is.EqualTo(1.5f).Within(0.05f), "The client doesn't know the river's current");
 
         await CEWaterTest.ResetFlow(server);
         await pair.CleanReturnAsync();

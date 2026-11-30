@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.InteropServices;
 using Content.Client.Viewport;
 using Content.Shared._CE.Water;
 using Content.Shared._CE.ZLevels.Core.Components;
@@ -14,9 +15,13 @@ namespace Content.Client._CE.Water;
 /// <summary>
 /// Draws water as a block, the way walls look: depth d of 7 raises the surface by d/7 of a wall's height
 /// (<see cref="CESharedZLevelsSystem.ZLevelOffset"/>) and shows a side face towards the camera wherever the water in
-/// front is lower. Everything is drawn under entities with water_surface.swsl (refraction of the floor, waves,
-/// caustics, glints, shore foam and rings from <see cref="CEWaterRippleSystem"/>); mobs and items in the water are
-/// sunk by <see cref="CEWaterlineSystem"/>.
+/// front is lower. The water is shaped as a smooth blend of its tiles, rounded off along dry ground, so its edges
+/// don't follow the grid; blocks are drawn from the back of the view to the front, so nearer water covers the sides
+/// of the water behind it. Everything is drawn under entities with water_surface.swsl (refraction of the floor, waves,
+/// caustics, glints, shore foam, wet ground around and rings from <see cref="CEWaterRippleSystem"/>); mobs and items in
+/// the water are sunk by <see cref="CEWaterlineSystem"/>.
+/// Of a waterfall (<see cref="CEWaterfallMesh"/>) only the foam around its foot is drawn here, on the water under
+/// entities, so walls cover it; <see cref="CEWaterfallOverlay"/> draws the column itself.
 /// Runs in every z-level render pass, each pass drawing only the grids of its own map.
 /// Camera rotation is assumed to snap to 90 degrees.
 /// </summary>
@@ -27,20 +32,26 @@ public sealed partial class CEWaterOverlay : Overlay
 
     private static readonly ProtoId<ShaderPrototype> SurfaceShader = "CEWaterSurface";
     private static readonly ProtoId<ShaderPrototype> OpenSurfaceShader = "CEWaterOpenSurface";
+    private static readonly ProtoId<ShaderPrototype> FallShader = "CEWaterFall";
 
     private static readonly Color ShallowColor = Color.FromHex("#5fb4d9");
     private static readonly Color DeepColor = Color.FromHex("#14456f");
 
     /// <summary>
-    /// Value of the second UV channel marking a side face quad; surface quads carry their dry-side mask (0..15) there.
+    /// Added to the neighbour mask of a water block drawn on a dry tile: the rounded edge of the water beside it.
     /// </summary>
-    private const float FaceMarker = 256f;
+    private const int DryTileCode = 256;
 
     // Kinds of quads for water_open_surface.swsl, in the first UV channel.
     private const byte LakeSurface = 0;
     private const byte SeaSurface = 1;
     private const byte LakeShore = 2;
     private const byte SeaShore = 3;
+
+    /// <summary>
+    /// Quads sent to the GPU in one draw at most; the engine's batch holds 65532 vertices.
+    /// </summary>
+    private const int MaxQuadsPerDraw = 8192;
 
     /// <summary>
     /// East, west, north, south, then the corners north-east, north-west, south-east, south-west: the order of the
@@ -55,11 +66,79 @@ public sealed partial class CEWaterOverlay : Overlay
     private static readonly int[] OppositeSide = [1, 0, 3, 2, 7, 6, 5, 4];
 
     /// <summary>
+    /// Neighbours as the camera sees them, as (steps to the right of the screen, steps up it): right, left, back,
+    /// front, back-right, back-left, front-right, front-left. The bit order of <see cref="GetShoreMask"/>.
+    /// A plain array: the sandbox rejects the inline arrays the compiler makes of a collection expression in a Span.
+    /// </summary>
+    private static readonly (int Across, int Along)[] ViewSides =
+    [
+        (1, 0), (-1, 0), (0, 1), (0, -1),
+        (1, 1), (-1, 1), (1, -1), (-1, -1),
+    ];
+
+    /// <summary>
     /// Land tiles next to the water surfaces being drawn, gathered while drawing them.
     /// </summary>
     private readonly Dictionary<Vector2i, ShoreTile> _shoreTiles = new();
 
     private record struct ShoreTile(int WaterSides, bool Sea);
+
+    /// <summary>
+    /// Currents at the four corners of a tile (see <see cref="GetCornerFlow"/>), blended across the tile's quads.
+    /// </summary>
+    private readonly record struct TileFlow(
+        Vector2 Origin,
+        Vector2 BottomLeft,
+        Vector2 BottomRight,
+        Vector2 TopLeft,
+        Vector2 TopRight)
+    {
+        public static readonly TileFlow Still = default;
+
+        /// <summary>
+        /// The current at a grid-local position, blended from the corners; positions off the tile take its edge.
+        /// </summary>
+        public Vector2 At(Vector2 position)
+        {
+            return Blend(Vector2.Clamp(position - Origin, Vector2.Zero, Vector2.One));
+        }
+
+        /// <summary>
+        /// Like <see cref="At"/>, but carried on in a straight line off the tile: the quad of a water block reaches
+        /// below its surface, and the current must still come out right on the surface after interpolation.
+        /// </summary>
+        public Vector2 Extended(Vector2 position)
+        {
+            return Blend(position - Origin);
+        }
+
+        private Vector2 Blend(Vector2 local)
+        {
+            var bottom = Vector2.Lerp(BottomLeft, BottomRight, local.X);
+            var top = Vector2.Lerp(TopLeft, TopRight, local.X);
+            return Vector2.Lerp(bottom, top, local.Y);
+        }
+    }
+
+    /// <summary>
+    /// Vertices of the quads queued for the current shader, drawn at once by <see cref="FlushQuads"/>.
+    /// </summary>
+    private readonly List<DrawVertexUV2DColor> _vertices = new();
+
+    /// <summary>
+    /// Corner currents of the water grid being drawn: each corner is shared by four tiles.
+    /// </summary>
+    private readonly Dictionary<Vector2i, Vector2> _cornerFlows = new();
+
+    /// <summary>
+    /// Tiles drawn as water blocks: those with water, and the dry ones beside them its rounded edges reach into.
+    /// </summary>
+    private readonly List<(Vector2i Tile, byte Depth, bool Dry)> _blocks = new();
+
+    /// <summary>
+    /// Dry tiles beside drawn water, with the depth of the deepest water next to them.
+    /// </summary>
+    private readonly Dictionary<Vector2i, byte> _dryEdges = new();
 
     private readonly CEClientWaterSystem _water;
     private readonly CEWaterRippleSystem _ripples;
@@ -80,6 +159,13 @@ public sealed partial class CEWaterOverlay : Overlay
     /// Shader instances for the water surfaces lying on each grid, for the same reason.
     /// </summary>
     private readonly Dictionary<EntityUid, ShaderInstance> _openSurfaceShaders = new();
+
+    /// <summary>
+    /// Shader instances for the waterfalls on each grid.
+    /// </summary>
+    private readonly Dictionary<EntityUid, ShaderInstance> _fallShaders = new();
+
+    private readonly CEWaterfallMesh _fallMesh;
 
     private readonly Vector2[] _ripplePositions = new Vector2[CEWaterRippleSystem.MaxRipples];
     private readonly float[] _rippleAges = new float[CEWaterRippleSystem.MaxRipples];
@@ -103,6 +189,7 @@ public sealed partial class CEWaterOverlay : Overlay
         _map = _entity.System<SharedMapSystem>();
         _transform = _entity.System<SharedTransformSystem>();
         _highGroundQuery = _entity.GetEntityQuery<CEZLevelHighGroundComponent>();
+        _fallMesh = new CEWaterfallMesh(_entity);
     }
 
     protected override void DisposeBehavior()
@@ -119,8 +206,14 @@ public sealed partial class CEWaterOverlay : Overlay
             shader.Dispose();
         }
 
+        foreach (var shader in _fallShaders.Values)
+        {
+            shader.Dispose();
+        }
+
         _shaders.Clear();
         _openSurfaceShaders.Clear();
+        _fallShaders.Clear();
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -152,11 +245,14 @@ public sealed partial class CEWaterOverlay : Overlay
             // Enlarged by a tile: raised surfaces of tiles just below the view reach into it.
             var localBounds = invMatrix.TransformBox(args.WorldBounds).Enlarged(1);
 
+            var up = SnapToCardinal((-worldRot).RotateVec(screenUp));
+
             if (chunks is { Count: > 0 })
             {
-                var up = SnapToCardinal((-worldRot).RotateVec(screenUp));
                 handle.UseShader(PrepareShader(args, grid, invMatrix, up));
-                DrawWater(handle, grid, GetCoveringGrid(args, grid), chunks, localBounds, up, GetAngle(up));
+                var covering = GetCoveringGrid(args, grid);
+                DrawWater(handle, grid, covering, GetGridBelow(grid), chunks, localBounds, up, GetAngle(up));
+                FlushQuads(handle);
             }
 
             // The surface of full water on the level below lies flat on this level's floor.
@@ -164,6 +260,15 @@ public sealed partial class CEWaterOverlay : Overlay
             {
                 handle.UseShader(PrepareOpenSurfaceShader(args, grid, invMatrix));
                 DrawSurfaces(handle, grid, surfaces, localBounds);
+                FlushQuads(handle);
+            }
+
+            // Over the surfaces: a fall into the full water below this level lands on its surface.
+            if (chunks is { Count: > 0 } && _water.HasFalls(grid))
+            {
+                handle.UseShader(PrepareFallShader(grid));
+                DrawFallFeet(handle, grid, chunks, localBounds, up, GetAngle(up));
+                FlushQuads(handle);
             }
         }
 
@@ -177,11 +282,15 @@ public sealed partial class CEWaterOverlay : Overlay
         DrawingHandleWorld handle,
         Entity<MapGridComponent> grid,
         Entity<MapGridComponent>? coveringGrid,
+        EntityUid? below,
         Dictionary<Vector2i, CEWaterChunk> chunks,
         Box2 localBounds,
         Vector2i up,
         Angle angle)
     {
+        _cornerFlows.Clear();
+        _blocks.Clear();
+        _dryEdges.Clear();
         GetChunkRange(grid, localBounds, out var start, out var end);
         for (var chunkY = start.Y; chunkY <= end.Y; chunkY++)
         {
@@ -204,10 +313,78 @@ public sealed partial class CEWaterOverlay : Overlay
                     if (depth == CEWaterChunk.MaxDepth && coveringGrid is { } covering && !HasFloor(covering, tile))
                         continue;
 
-                    DrawTile(handle, grid, tile, depth, up, angle);
+                    // Water pouring through a hole is the top of the waterfall the level below draws there,
+                    // not a block of water hanging over the hole.
+                    if (below is { } belowGrid && _water.GetFallLevel(belowGrid, tile) > 0 && !HasFloor(grid, tile))
+                        continue;
+
+                    _blocks.Add((tile, depth, false));
+
+                    // The rounded edge of the water reaches into the corners of the dry ground beside it.
+                    foreach (var side in Sides)
+                    {
+                        var next = tile + side;
+                        if (_water.GetDepth(grid, next) != 0 || HasHighGround(grid, next) || !HasFloor(grid, next))
+                            continue;
+
+                        _dryEdges[next] = Math.Max(_dryEdges.GetValueOrDefault(next), depth);
+                    }
                 }
             }
         }
+
+        foreach (var (tile, depth) in _dryEdges)
+        {
+            _blocks.Add((tile, depth, true));
+        }
+
+        // From the back of the view to the front: nearer water covers the sides of the water behind it, as it would.
+        _blocks.Sort((a, b) => (b.Tile.X * up.X + b.Tile.Y * up.Y).CompareTo(a.Tile.X * up.X + a.Tile.Y * up.Y));
+
+        foreach (var (tile, depth, dry) in _blocks)
+        {
+            DrawBlock(handle, grid, tile, depth, dry, up, angle);
+        }
+    }
+
+    private EntityUid? GetGridBelow(EntityUid grid)
+    {
+        if (_zMapQuery.TryComp(grid, out var zMap) && _zLevels.TryMapDown((grid, zMap), out var below))
+            return below.Owner;
+
+        return null;
+    }
+
+    /// <summary>
+    /// Foam and rings on the water around the foot of every waterfall.
+    /// </summary>
+    private void DrawFallFeet(
+        DrawingHandleWorld handle,
+        Entity<MapGridComponent> grid,
+        Dictionary<Vector2i, CEWaterChunk> chunks,
+        Box2 localBounds,
+        Vector2i up,
+        Angle angle)
+    {
+        _fallMesh.Gather(grid, chunks, localBounds, up);
+        foreach (var fall in _fallMesh.Falls)
+        {
+            _fallMesh.AddSplash(_vertices, fall, angle);
+
+            if (_vertices.Count >= MaxQuadsPerDraw * 6)
+                FlushQuads(handle);
+        }
+    }
+
+    private ShaderInstance PrepareFallShader(EntityUid grid)
+    {
+        if (!_fallShaders.TryGetValue(grid, out var shader))
+        {
+            shader = _prototype.Index(FallShader).InstanceUnique();
+            _fallShaders[grid] = shader;
+        }
+
+        return shader;
     }
 
     private void DrawSurfaces(
@@ -216,6 +393,13 @@ public sealed partial class CEWaterOverlay : Overlay
         Dictionary<Vector2i, CEWaterSurfaceChunk> surfaces,
         Box2 localBounds)
     {
+        // Surfaces show the water of the level below, and flow with its currents.
+        EntityUid? below = null;
+        if (_zMapQuery.TryComp(grid, out var zMap) && _zLevels.TryMapDown((grid, zMap), out var belowMap))
+            below = belowMap.Owner;
+
+        _cornerFlows.Clear();
+
         GetChunkRange(grid, localBounds, out var start, out var end);
         for (var chunkY = start.Y; chunkY <= end.Y; chunkY++)
         {
@@ -235,7 +419,8 @@ public sealed partial class CEWaterOverlay : Overlay
                     var sea = (chunk.Sea & bit) != 0;
                     var box = Box2.FromDimensions(tile, Vector2.One);
                     var landSides = GetLandSides(grid, tile, sea);
-                    DrawQuad(handle, new Box2Rotated(box), sea ? SeaSurface : LakeSurface, landSides);
+                    var flow = below is { } belowGrid ? GetTileFlow(belowGrid, tile, Vector2.Zero) : TileFlow.Still;
+                    DrawQuad(handle, new Box2Rotated(box), sea ? SeaSurface : LakeSurface, landSides, flow);
                 }
             }
         }
@@ -247,7 +432,7 @@ public sealed partial class CEWaterOverlay : Overlay
                 continue;
 
             var box = Box2.FromDimensions(tile, Vector2.One);
-            DrawQuad(handle, new Box2Rotated(box), shore.Sea ? SeaShore : LakeShore, shore.WaterSides);
+            DrawQuad(handle, new Box2Rotated(box), shore.Sea ? SeaShore : LakeShore, shore.WaterSides, TileFlow.Still);
         }
 
         _shoreTiles.Clear();
@@ -334,6 +519,7 @@ public sealed partial class CEWaterOverlay : Overlay
     {
         PruneShaders(_shaders);
         PruneShaders(_openSurfaceShaders);
+        PruneShaders(_fallShaders);
     }
 
     private void PruneShaders(Dictionary<EntityUid, ShaderInstance> shaders)
@@ -418,73 +604,167 @@ public sealed partial class CEWaterOverlay : Overlay
         return shader;
     }
 
-    private void DrawTile(
+    /// <summary>
+    /// One quad covering a tile's block of water: its surface, raised by the water's height, and the side below it.
+    /// water_surface.swsl shapes the water within it, rounding it off along the dry ground around (see
+    /// <see cref="GetShoreMask"/>), so the quad of a dry tile beside the water draws the rounded edge that reaches
+    /// into it, and nothing else.
+    /// </summary>
+    private void DrawBlock(
         DrawingHandleWorld handle,
         Entity<MapGridComponent> grid,
         Vector2i tile,
         byte depth,
+        bool dry,
         Vector2i up,
         Angle angle)
     {
         var height = GetHeight(depth);
-        var frontHeight = GetFrontHeight(grid, tile - up);
+
+        // The surface is shifted towards the top of the screen: its currents come from the tile under it.
+        var flow = GetTileFlow(grid, tile, (Vector2) up * height);
+        var code = GetShoreMask(grid, tile, up) + (dry ? DryTileCode : 0);
 
         // Built as if the camera looked from the south, then turned around the tile centre to face the camera.
-        var left = tile.X;
-        var bottom = tile.Y;
-        var center = new Vector2(left + 0.5f, bottom + 0.5f);
+        var box = new Box2(tile.X, tile.Y, tile.X + 1, tile.Y + 1 + height);
+        var quad = new Box2Rotated(box, angle, new Vector2(tile.X + 0.5f, tile.Y + 0.5f));
+        quad.GetCorners(out var bottomLeft, out var bottomRight, out var topRight, out var topLeft);
 
-        // Side face, from what the tile in front covers up to the surface edge.
-        if (height > frontHeight)
+        // UV: depth * 2 + across the quad (0..1), code * 4 + up the quad (0..1 + height). The whole parts stay the
+        // same over the quad, the fractions run across it. UV2: the current at each corner.
+        var top = 1 + height;
+        var bl = BlockVertex(bottomLeft, depth, 0f, code, 0f, flow);
+        var br = BlockVertex(bottomRight, depth, 1f, code, 0f, flow);
+        var tr = BlockVertex(topRight, depth, 1f, code, top, flow);
+        var tl = BlockVertex(topLeft, depth, 0f, code, top, flow);
+
+        _vertices.Add(bl);
+        _vertices.Add(br);
+        _vertices.Add(tr);
+        _vertices.Add(bl);
+        _vertices.Add(tr);
+        _vertices.Add(tl);
+
+        if (_vertices.Count >= MaxQuadsPerDraw * 6)
+            FlushQuads(handle);
+    }
+
+    private static DrawVertexUV2DColor BlockVertex(
+        Vector2 position,
+        byte depth,
+        float across,
+        int code,
+        float along,
+        in TileFlow flow)
+    {
+        return new DrawVertexUV2DColor
         {
-            var faceBox = new Box2(left, bottom + frontHeight, left + 1, bottom + height);
-            DrawQuad(handle, new Box2Rotated(faceBox, angle, center), depth, FaceMarker);
+            Position = position,
+            UV = new Vector2(depth * 2 + across, code * 4 + along),
+            UV2 = flow.Extended(position),
+            Color = Color.White,
+        };
+    }
+
+    /// <summary>
+    /// Queues a quad drawn with the 1x1 white texture: UV carries the tile's data instead of texture coordinates (the
+    /// same at every corner), UV2 the current at each corner.
+    /// </summary>
+    private void DrawQuad(DrawingHandleWorld handle, Box2Rotated quad, float first, float data, in TileFlow flow)
+    {
+        quad.GetCorners(out var bottomLeft, out var bottomRight, out var topRight, out var topLeft);
+        var uv = new Vector2(first, data);
+
+        var bl = new DrawVertexUV2DColor { Position = bottomLeft, UV = uv, UV2 = flow.At(bottomLeft), Color = Color.White };
+        var br = new DrawVertexUV2DColor { Position = bottomRight, UV = uv, UV2 = flow.At(bottomRight), Color = Color.White };
+        var tr = new DrawVertexUV2DColor { Position = topRight, UV = uv, UV2 = flow.At(topRight), Color = Color.White };
+        var tl = new DrawVertexUV2DColor { Position = topLeft, UV = uv, UV2 = flow.At(topLeft), Color = Color.White };
+
+        _vertices.Add(bl);
+        _vertices.Add(br);
+        _vertices.Add(tr);
+        _vertices.Add(bl);
+        _vertices.Add(tr);
+        _vertices.Add(tl);
+
+        if (_vertices.Count >= MaxQuadsPerDraw * 6)
+            FlushQuads(handle);
+    }
+
+    /// <summary>
+    /// Draws the queued quads with the current shader in one go.
+    /// </summary>
+    private void FlushQuads(DrawingHandleWorld handle)
+    {
+        if (_vertices.Count == 0)
+            return;
+
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, Texture.White, CollectionsMarshal.AsSpan(_vertices));
+        _vertices.Clear();
+    }
+
+    /// <summary>
+    /// Corner currents of a tile of water on the grid; <paramref name="offset"/> is how far its quads are shifted.
+    /// </summary>
+    private TileFlow GetTileFlow(EntityUid grid, Vector2i tile, Vector2 offset)
+    {
+        return new TileFlow(
+            tile + offset,
+            GetCornerFlow(grid, tile),
+            GetCornerFlow(grid, tile + new Vector2i(1, 0)),
+            GetCornerFlow(grid, tile + new Vector2i(0, 1)),
+            GetCornerFlow(grid, tile + new Vector2i(1, 1)));
+    }
+
+    /// <summary>
+    /// The current at a tile corner: the average over the tiles around it that hold water. Neighbouring tiles share
+    /// their corners, so the current changes smoothly across the water instead of jumping at every tile edge.
+    /// </summary>
+    private Vector2 GetCornerFlow(EntityUid grid, Vector2i corner)
+    {
+        if (_cornerFlows.TryGetValue(corner, out var cached))
+            return cached;
+
+        var sum = Vector2.Zero;
+        var count = 0;
+        for (var x = -1; x <= 0; x++)
+        {
+            for (var y = -1; y <= 0; y++)
+            {
+                var tile = corner + new Vector2i(x, y);
+                if (_water.GetDepth(grid, tile) == 0)
+                    continue;
+
+                count++;
+                if (_water.TryGetCurrent(grid, tile, out var current, out _))
+                    sum += current;
+            }
         }
 
-        // Surface, raised by the water's height and cut where the tile in front covers it.
-        var surfaceBox = new Box2(left, bottom + MathF.Max(height, frontHeight), left + 1, bottom + 1 + height);
-        if (surfaceBox.Top > surfaceBox.Bottom)
-            DrawQuad(handle, new Box2Rotated(surfaceBox, angle, center), depth, GetDryMask(grid, tile));
+        var flow = count > 0 ? sum / count : Vector2.Zero;
+        _cornerFlows[corner] = flow;
+        return flow;
     }
 
     /// <summary>
-    /// Draws a quad with the 1x1 white texture, using a zero-size region of it so the shader's UV carries the tile's
-    /// data instead of texture coordinates. The texture's V axis is flipped when turned into UV.
+    /// The dry ground around a tile, as the camera sees it: bits for right, left, back, front, then back-right,
+    /// back-left, front-right, front-left (back is the top of the screen). Water rounds off and foams along it.
+    /// Walls don't count: they cover the edge of the water anyway, and it would only draw back from them.
     /// </summary>
-    private static void DrawQuad(DrawingHandleWorld handle, Box2Rotated quad, byte depth, float data)
+    private int GetShoreMask(Entity<MapGridComponent> grid, Vector2i tile, Vector2i up)
     {
-        var region = new UIBox2(depth, 1 - data, depth, 1 - data);
-        handle.DrawTextureRectRegion(Texture.White, quad, Color.White, region);
-    }
+        var right = new Vector2i(up.Y, -up.X);
 
-    /// <summary>
-    /// Neighbours with no water (bits as in <see cref="Sides"/>), where foam gathers.
-    /// </summary>
-    private float GetDryMask(Entity<MapGridComponent> grid, Vector2i tile)
-    {
         var mask = 0;
-        for (var i = 0; i < Sides.Length; i++)
+        for (var i = 0; i < ViewSides.Length; i++)
         {
-            if (_water.GetDepth(grid, tile + Sides[i]) == 0)
+            var (across, along) = ViewSides[i];
+            var next = tile + right * across + up * along;
+            if (_water.GetDepth(grid, next) == 0 && !HasHighGround(grid, next))
                 mask |= 1 << i;
         }
 
         return mask;
-    }
-
-    /// <summary>
-    /// How high the tile in front of a water tile rises: its own water, or a wall covering the whole height.
-    /// </summary>
-    private float GetFrontHeight(Entity<MapGridComponent> grid, Vector2i tile)
-    {
-        var anchored = _map.GetAnchoredEntitiesEnumerator(grid, grid.Comp, tile);
-        while (anchored.MoveNext(out var uid))
-        {
-            if (_highGroundQuery.HasComp(uid))
-                return CESharedZLevelsSystem.ZLevelOffset;
-        }
-
-        return GetHeight(_water.GetDepth(grid, tile));
     }
 
     private static float GetHeight(byte depth)
@@ -492,7 +772,7 @@ public sealed partial class CEWaterOverlay : Overlay
         return depth / (float) CEWaterChunk.MaxDepth * CESharedZLevelsSystem.ZLevelOffset;
     }
 
-    private static Vector2i SnapToCardinal(Vector2 vec)
+    internal static Vector2i SnapToCardinal(Vector2 vec)
     {
         if (MathF.Abs(vec.X) > MathF.Abs(vec.Y))
             return new Vector2i(MathF.Sign(vec.X), 0);
@@ -503,7 +783,7 @@ public sealed partial class CEWaterOverlay : Overlay
     /// <summary>
     /// Rotation turning local up (+Y) into the given direction.
     /// </summary>
-    private static Angle GetAngle(Vector2i up)
+    internal static Angle GetAngle(Vector2i up)
     {
         return up switch
         {

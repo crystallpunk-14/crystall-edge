@@ -10,7 +10,8 @@ namespace Content.Client._CE.Water;
 /// Open tiles over water filled to the top (depth 7) on the level below show the water's surface on their own level,
 /// unless they hold water of their own: the surface is drawn once, at the top of a column of water.
 /// Surfaces are grouped into bodies of water: big ones read as sea, with foaming waves; small ones as calm lakes.
-/// Purely visual, worked out from the water depths the client already has.
+/// Rivers always look like a lake and are left out of the bodies, so a river running into the sea doesn't turn
+/// into sea, and a long river doesn't either. Purely visual, worked out from the water depths the client already has.
 /// </summary>
 public sealed partial class CEWaterSurfaceSystem : EntitySystem
 {
@@ -48,6 +49,7 @@ public sealed partial class CEWaterSurfaceSystem : EntitySystem
     private TimeSpan _nextFullCheck;
 
     private readonly HashSet<Vector2i> _surfaceTiles = new();
+    private readonly List<Vector2i> _riverTiles = new();
     private readonly HashSet<Vector2i> _visited = new();
     private readonly Queue<Vector2i> _frontier = new();
     private readonly List<Vector2i> _body = new();
@@ -119,6 +121,7 @@ public sealed partial class CEWaterSurfaceSystem : EntitySystem
             return;
 
         _surfaceTiles.Clear();
+        _riverTiles.Clear();
         if (_water.GetChunks(waterGrid) is { } chunks)
         {
             foreach (var (chunkIndices, chunk) in chunks)
@@ -136,7 +139,10 @@ public sealed partial class CEWaterSurfaceSystem : EntitySystem
                     if (_water.GetDepth(above, tile) > 0)
                         continue;
 
-                    _surfaceTiles.Add(tile);
+                    if ((chunk.River & (1UL << i)) != 0)
+                        _riverTiles.Add(tile);
+                    else
+                        _surfaceTiles.Add(tile);
                 }
             }
         }
@@ -174,6 +180,14 @@ public sealed partial class CEWaterSurfaceSystem : EntitySystem
 
                 surfaces[chunkIndices] = chunk;
             }
+        }
+
+        foreach (var tile in _riverTiles)
+        {
+            var chunkIndices = CEWaterChunk.GetChunkIndices(tile);
+            var chunk = surfaces.GetValueOrDefault(chunkIndices);
+            chunk.Surface |= 1UL << CEWaterChunk.GetIndex(tile);
+            surfaces[chunkIndices] = chunk;
         }
 
         if (surfaces.Count == 0)

@@ -45,7 +45,12 @@ public sealed partial class CEWaterSystem
     public bool TryGetCurrent(EntityUid grid, Vector2i tile, out Vector2 current)
     {
         current = Vector2.Zero;
-        return _waterQuery.TryComp(grid, out var water) && water.Currents.TryGetValue(tile, out current);
+        return _waterQuery.TryComp(grid, out var water) && TryGetCurrent(water, tile, out current);
+    }
+
+    private static bool TryGetCurrent(CEWaterGridComponent water, Vector2i tile, out Vector2 current)
+    {
+        return water.Rivers.TryGetValue(tile, out current) || water.Currents.TryGetValue(tile, out current);
     }
 
     /// <summary>
@@ -54,7 +59,7 @@ public sealed partial class CEWaterSystem
     [PublicAPI]
     public bool HasCurrents(EntityUid grid)
     {
-        return _waterQuery.TryComp(grid, out var water) && water.Currents.Count > 0;
+        return _waterQuery.TryComp(grid, out var water) && (water.Currents.Count > 0 || water.Rivers.Count > 0);
     }
 
     /// <summary>
@@ -78,7 +83,8 @@ public sealed partial class CEWaterSystem
 
         foreach (var ((gridUid, tile), flux) in _flux)
         {
-            if (!_waterQuery.TryComp(gridUid, out var water))
+            // A river flows its own way whatever the water around it does.
+            if (!_waterQuery.TryComp(gridUid, out var water) || water.Rivers.ContainsKey(tile))
                 continue;
 
             var depth = MathF.Max(GetMass(water, tile), MinCurrentDepth);
@@ -122,7 +128,8 @@ public sealed partial class CEWaterSystem
             ent.Comp.Currents[tile] = current;
 
         // Clients only hear about it when the change shows in the rounded value they get.
-        if (CEWaterChunk.QuantizeCurrent(old) != CEWaterChunk.QuantizeCurrent(ent.Comp.Currents.GetValueOrDefault(tile)))
+        var now = ent.Comp.Currents.GetValueOrDefault(tile);
+        if (CEWaterChunk.QuantizeCurrent(old) != CEWaterChunk.QuantizeCurrent(now))
             ent.Comp.DirtyChunks.Add(CEWaterChunk.GetChunkIndices(tile));
     }
 }

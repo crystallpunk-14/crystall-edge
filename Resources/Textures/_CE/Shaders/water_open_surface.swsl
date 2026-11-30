@@ -3,7 +3,9 @@
 //   UV.x - 0: a lake's surface tile, 1: the sea's surface tile,
 //          2: a lake's shore tile (dry land next to the surface), 3: the sea's shore tile;
 //   UV.y - bit mask of neighbours (1 east, 2 west, 4 north, 8 south, 16 north-east, 32 north-west, 64 south-east,
-//          128 south-west): on a surface tile the ones that are land, on a shore tile the ones that are water.
+//          128 south-west): on a surface tile the ones that are land, on a shore tile the ones that are water;
+//   UV2  - current of the water under the surface, tiles per second. Each corner carries the average current of the
+//          tiles around it, so the current blends smoothly from tile to tile and bends with a river without seams.
 // The surface is see-through: what lies below (SCREEN_TEXTURE, already lit) shows through it, bent by the waves and
 // darkened and tinted by the water it is seen through. Shore tiles only get the foam washing up on them.
 //
@@ -15,7 +17,8 @@
 //     thin crests and the dark of the deep in the troughs;
 //   - foam only on the highest, steepest crests, broken up into patches, and along the shore, where it builds up as
 //     waves arrive and drains away, never in step along the whole coast.
-// A lake uses the same model, nearly flat and greener.
+// A lake uses the same model, nearly flat and greener. Flowing water (a river) carries its waves along with the
+// current and shows streaks drawn out along it.
 // The game's lights are applied by hand to the water's own colour only, and the engine's lighting is turned off at the
 // end (lightSample), so what shows through isn't lit twice.
 
@@ -131,6 +134,29 @@ highp float waveHeight(highp vec2 world, highp float t, highp float calm)
     return height / total;
 }
 
+// Streaks laid along a fixed axis (radians): thin and long, broken up by noise.
+highp float axisStreaks(highp vec2 p, highp float axis)
+{
+    highp vec2 dir = vec2(cos(axis), sin(axis));
+    highp vec2 q = vec2(dot(p, dir), dot(p, vec2(-dir.y, dir.x)));
+    highp float n = waterNoise(vec2(q.x * 1.3, q.y * 6.5)) * 0.65
+        + waterNoise(vec2(q.x * 2.7, q.y * 12.0) + 5.0) * 0.35;
+    return smoothstep(0.6, 0.85, n);
+}
+
+// Streaks drawn out along the current, as on a river. They lie along fixed axes 45 degrees apart, blended by how
+// close the current runs to each: turning the pattern itself with the current would swing it around the far-away
+// grid origin, so wherever a river bends or two rivers meet it would tear into chevrons.
+highp float flowStreaks(highp vec2 p, highp vec2 dir)
+{
+    highp float slice = 0.78539816;
+    highp float angle = dot(dir, dir) > 0.000001 ? atan(dir.y, dir.x) : 0.0;
+    // A streak looks the same either way along it: half a turn covers every axis.
+    highp float slot = mod(angle, 3.14159265) / slice;
+    highp float first = floor(slot);
+    return mix(axisStreaks(p, first * slice), axisStreaks(p, (first + 1.0) * slice), slot - first);
+}
+
 // 1.0 if the given bit of a side mask is set. GLES2 has no bitwise operators.
 highp float sideBit(highp float mask, highp float bitValue)
 {
@@ -172,6 +198,8 @@ void fragment()
 
     // Rounded: the values went through float maths on their way here, and 3.9999 must still read as 4.
     highp float kind = floor(UV.x + 0.5);
+    highp vec2 flow = UV2;
+    highp float flowSpeed = length(flow);
     highp float sides = floor(UV.y + 0.5);
     highp float sea = mod(kind, 2.0);
     highp float calm = 1.0 - sea;
@@ -203,11 +231,39 @@ void fragment()
     {
 
     // How tall the waves stand, in tiles: the slope of this decides how much the surface tilts.
-    highp float waveScale = mix(0.32, 0.05, calm);
+    // Running water is choppier than a still lake.
+    highp float waveScale = mix(0.32, 0.05, calm) + 0.025 * min(flowSpeed, 2.0);
 
-    highp float h0 = waveHeight(world, t, calm) * waveScale;
-    highp float hx = waveHeight(world + vec2(slopeStep, 0.0), t, calm) * waveScale;
-    highp float hy = waveHeight(world + vec2(0.0, slopeStep), t, calm) * waveScale;
+    // Flowing water carries its waves along: two copies drift with the current and take turns, each fading out
+    // before it has been carried too far (the usual flow map technique).
+    highp float flowPeriod = 2.0;
+    highp float phaseA = fract(t / flowPeriod);
+    highp float phaseB = fract(t / flowPeriod + 0.5);
+    highp float weightA = 1.0 - abs(2.0 * phaseA - 1.0);
+    highp vec2 drift = world - flow * phaseA * flowPeriod;
+    highp vec2 driftB = world - flow * phaseB * flowPeriod + vec2(3.7, 1.3);
+
+    highp float h0 = 0.0;
+    highp float hx = 0.0;
+    highp float hy = 0.0;
+    if (flowSpeed > 0.01)
+    {
+        highp vec2 stepX = vec2(slopeStep, 0.0);
+        highp vec2 stepY = vec2(0.0, slopeStep);
+        h0 = mix(waveHeight(driftB, t, calm), waveHeight(drift, t, calm), weightA);
+        hx = mix(waveHeight(driftB + stepX, t, calm), waveHeight(drift + stepX, t, calm), weightA);
+        hy = mix(waveHeight(driftB + stepY, t, calm), waveHeight(drift + stepY, t, calm), weightA);
+    }
+    else
+    {
+        h0 = waveHeight(world, t, calm);
+        hx = waveHeight(world + vec2(slopeStep, 0.0), t, calm);
+        hy = waveHeight(world + vec2(0.0, slopeStep), t, calm);
+    }
+
+    h0 *= waveScale;
+    hx *= waveScale;
+    hy *= waveScale;
     highp vec2 slope = vec2(hx - h0, hy - h0) / slopeStep;
     highp vec3 surfaceNormal = normalize(vec3(-slope, 1.0));
     highp float crestHeight = clamp(h0 / waveScale, 0.0, 1.0);
@@ -267,6 +323,11 @@ void fragment()
     highp float glint = max(dot(surfaceNormal, halfway), 0.0);
     col += vec3(1.0, 0.97, 0.9) * (pow(glint, 180.0) * 1.4 + pow(glint, 16.0) * 0.06) * lit;
     col += rippleLight * 0.2 * lit;
+
+    // Streaks on running water, clearer the faster it flows.
+    highp vec2 flowDir = flow / max(flowSpeed, 0.001);
+    highp float streak = mix(flowStreaks(driftB, flowDir), flowStreaks(drift, flowDir), weightA);
+    col += streak * min(flowSpeed / 1.5, 1.0) * 0.14 * step(0.01, flowSpeed) * lit;
 
     highp vec3 foamLit = foamColor * (0.85 + 0.15 * diffuse) * lit;
 

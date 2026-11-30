@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 using Content.Server._CE.Water;
 using Content.Server._CE.ZLevels.Core;
 using Content.Shared.CCVar;
@@ -365,6 +366,142 @@ public sealed class CEWaterTest
 
             Assert.That(water.GetMass(upper, hole), Is.Zero, "Water stayed over the hole");
             Assert.That(water.GetDepth(lower, hole), Is.EqualTo(5), "Water didn't land on the level below");
+        });
+
+        await ResetFlow(server);
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// Water pouring steadily through a hole makes a waterfall where it lands on the level below, and the waterfall
+    /// dies away once no more water falls.
+    /// </summary>
+    [Test]
+    public async Task PouringWaterMakesWaterfall()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var water = entMan.System<CEWaterSystem>();
+
+        Entity<MapGridComponent> upper = default;
+        Entity<MapGridComponent> lower = default;
+        var source = new Vector2i(1, 1);
+        var hole = new Vector2i(3, 1);
+
+        await server.WaitPost(() =>
+        {
+            DisableFlow(server.CfgMan);
+            var levels = CreateZLevels(entMan, 2);
+            upper = levels[0];
+            lower = levels[1];
+
+            // A spring at one end of a corridor, a hole at the other, a big room below to catch the water.
+            BuildRoom(entMan, upper, new Box2i(0, 0, 4, 2));
+            RemoveTile(entMan, upper, hole);
+            BuildRoom(entMan, lower, new Box2i(-2, -4, 8, 6));
+
+            water.SetSource(upper, source, 1f);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            for (var step = 0; step < 60; step++)
+            {
+                water.SimulateStep();
+            }
+
+            Assert.That(water.TryGetFall(lower, hole, out var rate), "No waterfall where the water lands");
+            Assert.That(rate, Is.GreaterThan(0.5f), "The waterfall is weaker than the water pouring in");
+            Assert.That(water.TryGetFall(upper, hole, out _), Is.False, "The waterfall is on the level the water falls from");
+            Assert.That(water.TryGetFall(lower, hole + new Vector2i(1, 0), out _), Is.False, "Water falls where there is no hole");
+        });
+
+        // The spring dries up: the last of the water drains away and the fall stops.
+        await server.WaitPost(() => water.SetSource(upper, source, null));
+
+        await server.WaitAssertion(() =>
+        {
+            Settle(water);
+
+            // Falls die away over a few steps of their own.
+            for (var step = 0; step < 30; step++)
+            {
+                water.SimulateStep();
+            }
+
+            Assert.That(water.TryGetFall(lower, hole, out _), Is.False, "The waterfall goes on with no water falling");
+        });
+
+        await ResetFlow(server);
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// A shallow brook on a hilltop keeps to its bed: the dry ground beside it stays dry, and its water pours only over
+    /// the edge of the hill. Falling into the river below, it goes straight on into it: the ground level in between
+    /// shows the waterfall but holds no water, and none piles up over the river to spill onto its banks.
+    /// </summary>
+    [Test]
+    public async Task BrookFallsIntoRiver()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var water = entMan.System<CEWaterSystem>();
+
+        Entity<MapGridComponent> hill = default;
+        Entity<MapGridComponent> ground = default;
+        Entity<MapGridComponent> bed = default;
+        var lip = new Vector2i(4, 2);
+        var foot = new Vector2i(5, 2);
+        const float brook = 3f / 7f;
+
+        await server.WaitPost(() =>
+        {
+            DisableFlow(server.CfgMan);
+            var levels = CreateZLevels(entMan, 3);
+            hill = levels[0];
+            ground = levels[1];
+            bed = levels[2];
+
+            // A hilltop ending at x = 4 above open ground; a river cut through the ground right below the edge.
+            FillTiles(entMan, hill, new Box2i(0, 0, 4, 4));
+            FillTiles(entMan, ground, new Box2i(0, 0, 8, 4));
+            RemoveTile(entMan, ground, foot);
+            BuildRoom(entMan, bed, new Box2i(4, 1, 6, 3));
+
+            water.SetRiver(bed, foot, CEWaterSystem.MaxMass, new Vector2(0f, 1f));
+            for (var x = 1; x <= lip.X; x++)
+            {
+                water.SetRiver(hill, new Vector2i(x, 2), brook, new Vector2(1.5f, 0f));
+            }
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            for (var step = 0; step < 200; step++)
+            {
+                water.SimulateStep();
+            }
+
+            Assert.That(water.GetMass(hill, new Vector2i(2, 1)), Is.Zero, "The brook spills onto the dry ground beside it");
+            Assert.That(water.GetMass(hill, new Vector2i(2, 3)), Is.Zero, "The brook spills onto the dry ground beside it");
+            Assert.That(water.GetMass(hill, new Vector2i(0, 2)), Is.Zero, "The brook runs back up from its spring");
+            Assert.That(water.GetTotalMass(hill), Is.EqualTo(brook * lip.X).Within(0.2f), "Water gathers on the hill");
+
+            Assert.That(water.TryGetFall(ground, foot, out var rate), "No waterfall over the river");
+            Assert.That(rate, Is.GreaterThan(0.5f), "The waterfall is too thin");
+            Assert.That(water.GetTotalMass(ground), Is.Zero, "Falling water stays on the ground level or spills onto it");
+            Assert.That(water.GetMass(bed, foot), Is.EqualTo(CEWaterSystem.MaxMass), "The river doesn't stay full");
+        });
+
+        // The waterfall never stops: the next test on this server would never see its water come to rest.
+        await server.WaitPost(() =>
+        {
+            entMan.DeleteEntity(hill);
+            entMan.DeleteEntity(ground);
+            entMan.DeleteEntity(bed);
         });
 
         await ResetFlow(server);

@@ -10,4 +10,10 @@ public sealed partial class CEStationWildlandsComponent : Component
 {
     [DataField(required: true)]
     public ProtoId<CEWildlandsConfigPrototype> Config;
+
+    /// <summary>
+    /// Seed the wildlands were generated with, once they have been; set <c>wildlands.seed</c> to it to get them again.
+    /// </summary>
+    [DataField]
+    public int? Seed;
 }

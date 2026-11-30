@@ -35,3 +35,43 @@
     color: "#b4dcff"
   - type: CEWaterSourcePlacer
     depth: 3
+
+# Rivers: endless like the ocean, always look like a lake, and always flow the way the arrow points.
+# Turn the brush in the spawn menu (middle mouse button) to point the river.
+- type: entity
+  parent: CEWaterSourceBase
+  id: CEWaterSourceRiver
+  name: river
+  description: Endless deep water that always flows the way the arrow points, carrying along whatever is in it.
+  suffix: Endless river, depth 7
+  components:
+  - type: Sprite
+    noRot: false
+    layers:
+    - sprite: Tiles/TileEntities/liquid-water.rsi
+      state: full
+      color: "#8fe0c8"
+    - sprite: _CE/Markers/water.rsi
+      state: river_arrow
+  - type: CEWaterSourcePlacer
+    depth: 7
+    riverSpeed: 1.5
+
+- type: entity
+  parent: CEWaterSourceRiver
+  id: CEWaterSourceRiverShallow
+  name: shallow river
+  description: Endless shallow water you can wade through. Always flows the way the arrow points.
+  suffix: Endless river, depth 3
+  components:
+  - type: Sprite
+    noRot: false
+    layers:
+    - sprite: Tiles/TileEntities/liquid-water.rsi
+      state: full
+      color: "#c8f0e0"
+    - sprite: _CE/Markers/water.rsi
+      state: river_arrow
+  - type: CEWaterSourcePlacer
+    depth: 3
+    riverSpeed: 1.2

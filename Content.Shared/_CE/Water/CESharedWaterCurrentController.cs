@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._CE.ZLevels.Core.Components;
+using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared.Friction;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
@@ -14,6 +15,7 @@ namespace Content.Shared._CE.Water;
 /// Flowing water carries things along. Items are pulled towards the speed of the current, harder the deeper they
 /// float. Mobs are pushed too: swimmers almost as hard as items, wading mobs only a little, and both can still move
 /// against it. Only the push along the current is added, so paddling across it isn't held back.
+/// Swimmers on the surface of full water are on the level above it, and get the current of the water under them.
 /// </summary>
 public abstract partial class CESharedWaterCurrentController : VirtualController
 {
@@ -36,7 +38,16 @@ public abstract partial class CESharedWaterCurrentController : VirtualController
     /// </summary>
     private const float FloatMass = 4f / 7f;
 
+    /// <summary>
+    /// Water this full has a surface on the level above, and carries swimmers on it.
+    /// </summary>
+    private const float SurfaceMass = 0.95f;
+
+    [Dependency] private CESharedZLevelsSystem _zLevels = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
+    [Dependency] private EntityQuery<CEZMapComponent> _zMapQuery = default!;
     [Dependency] private EntityQuery<InputMoverComponent> _moverQuery = default!;
 
     public override void Initialize()
@@ -75,14 +86,19 @@ public abstract partial class CESharedWaterCurrentController : VirtualController
                 continue;
 
             var grid = xform.ParentUid;
-            if (!HasCurrents(grid) || !_gridQuery.TryComp(grid, out var gridComp))
+            var below = GetLevelBelow(grid);
+            if (!HasCurrents(grid) && (below == null || !HasCurrents(below.Value)))
+                continue;
+
+            if (!_gridQuery.TryComp(grid, out var gridComp))
                 continue;
 
             var tile = new Vector2i(
                 (int) MathF.Floor(xform.LocalPosition.X / gridComp.TileSize),
                 (int) MathF.Floor(xform.LocalPosition.Y / gridComp.TileSize));
 
-            if (!TryGetCurrent(grid, tile, out var current, out var mass))
+            if (!TryGetCurrent(grid, tile, out var current, out var mass)
+                && !TryGetSurfaceCurrent((grid, gridComp), below, tile, out current, out mass))
                 continue;
 
             var speed = current.Length();
@@ -103,5 +119,35 @@ public abstract partial class CESharedWaterCurrentController : VirtualController
             var push = MathF.Min(lacking, lacking * pull * frameTime);
             PhysicsSystem.SetLinearVelocity(uid, physics.LinearVelocity + direction * push, body: physics);
         }
+    }
+
+    private EntityUid? GetLevelBelow(EntityUid grid)
+    {
+        if (!_zMapQuery.TryComp(grid, out var zMap) || !_zLevels.TryMapDown((grid, zMap), out var below))
+            return null;
+
+        return below.Owner;
+    }
+
+    /// <summary>
+    /// Current of full water right under an open tile: the surface the tile shows.
+    /// </summary>
+    private bool TryGetSurfaceCurrent(
+        Entity<MapGridComponent> grid,
+        EntityUid? below,
+        Vector2i tile,
+        out Vector2 current,
+        out float mass)
+    {
+        current = Vector2.Zero;
+        mass = 0f;
+
+        if (below == null)
+            return false;
+
+        if (_map.TryGetTileRef(grid, grid.Comp, tile, out var tileRef) && !tileRef.Tile.IsEmpty)
+            return false;
+
+        return TryGetCurrent(below.Value, tile, out current, out mass) && mass >= SurfaceMass;
     }
 }

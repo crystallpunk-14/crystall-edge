@@ -12,4 +12,10 @@ public sealed partial class CEWaterSourcePlacerComponent : Component
     /// </summary>
     [DataField]
     public byte Depth = CEWaterChunk.MaxDepth;
+
+    /// <summary>
+    /// If above zero, the source is a river flowing the way the brush faces at this speed, in tiles per second.
+    /// </summary>
+    [DataField]
+    public float RiverSpeed;
 }

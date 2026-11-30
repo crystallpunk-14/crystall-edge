@@ -83,3 +83,8 @@
   id: CEWaterOpenSurface
   kind: source
   path: "/Textures/_CE/Shaders/water_open_surface.swsl"
+
+- type: shader
+  id: CEWaterFall
+  kind: source
+  path: "/Textures/_CE/Shaders/water_fall.swsl"

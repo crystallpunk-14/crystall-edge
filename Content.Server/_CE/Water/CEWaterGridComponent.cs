@@ -21,10 +21,22 @@ public sealed partial class CEWaterGridComponent : Component
     public Dictionary<Vector2i, float> Sources = new();
 
     /// <summary>
+    /// Source tiles that are a river: their water always flows with this current, in tiles per second.
+    /// </summary>
+    [DataField]
+    public Dictionary<Vector2i, Vector2> Rivers = new();
+
+    /// <summary>
     /// Currents of flowing water, in tiles per second, by tile. Not saved: they die away within seconds anyway.
     /// </summary>
     [ViewVariables]
     public Dictionary<Vector2i, Vector2> Currents = new();
+
+    /// <summary>
+    /// Water falling into a tile from the level above, in mass per second, by tile: the waterfalls. Not saved.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<Vector2i, float> Falls = new();
 
     /// <summary>
     /// Tiles processed every simulation step. A tile falls asleep after a few steps without flow.

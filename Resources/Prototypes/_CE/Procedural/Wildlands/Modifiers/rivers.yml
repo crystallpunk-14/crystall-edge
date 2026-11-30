@@ -1,0 +1,62 @@
+# Rivers: one river system of endless flowing simulated water across the island, from edge to edge, around the city.
+# The main river and every tributary bigger than 1.2 units run from the edge of the island. Small ones rise in the hills:
+# a shallow brook (depth 3) on a hilltop runs to the edge of its cliff and falls into a pool where the river begins.
+# The water lies on level -1, level with the ground of level 0. List it after the other modifiers: it clears whatever
+# is anchored in its way.
+# Water is in units: 1 unit makes a river 3 tiles wide, 4 units 6 tiles. Tributaries add theirs to the main river.
+
+- type: entity
+  id: CEWildlandsModifierRivers
+  parent: CEBaseWildlandsModifier
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CEWildlandsModifier
+    effects:
+    - !type:Rivers
+      waterDepth: -1
+      presets:
+      # Two to four small rivers rise apart and flow together into one big river.
+      - id: confluence
+        mainFlow: 1
+        tributaries:
+          min: 1
+          max: 3
+        tributaryFlow:
+          min: 0.8
+          max: 1.2
+        joinAt:
+          min: 0.15
+          max: 0.45
+        tributaryLength:
+          min: 20
+          max: 60
+      # A big river with one medium river flowing into it.
+      - id: mainWithMedium
+        mainFlow: 3
+        tributaries:
+          min: 1
+          max: 1
+        tributaryFlow:
+          min: 1.5
+          max: 2
+        joinAt:
+          min: 0.3
+          max: 0.65
+        tributaryLength: # comes in from the edge of the island, so it has to reach that far
+          min: 25
+          max: 140
+      # A big river, now and then joined by a brook.
+      - id: mainWithBrooks
+        mainFlow: 4
+        tributaries:
+          min: 0
+          max: 2
+        tributaryFlow:
+          min: 0.3
+          max: 0.6
+        joinAt:
+          min: 0.15
+          max: 0.85
+        tributaryLength:
+          min: 15
+          max: 45

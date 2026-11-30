@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Server._CE.ZLevels.Core;
 using Content.Server.Airtight;
 using Content.Shared._CE.Water;
@@ -181,7 +182,7 @@ public sealed partial class CEWaterSystem : EntitySystem
 
         if (mass is not { } sourceMass)
         {
-            if (_waterQuery.TryComp(grid, out var existing) && existing.Sources.Remove(tile))
+            if (_waterQuery.TryComp(grid, out var existing) && RemoveSource((grid, existing), tile))
                 WakeAround((grid, existing), tile);
 
             return;
@@ -192,9 +193,51 @@ public sealed partial class CEWaterSystem : EntitySystem
 
         sourceMass = Math.Clamp(sourceMass, 0f, MaxMass);
         var water = EnsureComp<CEWaterGridComponent>(grid);
+        RemoveSource((grid, water), tile);
         water.Sources[tile] = sourceMass;
         SetMass((grid, water), tile, sourceMass);
         WakeAround((grid, water), tile);
+    }
+
+    /// <summary>
+    /// Makes a tile an endless river: a source holding the given mass whose water always flows with the given
+    /// current (tiles per second), carrying along whatever swims or floats in it.
+    /// Walls and closed doors can't be rivers.
+    /// </summary>
+    [PublicAPI]
+    public void SetRiver(EntityUid grid, Vector2i tile, float mass, Vector2 current)
+    {
+        SetSource(grid, tile, mass);
+
+        if (!_waterQuery.TryComp(grid, out var water) || !water.Sources.ContainsKey(tile))
+            return;
+
+        if (current.Length() > CESharedWaterCurrentController.MaxCurrent)
+            current = Vector2.Normalize(current) * CESharedWaterCurrentController.MaxCurrent;
+
+        water.Rivers[tile] = current;
+        water.Currents.Remove(tile);
+        water.DirtyChunks.Add(CEWaterChunk.GetChunkIndices(tile));
+    }
+
+    /// <summary>
+    /// Whether the tile is a river (see <see cref="SetRiver"/>).
+    /// </summary>
+    [PublicAPI]
+    public bool IsRiver(EntityUid grid, Vector2i tile)
+    {
+        return _waterQuery.TryComp(grid, out var water) && water.Rivers.ContainsKey(tile);
+    }
+
+    /// <summary>
+    /// Stops the tile being a source or a river, leaving its water. Returns whether it was a source.
+    /// </summary>
+    private bool RemoveSource(Entity<CEWaterGridComponent> ent, Vector2i tile)
+    {
+        if (ent.Comp.Rivers.Remove(tile))
+            ent.Comp.DirtyChunks.Add(CEWaterChunk.GetChunkIndices(tile));
+
+        return ent.Comp.Sources.Remove(tile);
     }
 
     /// <summary>

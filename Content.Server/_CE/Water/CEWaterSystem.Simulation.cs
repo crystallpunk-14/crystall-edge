@@ -168,6 +168,7 @@ public sealed partial class CEWaterSystem
 
         _deltas.Clear();
         UpdateCurrents();
+        UpdateFalls();
     }
 
     private void ProcessTile(EntityUid gridUid, Vector2i tile)
@@ -188,7 +189,7 @@ public sealed partial class CEWaterSystem
 
         // A wall built over a source dries it up, or it would keep pouring water out of the wall.
         if (blocked)
-            water.Sources.Remove(tile);
+            RemoveSource((gridUid, water), tile);
 
         var flowed = blocked
             ? PushOutOfWall(grid, tile, mass)
@@ -228,11 +229,39 @@ public sealed partial class CEWaterSystem
             if (!IsBlocked(below, tile))
             {
                 var belowMass = GetMass(below, tile);
+
+                // A source swallows whatever falls on it (a river carries it away), so water never piles up on top
+                // of a full one and spills over its banks.
+                if (IsSourceTile(below, tile))
+                {
+                    flowed |= Move(grid, below, tile, tile, ref remaining, remaining, MaxVerticalFlow, damp: false,
+                        fall: belowMass < MaxMass);
+                    return flowed;
+                }
+
+                // Falling into an open tile right over a source (a waterfall into a river), the water goes on into
+                // the source at once: the open tile only shows the fall, it never holds any water.
+                if (belowMass < MaxMass
+                    && !HasFloor(below, tile)
+                    && TryGetZGrid(below, -1, out var under)
+                    && !IsBlocked(under, tile)
+                    && IsSourceTile(under, tile))
+                {
+                    var through = MathF.Min(remaining, MaxVerticalFlow);
+                    if (Move(grid, under, tile, tile, ref remaining, through, MaxVerticalFlow, damp: false))
+                    {
+                        AddFall(below, tile, through);
+                        flowed = true;
+                    }
+
+                    return flowed;
+                }
+
                 var flow = StableBelow(remaining + belowMass) - belowMass;
 
                 // Water with room to fall into just falls; only pressure flows into a full tile are damped.
                 var freeFall = belowMass < MaxMass;
-                flowed |= Move(grid, below, tile, tile, ref remaining, flow, MaxVerticalFlow, damp: !freeFall);
+                flowed |= Move(grid, below, tile, tile, ref remaining, flow, MaxVerticalFlow, damp: !freeFall, fall: freeFall);
 
                 // Falling water doesn't spread over the edge of the hole.
                 if (freeFall)
@@ -243,6 +272,10 @@ public sealed partial class CEWaterSystem
         if (remaining <= 0)
             return flowed;
 
+        // A shallow river runs in a bed worn into the ground, lower than the land on its banks: it pours out where the
+        // ground falls away (over the edge of a hill, into a hole), but doesn't spill onto the dry ground beside it.
+        var inBed = mass < MaxMass && water.Rivers.ContainsKey(tile);
+
         // Every side gets its share of the level difference as it was before this tile gave anything away.
         var level = remaining;
         if (level > PuddleMass)
@@ -250,7 +283,7 @@ public sealed partial class CEWaterSystem
             foreach (var offset in Sides)
             {
                 var side = tile + offset;
-                if (IsBlocked(grid, side))
+                if (IsBlocked(grid, side) || inBed && HasFloor(grid, side))
                     continue;
 
                 var flow = (level - GetMass(water, side)) * SideShare;
@@ -300,7 +333,8 @@ public sealed partial class CEWaterSystem
         ref float remaining,
         float flow,
         float maxFlow,
-        bool damp)
+        bool damp,
+        bool fall = false)
     {
         // Pressure flows are halved, which keeps stacked tiles from overshooting and sloshing back and forth.
         if (damp && flow > MinFlow)
@@ -321,6 +355,10 @@ public sealed partial class CEWaterSystem
         // Water moving sideways on one level makes a current; falling and rising water doesn't.
         if (fromGrid == toGrid && from != to)
             AddFlux(fromGrid, from, to, flow);
+
+        // Water dropping into a tile with room below makes a waterfall there.
+        if (fall)
+            AddFall(toGrid, to, flow);
 
         return true;
     }

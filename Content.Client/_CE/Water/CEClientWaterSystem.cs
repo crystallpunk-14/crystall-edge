@@ -6,7 +6,8 @@ using Robust.Client.Graphics;
 namespace Content.Client._CE.Water;
 
 /// <summary>
-/// Keeps the water depths the server sends and draws them with <see cref="CEWaterOverlay"/>.
+/// Keeps the water depths the server sends and draws them with <see cref="CEWaterOverlay"/>, waterfalls also with
+/// <see cref="CEWaterfallOverlay"/>.
 /// <see cref="CEUnderwaterOverlay"/> tints the screen while the local mob is under water.
 /// The client doesn't simulate water.
 /// </summary>
@@ -28,11 +29,17 @@ public sealed partial class CEClientWaterSystem : EntitySystem
     /// </summary>
     private readonly Dictionary<NetEntity, int> _currentChunks = new();
 
+    /// <summary>
+    /// Number of chunks with water falling into them from the level above, by grid.
+    /// </summary>
+    private readonly Dictionary<NetEntity, int> _fallChunks = new();
+
     public override void Initialize()
     {
         base.Initialize();
 
         _overlay.AddOverlay(new CEWaterOverlay());
+        _overlay.AddOverlay(new CEWaterfallOverlay());
         _overlay.AddOverlay(new CEUnderwaterOverlay());
     }
 
@@ -41,6 +48,7 @@ public sealed partial class CEClientWaterSystem : EntitySystem
         base.Shutdown();
 
         _overlay.RemoveOverlay<CEWaterOverlay>();
+        _overlay.RemoveOverlay<CEWaterfallOverlay>();
         _overlay.RemoveOverlay<CEUnderwaterOverlay>();
     }
 
@@ -55,6 +63,7 @@ public sealed partial class CEClientWaterSystem : EntitySystem
 
         var depthChanged = false;
         var currentChunks = _currentChunks.GetValueOrDefault(ev.Grid);
+        var fallChunks = _fallChunks.GetValueOrDefault(ev.Grid);
 
         foreach (var (indices, chunk) in ev.Chunks)
         {
@@ -65,9 +74,16 @@ public sealed partial class CEClientWaterSystem : EntitySystem
             if (chunk?.Current != null)
                 currentChunks++;
 
-            // A chunk whose currents alone changed needn't redraw surfaces.
+            if (old?.Fall != null)
+                fallChunks--;
+
+            if (chunk?.Fall != null)
+                fallChunks++;
+
+            // A chunk whose currents or falls alone changed needn't redraw surfaces.
             depthChanged |= old == null || chunk == null
-                || old.Bit0 != chunk.Bit0 || old.Bit1 != chunk.Bit1 || old.Bit2 != chunk.Bit2;
+                || old.Bit0 != chunk.Bit0 || old.Bit1 != chunk.Bit1 || old.Bit2 != chunk.Bit2
+                || old.River != chunk.River;
 
             if (chunk == null)
                 chunks.Remove(indices);
@@ -76,6 +92,7 @@ public sealed partial class CEClientWaterSystem : EntitySystem
         }
 
         _currentChunks[ev.Grid] = currentChunks;
+        _fallChunks[ev.Grid] = fallChunks;
 
         if (depthChanged)
             _changed.Add(ev.Grid);
@@ -87,6 +104,7 @@ public sealed partial class CEClientWaterSystem : EntitySystem
         _grids.Clear();
         _changed.Clear();
         _currentChunks.Clear();
+        _fallChunks.Clear();
     }
 
     /// <summary>
@@ -118,6 +136,28 @@ public sealed partial class CEClientWaterSystem : EntitySystem
     public bool HasCurrents(EntityUid grid)
     {
         return _currentChunks.GetValueOrDefault(GetNetEntity(grid)) > 0;
+    }
+
+    /// <summary>
+    /// Whether water falls into any tile of the grid from the level above.
+    /// </summary>
+    public bool HasFalls(EntityUid grid)
+    {
+        return _fallChunks.GetValueOrDefault(GetNetEntity(grid)) > 0;
+    }
+
+    /// <summary>
+    /// How hard water falls into the tile from the level above: 0 when it doesn't, up to
+    /// <see cref="CEWaterChunk.FallLevels"/>.
+    /// </summary>
+    public byte GetFallLevel(EntityUid grid, Vector2i tile)
+    {
+        if (GetChunks(grid) is not { } chunks
+            || !chunks.TryGetValue(CEWaterChunk.GetChunkIndices(tile), out var chunk)
+            || chunk.Fall == null)
+            return 0;
+
+        return chunk.Fall[CEWaterChunk.GetIndex(tile)];
     }
 
     /// <summary>
