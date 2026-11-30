@@ -15,9 +15,6 @@
   - !type:MaterialResource
     material: CEIron
     count: 10
-  - !type:StackResource
-    stack: CECoal
-    count: 1
   result: CEIronRod1
   resultCount: 5
 
@@ -30,9 +27,6 @@
   - !type:MaterialResource
     material: CEBrass
     count: 10
-  - !type:StackResource
-    stack: CECoal
-    count: 1
   result: CEBrassRod1
   resultCount: 5
 
