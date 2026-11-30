@@ -91,7 +91,7 @@
   - type: Injurable
     damageContainer: StructuralInorganic
   - type: StaticPrice
-    price: 100
+    price: 150
   - type: Destructible
     thresholds:
     - trigger:
