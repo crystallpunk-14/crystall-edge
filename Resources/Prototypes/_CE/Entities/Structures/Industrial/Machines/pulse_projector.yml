@@ -8,8 +8,8 @@
   description: Projects the island and every charged pulse amulet on it. Flashes when one of the wearers is dying or dead.
   categories: [ ForkFiltered ]
   components:
-  - type: Machine
-    board: CEMachineCorePulseProjector
+  - type: CEPackable
+    result: CEMachineCorePulseProjector
   - type: PlacementReplacement
     key: walls
   - type: Sprite
@@ -72,3 +72,14 @@
     energy: 4
     color: "#fef6c9"
     enabled: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMachinePartEnergyLine1:
+            min: 1
+            max: 1

@@ -7,8 +7,8 @@
   name: revival table
   description: A powered table that strikes whoever is strapped to it with a discharge. A healed enough corpse comes back to life, a living one gets burned.
   components:
-  - type: Machine
-    board: CEMachineCoreRevivalTable
+  - type: CEPackable
+    result: CEMachineCoreRevivalTable
   - type: Sprite
     snapCardinals: true
     drawdepth: BelowMobs
@@ -70,4 +70,18 @@
       - !type:Revive
       - !type:Jitter
         duration: 2
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEEnergyCrystalCell:
+            min: 1
+            max: 1
+          CEMachinePartEnergyLine1:
+            min: 3
+            max: 3
 

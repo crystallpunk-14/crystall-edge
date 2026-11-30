@@ -2,13 +2,20 @@
   id: CEBaseMachineCore
   parent: BaseItem
   name: machine core
-  description: A modular control core containing the circuitry and logic needed to assemble and operate advanced machines.
+  description: A packed machine, folded into its control core. Set it down on a free tile to deploy it.
   abstract: true
   categories: [ ForkFiltered ]
   components:
-  - type: MachineBoard
-    stackRequirements:
-      CEBrassSheet: 1
+  - type: CEPlaceable
+    conditions:
+    - !type:TileNotBlocked
+      mask: Impassable, MidImpassable
+    - !type:NoAnchored
+      whitelist:
+        components:
+        - CEPackable
+  - type: CEPlaceableMetadata
+    name: ce-packed-machine-name
   - type: Sprite
     noRot: true
     drawdepth: Mobs
@@ -16,16 +23,15 @@
     state: generic
   - type: Item
     size: Normal
-  - type: Circuitboard
 
 - type: entity
   id: CEMachineCoreMeltingFurnace
   parent: CEBaseMachineCore
-  name: melting furnace machine core
+  suffix: melting furnace
   components:
   - type: Sprite
     state: melting_furnace
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEMeltingFurnace
   - type: StaticPrice
     price: 130
@@ -33,9 +39,9 @@
 - type: entity
   id: CEMachineCoreRecycler
   parent: CEBaseMachineCore
-  name: recycler machine core
+  suffix: recycler
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CERecycler
   - type: StaticPrice
     price: 90
@@ -43,30 +49,48 @@
 - type: entity
   id: CEMachineCoreDrill
   parent: CEBaseMachineCore
-  name: drill machine core
+  suffix: drill
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEDrill
+    conditions:
+    - !type:TileNotBlocked
+      mask: Impassable, MidImpassable
+    - !type:NoAnchored
+      whitelist:
+        components:
+        - CEPackable
+    - !type:NoReplacementKey
+      key: pipe_big
   - type: StaticPrice
     price: 90
 
 - type: entity
   id: CEMachineCoreDrillAdvanced
   parent: CEBaseMachineCore
-  name: advanced drill machine core
+  suffix: advanced drill
   categories: [ DoNotMap ]
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEDrillAdvanced
+    conditions:
+    - !type:TileNotBlocked
+      mask: Impassable, MidImpassable
+    - !type:NoAnchored
+      whitelist:
+        components:
+        - CEPackable
+    - !type:NoReplacementKey
+      key: pipe_big
   - type: StaticPrice
     price: 220
 
 - type: entity
   id: CEMachineCoreCharger
   parent: CEBaseMachineCore
-  name: charger machine core
+  suffix: charger
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CECharger
   - type: StaticPrice
     price: 150
@@ -74,19 +98,19 @@
 - type: entity
   id: CEMachineCoreHeater
   parent: CEBaseMachineCore
-  name: heater machine core
+  suffix: heater
   components:
   - type: Sprite
     state: melting_furnace
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEHeater
 
 - type: entity
   id: CEMachineCoreIndustrialPress
   parent: CEBaseMachineCore
-  name: industrial press machine core
+  suffix: industrial press
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEIndustrialPress
   - type: StaticPrice
     price: 150
@@ -94,9 +118,9 @@
 - type: entity
   id: CEMachineCoreAssemblyShop
   parent: CEBaseMachineCore
-  name: assembly shop machine core
+  suffix: assembly shop
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEAssemblyShop
   - type: StaticPrice
     price: 150
@@ -104,9 +128,9 @@
 - type: entity
   id: CEMachineCoreEngineeringTable
   parent: CEBaseMachineCore
-  name: engineering table machine core
+  suffix: engineering table
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEEngineeringTable
   - type: StaticPrice
     price: 50
@@ -114,9 +138,9 @@
 - type: entity
   id: CEMachineCoreDispenser
   parent: CEBaseMachineCore
-  name: dispenser machine core
+  suffix: dispenser
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEDispenser
   - type: StaticPrice
     price: 20
@@ -124,23 +148,32 @@
 - type: entity
   id: CEMachineCoreDistributionUnit
   parent: CEBaseMachineCore
-  name: distribution unit machine core
+  suffix: distribution unit
   components:
   - type: Sprite
     state: power
-  - type: MachineBoard
-    prototype: CEDistributionUnitBasic
+  - type: CEPlaceable
+    prototype: CEDistributionUnitEmpty
+    conditions:
+    - !type:TileNotBlocked
+      mask: Impassable, MidImpassable
+    - !type:NoAnchored
+      whitelist:
+        components:
+        - CEPackable
+    - !type:NoReplacementKey
+      key: pipe_big
   - type: StaticPrice
     price: 150
 
 - type: entity
   id: CEMachineCoreEnergyExtractor
   parent: CEBaseMachineCore
-  name: energy extractor machine core
+  suffix: energy extractor
   components:
   - type: Sprite
     state: power
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEEnergyExtractor
   - type: StaticPrice
     price: 150
@@ -148,43 +181,61 @@
 - type: entity
   id: CEMachineCoreAccumulatorVessel
   parent: CEBaseMachineCore
-  name: accumulator vessel machine core
+  suffix: accumulator vessel
   components:
   - type: Sprite
     state: power
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEAccumulatorVesselEmpty
+    conditions:
+    - !type:TileNotBlocked
+      mask: Impassable, MidImpassable
+    - !type:NoAnchored
+      whitelist:
+        components:
+        - CEPackable
+    - !type:NoReplacementKey
+      key: pipe_big
   - type: StaticPrice
     price: 350
 
 - type: entity
   id: CEMachineCoreTerminal
   parent: CEBaseMachineCore
-  name: terminal machine core
+  suffix: terminal
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEPipeTerminalDebug
 
 - type: entity
   id: CEMachineCoreGeneratorMagicCapacitor
   parent: CEBaseMachineCore
-  name: magic capacitor machine core
+  suffix: magic capacitor
   components:
   - type: Sprite
     state: power
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEGeneratorMagicCapacitor
+    conditions:
+    - !type:TileNotBlocked
+      mask: Impassable, MidImpassable
+    - !type:NoAnchored
+      whitelist:
+        components:
+        - CEPackable
+    - !type:NoReplacementKey
+      key: pipe_big
   - type: StaticPrice
     price: 200
 
 - type: entity
   id: CEMachineCoreMapProjector
   parent: CEBaseMachineCore
-  name: map projector machine core
+  suffix: map projector
   components:
   - type: Sprite
     state: power
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEMapProjector
   - type: StaticPrice
     price: 85
@@ -192,11 +243,11 @@
 - type: entity
   id: CEMachineCoreGridProjector
   parent: CEBaseMachineCore
-  name: island power grid projector machine core
+  suffix: island power grid projector
   components:
   - type: Sprite
     state: power
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEPowerGridProjector
   - type: StaticPrice
     price: 180
@@ -204,11 +255,11 @@
 - type: entity
   id: CEMachineCorePulseProjector
   parent: CEBaseMachineCore
-  name: pulse projector machine core
+  suffix: pulse projector
   components:
   - type: Sprite
     state: power
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEPulseProjector
   - type: StaticPrice
     price: 120
@@ -218,9 +269,9 @@
 - type: entity
   id: CEMachineCoreMurkShieldGenerator
   parent: CEBaseMachineCore
-  name: murk shield generator machine core
+  suffix: murk shield generator
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEMurkShieldGenerator
   - type: StaticPrice
     price: 150
@@ -230,9 +281,9 @@
 - type: entity
   id: CEMachineCoreKeyForge
   parent: CEBaseMachineCore
-  name: key forge machine core
+  suffix: key forge
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CEKeyForge
   - type: StaticPrice
     price: 47
@@ -244,9 +295,9 @@
 - type: entity
   id: CEMachineCoreLockForge
   parent: CEBaseMachineCore
-  name: lock forge machine core
+  suffix: lock forge
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CELockForge
   - type: StaticPrice
     price: 47
@@ -260,9 +311,9 @@
 - type: entity
   id: CEMachineCoreRevivalTable
   parent: CEBaseMachineCore
-  name: revival table machine core
+  suffix: revival table
   components:
-  - type: MachineBoard
+  - type: CEPlaceable
     prototype: CERevivalTable
   - type: StaticPrice
     price: 300

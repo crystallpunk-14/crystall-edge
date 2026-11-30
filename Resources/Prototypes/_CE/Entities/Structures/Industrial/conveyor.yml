@@ -61,6 +61,10 @@
   - type: Construction
     graph: CEConveyorBelt
     node: CEConveyorBelt
+  - type: CEPackable
+    result: CEConveyorBeltItem
+    qualities: [ Prying, CEMatterManipulation ]
+    delay: 0.5
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable

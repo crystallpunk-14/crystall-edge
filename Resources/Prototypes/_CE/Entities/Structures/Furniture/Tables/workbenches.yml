@@ -123,8 +123,8 @@
   name: engineering table
   description: A place for creating various engineering machine parts.
   components:
-  - type: Machine
-    board: CEMachineCoreEngineeringTable
+  - type: CEPackable
+    result: CEMachineCoreEngineeringTable
   - type: Sprite
     state: filler
     color: "#e2871f"
@@ -137,3 +137,15 @@
     - CERecipePress
     craftSound:
       collection: CEHammering
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEMachineFrameDestroyed:
+            min: 1
+            max: 1

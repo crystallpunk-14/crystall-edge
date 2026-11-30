@@ -9,8 +9,8 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: Machine
-    board: CEMachineCoreGeneratorMagicCapacitor
+  - type: CEPackable
+    result: CEMachineCoreGeneratorMagicCapacitor
   - type: PlacementReplacement
     key: pipe_big
   #- type: AmbientSound
@@ -73,3 +73,17 @@
   - type: CEEnergyRadiationRegeneration
     energy: 1
   #- type: CEEnergyOverchargeDamage
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMachinePartCoalDiffuser1:
+            min: 1
+            max: 1
+          CEMachinePartEnergyLine1:
+            min: 0
+            max: 1

@@ -10,8 +10,8 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: Machine
-    board: CEMachineCoreRecycler
+  - type: CEPackable
+    result: CEMachineCoreRecycler
   - type: AmbientSound
     enabled: false
     volume: -8

@@ -8,8 +8,8 @@
   description: Projects a three-dimensional rotating model of the island with a detailed layout of all energy devices.
   categories: [ ForkFiltered ]
   components:
-  - type: Machine
-    board: CEMachineCoreGridProjector
+  - type: CEPackable
+    result: CEMachineCoreGridProjector
   - type: PlacementReplacement
     key: walls
   - type: Sprite
@@ -66,3 +66,14 @@
     energy: 4
     color: "#e7bd61"
     enabled: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMachinePartEnergyLine1:
+            min: 1
+            max: 2

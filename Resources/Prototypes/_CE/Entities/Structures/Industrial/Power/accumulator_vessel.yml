@@ -12,8 +12,8 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: Machine
-    board: CEMachineCoreAccumulatorVessel
+  - type: CEPackable
+    result: CEMachineCoreAccumulatorVessel
   #- type: AmbientSound
   #  volume: -7
   #  range: 3
@@ -92,6 +92,17 @@
     damageContainer: StructuralInorganic
   - type: StaticPrice
     price: 100
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMachinePartEnergyLine1:
+            min: 3
+            max: 3
 
 - type: entity
   parent: CEAccumulatorVesselBase

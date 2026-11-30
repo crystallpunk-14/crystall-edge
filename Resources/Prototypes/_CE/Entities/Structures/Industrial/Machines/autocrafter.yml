@@ -42,8 +42,6 @@
     containers:
       storagebase: !type:Container
         ents: [ ]
-      machine_board: !type:Container
-      machine_parts: !type:Container
   - type: Fixtures
     fixtures:
       fix1:
@@ -65,8 +63,8 @@
   id: CEMeltingFurnace
   name: melting furnace
   components:
-  - type: Machine
-    board: CEMachineCoreMeltingFurnace
+  - type: CEPackable
+    result: CEMachineCoreMeltingFurnace
   - type: Sprite
     snapCardinals: true
     drawdepth: Mobs
@@ -108,3 +106,14 @@
     energy: 4
     color: "#dda31c"
     enabled: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMachinePartCoalDiffuser1:
+            min: 1
+            max: 1
