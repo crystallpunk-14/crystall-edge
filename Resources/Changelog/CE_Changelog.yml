@@ -2010,3 +2010,16 @@
   id: 1166
   time: '2026-11-29T22:52:09.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/616
+- author: TheShuEd
+  changes:
+  - message: It's now easier to craft engineering machines! The overly complicated
+      crafting process involving machine frames has been removed from the game. You
+      can craft machine cores at a workbench, place them in the world with a direct
+      click, and convert them back into cores using the material manipulator tool.
+    type: Tweak
+  - message: Insulator loop now also uses stack item & placeable system, instead construction
+      graph menu.
+    type: Tweak
+  id: 1167
+  time: '2026-11-30T16:19:28.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/617
