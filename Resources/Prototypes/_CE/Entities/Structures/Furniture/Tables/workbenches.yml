@@ -137,15 +137,3 @@
     - CERecipePress
     craftSound:
       collection: CEHammering
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 60
-      behaviors:
-      - !type:SpawnEntitiesBehavior
-        offset: 0
-        spawn:
-          CEMachineFrameDestroyed:
-            min: 1
-            max: 1
