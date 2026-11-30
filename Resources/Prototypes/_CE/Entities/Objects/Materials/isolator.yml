@@ -1,0 +1,34 @@
+- type: entity
+  id: CEIsolatorItem
+  parent: BaseItem
+  name: insulator loop
+  description: A loose insulator loop. Set it up on a pipe to prevent unwanted connections.
+  categories: [ ForkFiltered ]
+  suffix: 1
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/isolator.rsi
+    state: icon
+  - type: Stack
+    stackType: CEIsolator
+    count: 1
+  - type: CEPlaceable
+    prototype: CEIsolator
+    delay: 0.5
+    conditions:
+    - !type:TileNotBlocked
+    - !type:NoAnchored
+      sameDirection: true # several loops fit one tile if they face different ways
+      whitelist:
+        components:
+        - CECableCut
+
+- type: entity
+  id: CEIsolatorItem10
+  parent: CEIsolatorItem
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10

@@ -919,6 +919,18 @@
   resultCount: 1
 
 - type: workbenchRecipe
+  id: Isolator
+  parent: BaseAssemblyShopRecipe
+  category: Tools
+  craftTime: 1.0
+  requirements:
+  - !type:StackResource
+    stack: CEIronRod
+    count: 10
+  result: CEIsolatorItem
+  resultCount: 5
+
+- type: workbenchRecipe
   id: Funnel
   parent: BaseAssemblyShopRecipe
   category: Tools

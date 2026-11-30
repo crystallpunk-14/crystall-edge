@@ -3959,6 +3959,14 @@ ent-CEGridStabilityCoreNatural = природное ядро левитации
 ent-CEIsolator = изолирующая петля
     .desc = Предотвращает нежелательные соединения между трубами.
 
+ent-CEIsolatorItem = изолирующая петля
+    .desc = Снятая изолирующая петля. Установите на трубу, чтобы предотвратить нежелательные соединения.
+    .suffix = 1
+
+ent-CEIsolatorItem10 = { ent-CEIsolatorItem }
+    .desc = { ent-CEIsolatorItem.desc }
+    .suffix = 10
+
 ent-CELamppostBase = фонарный столб
     .desc = Высокий столб с фонарём, освещающий окружающие территории.
 

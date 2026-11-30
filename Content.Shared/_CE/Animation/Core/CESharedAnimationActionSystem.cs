@@ -75,7 +75,8 @@ public abstract partial class CESharedAnimationActionSystem : EntitySystem
             // An entity-targeted animation is pointless once its target is gone, e.g. another werewolf finished the same feast first.
             // The animation's own keyframes that delete the target clear the reference right after firing, so they don't land here.
             // Server-only: the client may not know the target at all and would cancel a perfectly valid animation.
-            if (_net.IsServer && controller.TargetEntity is { } target && target != uid && IsDeleted(target))
+            if (_net.IsServer && (controller.TargetLost
+                    || controller.TargetEntity is { } target && target != uid && IsDeleted(target)))
             {
                 InterruptAnimation((uid, controller), true);
                 continue;
@@ -160,6 +161,9 @@ public abstract partial class CESharedAnimationActionSystem : EntitySystem
             OnKeyframeActions(uid, controller, keyFrame, actions);
         }
 
+        // The animation's own keyframes deleting the target is not a reason to interrupt it.
+        controller.TargetLost = false;
+
         // Effects like Gib only queue the deletion, so the uid must be dropped before this tick's state is sent.
         if (ClearDeletedReferences(controller) || anyEventFired)
             Dirty(uid, controller);
@@ -182,6 +186,48 @@ public abstract partial class CESharedAnimationActionSystem : EntitySystem
         }
 
         return changed;
+    }
+
+    /// <summary>
+    /// Something deleting a referenced entity after <see cref="Update"/> would leave a dangling uid in this tick's state.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnEntityTerminating(ref EntityTerminatingEvent args)
+    {
+        if (_net.IsClient)
+            return;
+
+        var deleted = args.Entity.Owner;
+        var query = AllEntityQuery<CEActiveAnimationActionComponent>();
+        while (query.MoveNext(out var uid, out var controller))
+        {
+            if (uid == deleted || TerminatingOrDeleted(uid))
+                continue;
+
+            var changed = false;
+
+            if (controller.TargetEntity == deleted)
+            {
+                controller.TargetEntity = null;
+                controller.TargetLost = true;
+                changed = true;
+            }
+
+            if (controller.TargetCoordinates?.EntityId == deleted)
+            {
+                controller.TargetCoordinates = null;
+                changed = true;
+            }
+
+            if (controller.Used == deleted)
+            {
+                controller.Used = null;
+                changed = true;
+            }
+
+            if (changed)
+                Dirty(uid, controller);
+        }
     }
 
     private bool IsDeleted(EntityUid uid)
@@ -337,6 +383,7 @@ public abstract partial class CESharedAnimationActionSystem : EntitySystem
         controller.StartAnimationTime = _timing.CurTime;
         controller.LockRotation = animation.LockRotation;
         controller.TargetEntity = targetEntity;
+        controller.TargetLost = false;
         controller.TargetCoordinates = targetCoordinates;
         controller.Used = used;
         controller.AnimationSpeed = speed;

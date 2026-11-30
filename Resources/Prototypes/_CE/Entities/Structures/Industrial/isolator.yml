@@ -49,6 +49,7 @@
           collection: MetalBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: Construction
-    graph: CEIsolator
-    node: CEIsolator
+  - type: CEPackable
+    result: CEIsolatorItem
+    qualities: [ Prying, CEMatterManipulation ]
+    delay: 1
