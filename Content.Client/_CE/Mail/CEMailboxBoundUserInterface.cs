@@ -2,6 +2,7 @@ using Content.Shared._CE.Mail;
 using Content.Shared.Hands.EntitySystems;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
+using Robust.Shared.Audio.Systems;
 
 namespace Content.Client._CE.Mail;
 
@@ -25,8 +26,22 @@ public sealed partial class CEMailboxBoundUserInterface(EntityUid owner, Enum ui
             _window.SetParcel(item);
         }
 
-        _window.OnSend += (item, recordId) =>
-            SendMessage(new CEMailboxSendMessage(EntMan.GetNetEntity(item), recordId));
+        _window.OnSend += Send;
+    }
+
+    private void Send(EntityUid item, uint recordId)
+    {
+        SendMessage(new CEMailboxSendMessage(EntMan.GetNetEntity(item), recordId));
+
+        // The sender hears their own client, the server plays it for everyone else.
+        if (EntMan.TryGetComponent<CEMailboxComponent>(Owner, out var mailbox))
+        {
+            EntMan.System<SharedAudioSystem>()
+                .PlayPredicted(mailbox.SendSound, Owner, _player.LocalEntity);
+        }
+
+        // One press, one parcel: a second press before the server answers would repeat the sound.
+        Close();
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

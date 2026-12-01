@@ -148,7 +148,7 @@ public sealed partial class CEMailSystem : EntitySystem
         _transform.SetCoordinates(item.Value, new EntityCoordinates(EnsureStorageMap(), Vector2.Zero));
         AddParcel(mindId, item.Value);
 
-        _audio.PlayPvs(ent.Comp.SendSound, ent);
+        _audio.PlayPredicted(ent.Comp.SendSound, ent, user);
         _popup.PopupEntity(Loc.GetString("ce-mailbox-sent"), ent, user);
         _ui.CloseUi(ent.Owner, CEMailboxUiKey.Key, user);
 
