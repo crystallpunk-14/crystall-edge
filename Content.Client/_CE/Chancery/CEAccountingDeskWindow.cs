@@ -1,0 +1,382 @@
+using System.Linq;
+using System.Numerics;
+using Content.Client.Stylesheets;
+using Content.Client.UserInterface.Controls;
+using Content.Shared._CE.Chancery;
+using Content.Shared._CE.Mail;
+using Content.Shared.Roles;
+using Robust.Client.GameObjects;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using Robust.Client.UserInterface.CustomControls;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+using Robust.Shared.Utility;
+
+namespace Content.Client._CE.Chancery;
+
+/// <summary>
+/// The window of the accounting desk. Its stage is read from the paper in the desk slot every frame:
+/// no usable paper, a clean sheet to turn into a form, or a form to fill in.
+/// Every look comes from the game stylesheet, the only colors are the warning ones of <see cref="StyleNano"/>.
+/// </summary>
+public sealed partial class CEAccountingDeskWindow : DefaultWindow
+{
+    private static readonly SpriteSpecifier CheckIcon = new SpriteSpecifier.Texture(new ResPath("/Textures/_CE/Interface/Chancery/check.png"));
+    private static readonly SpriteSpecifier CrossIcon = new SpriteSpecifier.Texture(new ResPath("/Textures/_CE/Interface/Chancery/cross.png"));
+
+    private const float TextWidth = 500;
+
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+
+    public event Action<ProtoId<CEFormPrototype>>? OnPick;
+    public event Action<string, string>? OnSetField;
+    public event Action? OnSend;
+    public event Action? OnReset;
+
+    private readonly CEFormSystem _form;
+    private readonly SpriteSystem _sprite;
+    private readonly BoxContainer _root = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 6, HorizontalExpand = true, Margin = new Thickness(2) };
+
+    private Entity<CEAccountingDeskComponent> _desk;
+    private List<CEMailRecipient> _residents = new();
+    private List<CECertLine> _checklist = new();
+    private bool _certified;
+    private BoxContainer? _checklistBox;
+    private string _built = string.Empty;
+    private ProtoId<CEFormCategoryPrototype>? _category;
+
+    public CEAccountingDeskWindow()
+    {
+        IoCManager.InjectDependencies(this);
+        _form = _entity.System<CEFormSystem>();
+        _sprite = _entity.System<SpriteSystem>();
+
+        // A fixed size: the window must not grow and shrink with the stage or with the length of a text.
+        SetSize = new Vector2(580, 460);
+        MinSize = new Vector2(580, 460);
+
+        var scroll = new ScrollContainer { HScrollEnabled = false, VerticalExpand = true, HorizontalExpand = true };
+        scroll.AddChild(_root);
+        Contents.AddChild(scroll);
+    }
+
+    public void Setup(EntityUid owner)
+    {
+        _desk = (owner, _entity.GetComponent<CEAccountingDeskComponent>(owner));
+        Rebuild();
+    }
+
+    public void SetState(CEAccountingDeskUiState state)
+    {
+        var residentsChanged = _residents.Count != state.Residents.Count;
+        _residents = state.Residents;
+        _checklist = state.Checklist;
+        _certified = state.Certified;
+
+        // Typing in a field must survive the answer of the server: only the checklist is redrawn.
+        if (residentsChanged || _checklistBox == null)
+            Rebuild();
+        else
+            BuildChecklist();
+    }
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+
+        if (_desk.Owner == default)
+            return;
+
+        if (GetStageKey() != _built)
+            Rebuild();
+    }
+
+    private string GetStageKey()
+    {
+        // Settings are not part of the key: typing must not rebuild the field being typed in.
+        // Anything that is neither a clean sheet nor a form counts as no paper at all.
+        if (_form.GetDeskPaper(_desk) is not { } paper)
+            return "empty";
+
+        if (_form.IsBlank(paper))
+            return $"blank:{_category}";
+
+        if (_entity.TryGetComponent<CEFormComponent>(paper, out var form))
+            return $"form:{paper}:{form.Form}:{_form.IsSigned(paper)}:{_residents.Count}";
+
+        return "empty";
+    }
+
+    private void Rebuild()
+    {
+        _root.RemoveAllChildren();
+        _checklistBox = null;
+        _built = GetStageKey();
+
+        if (_form.GetDeskPaper(_desk) is { } paper &&
+            !_form.IsBlank(paper) &&
+            _entity.TryGetComponent<CEFormComponent>(paper, out var form) &&
+            _prototype.TryIndex(form.Form, out var proto))
+        {
+            BuildForm(paper, form, proto);
+        }
+        else if (_form.GetDeskPaper(_desk) is { } blank && _form.IsBlank(blank))
+        {
+            BuildChoose();
+        }
+        else
+        {
+            BuildEmpty();
+        }
+    }
+
+    private void BuildEmpty()
+    {
+        var panel = new PanelContainer { MinHeight = 140, VerticalExpand = true };
+        panel.AddStyleClass(StyleClass.PanelDark);
+        panel.AddChild(new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            VerticalAlignment = Control.VAlignment.Center,
+            HorizontalAlignment = Control.HAlignment.Center,
+            Margin = new Thickness(12),
+            Children = { Text(Loc.GetString("ce-accounting-desk-empty"), StyleNano.ConcerningOrangeFore) },
+        });
+        _root.AddChild(panel);
+    }
+
+    private void BuildChoose()
+    {
+        var categories = _prototype.EnumeratePrototypes<CEFormCategoryPrototype>().OrderBy(c => c.Order).ToList();
+        if (_category == null || categories.All(c => c.ID != _category))
+            _category = categories.FirstOrDefault()?.ID;
+
+        _root.AddChild(Heading(Loc.GetString("ce-accounting-desk-choose")));
+
+        var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8, VerticalExpand = true };
+        var left = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 2, MinWidth = 150 };
+        var right = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4, HorizontalExpand = true, VerticalAlignment = Control.VAlignment.Top };
+
+        foreach (var category in categories)
+        {
+            var button = NewButton();
+            button.ToggleMode = true;
+            button.Pressed = category.ID == _category;
+
+            var content = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6, Margin = new Thickness(4, 1) };
+            content.AddChild(new TextureRect
+            {
+                Texture = _sprite.Frame0(category.Icon),
+                MinSize = new Vector2(28, 28),
+                Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                VerticalAlignment = Control.VAlignment.Center,
+            });
+            content.AddChild(new Label { Text = Loc.GetString(category.Name), VerticalAlignment = Control.VAlignment.Center });
+            button.AddChild(content);
+
+            var id = category.ID;
+            button.OnPressed += _ =>
+            {
+                _category = id;
+                Rebuild();
+            };
+            left.AddChild(button);
+        }
+
+        foreach (var form in _prototype.EnumeratePrototypes<CEFormPrototype>().Where(f => f.Category == _category))
+        {
+            var card = NewButton();
+            var content = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 6, Margin = new Thickness(8, 6) };
+            content.AddChild(new Label { Text = Loc.GetString(form.Name), StyleClasses = { StyleClass.FontLarge } });
+            content.AddChild(new HLine());
+            content.AddChild(Text(Loc.GetString(form.Description)));
+
+            content.AddChild(new HLine());
+            var requires = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+            requires.AddChild(Text($"[bold]{Loc.GetString("ce-accounting-desk-requires")}[/bold]"));
+            requires.AddChild(Text(Loc.GetString(form.Requirements)));
+            content.AddChild(requires);
+
+            card.AddChild(content);
+            var id = form.ID;
+            card.OnPressed += _ => OnPick?.Invoke(id);
+            right.AddChild(card);
+        }
+
+        row.AddChild(left);
+        row.AddChild(right);
+        _root.AddChild(row);
+    }
+
+    private void BuildForm(EntityUid paper, CEFormComponent comp, CEFormPrototype proto)
+    {
+        var signed = _form.IsSigned(paper);
+
+        var top = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8 };
+        var back = new Button { Text = Loc.GetString("ce-accounting-desk-back"), Disabled = signed };
+        back.AddStyleClass(StyleClass.ButtonOpenLeft);
+        back.OnPressed += _ => OnReset?.Invoke();
+        top.AddChild(back);
+        top.AddChild(new Label
+        {
+            Text = $"{Loc.GetString(_prototype.Index(proto.Category).Name)} › {Loc.GetString(proto.Name)}",
+            StyleClasses = { StyleClass.LabelWeak },
+            VerticalAlignment = Control.VAlignment.Center,
+        });
+        _root.AddChild(top);
+
+        _root.AddChild(new Label { Text = Loc.GetString(proto.Name), StyleClasses = { StyleClass.LabelHeading } });
+        _root.AddChild(Text(Loc.GetString(proto.Description)));
+
+        foreach (var field in proto.Fields)
+        {
+            comp.Values.TryGetValue(field.Key, out var value);
+            var key = field.Key;
+
+            _root.AddChild(new Label { Text = Loc.GetString(field.Label), StyleClasses = { StyleClass.LabelKeyText } });
+            switch (field)
+            {
+                case CEFormFieldResident:
+                {
+                    var option = new OptionButton { Disabled = signed };
+                    option.AddItem("—", 0);
+                    var selected = 0;
+                    foreach (var resident in _residents)
+                    {
+                        option.AddItem($"{resident.Name}, {resident.JobTitle}", (int) resident.RecordId + 1);
+                        if (value == resident.RecordId.ToString())
+                            selected = (int) resident.RecordId + 1;
+                    }
+
+                    option.SelectId(selected);
+                    option.OnItemSelected += args =>
+                    {
+                        args.Button.SelectId(args.Id);
+                        OnSetField?.Invoke(key, args.Id == 0 ? string.Empty : (args.Id - 1).ToString());
+                    };
+                    _root.AddChild(option);
+                    break;
+                }
+                case CEFormFieldJob:
+                {
+                    var option = new OptionButton { Disabled = signed };
+                    option.AddItem("—", 0);
+                    var jobs = _prototype.EnumeratePrototypes<JobPrototype>().Where(j => j.SetPreference).OrderBy(j => Loc.GetString(j.Name)).ToList();
+                    var selected = 0;
+                    for (var i = 0; i < jobs.Count; i++)
+                    {
+                        option.AddItem(Loc.GetString(jobs[i].Name), i + 1);
+                        if (value == jobs[i].ID)
+                            selected = i + 1;
+                    }
+
+                    option.SelectId(selected);
+                    option.OnItemSelected += args =>
+                    {
+                        args.Button.SelectId(args.Id);
+                        OnSetField?.Invoke(key, args.Id == 0 ? string.Empty : jobs[args.Id - 1].ID);
+                    };
+                    _root.AddChild(option);
+                    break;
+                }
+                default:
+                {
+                    var edit = new LineEdit { Text = value ?? string.Empty, Editable = !signed };
+                    edit.OnTextEntered += args => OnSetField?.Invoke(key, args.Text);
+                    edit.OnFocusExit += args => OnSetField?.Invoke(key, args.Text);
+                    _root.AddChild(edit);
+                    break;
+                }
+            }
+        }
+
+        if (signed)
+            _root.AddChild(Text($"[bold]{Loc.GetString("ce-accounting-desk-signed")}[/bold]", StyleNano.ConcerningOrangeFore));
+
+        _root.AddChild(new HLine { Margin = new Thickness(0, 4) });
+
+        _checklistBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4 };
+        _root.AddChild(_checklistBox);
+        BuildChecklist();
+    }
+
+    /// <summary>
+    /// What the form needs signed, how far the paper is from it, and the button to send it.
+    /// </summary>
+    private void BuildChecklist()
+    {
+        if (_checklistBox == null)
+            return;
+
+        _checklistBox.RemoveAllChildren();
+
+        var list = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 5, Margin = new Thickness(8) };
+        list.AddChild(new Label { Text = Loc.GetString("ce-accounting-desk-cert-title"), StyleClasses = { StyleClass.LabelKeyText } });
+
+        for (var i = 0; i < _checklist.Count; i++)
+        {
+            var line = _checklist[i];
+            var isGroup = i + 1 < _checklist.Count && _checklist[i + 1].Depth > line.Depth;
+
+            var row = new BoxContainer
+            {
+                Orientation = BoxContainer.LayoutOrientation.Horizontal,
+                SeparationOverride = 8,
+                Margin = new Thickness(line.Depth * 20, 0, 0, 0),
+            };
+            row.AddChild(new TextureRect
+            {
+                Texture = _sprite.Frame0(line.Passed ? CheckIcon : CrossIcon),
+                MinSize = new Vector2(16, 16),
+                Stretch = TextureRect.StretchMode.Scale,
+                VerticalAlignment = Control.VAlignment.Center,
+            });
+            row.AddChild(Text(isGroup ? $"[bold]{line.Text}[/bold]" : line.Text));
+            list.AddChild(row);
+        }
+
+        // The verdict is a line of the same panel: a colored block next to a colored button would merge with it.
+        list.AddChild(new HLine());
+        list.AddChild(Text($"[bold]{Loc.GetString(_certified ? "ce-accounting-desk-cert-ok" : "ce-accounting-desk-cert-fail")}[/bold]",
+            _certified ? StyleNano.GoodGreenFore : StyleNano.DangerousRedFore));
+
+        var panel = new PanelContainer();
+        panel.AddStyleClass(StyleClass.PanelDark);
+        panel.AddChild(list);
+        _checklistBox.AddChild(panel);
+
+        if (!_certified)
+            _checklistBox.AddChild(Text(Loc.GetString("ce-accounting-desk-cert-hint"), StyleNano.ConcerningOrangeFore));
+
+        // Green only when the request can pass, otherwise the plain button: sending is still allowed.
+        var send = new Button { Text = Loc.GetString("ce-accounting-desk-send"), Margin = new Thickness(0, 4, 0, 0) };
+        send.AddStyleClass(StyleClass.ButtonOpenLeft);
+        if (_certified)
+            send.AddStyleClass(StyleClass.Positive);
+        send.OnPressed += _ => OnSend?.Invoke();
+        _checklistBox.AddChild(send);
+    }
+
+    private static ContainerButton NewButton()
+    {
+        var button = new ContainerButton { HorizontalExpand = true };
+        button.AddStyleClass(ContainerButton.StyleClassButton);
+        button.AddStyleClass(StyleClass.ButtonOpenLeft);
+        return button;
+    }
+
+    private static Label Heading(string text)
+    {
+        return new Label { Text = text, StyleClasses = { StyleClass.LabelHeading } };
+    }
+
+    private static RichTextLabel Text(string markup, Color? color = null)
+    {
+        // Capped and expanding, otherwise a long line widens the whole window.
+        var label = new RichTextLabel { HorizontalExpand = true, MaxWidth = TextWidth };
+        label.SetMessage(FormattedMessage.FromMarkupPermissive(markup), null, color);
+        return label;
+    }
+}

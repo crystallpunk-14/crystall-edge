@@ -911,16 +911,38 @@
   craftTime: 2.5
   requirements:
   - !type:StackResource
-    stack: CEBrassSheet
-    count: 4
+    stack: CEIronBar
+    count: 2
   - !type:StackResource
     stack: CEWood
-    count: 5
-  - !type:StackResource
-    stack: CEBrassBar
+    count: 3
+  - !type:ProtoIdResource
+    protoId: CEEnergyCrystalCell
     count: 1
   result: CEMachineCoreMailbox
   preview: CEMailbox
+  resultCount: 1
+
+- type: workbenchRecipe
+  id: MachineCoreAccountingDesk
+  parent: BaseAssemblyShopRecipe
+  category: MachineCore
+  craftTime: 2.5
+  requirements:
+  - !type:StackResource
+    stack: CEIronBar
+    count: 2
+  - !type:StackResource
+    stack: CEWood
+    count: 3
+  - !type:ProtoIdResource
+    protoId: CEEnergyCrystalCell
+    count: 1
+  - !type:ProtoIdResource
+    protoId: CEPaper
+    count: 2
+  result: CEMachineCoreAccountingDesk
+  preview: CEAccountingDesk
   resultCount: 1
 
 - type: workbenchRecipe

@@ -1,0 +1,23 @@
+# TEMPORARY test form: removed together with the hiring forms task.
+- type: form
+  id: Petition
+  name: ce-form-petition-name
+  category: Finance
+  description: ce-form-petition-description
+  requirements: ce-form-petition-requirements
+  fields:
+  - !type:CEFormFieldResident
+    key: resident
+    label: ce-form-field-resident
+  - !type:CEFormFieldSum
+    key: sum
+    label: ce-form-field-sum
+  certification: !type:CECertSigner {}
+  event: !type:CEFormPetitionEvent
+    residentField: resident
+    sumField: sum
+  paperText: ce-form-petition-paper
+  approvedTitle: ce-form-petition-approved-title
+  approvedText: ce-form-petition-approved-text
+  rejectedTitle: ce-form-petition-rejected-title
+  rejectedText: ce-form-petition-rejected-text

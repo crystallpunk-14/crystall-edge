@@ -71,6 +71,36 @@ public sealed partial class CEMailSystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    ///     Sends an existing entity, to the character behind a city record.
+    /// </summary>
+    /// <returns>False if the record is gone or has no character behind it, the parcel is left untouched then.</returns>
+    public bool TrySendParcel(StationRecordKey recipient, EntityUid parcel)
+    {
+        if (!TryGetRecipient(recipient, out var mindId))
+            return false;
+
+        _transform.SetCoordinates(parcel, GetStorageCoordinates());
+        AddParcel(mindId, parcel);
+        return true;
+    }
+
+    /// <summary>
+    ///     True if a letter or a parcel for this record would find a character.
+    /// </summary>
+    public bool CanReach(StationRecordKey recipient)
+    {
+        return TryGetRecipient(recipient, out _);
+    }
+
+    /// <summary>
+    ///     Where parcels wait. Spawn items for <see cref="TrySendParcel"/> here.
+    /// </summary>
+    public EntityCoordinates GetStorageCoordinates()
+    {
+        return new EntityCoordinates(EnsureStorageMap(), Vector2.Zero);
+    }
+
     [SubscribeLocalEvent]
     private void OnInteractHand(Entity<CEMailboxComponent> ent, ref InteractHandEvent args)
     {
@@ -313,7 +343,6 @@ public sealed partial class CEMailSystem : EntitySystem
 
     private void UpdateUi(Entity<CEMailboxComponent> ent)
     {
-        var recipients = new List<CEMailRecipient>();
         var ownRecords = new Dictionary<NetEntity, uint>();
 
         foreach (var actor in _ui.GetActors(ent.Owner, CEMailboxUiKey.Key))
@@ -325,29 +354,36 @@ public sealed partial class CEMailSystem : EntitySystem
             }
         }
 
-        if (GetStation(ent) is { } station)
-        {
-            var addressable = new HashSet<StationRecordKey>();
-            var query = EntityQueryEnumerator<CECharacterRecordComponent>();
-            while (query.MoveNext(out _, out var characterRecord))
-            {
-                addressable.Add(characterRecord.Record);
-            }
+        var recipients = GetStation(ent) is { } station ? GetRecipients(station) : new List<CEMailRecipient>();
+        _ui.SetUiState(ent.Owner, CEMailboxUiKey.Key, new CEMailboxUiState(recipients, ownRecords));
+    }
 
-            foreach (var (id, record) in _stationRecords.GetRecordsOfType<GeneralStationRecord>(station))
-            {
-                if (addressable.Contains(new StationRecordKey(id, station)))
-                    recipients.Add(new CEMailRecipient(id, record.Name, record.JobTitle, record.JobIcon));
-            }
+    /// <summary>
+    ///     Every resident of the station a letter can reach, that is, who has a character.
+    /// </summary>
+    public List<CEMailRecipient> GetRecipients(EntityUid station)
+    {
+        var recipients = new List<CEMailRecipient>();
+        var addressable = new HashSet<StationRecordKey>();
+        var query = EntityQueryEnumerator<CECharacterRecordComponent>();
+        while (query.MoveNext(out _, out var characterRecord))
+        {
+            addressable.Add(characterRecord.Record);
         }
 
-        _ui.SetUiState(ent.Owner, CEMailboxUiKey.Key, new CEMailboxUiState(recipients, ownRecords));
+        foreach (var (id, record) in _stationRecords.GetRecordsOfType<GeneralStationRecord>(station))
+        {
+            if (addressable.Contains(new StationRecordKey(id, station)))
+                recipients.Add(new CEMailRecipient(id, record.Name, record.JobTitle, record.JobIcon));
+        }
+
+        return recipients;
     }
 
     /// <summary>
     ///     A mailbox built away from the city grids still reaches the city residents.
     /// </summary>
-    private EntityUid? GetStation(EntityUid mailbox)
+    public EntityUid? GetStation(EntityUid mailbox)
     {
         if (_station.GetOwningStation(mailbox) is { } owning && HasComp<StationRecordsComponent>(owning))
             return owning;

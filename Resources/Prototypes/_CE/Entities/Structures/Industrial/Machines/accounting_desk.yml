@@ -1,0 +1,50 @@
+- type: entity
+  id: CEAccountingDesk
+  parent:
+  - CEConstructibleMachine
+  - BaseMachine
+  name: accounting desk
+  description: A desk for the paperwork of the city. Lay a clean sheet on it, pick a form and send it to the Imperial Chancery.
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEPackable
+    result: CEMachineCoreAccountingDesk
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _CE/Structures/Furniture/Tables/accounting_desk.rsi
+    state: icon
+  - type: Icon
+    sprite: _CE/Structures/Furniture/Tables/accounting_desk.rsi
+    state: icon
+  - type: Clickable
+  - type: InteractionOutline
+  - type: CEAccountingDesk
+    sendSound:
+      collection: PaperScribbles
+    switchSound:
+      collection: PaperScribbles
+  - type: ActivatableUI
+    key: enum.CEAccountingDeskUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CEAccountingDeskUiKey.Key:
+        type: CEAccountingDeskBoundUserInterface
+  - type: ItemSlots
+    slots:
+      paper:
+        name: ce-accounting-desk-slot-name
+        whitelist:
+          components:
+          - Paper
+        ejectOnInteract: false
+        insertSound:
+          collection: storageRustle
+        ejectSound:
+          collection: storageRustle
+  - type: ContainerContainer
+    containers:
+      paper: !type:ContainerSlot
+        showEnts: true
+        occludes: false
+  - type: Appearance

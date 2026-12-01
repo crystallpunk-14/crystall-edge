@@ -1,0 +1,239 @@
+using Content.Server._CE.Currency;
+using Content.Server._CE.Mail;
+using Content.Server._CE.Salary;
+using Content.Shared._CE.Chancery;
+using Content.Shared._CE.DayCycle;
+using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Systems;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.Manager;
+
+namespace Content.Server._CE.Chancery;
+
+/// <summary>
+/// The Imperial Chancery: handles the queue of sent papers at dawn, before the salaries accrue, and answers by letters.
+/// </summary>
+public sealed partial class CEChancerySystem : EntitySystem
+{
+    [Dependency] private CECurrencySystem _currency = default!;
+    [Dependency] private CEMailSystem _mail = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private StationRecordsSystem _records = default!;
+
+    private static readonly LocId NotByFormTitle = "ce-chancery-not-by-form-title";
+    private static readonly LocId NotByFormText = "ce-chancery-not-by-form-text";
+    private static readonly LocId NotEnoughSignatures = "ce-chancery-reason-signatures";
+    private static readonly LocId UnknownForm = "ce-chancery-reason-unknown-form";
+
+    [SubscribeLocalEvent(before: [typeof(CESalarySystem)])]
+    private void OnStartDay(CEGlobalStartDayEvent args)
+    {
+        var query = EntityQueryEnumerator<CEChanceryQueueComponent>();
+        while (query.MoveNext(out var station, out var queue))
+        {
+            if (queue.Entries.Count == 0)
+                continue;
+
+            // Forms handled earlier change the city under the later ones, so each is checked in its turn.
+            var entries = new List<CEChanceryEntry>(queue.Entries);
+            queue.Entries.Clear();
+
+            foreach (var entry in entries)
+            {
+                Process(station, entry);
+            }
+        }
+    }
+
+    private void Process(EntityUid station, CEChanceryEntry entry)
+    {
+        var requester = GetRequester(entry.Sender);
+
+        if (entry.Form is not { } formId)
+        {
+            Send(entry.Sender, Loc.GetString(NotByFormTitle), Loc.GetString(NotByFormText, ("requester", requester)));
+            return;
+        }
+
+        if (!_proto.TryIndex(formId, out var form))
+        {
+            Send(entry.Sender, Loc.GetString(NotByFormTitle), Loc.GetString(NotByFormText, ("requester", requester)));
+            return;
+        }
+
+        var args = GetFormArgs(form, entry.Values, station);
+        args["requester"] = requester;
+        args["form"] = Loc.GetString(form.Name);
+
+        var ctx = CreateContext(station, entry.Sender.Id, entry.Signed, entry.Values);
+        if (!form.Certification.Check(ctx))
+        {
+            Reject(form, entry, args, NotEnoughSignatures);
+            return;
+        }
+
+        var ev = _serialization.CreateCopy(form.Event, notNullableOverride: true);
+        ev.Values = entry.Values;
+        ev.Sender = entry.Sender;
+        ev.Station = station;
+        RaiseLocalEvent(station, (object) ev);
+
+        if (ev.RejectReason is { } reason)
+        {
+            Reject(form, entry, args, reason);
+            return;
+        }
+
+        var title = Loc.GetString(form.ApprovedTitle, ToArgs(args));
+        var text = Loc.GetString(form.ApprovedText, ToArgs(args));
+        Send(entry.Sender, title, text);
+        foreach (var recipient in ev.Recipients)
+        {
+            if (!recipient.Equals(entry.Sender))
+                Send(recipient, title, text);
+        }
+
+        // After the letters: the oldest thing in the mailbox is read first.
+        foreach (var (recipient, parcel) in ev.Parcels)
+        {
+            if (!_mail.TrySendParcel(recipient, parcel))
+                QueueDel(parcel);
+        }
+    }
+
+    public CECertContext CreateContext(EntityUid station, uint sender, HashSet<uint> signed, Dictionary<string, string> values)
+    {
+        return new CECertContext(_proto,
+            EntityManager,
+            station,
+            sender,
+            signed,
+            values,
+            id => _records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out var record)
+                ? record.Name
+                : Loc.GetString("ce-form-value-empty"));
+    }
+
+    /// <summary>
+    /// What the form still needs signed, as the checklist of the desk window.
+    /// </summary>
+    /// <returns>Whether the signatures are enough right now.</returns>
+    public bool BuildChecklist(CEFormPrototype form,
+        EntityUid station,
+        uint sender,
+        HashSet<uint> signed,
+        Dictionary<string, string> values,
+        List<CECertLine> lines)
+    {
+        return form.Certification.Describe(CreateContext(station, sender, signed, values), lines, 0);
+    }
+
+    private void Reject(CEFormPrototype form, CEChanceryEntry entry, Dictionary<string, object> args, LocId reason)
+    {
+        args["reason"] = Loc.GetString(reason);
+        Send(entry.Sender, Loc.GetString(form.RejectedTitle, ToArgs(args)), Loc.GetString(form.RejectedText, ToArgs(args)));
+    }
+
+    private void Send(StationRecordKey recipient, string title, string text)
+    {
+        _mail.TrySendLetter(recipient, text, title);
+    }
+
+    private static (string, object)[] ToArgs(Dictionary<string, object> args)
+    {
+        var result = new (string, object)[args.Count];
+        var i = 0;
+        foreach (var (key, value) in args)
+        {
+            result[i++] = (key, value);
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// The sender as the letters name them: job and full name, whatever the city knows.
+    /// </summary>
+    private string GetRequester(StationRecordKey key)
+    {
+        if (!_records.TryGetRecord<GeneralStationRecord>(key, out var record))
+            return string.Empty;
+
+        return string.IsNullOrEmpty(record.JobTitle) ? record.Name : $"{record.JobTitle} {record.Name}";
+    }
+
+    /// <summary>
+    /// Values of the form as texts read them: residents by name, jobs by title, sums as coins.
+    /// </summary>
+    public Dictionary<string, object> GetFormArgs(CEFormPrototype form, Dictionary<string, string> values, EntityUid station)
+    {
+        var result = new Dictionary<string, object>();
+        foreach (var field in form.Fields)
+        {
+            values.TryGetValue(field.Key, out var raw);
+            result[field.Key] = FormatValue(field, raw, station);
+        }
+
+        return result;
+    }
+
+    private string FormatValue(CEFormField field, string? raw, EntityUid station)
+    {
+        if (string.IsNullOrEmpty(raw))
+            return Loc.GetString("ce-form-value-empty");
+
+        switch (field)
+        {
+            case CEFormFieldResident:
+                if (uint.TryParse(raw, out var id) &&
+                    _records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out var record))
+                    return record.Name;
+                return Loc.GetString("ce-form-value-empty");
+            case CEFormFieldJob:
+                return _proto.TryIndex<Content.Shared.Roles.JobPrototype>(raw, out var job)
+                    ? Loc.GetString(job.Name)
+                    : Loc.GetString("ce-form-value-empty");
+            case CEFormFieldSum:
+                return int.TryParse(raw, out var sum)
+                    ? Robust.Shared.Utility.FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim()
+                    : Loc.GetString("ce-form-value-empty");
+            default:
+                return raw;
+        }
+    }
+
+    // The test form "Petition": sends the sum to the resident as coins by mail. Removed together with the test form.
+    [SubscribeLocalEvent]
+    private void OnPetition(EntityUid uid, CEChanceryQueueComponent comp, CEFormPetitionEvent args)
+    {
+        if (!args.Values.TryGetValue(args.SumField, out var rawSum) ||
+            !int.TryParse(rawSum, out var sum) ||
+            sum <= 0)
+        {
+            args.Reject("ce-chancery-reason-bad-sum");
+            return;
+        }
+
+        if (!args.Values.TryGetValue(args.ResidentField, out var rawResident) ||
+            !uint.TryParse(rawResident, out var residentId))
+        {
+            args.Reject("ce-chancery-reason-no-resident");
+            return;
+        }
+
+        var resident = new StationRecordKey(residentId, args.Station);
+        if (!_mail.CanReach(resident))
+        {
+            args.Reject("ce-chancery-reason-no-resident");
+            return;
+        }
+
+        foreach (var coin in _currency.GenerateMoney(sum, _mail.GetStorageCoordinates()))
+        {
+            args.AddParcel(resident, coin);
+        }
+
+        args.AddRecipient(resident);
+    }
+}
