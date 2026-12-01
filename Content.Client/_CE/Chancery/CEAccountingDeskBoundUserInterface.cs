@@ -1,6 +1,5 @@
 using Content.Shared._CE.Chancery;
 using Robust.Client.UserInterface;
-using Robust.Shared.Prototypes;
 
 namespace Content.Client._CE.Chancery;
 

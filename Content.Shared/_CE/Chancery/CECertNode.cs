@@ -9,21 +9,24 @@ namespace Content.Shared._CE.Chancery;
 /// </summary>
 public sealed class CECertContext(
     IPrototypeManager proto,
-    IEntityManager entMan,
     EntityUid station,
-    uint sender,
+    uint? sender,
     HashSet<uint> signed,
     Dictionary<string, string> values,
     Func<uint, string> getName)
 {
     public readonly IPrototypeManager Proto = proto;
-    public readonly IEntityManager EntMan = entMan;
     public readonly EntityUid Station = station;
 
     /// <summary>
-    /// Record id of whoever sent the form.
+    /// Record id of whoever sent the form, null if they have no record.
     /// </summary>
-    public readonly uint Sender = sender;
+    public readonly uint? Sender = sender;
+
+    /// <summary>
+    /// How deep the rules refer to each other right now, a rule that refers to itself must not run forever.
+    /// </summary>
+    public int RefDepth;
 
     /// <summary>
     /// Record ids of everyone who signed the paper.
@@ -79,7 +82,7 @@ public sealed partial class CECertSigner : CECertNode
     {
         if (Field == null)
         {
-            var passed = ctx.Signed.Contains(ctx.Sender);
+            var passed = ctx.Sender is { } sender && ctx.Signed.Contains(sender);
             lines.Add(new CECertLine(Loc.GetString("ce-cert-signer-sender"), depth, passed));
             return passed;
         }
@@ -149,21 +152,34 @@ public sealed partial class CECertAnyOf : CECertNode
 /// </summary>
 public sealed partial class CECertRef : CECertNode
 {
+    private const int MaxDepth = 16;
+
     [DataField(required: true)]
     public ProtoId<CECertRulePrototype> Rule;
 
     public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
     {
+        if (ctx.RefDepth >= MaxDepth)
+            return false;
+
         var rule = ctx.Proto.Index(Rule);
-        if (rule.Name == null)
-            return rule.Root.Describe(ctx, lines, depth);
+        ctx.RefDepth++;
+        try
+        {
+            if (rule.Name == null)
+                return rule.Root.Describe(ctx, lines, depth);
 
-        var index = lines.Count;
-        lines.Add(default);
+            var index = lines.Count;
+            lines.Add(default);
 
-        var passed = rule.Root.Describe(ctx, lines, depth + 1);
-        lines[index] = new CECertLine(Loc.GetString(rule.Name.Value), depth, passed);
-        return passed;
+            var passed = rule.Root.Describe(ctx, lines, depth + 1);
+            lines[index] = new CECertLine(Loc.GetString(rule.Name.Value), depth, passed);
+            return passed;
+        }
+        finally
+        {
+            ctx.RefDepth--;
+        }
     }
 }
 

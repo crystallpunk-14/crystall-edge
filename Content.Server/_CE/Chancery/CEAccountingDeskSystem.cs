@@ -8,6 +8,7 @@ using Content.Shared.Paper;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Events;
 using Content.Shared.StationRecords.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -47,13 +48,13 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
 
     // Residents come and go, an open window must follow.
     [SubscribeLocalEvent]
-    private void OnRecordCreated(ref Content.Shared.StationRecords.Events.GeneralRecordCreatedEvent args)
+    private void OnRecordCreated(ref GeneralRecordCreatedEvent args)
     {
         UpdateOpenUis();
     }
 
     [SubscribeLocalEvent]
-    private void OnRecordRemoved(ref Content.Shared.StationRecords.Events.RecordRemovedEvent args)
+    private void OnRecordRemoved(ref RecordRemovedEvent args)
     {
         UpdateOpenUis();
     }
@@ -103,7 +104,7 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
     {
         if (_form.GetDeskPaper(ent) is not { } paper ||
             !_formQuery.HasComp(paper) ||
-            _form.IsSigned(paper))
+            !_form.CanReset(paper))
         {
             return;
         }
@@ -168,7 +169,7 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
         }
 
         var user = args.Actor;
-        if (!_mind.TryGetMind(user, out var mindId, out _) || !_manifest.TryGetCharacterRecord(mindId, out var sender))
+        if (!TryGetSender(user, out var sender))
         {
             _popup.PopupEntity(Loc.GetString("ce-chancery-no-record"), ent, user);
             return;
@@ -176,20 +177,12 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
 
         var entry = new CEChanceryEntry
         {
-            Sender = sender.Value,
+            Sender = sender,
             Form = formComp.Form,
             Values = new Dictionary<string, string>(formComp.Values),
         };
 
-        if (_signaturesQuery.TryComp(paper, out var signatures))
-        {
-            var netStation = GetNetEntity(station);
-            foreach (var signature in signatures.Signatures)
-            {
-                if (signature.Station == netStation)
-                    entry.Signed.Add(signature.RecordId);
-            }
-        }
+        entry.Signed = _chancery.GetSignedIds(paper, station);
 
         if (!_container.TryGetContainer(ent, ent.Comp.PaperSlotId, out var slot))
             return;
@@ -210,14 +203,7 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
             return;
 
         var args = _chancery.GetFormArgs(form, comp.Values, station);
-        var locArgs = new (string, object)[args.Count];
-        var i = 0;
-        foreach (var (key, value) in args)
-        {
-            locArgs[i++] = (key, value);
-        }
-
-        _paper.SetContent(paper, Loc.GetString(form.PaperText, locArgs));
+        _paper.SetContent(paper, Loc.GetString(form.PaperText, CEChancerySystem.ToArgs(args)));
     }
 
     private bool IsValid(CEFormField field, string value, EntityUid station)
@@ -232,12 +218,29 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
                 return uint.TryParse(value, out var id) &&
                        _records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out _);
             case CEFormFieldJob:
-                return _proto.HasIndex<JobPrototype>(value);
+                return _proto.TryIndex<JobPrototype>(value, out var job) && job.SetPreference;
             case CEFormFieldSum:
                 return int.TryParse(value, out var sum) && sum >= 0 && sum <= CEFormFieldSum.MaxSum;
             default:
                 return false;
         }
+    }
+
+    // A pen signed the paper: if it lies in a desk, the desk window shows the new signature.
+    [SubscribeLocalEvent]
+    private void OnPaperSigned(Entity<CEAccountingDeskComponent> ent, ref CEPaperSignedEvent args)
+    {
+        UpdateUi(ent);
+    }
+
+    private bool TryGetSender(EntityUid user, out StationRecordKey key)
+    {
+        key = default;
+        if (!_mind.TryGetMind(user, out var mindId, out _) || !_manifest.TryGetCharacterRecord(mindId, out var found))
+            return false;
+
+        key = found.Value;
+        return true;
     }
 
     private void UpdateOpenUis()
@@ -266,26 +269,16 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
             _proto.TryIndex(formComp.Form, out var form))
         {
             // The window has no per-viewer state: the check is made for whoever is using the desk first.
-            uint sender = default;
+            uint? sender = null;
             foreach (var actor in _ui.GetActors(ent.Owner, CEAccountingDeskUiKey.Key))
             {
-                if (_mind.TryGetMind(actor, out var mindId, out _) && _manifest.TryGetCharacterRecord(mindId, out var key))
-                    sender = key.Value.Id;
+                if (TryGetSender(actor, out var key))
+                    sender = key.Id;
 
                 break;
             }
 
-            var signed = new HashSet<uint>();
-            if (_signaturesQuery.TryComp(paper, out var signatures))
-            {
-                var netStation = GetNetEntity(stationUid);
-                foreach (var signature in signatures.Signatures)
-                {
-                    if (signature.Station == netStation)
-                        signed.Add(signature.RecordId);
-                }
-            }
-
+            var signed = _chancery.GetSignedIds(paper, stationUid);
             certified = _chancery.BuildChecklist(form, stationUid, sender, signed, formComp.Values, checklist);
         }
 

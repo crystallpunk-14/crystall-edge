@@ -34,6 +34,14 @@ public sealed partial class CEFormSystem : EntitySystem
                !IsSigned(paper);
     }
 
+    /// <summary>
+    /// A form goes back to a clean sheet only while nothing is signed or stamped on it.
+    /// </summary>
+    public bool CanReset(EntityUid paper)
+    {
+        return !IsSigned(paper) && _paperQuery.TryComp(paper, out var comp) && comp.StampedBy.Count == 0;
+    }
+
     public bool IsSigned(EntityUid paper)
     {
         return _signaturesQuery.TryComp(paper, out var signatures) && signatures.Signatures.Count > 0;

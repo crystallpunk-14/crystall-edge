@@ -5,6 +5,7 @@ ce-accounting-desk-slot-name = Paper
 ce-accounting-desk-back = Back to forms
 ce-accounting-desk-requires = Required:
 ce-accounting-desk-choose = Choose a form
+ce-accounting-desk-none = —
 ce-accounting-desk-send = Send the request to the Empire
 ce-accounting-desk-empty = The slot is empty. Place a clean sheet of paper in it.
 ce-accounting-desk-signed = The form is signed. Its settings are locked and cannot be changed.
@@ -70,7 +71,7 @@ ce-form-petition-approved-text =
     ────────────────────────────
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
-    {"[bold]Decision:[/bold] [color=#1e8f2e]APPROVED[/color]"}
+    {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
     ────────────────────────────
     The sum { $sum } has been paid in favor of { $resident }.
     The payment has been delivered by mail.
@@ -82,7 +83,7 @@ ce-form-petition-rejected-text =
     ────────────────────────────
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
-    {"[bold]Decision:[/bold] [color=#a23e3e]DENIED[/color]"}
+    {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}
     ────────────────────────────
     {"[bold]Reason:[/bold] "}{ $reason }
     ────────────────────────────

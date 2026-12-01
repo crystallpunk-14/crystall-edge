@@ -9,6 +9,7 @@ using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Systems;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
 namespace Content.Server._CE.Paper;
@@ -21,6 +22,7 @@ public sealed partial class CEPaperSignSystem : EntitySystem
     [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -62,6 +64,12 @@ public sealed partial class CEPaperSignSystem : EntitySystem
             record.Name,
             _timing.CurTime));
         Dirty(paper, signatures);
+
+        if (_container.TryGetContainingContainer(paper.Owner, out var container))
+        {
+            var signed = new CEPaperSignedEvent(paper.Owner);
+            RaiseLocalEvent(container.Owner, ref signed);
+        }
 
         // Someone still writing must not overwrite the text under the new signature.
         if (paper.Comp.Mode == PaperComponent.PaperAction.Write)

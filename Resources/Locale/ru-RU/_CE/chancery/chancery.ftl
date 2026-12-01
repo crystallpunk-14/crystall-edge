@@ -5,6 +5,7 @@ ce-accounting-desk-slot-name = Бумага
 ce-accounting-desk-back = К выбору формы
 ce-accounting-desk-requires = Требуется:
 ce-accounting-desk-choose = Выберите форму
+ce-accounting-desk-none = —
 ce-accounting-desk-send = Отправить запрос в империю
 ce-accounting-desk-empty = Слот пуст. Вложите в него чистый лист бумаги.
 ce-accounting-desk-signed = Форма заверена подписью. Настройки закрыты, изменить их нельзя.
@@ -70,7 +71,7 @@ ce-form-petition-approved-text =
     ────────────────────────────
     {"[bold]Запрос:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
-    {"[bold]Решение:[/bold] [color=#1e8f2e]ОДОБРЕНО[/color]"}
+    {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
     ────────────────────────────
     В пользу { $resident } выплачена сумма { $sum }.
     Выплата доставлена почтой.
@@ -82,7 +83,7 @@ ce-form-petition-rejected-text =
     ────────────────────────────
     {"[bold]Запрос:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
-    {"[bold]Решение:[/bold] [color=#a23e3e]ОТКАЗАНО[/color]"}
+    {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}
     ────────────────────────────
     {"[bold]Основание:[/bold] "}{ $reason }
     ────────────────────────────

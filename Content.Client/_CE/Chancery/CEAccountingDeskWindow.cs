@@ -115,14 +115,14 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         _checklistBox = null;
         _built = GetStageKey();
 
-        if (_form.GetDeskPaper(_desk) is { } paper &&
-            !_form.IsBlank(paper) &&
-            _entity.TryGetComponent<CEFormComponent>(paper, out var form) &&
-            _prototype.TryIndex(form.Form, out var proto))
+        var paper = _form.GetDeskPaper(_desk);
+        if (paper is { } form &&
+            _entity.TryGetComponent<CEFormComponent>(form, out var formComp) &&
+            _prototype.TryIndex(formComp.Form, out var proto))
         {
-            BuildForm(paper, form, proto);
+            BuildForm(form, formComp, proto);
         }
-        else if (_form.GetDeskPaper(_desk) is { } blank && _form.IsBlank(blank))
+        else if (paper is { } blank && _form.IsBlank(blank))
         {
             BuildChoose();
         }
@@ -215,7 +215,7 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         var signed = _form.IsSigned(paper);
 
         var top = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8 };
-        var back = new Button { Text = Loc.GetString("ce-accounting-desk-back"), Disabled = signed };
+        var back = new Button { Text = Loc.GetString("ce-accounting-desk-back"), Disabled = !_form.CanReset(paper) };
         back.AddStyleClass(StyleClass.ButtonOpenLeft);
         back.OnPressed += _ => OnReset?.Invoke();
         top.AddChild(back);
@@ -241,7 +241,7 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
                 case CEFormFieldResident:
                 {
                     var option = new OptionButton { Disabled = signed };
-                    option.AddItem("—", 0);
+                    option.AddItem(Loc.GetString("ce-accounting-desk-none"), 0);
                     var selected = 0;
                     foreach (var resident in _residents)
                     {
@@ -262,7 +262,7 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
                 case CEFormFieldJob:
                 {
                     var option = new OptionButton { Disabled = signed };
-                    option.AddItem("—", 0);
+                    option.AddItem(Loc.GetString("ce-accounting-desk-none"), 0);
                     var jobs = _prototype.EnumeratePrototypes<JobPrototype>().Where(j => j.SetPreference).OrderBy(j => Loc.GetString(j.Name)).ToList();
                     var selected = 0;
                     for (var i = 0; i < jobs.Count; i++)

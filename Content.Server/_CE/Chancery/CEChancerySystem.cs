@@ -3,10 +3,13 @@ using Content.Server._CE.Mail;
 using Content.Server._CE.Salary;
 using Content.Shared._CE.Chancery;
 using Content.Shared._CE.DayCycle;
+using Content.Shared._CE.Paper;
+using Content.Shared.Roles;
 using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
+using Robust.Shared.Utility;
 
 namespace Content.Server._CE.Chancery;
 
@@ -20,6 +23,8 @@ public sealed partial class CEChancerySystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private StationRecordsSystem _records = default!;
+
+    [Dependency] private EntityQuery<CEPaperSignaturesComponent> _signaturesQuery = default!;
 
     private static readonly LocId NotByFormTitle = "ce-chancery-not-by-form-title";
     private static readonly LocId NotByFormText = "ce-chancery-not-by-form-text";
@@ -39,9 +44,17 @@ public sealed partial class CEChancerySystem : EntitySystem
             var entries = new List<CEChanceryEntry>(queue.Entries);
             queue.Entries.Clear();
 
+            // One broken form must not take the others and the salaries of this dawn down with it.
             foreach (var entry in entries)
             {
-                Process(station, entry);
+                try
+                {
+                    Process(station, entry);
+                }
+                catch (Exception e)
+                {
+                    Log.Error($"Chancery failed to process a form from {entry.Sender} ({entry.Form}): {e}");
+                }
             }
         }
     }
@@ -50,13 +63,7 @@ public sealed partial class CEChancerySystem : EntitySystem
     {
         var requester = GetRequester(entry.Sender);
 
-        if (entry.Form is not { } formId)
-        {
-            Send(entry.Sender, Loc.GetString(NotByFormTitle), Loc.GetString(NotByFormText, ("requester", requester)));
-            return;
-        }
-
-        if (!_proto.TryIndex(formId, out var form))
+        if (entry.Form is not { } formId || !_proto.TryIndex(formId, out var form))
         {
             Send(entry.Sender, Loc.GetString(NotByFormTitle), Loc.GetString(NotByFormText, ("requester", requester)));
             return;
@@ -102,10 +109,9 @@ public sealed partial class CEChancerySystem : EntitySystem
         }
     }
 
-    public CECertContext CreateContext(EntityUid station, uint sender, HashSet<uint> signed, Dictionary<string, string> values)
+    public CECertContext CreateContext(EntityUid station, uint? sender, HashSet<uint> signed, Dictionary<string, string> values)
     {
         return new CECertContext(_proto,
-            EntityManager,
             station,
             sender,
             signed,
@@ -116,12 +122,31 @@ public sealed partial class CEChancerySystem : EntitySystem
     }
 
     /// <summary>
+    /// Record ids of those who signed the paper as residents of this station.
+    /// </summary>
+    public HashSet<uint> GetSignedIds(EntityUid paper, EntityUid station)
+    {
+        var signed = new HashSet<uint>();
+        if (!_signaturesQuery.TryComp(paper, out var signatures))
+            return signed;
+
+        var netStation = GetNetEntity(station);
+        foreach (var signature in signatures.Signatures)
+        {
+            if (signature.Station == netStation)
+                signed.Add(signature.RecordId);
+        }
+
+        return signed;
+    }
+
+    /// <summary>
     /// What the form still needs signed, as the checklist of the desk window.
     /// </summary>
     /// <returns>Whether the signatures are enough right now.</returns>
     public bool BuildChecklist(CEFormPrototype form,
         EntityUid station,
-        uint sender,
+        uint? sender,
         HashSet<uint> signed,
         Dictionary<string, string> values,
         List<CECertLine> lines)
@@ -140,7 +165,7 @@ public sealed partial class CEChancerySystem : EntitySystem
         _mail.TrySendLetter(recipient, text, title);
     }
 
-    private static (string, object)[] ToArgs(Dictionary<string, object> args)
+    public static (string, object)[] ToArgs(Dictionary<string, object> args)
     {
         var result = new (string, object)[args.Count];
         var i = 0;
@@ -191,12 +216,12 @@ public sealed partial class CEChancerySystem : EntitySystem
                     return record.Name;
                 return Loc.GetString("ce-form-value-empty");
             case CEFormFieldJob:
-                return _proto.TryIndex<Content.Shared.Roles.JobPrototype>(raw, out var job)
+                return _proto.TryIndex<JobPrototype>(raw, out var job)
                     ? Loc.GetString(job.Name)
                     : Loc.GetString("ce-form-value-empty");
             case CEFormFieldSum:
                 return int.TryParse(raw, out var sum)
-                    ? Robust.Shared.Utility.FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim()
+                    ? FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim()
                     : Loc.GetString("ce-form-value-empty");
             default:
                 return raw;

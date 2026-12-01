@@ -33,3 +33,9 @@ public readonly partial record struct CEPaperSignature(
 /// </summary>
 [ByRefEvent]
 public record struct CEPaperSignEvent(EntityUid User, EntityUid Pen);
+
+/// <summary>
+/// Raised on the container a paper lies in, after a signature was put on it.
+/// </summary>
+[ByRefEvent]
+public record struct CEPaperSignedEvent(EntityUid Paper);
