@@ -45,6 +45,4 @@
   - type: ContainerContainer
     containers:
       paper: !type:ContainerSlot
-        showEnts: true
-        occludes: false
   - type: Appearance

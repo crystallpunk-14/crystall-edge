@@ -98,6 +98,25 @@ public sealed partial class CECrewManifestSystem : EntitySystem
     }
 
     /// <summary>
+    ///     The mind of the character who owns a manifest record, if there is one.
+    /// </summary>
+    public bool TryGetMindByRecord(StationRecordKey key, [NotNullWhen(true)] out EntityUid? mindId)
+    {
+        mindId = null;
+        var query = EntityQueryEnumerator<CECharacterRecordComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (!comp.Record.Equals(key))
+                continue;
+
+            mindId = uid;
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     ///     Rewrites the job shown by a manifest record.
     /// </summary>
     public void SetRecordJob(StationRecordKey key, JobPrototype job)

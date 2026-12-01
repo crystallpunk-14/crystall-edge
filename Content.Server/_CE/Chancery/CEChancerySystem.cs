@@ -118,7 +118,22 @@ public sealed partial class CEChancerySystem : EntitySystem
             values,
             id => _records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out var record)
                 ? record.Name
-                : Loc.GetString("ce-form-value-empty"));
+                : Loc.GetString("ce-form-value-empty"),
+            () => GetResidents(station));
+    }
+
+    /// <summary>
+    /// Everyone in the records of the city with the job of the record.
+    /// </summary>
+    public List<CECertResident> GetResidents(EntityUid station)
+    {
+        var result = new List<CECertResident>();
+        foreach (var (id, record) in _records.GetRecordsOfType<GeneralStationRecord>(station))
+        {
+            result.Add(new CECertResident(id, record.JobPrototype));
+        }
+
+        return result;
     }
 
     /// <summary>
@@ -226,39 +241,5 @@ public sealed partial class CEChancerySystem : EntitySystem
             default:
                 return raw;
         }
-    }
-
-    // The test form "Petition": sends the sum to the resident as coins by mail. Removed together with the test form.
-    [SubscribeLocalEvent]
-    private void OnPetition(EntityUid uid, CEChanceryQueueComponent comp, CEFormPetitionEvent args)
-    {
-        if (!args.Values.TryGetValue(args.SumField, out var rawSum) ||
-            !int.TryParse(rawSum, out var sum) ||
-            sum <= 0)
-        {
-            args.Reject("ce-chancery-reason-bad-sum");
-            return;
-        }
-
-        if (!args.Values.TryGetValue(args.ResidentField, out var rawResident) ||
-            !uint.TryParse(rawResident, out var residentId))
-        {
-            args.Reject("ce-chancery-reason-no-resident");
-            return;
-        }
-
-        var resident = new StationRecordKey(residentId, args.Station);
-        if (!_mail.CanReach(resident))
-        {
-            args.Reject("ce-chancery-reason-no-resident");
-            return;
-        }
-
-        foreach (var coin in _currency.GenerateMoney(sum, _mail.GetStorageCoordinates()))
-        {
-            args.AddParcel(resident, coin);
-        }
-
-        args.AddRecipient(resident);
     }
 }

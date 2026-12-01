@@ -1,9 +1,8 @@
 # Texts are styled as chancery documents: heading, dividers, fields, signature.
-# The test form "Petition" is removed together with the hiring forms.
 
 ce-accounting-desk-slot-name = Paper
 ce-accounting-desk-back = Back to forms
-ce-accounting-desk-requires = Required:
+ce-accounting-desk-requires = Requirements
 ce-accounting-desk-choose = Choose a form
 ce-accounting-desk-none = —
 ce-accounting-desk-send = Send the request to the Empire
@@ -21,6 +20,9 @@ ce-cert-all = all of the following are required:
 ce-cert-any = any of the following is enough:
 ce-cert-threshold = { $group }: { $have } of { $need } required signatures (total { $total })
 ce-cert-threshold-empty = { $group }: nobody to sign
+ce-cert-department-unchosen = signature of the department: the resident or the job is not chosen, or it belongs to no department
+ce-cert-department-head = signature of the head of { $department }: { $name }
+ce-cert-department-staff = { $department } has no head, staff signatures: { $have } of { $need } required (total { $total })
 
 ce-chancery-sent = The request has been sent to the Imperial Chancery.
 ce-chancery-no-record = You are not in the register of residents, the request cannot be sent.
@@ -40,6 +42,11 @@ ce-chancery-reason-signatures = not enough personal signatures
 ce-chancery-reason-unknown-form = the form is not recognized by the chancery
 ce-chancery-reason-bad-sum = the sum is not valid
 ce-chancery-reason-no-resident = the resident was not found or cannot receive the payment
+ce-chancery-reason-not-hirable = the job is not a place of a working department or is the place of its head
+ce-chancery-reason-is-head = the head of a department is changed by the forms of a change of the head
+ce-chancery-reason-not-in-department = the resident does not work in a department
+ce-chancery-reason-already-holds = the resident already holds this job
+ce-chancery-reason-job-change-failed = the job of the resident cannot be changed now
 
 ce-form-value-empty = not specified
 
@@ -52,33 +59,102 @@ ce-form-field-resident = Resident
 ce-form-field-job = Job
 ce-form-field-sum = Sum
 
-ce-form-petition-description = A petition to pay money to a resident from the treasury. The money is delivered to the resident by mail as coins.
-ce-form-petition-requirements = Personal signature of the applicant.
-ce-form-petition-name = Petition
-ce-form-petition-paper =
-    {"[head=2]PETITION[/head]"}
+ce-form-hire-name = Hiring
+ce-form-hire-description = Hires a resident into a job of a department. A resident of another department is moved over without its old head.
+ce-form-hire-requirements-signature = Personal signature of the hired resident.
+ce-form-hire-requirements-department = Certification of the head of the new department, or two thirds of the department staff if there is no head.
+ce-form-hire-paper =
+    {"[head=2]HIRING ORDER[/head]"}
     ────────────────────────────
     {"[bold]To:[/bold] "}Imperial Chancery
-    {"[bold]In favor of:[/bold] "}{ $resident }
-    {"[bold]Sum:[/bold] "}{ $sum }
+    {"[bold]Hired:[/bold] "}{ $resident }
+    {"[bold]Job:[/bold] "}{ $job }
     ────────────────────────────
-    I ask to pay the stated sum to the named person.
+    I ask to enter the named person into the stated job.
     ────────────────────────────
-    {"[italic]Personal signature of the petitioner:[/italic]"}
-ce-form-petition-approved-title = Approved: { $form }
-ce-form-petition-approved-text =
+    {"[italic]Signatures of the hired and of the department:[/italic]"}
+ce-form-hire-approved-title = Approved: { $form }
+ce-form-hire-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
     ────────────────────────────
-    The sum { $sum } has been paid in favor of { $resident }.
-    The payment has been delivered by mail.
+    At the request of { $requester }, { $resident } is hired as { $job }.
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}
-ce-form-petition-rejected-title = Denied: { $form }
-ce-form-petition-rejected-text =
+ce-form-hire-rejected-title = Denied: { $form }
+ce-form-hire-rejected-text =
+    {"[head=2]NOTICE[/head]"}
+    ────────────────────────────
+    {"[bold]Request:[/bold] "}{ $form }
+    {"[bold]Applicant:[/bold] "}{ $requester }
+    {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}
+    ────────────────────────────
+    {"[bold]Reason:[/bold] "}{ $reason }
+    ────────────────────────────
+    {"[italic]Imperial Chancery[/italic]"}
+
+ce-form-fire-name = Dismissal
+ce-form-fire-description = Dismisses a resident from their department. The dismissed becomes unemployed and needs no consent.
+ce-form-fire-requirements-department = Certification of the head of the department, or two thirds of the department staff if there is no head.
+ce-form-fire-paper =
+    {"[head=2]DISMISSAL ORDER[/head]"}
+    ────────────────────────────
+    {"[bold]To:[/bold] "}Imperial Chancery
+    {"[bold]Dismissed:[/bold] "}{ $resident }
+    ────────────────────────────
+    I ask to dismiss the named person from their department.
+    ────────────────────────────
+    {"[italic]Signature of the department:[/italic]"}
+ce-form-fire-approved-title = Approved: { $form }
+ce-form-fire-approved-text =
+    {"[head=2]NOTICE[/head]"}
+    ────────────────────────────
+    {"[bold]Request:[/bold] "}{ $form }
+    {"[bold]Applicant:[/bold] "}{ $requester }
+    {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
+    ────────────────────────────
+    At the request of { $requester }, { $resident } is dismissed and becomes unemployed.
+    ────────────────────────────
+    {"[italic]Imperial Chancery[/italic]"}
+ce-form-fire-rejected-title = Denied: { $form }
+ce-form-fire-rejected-text =
+    {"[head=2]NOTICE[/head]"}
+    ────────────────────────────
+    {"[bold]Request:[/bold] "}{ $form }
+    {"[bold]Applicant:[/bold] "}{ $requester }
+    {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}
+    ────────────────────────────
+    {"[bold]Reason:[/bold] "}{ $reason }
+    ────────────────────────────
+    {"[italic]Imperial Chancery[/italic]"}
+
+ce-form-leave-name = Resignation
+ce-form-leave-description = The applicant leaves their department of their own will and becomes unemployed. A head of a department may do this too, then the place of the head is left empty.
+ce-form-leave-requirements-signature = Personal signature of the applicant.
+ce-form-leave-paper =
+    {"[head=2]RESIGNATION[/head]"}
+    ────────────────────────────
+    {"[bold]To:[/bold] "}Imperial Chancery
+    ────────────────────────────
+    I ask to release me from my department of my own will.
+    ────────────────────────────
+    {"[italic]Personal signature of the applicant:[/italic]"}
+ce-form-leave-approved-title = Approved: { $form }
+ce-form-leave-approved-text =
+    {"[head=2]NOTICE[/head]"}
+    ────────────────────────────
+    {"[bold]Request:[/bold] "}{ $form }
+    {"[bold]Applicant:[/bold] "}{ $requester }
+    {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
+    ────────────────────────────
+    { $requester } has left the department of their own will and is now unemployed.
+    ────────────────────────────
+    {"[italic]Imperial Chancery[/italic]"}
+ce-form-leave-rejected-title = Denied: { $form }
+ce-form-leave-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
     {"[bold]Request:[/bold] "}{ $form }

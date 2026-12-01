@@ -56,13 +56,27 @@ public abstract partial class CEFormEvent : EntityEventArgs
 }
 
 /// <summary>
-/// The test form: sends coins by mail to a resident. Removed together with the test form.
+/// Hires a resident into a job of a working department. Not for the head of a department: that is a change of the head.
 /// </summary>
-public sealed partial class CEFormPetitionEvent : CEFormEvent
+public sealed partial class CEFormHireEvent : CEFormEvent
 {
     [DataField]
     public string ResidentField = "resident";
 
     [DataField]
-    public string SumField = "sum";
+    public string JobField = "job";
 }
+
+/// <summary>
+/// Fires a resident from a working department: they become unemployed. Not for the head of a department.
+/// </summary>
+public sealed partial class CEFormFireEvent : CEFormEvent
+{
+    [DataField]
+    public string ResidentField = "resident";
+}
+
+/// <summary>
+/// The sender leaves their department of their own will and becomes unemployed. Works for a head too.
+/// </summary>
+public sealed partial class CEFormLeaveEvent : CEFormEvent;

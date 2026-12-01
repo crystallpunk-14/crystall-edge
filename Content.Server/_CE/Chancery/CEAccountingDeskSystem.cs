@@ -217,8 +217,8 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
             case CEFormFieldResident:
                 return uint.TryParse(value, out var id) &&
                        _records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out _);
-            case CEFormFieldJob:
-                return _proto.TryIndex<JobPrototype>(value, out var job) && job.SetPreference;
+            case CEFormFieldJob jobField:
+                return _proto.TryIndex<JobPrototype>(value, out var job) && jobField.IsAllowed(_proto, job);
             case CEFormFieldSum:
                 return int.TryParse(value, out var sum) && sum >= 0 && sum <= CEFormFieldSum.MaxSum;
             default:

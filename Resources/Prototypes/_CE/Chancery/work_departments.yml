@@ -1,0 +1,19 @@
+- type: workDepartment
+  id: Engineering
+  department: CEEngineering
+  head: CEBrigadier
+
+- type: workDepartment
+  id: Hospital
+  department: CEHospital
+  head: CEHospitalWarden
+
+- type: workDepartment
+  id: Guild
+  department: CEGuild
+  head: CEGuildmaster
+
+- type: workDepartment
+  id: Tavern
+  department: CETavern
+  head: CETavernmaster

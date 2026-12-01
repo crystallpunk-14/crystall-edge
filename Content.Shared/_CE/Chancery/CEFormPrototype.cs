@@ -1,3 +1,4 @@
+using Content.Shared.Roles;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 
@@ -26,10 +27,11 @@ public sealed partial class CEFormPrototype : IPrototype
     public LocId Description;
 
     /// <summary>
-    /// Who has to sign the form, in words, shown when picking a form. The signatures themselves are checked by <see cref="Certification"/>.
+    /// Who has to sign the form, in words, one item per line, shown when picking a form.
+    /// The signatures themselves are checked by <see cref="Certification"/>.
     /// </summary>
     [DataField(required: true)]
-    public LocId Requirements;
+    public List<LocId> Requirements = new();
 
     /// <summary>
     /// Settings the player fills in at the desk. Their keys are the argument names of every text of the form.
@@ -100,7 +102,23 @@ public sealed partial class CEFormFieldResident : CEFormField;
 /// <summary>
 /// A job of the city. The value is the job prototype id.
 /// </summary>
-public sealed partial class CEFormFieldJob : CEFormField;
+public sealed partial class CEFormFieldJob : CEFormField
+{
+    /// <summary>
+    /// Offer only the jobs of the staff of working departments, not the heads and not the jobs outside departments.
+    /// </summary>
+    [DataField]
+    public bool StaffOnly;
+
+    public bool IsAllowed(IPrototypeManager proto, JobPrototype job)
+    {
+        if (!job.SetPreference)
+            return false;
+
+        return !StaffOnly ||
+               CEWorkDepartmentPrototype.TryFindByJob(proto, job.ID, out var work) && work.IsStaff(proto, job.ID);
+    }
+}
 
 /// <summary>
 /// A sum of money in the smallest coins.

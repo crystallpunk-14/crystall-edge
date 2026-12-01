@@ -8,6 +8,7 @@ using Content.Shared.Roles;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Client.Graphics;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -189,15 +190,21 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         {
             var card = NewButton();
             var content = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 6, Margin = new Thickness(8, 6) };
-            content.AddChild(new Label { Text = Loc.GetString(form.Name), StyleClasses = { StyleClass.FontLarge } });
+            content.AddChild(new Label { Text = Loc.GetString(form.Name), StyleClasses = { StyleClass.LabelHeading } });
             content.AddChild(new HLine());
             content.AddChild(Text(Loc.GetString(form.Description)));
 
             content.AddChild(new HLine());
-            var requires = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
-            requires.AddChild(Text($"[bold]{Loc.GetString("ce-accounting-desk-requires")}[/bold]"));
-            requires.AddChild(Text(Loc.GetString(form.Requirements)));
-            content.AddChild(requires);
+            content.AddChild(new Label { Text = Loc.GetString("ce-accounting-desk-requires"), StyleClasses = { StyleClass.FontLarge } });
+            content.AddChild(new PanelContainer
+            {
+                PanelOverride = new StyleBoxFlat { BackgroundColor = StyleNano.NanoGold },
+                MinHeight = 2,
+            });
+            foreach (var requirement in form.Requirements)
+            {
+                content.AddChild(Text($"• {Loc.GetString(requirement)}"));
+            }
 
             card.AddChild(content);
             var id = form.ID;
@@ -259,11 +266,11 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
                     _root.AddChild(option);
                     break;
                 }
-                case CEFormFieldJob:
+                case CEFormFieldJob jobField:
                 {
                     var option = new OptionButton { Disabled = signed };
                     option.AddItem(Loc.GetString("ce-accounting-desk-none"), 0);
-                    var jobs = _prototype.EnumeratePrototypes<JobPrototype>().Where(j => j.SetPreference).OrderBy(j => Loc.GetString(j.Name)).ToList();
+                    var jobs = _prototype.EnumeratePrototypes<JobPrototype>().Where(j => jobField.IsAllowed(_prototype, j)).OrderBy(j => Loc.GetString(j.Name)).ToList();
                     var selected = 0;
                     for (var i = 0; i < jobs.Count; i++)
                     {

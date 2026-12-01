@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using JetBrains.Annotations;
 using Robust.Shared.Serialization;
 using Robust.Shared.Prototypes;
@@ -13,7 +14,8 @@ public sealed class CECertContext(
     uint? sender,
     HashSet<uint> signed,
     Dictionary<string, string> values,
-    Func<uint, string> getName)
+    Func<uint, string> getName,
+    Func<List<CECertResident>> getResidents)
 {
     public readonly IPrototypeManager Proto = proto;
     public readonly EntityUid Station = station;
@@ -39,7 +41,19 @@ public sealed class CECertContext(
     /// Full name of a resident by record id, only for the texts of <see cref="CECertLine"/>.
     /// </summary>
     public readonly Func<uint, string> GetName = getName;
+
+    private List<CECertResident>? _residents;
+
+    /// <summary>
+    /// Everyone in the records of the city with the job they hold now, read once per context.
+    /// </summary>
+    public List<CECertResident> Residents => _residents ??= getResidents();
 }
+
+/// <summary>
+/// A resident as the certification sees them: record id and the job in the record.
+/// </summary>
+public readonly record struct CECertResident(uint Id, string? Job);
 
 /// <summary>
 /// One line of the checklist the accounting desk shows: what is required and whether the paper has it already.
@@ -144,6 +158,116 @@ public sealed partial class CECertAnyOf : CECertNode
 
         lines[index] = new CECertLine(Loc.GetString("ce-cert-any"), depth, passed);
         return passed;
+    }
+}
+
+/// <summary>
+/// Certification of a working department: the signature of its head, and while the department has no head,
+/// the signatures of a share of its staff. The department is the one of the job chosen in a field of the form
+/// or of the job a chosen resident holds now.
+/// </summary>
+public sealed partial class CECertDepartment : CECertNode
+{
+    /// <summary>
+    /// Key of a job field: the department of that job certifies.
+    /// </summary>
+    [DataField]
+    public string? JobField;
+
+    /// <summary>
+    /// Key of a resident field: the department of the job the resident holds now certifies.
+    /// </summary>
+    [DataField]
+    public string? ResidentField;
+
+    [DataField]
+    public float Fraction = 2f / 3f;
+
+    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    {
+        if (!TryGetDepartment(ctx, out var work))
+        {
+            lines.Add(new CECertLine(Loc.GetString("ce-cert-department-unchosen"), depth, false));
+            return false;
+        }
+
+        var departmentName = Loc.GetString(ctx.Proto.Index(work.Department).Name);
+
+        var heads = new List<uint>();
+        var staff = new List<uint>();
+        foreach (var resident in ctx.Residents)
+        {
+            if (resident.Job == work.Head.Id)
+                heads.Add(resident.Id);
+            else if (work.IsStaff(ctx.Proto, resident.Job))
+                staff.Add(resident.Id);
+        }
+
+        if (heads.Count > 0)
+        {
+            var signed = false;
+            foreach (var head in heads)
+            {
+                signed |= ctx.Signed.Contains(head);
+            }
+
+            lines.Add(new CECertLine(Loc.GetString("ce-cert-department-head",
+                    ("department", departmentName),
+                    ("name", ctx.GetName(heads[0]))),
+                depth,
+                signed));
+            return signed;
+        }
+
+        if (staff.Count == 0)
+        {
+            lines.Add(new CECertLine(Loc.GetString("ce-cert-threshold-empty", ("group", departmentName)), depth, false));
+            return false;
+        }
+
+        var need = Math.Max(1, (int) MathF.Ceiling(staff.Count * Fraction));
+        var have = 0;
+        foreach (var member in staff)
+        {
+            if (ctx.Signed.Contains(member))
+                have++;
+        }
+
+        var passed = have >= need;
+        lines.Add(new CECertLine(Loc.GetString("ce-cert-department-staff",
+                ("department", departmentName),
+                ("have", have),
+                ("need", need),
+                ("total", staff.Count)),
+            depth,
+            passed));
+        return passed;
+    }
+
+    private bool TryGetDepartment(CECertContext ctx, [NotNullWhen(true)] out CEWorkDepartmentPrototype? work)
+    {
+        work = null;
+        string? job = null;
+
+        if (JobField != null)
+        {
+            ctx.Values.TryGetValue(JobField, out job);
+        }
+        else if (ResidentField != null &&
+                 ctx.Values.TryGetValue(ResidentField, out var raw) &&
+                 uint.TryParse(raw, out var id))
+        {
+            foreach (var resident in ctx.Residents)
+            {
+                if (resident.Id == id)
+                {
+                    job = resident.Job;
+                    break;
+                }
+            }
+        }
+
+        return CEWorkDepartmentPrototype.TryFindByJob(ctx.Proto, job, out work);
     }
 }
 

@@ -1,23 +1,66 @@
-# TEMPORARY test form: removed together with the hiring forms task.
 - type: form
-  id: Petition
-  name: ce-form-petition-name
-  category: Finance
-  description: ce-form-petition-description
-  requirements: ce-form-petition-requirements
+  id: Hire
+  name: ce-form-hire-name
+  category: Staff
+  description: ce-form-hire-description
+  requirements:
+  - ce-form-hire-requirements-signature
+  - ce-form-hire-requirements-department
   fields:
   - !type:CEFormFieldResident
     key: resident
     label: ce-form-field-resident
-  - !type:CEFormFieldSum
-    key: sum
-    label: ce-form-field-sum
-  certification: !type:CECertSigner {}
-  event: !type:CEFormPetitionEvent
+  - !type:CEFormFieldJob
+    key: job
+    label: ce-form-field-job
+    staffOnly: true
+  certification: !type:CECertAllOf
+    nodes:
+    - !type:CECertSigner
+      field: resident
+    - !type:CECertDepartment
+      jobField: job
+  event: !type:CEFormHireEvent
     residentField: resident
-    sumField: sum
-  paperText: ce-form-petition-paper
-  approvedTitle: ce-form-petition-approved-title
-  approvedText: ce-form-petition-approved-text
-  rejectedTitle: ce-form-petition-rejected-title
-  rejectedText: ce-form-petition-rejected-text
+    jobField: job
+  paperText: ce-form-hire-paper
+  approvedTitle: ce-form-hire-approved-title
+  approvedText: ce-form-hire-approved-text
+  rejectedTitle: ce-form-hire-rejected-title
+  rejectedText: ce-form-hire-rejected-text
+
+- type: form
+  id: Fire
+  name: ce-form-fire-name
+  category: Staff
+  description: ce-form-fire-description
+  requirements:
+  - ce-form-fire-requirements-department
+  fields:
+  - !type:CEFormFieldResident
+    key: resident
+    label: ce-form-field-resident
+  certification: !type:CECertDepartment
+    residentField: resident
+  event: !type:CEFormFireEvent
+    residentField: resident
+  paperText: ce-form-fire-paper
+  approvedTitle: ce-form-fire-approved-title
+  approvedText: ce-form-fire-approved-text
+  rejectedTitle: ce-form-fire-rejected-title
+  rejectedText: ce-form-fire-rejected-text
+
+- type: form
+  id: Leave
+  name: ce-form-leave-name
+  category: Staff
+  description: ce-form-leave-description
+  requirements:
+  - ce-form-leave-requirements-signature
+  certification: !type:CECertSigner {}
+  event: !type:CEFormLeaveEvent {}
+  paperText: ce-form-leave-paper
+  approvedTitle: ce-form-leave-approved-title
+  approvedText: ce-form-leave-approved-text
+  rejectedTitle: ce-form-leave-rejected-title
+  rejectedText: ce-form-leave-rejected-text
