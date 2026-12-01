@@ -24,4 +24,7 @@ public sealed partial class CEMailboxComponent : Component
 
     [DataField]
     public SoundSpecifier? SendSound;
+
+    [DataField]
+    public SoundSpecifier? TakeSound;
 }

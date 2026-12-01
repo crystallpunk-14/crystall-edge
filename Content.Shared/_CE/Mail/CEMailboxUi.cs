@@ -1,3 +1,5 @@
+using Content.Shared.StatusIcon;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._CE.Mail;
@@ -15,12 +17,22 @@ public enum CEMailboxVisualLayers : byte
 }
 
 [Serializable, NetSerializable]
-public readonly record struct CEMailRecipient(uint RecordId, string Name, string JobTitle);
+public readonly record struct CEMailRecipient(
+    uint RecordId,
+    string Name,
+    string JobTitle,
+    ProtoId<JobIconPrototype> JobIcon);
 
 [Serializable, NetSerializable]
-public sealed class CEMailboxUiState(List<CEMailRecipient> recipients) : BoundUserInterfaceState
+public sealed class CEMailboxUiState(List<CEMailRecipient> recipients, Dictionary<NetEntity, uint> ownRecords)
+    : BoundUserInterfaceState
 {
     public readonly List<CEMailRecipient> Recipients = recipients;
+
+    /// <summary>
+    ///     The record of each current user of the window: nobody can send a parcel to themselves.
+    /// </summary>
+    public readonly Dictionary<NetEntity, uint> OwnRecords = ownRecords;
 }
 
 [Serializable, NetSerializable]

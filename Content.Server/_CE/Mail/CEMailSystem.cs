@@ -17,6 +17,7 @@ using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
 using Content.Shared.StationRecords.Events;
 using Content.Shared.StationRecords.Systems;
+using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Tools.Components;
 using Content.Shared.Whitelist;
 using Robust.Server.GameObjects;
@@ -41,6 +42,7 @@ public sealed partial class CEMailSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StationRecordsSystem _stationRecords = default!;
     [Dependency] private StationSystem _station = default!;
@@ -77,7 +79,7 @@ public sealed partial class CEMailSystem : EntitySystem
 
         args.Handled = true;
 
-        if (!TryTakeParcel(args.User))
+        if (!TryTakeParcel(ent, args.User))
             _popup.PopupEntity(Loc.GetString("ce-mailbox-nothing"), ent, args.User);
     }
 
@@ -127,7 +129,8 @@ public sealed partial class CEMailSystem : EntitySystem
         }
 
         if (GetStation(ent) is not { } station ||
-            !TryGetRecipient(new StationRecordKey(args.RecordId, station), out var mindId))
+            !TryGetRecipient(new StationRecordKey(args.RecordId, station), out var mindId) ||
+            _mind.TryGetMind(user, out var userMind, out _) && userMind == mindId)
         {
             _popup.PopupEntity(Loc.GetString("ce-mailbox-no-recipient"), ent, user);
             UpdateUi(ent);
@@ -137,6 +140,11 @@ public sealed partial class CEMailSystem : EntitySystem
         if (!_hands.TryDrop(user, item.Value, doDropInteraction: false))
             return;
 
+        // Sent before the item leaves, so everyone around still receives the animation.
+        _storage.PlayPickupAnimation(item.Value,
+            Transform(user).Coordinates,
+            Transform(ent).Coordinates,
+            Transform(item.Value).LocalRotation);
         _transform.SetCoordinates(item.Value, new EntityCoordinates(EnsureStorageMap(), Vector2.Zero));
         AddParcel(mindId, item.Value);
 
@@ -210,7 +218,7 @@ public sealed partial class CEMailSystem : EntitySystem
     /// <summary>
     ///     Puts the oldest parcel of the user's character into their empty active hand.
     /// </summary>
-    private bool TryTakeParcel(EntityUid user)
+    private bool TryTakeParcel(Entity<CEMailboxComponent> mailbox, EntityUid user)
     {
         if (!TryGetQueue(user, out var queue) || _hands.GetActiveItem(user) != null)
             return false;
@@ -225,6 +233,7 @@ public sealed partial class CEMailSystem : EntitySystem
         }
 
         var parcel = parcels[0];
+        var rotation = Transform(parcel).LocalRotation;
         _transform.SetCoordinates(parcel, Transform(user).Coordinates);
 
         if (!_hands.TryPickup(user, parcel, animate: false))
@@ -235,6 +244,12 @@ public sealed partial class CEMailSystem : EntitySystem
 
         parcels.RemoveAt(0);
         UpdateIndicator(queue.Value);
+
+        _storage.PlayPickupAnimation(parcel,
+            Transform(mailbox).Coordinates,
+            Transform(user).Coordinates,
+            rotation);
+        _audio.PlayPvs(mailbox.Comp.TakeSound, mailbox);
 
         _adminLog.Add(LogType.Action,
             LogImpact.Low,
@@ -299,6 +314,16 @@ public sealed partial class CEMailSystem : EntitySystem
     private void UpdateUi(Entity<CEMailboxComponent> ent)
     {
         var recipients = new List<CEMailRecipient>();
+        var ownRecords = new Dictionary<NetEntity, uint>();
+
+        foreach (var actor in _ui.GetActors(ent.Owner, CEMailboxUiKey.Key))
+        {
+            if (_mind.TryGetMind(actor, out var mindId, out _) &&
+                TryComp<CECharacterRecordComponent>(mindId, out var ownRecord))
+            {
+                ownRecords[GetNetEntity(actor)] = ownRecord.Record.Id;
+            }
+        }
 
         if (GetStation(ent) is { } station)
         {
@@ -312,11 +337,11 @@ public sealed partial class CEMailSystem : EntitySystem
             foreach (var (id, record) in _stationRecords.GetRecordsOfType<GeneralStationRecord>(station))
             {
                 if (addressable.Contains(new StationRecordKey(id, station)))
-                    recipients.Add(new CEMailRecipient(id, record.Name, record.JobTitle));
+                    recipients.Add(new CEMailRecipient(id, record.Name, record.JobTitle, record.JobIcon));
             }
         }
 
-        _ui.SetUiState(ent.Owner, CEMailboxUiKey.Key, new CEMailboxUiState(recipients));
+        _ui.SetUiState(ent.Owner, CEMailboxUiKey.Key, new CEMailboxUiState(recipients, ownRecords));
     }
 
     /// <summary>

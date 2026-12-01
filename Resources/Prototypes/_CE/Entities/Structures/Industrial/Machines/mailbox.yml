@@ -37,7 +37,9 @@
       - Book
     maxItemSize: Normal
     sendSound:
-      path: /Audio/_CE/Effects/crystal_ding.ogg
+      path: /Audio/Effects/unwrap.ogg
+    takeSound:
+      collection: storageRustle
   - type: UserInterface
     interfaces:
       enum.CEMailboxUiKey.Key:
