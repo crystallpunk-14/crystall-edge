@@ -264,6 +264,18 @@
   - type: StaticPrice
     price: 120
 
+- type: entity
+  id: CEMachineCoreResidentRegistry
+  parent: CEBaseMachineCore
+  suffix: resident registry
+  components:
+  - type: Sprite
+    state: power
+  - type: CEPlaceable
+    prototype: CEResidentRegistry
+  - type: StaticPrice
+    price: 120
+
 # Guild
 
 - type: entity

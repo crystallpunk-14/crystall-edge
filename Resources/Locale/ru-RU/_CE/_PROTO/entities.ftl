@@ -832,9 +832,6 @@ ent-CEPaperFolderPurple = { ent-CEPaperFolderBase }
 ent-CEPaper = бумага
     .desc = Лист белой бумаги
 
-ent-CEPassport = паспорт
-    .desc = Документ, удостоверяющий личность.
-
 ent-CEPenFeather = перьевая ручка
     .desc = Острый обрезанный перо птицы, адаптированный в качестве письменного инструмента.
 
