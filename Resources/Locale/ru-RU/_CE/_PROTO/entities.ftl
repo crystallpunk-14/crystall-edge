@@ -847,18 +847,6 @@ ent-CERubberStampDenied = печать «ОТКАЗАНО»
 ent-CERubberStampBank = печать банка
     .desc = Резиновая печать с оттиском имперского банка.
 
-ent-CERubberStampGuildmaster = печать гильдмастера
-    .desc = Резиновая печать с оттиском гильдмастера гильдии авантюристов.
-
-ent-CERubberStampAcademy = печать ректора академии
-    .desc = Резиновая печать с оттиском ректора академии.
-
-ent-CERubberStampEngineering = печать бригадира
-    .desc = Резиновая печать с оттиском бригадира.
-
-ent-CERubberStampHospital = печать смотрителя госпиталя
-    .desc = Резиновая печать с оттиском смотрителя госпиталя.
-
 ent-CEBookBase = книга
     .desc = Книга в твёрдом переплёте.
 

@@ -4177,13 +4177,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 13.392714,-37.168095
-- proto: CERubberStampHospital
-  entities:
-  - uid: 1178
-    components:
-    - type: Transform
-      parent: 1
-      pos: 12.729766,-37.14261
 - proto: CESmallWoodenCrateFilled
   entities:
   - uid: 398

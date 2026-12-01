@@ -45,7 +45,6 @@
         children:
         - id: CERubberStampApproved
         - id: CERubberStampDenied
-        - id: CERubberStampGuildmaster
 
 - type: entity
   id: CEBedsideTableFilledGuildmaster

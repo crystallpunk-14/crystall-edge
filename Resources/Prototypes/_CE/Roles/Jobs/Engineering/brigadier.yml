@@ -55,7 +55,6 @@
         - id: CEIronBar10
         - id: CERubberStampApproved
         - id: CERubberStampDenied
-        - id: CERubberStampEngineering
         - id: CEThirdArm
         - id: CEThirdArmModuleManipulation
         - id: CEThirdArmModuleMining
