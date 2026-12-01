@@ -70,3 +70,15 @@
       map: ["enum.PaperVisualLayers.Stamp"]
       visible: false
 
+# Spawned by CEMailSystem. The seal matches CERubberStampImperialChancery.
+- type: entity
+  parent: CEPaper
+  id: CEImperialLetter
+  name: imperial letter
+  description: A letter from the Imperial Chancery.
+  components:
+  - type: Paper
+    stampState: "red_on_paper" #TODO
+    stampedBy:
+    - stampedName: ce-stamp-component-stamped-name-chancery
+      stampedColor: "#5b2a86"

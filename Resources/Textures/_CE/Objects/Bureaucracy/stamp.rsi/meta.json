@@ -29,6 +29,9 @@
         "name": "hospital"
     },
     {
+      "name": "chancery"
+    },
+    {
       "name": "inhand-left",
       "directions": 4
     },

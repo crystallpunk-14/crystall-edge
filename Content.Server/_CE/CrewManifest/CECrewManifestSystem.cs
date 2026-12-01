@@ -56,7 +56,28 @@ public sealed partial class CECrewManifestSystem : EntitySystem
         SetRecordJob(key, job);
 
         if (_mind.TryGetMind(ev.Mob, out var mindId, out _))
-            EnsureComp<CECharacterRecordComponent>(mindId).Record = key;
+            AssignRecord(mindId, key);
+    }
+
+    /// <summary>
+    ///     Links the record to the character owning this mind. A record belongs to one character at a time,
+    ///     so earlier characters of the same name lose it.
+    /// </summary>
+    private void AssignRecord(EntityUid mindId, StationRecordKey key)
+    {
+        var query = EntityQueryEnumerator<CECharacterRecordComponent>();
+        while (query.MoveNext(out var oldMind, out var oldRecord))
+        {
+            if (oldMind == mindId || !oldRecord.Record.Equals(key))
+                continue;
+
+            RemCompDeferred(oldMind, oldRecord);
+
+            var reassigned = new CECharacterRecordReassignedEvent(oldMind, mindId);
+            RaiseLocalEvent(ref reassigned);
+        }
+
+        EnsureComp<CECharacterRecordComponent>(mindId).Record = key;
     }
 
     /// <summary>
@@ -96,3 +117,9 @@ public sealed partial class CECrewManifestSystem : EntitySystem
         _stationRecords.Synchronize(key);
     }
 }
+
+/// <summary>
+///     Raised when a city record passes from one character to another.
+/// </summary>
+[ByRefEvent]
+public readonly record struct CECharacterRecordReassignedEvent(EntityUid OldMind, EntityUid NewMind);

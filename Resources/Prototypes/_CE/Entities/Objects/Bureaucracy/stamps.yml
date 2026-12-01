@@ -108,3 +108,17 @@
     stampState: "red_on_paper" #TODO
   - type: Sprite
     state: hospital
+
+- type: entity
+  name: Imperial Chancery seal
+  parent: CERubberStampBase
+  id: CERubberStampImperialChancery
+  suffix: Admin
+  description: The seal of the Imperial Chancery. Nobody in the city is supposed to hold it.
+  components:
+  - type: Stamp
+    stampedName: ce-stamp-component-stamped-name-chancery
+    stampedColor: "#5b2a86"
+    stampState: "red_on_paper" #TODO
+  - type: Sprite
+    state: chancery

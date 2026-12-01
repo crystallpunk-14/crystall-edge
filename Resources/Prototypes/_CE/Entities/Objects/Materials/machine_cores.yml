@@ -276,6 +276,16 @@
   - type: StaticPrice
     price: 120
 
+- type: entity
+  id: CEMachineCoreMailbox
+  parent: CEBaseMachineCore
+  suffix: mailbox
+  components:
+  - type: CEPlaceable
+    prototype: CEMailbox
+  - type: StaticPrice
+    price: 50
+
 # Guild
 
 - type: entity

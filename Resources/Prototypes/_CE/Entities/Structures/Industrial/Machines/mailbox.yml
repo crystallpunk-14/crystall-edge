@@ -1,0 +1,44 @@
+- type: entity
+  id: CEMailbox
+  parent:
+  - CEConstructibleMachine
+  - BaseMachine
+  name: mailbox
+  description: A magic mailbox. Hand it something to send to a resident of the city, or take what was sent to you.
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEPackable
+    result: CEMachineCoreMailbox
+  - type: PlacementReplacement
+    key: walls
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    offset: 0, 0.1
+    sprite: _CE/Structures/Industrial/mailbox.rsi
+    layers:
+    - state: base
+    - state: alert
+      shader: unshaded
+      map: ["enum.CEMailboxVisualLayers.Alert"]
+      visible: false
+  - type: Icon
+    sprite: _CE/Structures/Industrial/mailbox.rsi
+    state: base
+  - type: Clickable
+  - type: InteractionOutline
+  - type: CEMailbox
+    # Same as CEBookshelfWooden.
+    whitelist:
+      tags:
+      - Document
+      - Folder
+      - Write
+      - Book
+    maxItemSize: Normal
+    sendSound:
+      path: /Audio/_CE/Effects/crystal_ding.ogg
+  - type: UserInterface
+    interfaces:
+      enum.CEMailboxUiKey.Key:
+        type: CEMailboxBoundUserInterface

@@ -905,6 +905,25 @@
   resultCount: 1
 
 - type: workbenchRecipe
+  id: MachineCoreMailbox
+  parent: BaseAssemblyShopRecipe
+  category: MachineCore
+  craftTime: 2.5
+  requirements:
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 4
+  - !type:StackResource
+    stack: CEWood
+    count: 5
+  - !type:StackResource
+    stack: CEBrassBar
+    count: 1
+  result: CEMachineCoreMailbox
+  preview: CEMailbox
+  resultCount: 1
+
+- type: workbenchRecipe
   id: AlchemyTuner
   parent: BaseAssemblyShopRecipe
   category: Tools

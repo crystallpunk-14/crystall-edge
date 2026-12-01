@@ -7,3 +7,4 @@ ce-stamp-component-stamped-name-guildmaster = Guildmaster
 ce-stamp-component-stamped-name-academy = Academy Rector
 ce-stamp-component-stamped-name-engineering = Brigadier
 ce-stamp-component-stamped-name-hospital = Hospital Warden
+ce-stamp-component-stamped-name-chancery = Imperial Chancery
