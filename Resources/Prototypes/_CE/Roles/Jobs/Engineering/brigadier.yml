@@ -59,6 +59,8 @@
         - id: CEThirdArm
         - id: CEThirdArmModuleManipulation
         - id: CEThirdArmModuleMining
+        - id: CEKeyRingTechnician # spare keys for hired staff
+        - id: CEKeyRingTechnician
 
 - type: entity
   id: CEBedsideTableFilledBrigadier

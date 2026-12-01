@@ -1,6 +1,3 @@
-using Content.Shared.Roles;
-using Robust.Shared.Prototypes;
-
 namespace Content.Shared._CE.Character;
 
 /// <summary>
@@ -16,9 +13,6 @@ public sealed partial class CECharacterComponent : Component
     /// </summary>
     [DataField]
     public EntityUid? Body;
-
-    [DataField]
-    public ProtoId<JobPrototype>? Job;
 }
 
 /// <summary>

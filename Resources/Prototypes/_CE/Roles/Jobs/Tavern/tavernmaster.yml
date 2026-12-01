@@ -46,6 +46,8 @@
         children:
         - id: CERubberStampApproved
         - id: CERubberStampDenied
+        - id: CEKeyRingBartender # spare keys for hired staff
+        - id: CEKeyRingBartender
 
 - type: entity
   id: CEBedsideTableFilledTavernmaster

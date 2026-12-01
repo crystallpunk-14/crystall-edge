@@ -1,7 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
+using Content.Server.Mind;
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Roles;
+using Content.Shared.Station.Components;
+using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
 using Content.Shared.StationRecords.Systems;
 
@@ -16,11 +20,12 @@ public sealed partial class CECrewManifestSystem : EntitySystem
 {
     [Dependency] private StationRecordsSystem _stationRecords = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MindSystem _mind = default!;
 
     [SubscribeLocalEvent]
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
-        if (string.IsNullOrEmpty(ev.JobId) || !ProtoMan.HasIndex<JobPrototype>(ev.JobId))
+        if (string.IsNullOrEmpty(ev.JobId) || !ProtoMan.TryIndex<JobPrototype>(ev.JobId, out var job))
             return;
 
         if (!TryComp<StationRecordsComponent>(ev.Station, out var records))
@@ -41,5 +46,53 @@ public sealed partial class CECrewManifestSystem : EntitySystem
             fingerprint?.Fingerprint,
             dna?.DNA,
             ev.Profile);
+
+        if (_stationRecords.GetRecordByName((ev.Station, records), ev.Profile.Name) is not { } id)
+            return;
+
+        var key = new StationRecordKey(id, ev.Station);
+
+        // A respawn under the same name reuses the old record, which still holds the old job.
+        SetRecordJob(key, job);
+
+        if (_mind.TryGetMind(ev.Mob, out var mindId, out _))
+            EnsureComp<CECharacterRecordComponent>(mindId).Record = key;
+    }
+
+    /// <summary>
+    ///     The manifest record of the character owning this mind, if it still exists.
+    /// </summary>
+    public bool TryGetCharacterRecord(EntityUid mindId, [NotNullWhen(true)] out StationRecordKey? key)
+    {
+        key = null;
+        if (!TryComp<CECharacterRecordComponent>(mindId, out var comp) ||
+            TerminatingOrDeleted(comp.Record.OriginStation) ||
+            !_stationRecords.TryGetRecord<GeneralStationRecord>(comp.Record, out _))
+        {
+            return false;
+        }
+
+        key = comp.Record;
+        return true;
+    }
+
+    /// <summary>
+    ///     Rewrites the job shown by a manifest record.
+    /// </summary>
+    public void SetRecordJob(StationRecordKey key, JobPrototype job)
+    {
+        if (!_stationRecords.TryGetRecord<GeneralStationRecord>(key, out var record))
+            return;
+
+        var jobWeights = CompOrNull<StationDataComponent>(key.OriginStation)?.JobWeights;
+
+        record.JobPrototype = job.ID;
+        record.JobTitle = job.LocalizedName;
+        record.JobIcon = job.Icon;
+        record.DisplayPriority = JobUIComparer.TryCreate(ProtoMan, jobWeights, out var comparer)
+            ? comparer.GetWeight(job) ?? 0
+            : 0;
+
+        _stationRecords.Synchronize(key);
     }
 }
