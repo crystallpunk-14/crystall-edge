@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._CE.Pen;
+using Content.Shared._CE.Paper;
 using Content.Shared.Administration.Logs;
 using Content.Shared.UserInterface;
 using Content.Shared.Database;
@@ -113,7 +114,10 @@ public sealed partial class PaperSystem : EntitySystem
     private void OnInteractUsing(Entity<PaperComponent> entity, ref InteractUsingEvent args)
     {
         // only allow editing if there are no stamps or when using a cyberpen
-        var editable = entity.Comp.StampedBy.Count == 0 || _tagSystem.HasTag(args.Used, WriteIgnoreStampsTag);
+        // CrystallEdge: personal signatures lock the paper like stamps do
+        var signed = TryComp<CEPaperSignaturesComponent>(entity, out var ceSignatures) && ceSignatures.Signatures.Count > 0;
+        var editable = (entity.Comp.StampedBy.Count == 0 && !signed) || _tagSystem.HasTag(args.Used, WriteIgnoreStampsTag);
+        // CrystallEdge end
         if (_tagSystem.HasTag(args.Used, WriteTag))
         {
             if (editable)
@@ -182,6 +186,11 @@ public sealed partial class PaperSystem : EntitySystem
 
     private void OnInputTextMessage(Entity<PaperComponent> entity, ref PaperInputTextMessage args)
     {
+        // CrystallEdge: text is accepted only while someone really writes, so a locked paper can't be changed by a crafted message
+        if (entity.Comp.Mode != PaperAction.Write || entity.Comp.EditingDisabled)
+            return;
+        // CrystallEdge end
+
         var ev = new PaperWriteAttemptEvent(entity.Owner);
         RaiseLocalEvent(args.Actor, ref ev);
         if (ev.Cancelled)

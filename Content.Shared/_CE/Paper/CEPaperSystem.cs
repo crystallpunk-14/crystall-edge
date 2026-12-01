@@ -24,18 +24,24 @@ public sealed partial class CEPaperSystem : EntitySystem
     private static readonly SpriteSpecifier WriteIcon =
         new SpriteSpecifier.Rsi(new ResPath("/Textures/_CE/Interface/Paper/pen_interact_icons.rsi"), "write");
 
+    private static readonly SpriteSpecifier SignIcon =
+        new SpriteSpecifier.Rsi(new ResPath("/Textures/_CE/Interface/Paper/pen_interact_icons.rsi"), "sign");
+
     [SubscribeLocalEvent]
     private void OnGetPenActions(Entity<PaperComponent> entity, ref CEGetPenActionsEvent args)
     {
-        if (!CanWrite(entity, args.Pen))
-            return;
+        if (CanWrite(entity, args.Pen))
+            args.Actions.Add(new CEPenAction(CEPenActionKind.Write, "ce-pen-action-write", WriteIcon));
 
-        args.Actions.Add(new CEPenAction(CEPenActionKind.Write, "ce-pen-action-write", WriteIcon));
+        args.Actions.Add(new CEPenAction(CEPenActionKind.Sign, "ce-pen-action-sign", SignIcon));
     }
 
     private bool CanWrite(Entity<PaperComponent> entity, EntityUid pen)
     {
-        var editable = entity.Comp.StampedBy.Count == 0 || _tag.HasTag(pen, WriteIgnoreStampsTag);
+        // Signatures lock the paper the same way stamps do.
+        var locked = entity.Comp.StampedBy.Count > 0 ||
+                     TryComp<CEPaperSignaturesComponent>(entity, out var signatures) && signatures.Signatures.Count > 0;
+        var editable = !locked || _tag.HasTag(pen, WriteIgnoreStampsTag);
         return editable && !entity.Comp.EditingDisabled;
     }
 

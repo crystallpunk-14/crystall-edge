@@ -10,6 +10,7 @@ namespace Content.Shared._CE.Pen;
 public enum CEPenActionKind : byte
 {
     Write,
+    Sign,
 }
 
 /// <summary>
