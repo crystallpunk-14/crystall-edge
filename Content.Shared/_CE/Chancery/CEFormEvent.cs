@@ -80,3 +80,17 @@ public sealed partial class CEFormFireEvent : CEFormEvent
 /// The sender leaves their department of their own will and becomes unemployed. Works for a head too.
 /// </summary>
 public sealed partial class CEFormLeaveEvent : CEFormEvent;
+
+/// <summary>
+/// Declares a resident dead: they lose the job and the record shows them dead. The chancery does not check the body.
+/// </summary>
+public sealed partial class CEFormDeathEvent : CEFormEvent
+{
+    [DataField]
+    public string ResidentField = "resident";
+}
+
+/// <summary>
+/// The sender, declared dead, cancels it and becomes unemployed.
+/// </summary>
+public sealed partial class CEFormRevokeDeathEvent : CEFormEvent;

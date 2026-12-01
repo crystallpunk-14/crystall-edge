@@ -1,0 +1,14 @@
+ce-cert-signer-sender = personal signature of the applicant
+ce-cert-signer-unchosen = personal signature of the resident named in the form (no resident chosen)
+ce-cert-signer-resident = personal signature: { $name }
+ce-cert-all = all of the following are required:
+ce-cert-any = any of the following is enough:
+ce-cert-threshold = { $group }: { $have } of { $need } required signatures (total { $total })
+ce-cert-threshold-empty = { $group }: nobody to sign
+ce-cert-department-unchosen = signature of the department: the resident or the job is not chosen, or it belongs to no department
+ce-cert-department-head = signature of the head of { $department }: { $name }
+ce-cert-department-staff = { $department } has no head, staff signatures: { $have } of { $need } required (total { $total })
+ce-cert-target-head = the resident named in the form leads a department
+ce-cert-target-not-head = the resident named in the form does not lead a department
+ce-cert-head-vacant = signature of the head of { $department } (the place of the head is empty)
+ce-cert-group-hospital = the staff of the Hospital

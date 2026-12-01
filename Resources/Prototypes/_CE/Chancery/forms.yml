@@ -64,3 +64,64 @@
   approvedText: ce-form-leave-approved-text
   rejectedTitle: ce-form-leave-rejected-title
   rejectedText: ce-form-leave-rejected-text
+
+- type: form
+  id: DeathCertificate
+  name: ce-form-death-name
+  category: Medicine
+  description: ce-form-death-description
+  requirements:
+  - ce-form-death-requirements-ordinary
+  - ce-form-death-requirements-head
+  fields:
+  - !type:CEFormFieldResident
+    key: resident
+    label: ce-form-field-resident
+  certification: !type:CECertAnyOf
+    nodes:
+    - !type:CECertAllOf
+      nodes:
+      - !type:CECertTargetRank
+        field: resident
+        head: false
+      - !type:CECertThreshold
+        group: !type:CESignerGroupWork
+          work: Hospital
+          groupName: ce-cert-group-hospital
+        fraction: 0
+    - !type:CECertAllOf
+      nodes:
+      - !type:CECertTargetRank
+        field: resident
+        head: true
+      - !type:CECertAnyOf
+        nodes:
+        - !type:CECertHead
+          work: Hospital
+        - !type:CECertThreshold
+          group: !type:CESignerGroupWork
+            work: Hospital
+            groupName: ce-cert-group-hospital
+          fraction: 0.6666667
+  event: !type:CEFormDeathEvent
+    residentField: resident
+  paperText: ce-form-death-paper
+  approvedTitle: ce-form-death-approved-title
+  approvedText: ce-form-death-approved-text
+  rejectedTitle: ce-form-death-rejected-title
+  rejectedText: ce-form-death-rejected-text
+
+- type: form
+  id: RevokeDeath
+  name: ce-form-revoke-name
+  category: Medicine
+  description: ce-form-revoke-description
+  requirements:
+  - ce-form-revoke-requirements-signature
+  certification: !type:CECertSigner {}
+  event: !type:CEFormRevokeDeathEvent {}
+  paperText: ce-form-revoke-paper
+  approvedTitle: ce-form-revoke-approved-title
+  approvedText: ce-form-revoke-approved-text
+  rejectedTitle: ce-form-revoke-rejected-title
+  rejectedText: ce-form-revoke-rejected-text

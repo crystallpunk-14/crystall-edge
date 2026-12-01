@@ -1,0 +1,14 @@
+ce-cert-signer-sender = личная подпись заявителя
+ce-cert-signer-unchosen = личная подпись жителя, указанного в форме (житель не выбран)
+ce-cert-signer-resident = личная подпись: { $name }
+ce-cert-all = необходимо всё из перечисленного:
+ce-cert-any = достаточно любого из перечисленного:
+ce-cert-threshold = { $group }: подписей { $have } из { $need } необходимых (всего { $total })
+ce-cert-threshold-empty = { $group }: некому подписывать
+ce-cert-department-unchosen = заверение отдела: житель или профессия не выбраны либо не относятся ни к одному отделу
+ce-cert-department-head = подпись главы отдела «{ $department }»: { $name }
+ce-cert-department-staff = У отдела «{ $department }» нет главы, подписи сотрудников: { $have } из { $need } необходимых (всего { $total })
+ce-cert-target-head = житель, указанный в форме, возглавляет отдел
+ce-cert-target-not-head = житель, указанный в форме, не возглавляет отдел
+ce-cert-head-vacant = подпись главы отдела «{ $department }» (место главы пусто)
+ce-cert-group-hospital = сотрудники Госпиталя

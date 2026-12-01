@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Mind;
+using Content.Shared._CE.Chancery;
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
@@ -114,6 +115,26 @@ public sealed partial class CECrewManifestSystem : EntitySystem
         }
 
         return false;
+    }
+
+    /// <summary>
+    ///     Whether the character owning a manifest record was declared dead by the chancery.
+    /// </summary>
+    public bool IsDeclaredDead(StationRecordKey key)
+    {
+        return TryGetMindByRecord(key, out var mind) && HasComp<CEDeclaredDeadComponent>(mind);
+    }
+
+    /// <summary>
+    ///     Makes the record show "dead" instead of the job title.
+    /// </summary>
+    public void SetRecordDead(StationRecordKey key)
+    {
+        if (!_stationRecords.TryGetRecord<GeneralStationRecord>(key, out var record))
+            return;
+
+        record.JobTitle = Loc.GetString("ce-resident-dead-title");
+        _stationRecords.Synchronize(key);
     }
 
     /// <summary>

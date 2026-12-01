@@ -1,3 +1,4 @@
+using Content.Server._CE.CrewManifest;
 using Content.Server._CE.Currency;
 using Content.Server._CE.Mail;
 using Content.Server._CE.Salary;
@@ -18,6 +19,7 @@ namespace Content.Server._CE.Chancery;
 /// </summary>
 public sealed partial class CEChancerySystem : EntitySystem
 {
+    [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private CECurrencySystem _currency = default!;
     [Dependency] private CEMailSystem _mail = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -30,6 +32,7 @@ public sealed partial class CEChancerySystem : EntitySystem
     private static readonly LocId NotByFormText = "ce-chancery-not-by-form-text";
     private static readonly LocId NotEnoughSignatures = "ce-chancery-reason-signatures";
     private static readonly LocId UnknownForm = "ce-chancery-reason-unknown-form";
+    private static readonly LocId ResidentDead = "ce-chancery-reason-resident-dead";
 
     [SubscribeLocalEvent(before: [typeof(CESalarySystem)])]
     private void OnStartDay(CEGlobalStartDayEvent args)
@@ -72,6 +75,19 @@ public sealed partial class CEChancerySystem : EntitySystem
         var args = GetFormArgs(form, entry.Values, station);
         args["requester"] = requester;
         args["form"] = Loc.GetString(form.Name);
+
+        // A resident declared dead is out of every other form until they cancel it themselves.
+        foreach (var field in form.Fields)
+        {
+            if (field is CEFormFieldResident &&
+                entry.Values.TryGetValue(field.Key, out var rawResident) &&
+                uint.TryParse(rawResident, out var residentId) &&
+                _manifest.IsDeclaredDead(new StationRecordKey(residentId, station)))
+            {
+                Reject(form, entry, args, ResidentDead);
+                return;
+            }
+        }
 
         var ctx = CreateContext(station, entry.Sender.Id, entry.Signed, entry.Values);
         if (!form.Certification.Check(ctx))
