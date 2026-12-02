@@ -3,6 +3,9 @@
 - type: playTimeTracker
   id: CEJobSheriff
 
+- type: playTimeTracker
+  id: CEJobOfficer
+
 # Tavern
 
 - type: playTimeTracker

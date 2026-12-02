@@ -34,8 +34,9 @@ public enum CEAccountingDeskUiKey : byte
 [Serializable, NetSerializable]
 public sealed class CEAccountingDeskUiState(
     List<CEMailRecipient> residents,
-    List<CECertLine> checklist,
-    bool certified,
+    Dictionary<uint, string> jobs,
+    HashSet<uint> dead,
+    CECertView? checklist,
     Dictionary<string, List<uint>> staff,
     Dictionary<string, int> budgets,
     int funding,
@@ -55,6 +56,16 @@ public sealed class CEAccountingDeskUiState(
     public readonly List<CEMailRecipient> Residents = residents;
 
     /// <summary>
+    /// The job prototype of every resident by record id, for the fields that offer only some of them.
+    /// </summary>
+    public readonly Dictionary<uint, string> Jobs = jobs;
+
+    /// <summary>
+    /// Record ids of the residents declared dead.
+    /// </summary>
+    public readonly HashSet<uint> Dead = dead;
+
+    /// <summary>
     /// Record ids of the people of every working department, the head too, by the id of the department.
     /// </summary>
     public readonly Dictionary<string, List<uint>> Staff = staff;
@@ -65,14 +76,9 @@ public sealed class CEAccountingDeskUiState(
     public readonly Dictionary<string, int> Budgets = budgets;
 
     /// <summary>
-    /// What the form in the slot needs signed, empty if there is no form.
+    /// What the form in the slot needs signed and what it has, null if there is no form.
     /// </summary>
-    public readonly List<CECertLine> Checklist = checklist;
-
-    /// <summary>
-    /// Whether the signatures on the paper are enough right now.
-    /// </summary>
-    public readonly bool Certified = certified;
+    public readonly CECertView? Checklist = checklist;
 }
 
 [Serializable, NetSerializable]

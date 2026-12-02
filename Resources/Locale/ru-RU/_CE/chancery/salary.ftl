@@ -2,6 +2,8 @@ ce-salary-letter-title = Жалование: { $department }
 ce-salary-letter-text =
     {"[head=2]ЖАЛОВАНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
+    {"[bold]Получатель:[/bold] "}{ $name }
     {"[bold]Отдел:[/bold] "}{ $department }
     {"[bold]Установленное жалование:[/bold] "}{ $assigned }
     {"[bold]Доля нераспределённого остатка:[/bold] "}{ $share }
@@ -14,6 +16,7 @@ ce-salary-head-title = Финансирование: { $department }
 ce-salary-head-text =
     {"[head=2]ФИНАНСИРОВАНИЕ ОТДЕЛА[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Отдел:[/bold] "}{ $department }
     {"[bold]Финансирование на день:[/bold] "}{ $budget }
     {"[bold]Доля нераспределённого остатка на каждого:[/bold] "}{ $share }
@@ -33,6 +36,8 @@ ce-salary-governor-title = Доход губернатора
 ce-salary-governor-text =
     {"[head=2]ДОХОД ГУБЕРНАТОРА[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
+    {"[bold]Получатель:[/bold] "}{ $name }
     {"[bold]К выплате:[/bold] "}{ $amount }
     ────────────────────────────
     Выплата произведена: доход вложен в кошель.

@@ -1,4 +1,4 @@
-ce-form-overthrow-name = Overthrow of the head
+ce-form-overthrow-name = Removal of a department head
 ce-form-overthrow-description = Removes the head of a department. The former head becomes unemployed. A successor can be named, otherwise the place stays empty.
 ce-form-overthrow-requirements-governor = If the city has a governor: the personal signature of the governor, there is no other way.
 ce-form-overthrow-requirements-staff = If there is no governor: two thirds of the department staff, the head does not count, a named successor from the department counts. Or more than half of the residents of the city.
@@ -17,6 +17,7 @@ ce-form-overthrow-approved-title = Approved: { $form }
 ce-form-overthrow-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -28,6 +29,7 @@ ce-form-overthrow-rejected-title = Denied: { $form }
 ce-form-overthrow-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}
@@ -55,6 +57,7 @@ ce-form-appoint-approved-title = Approved: { $form }
 ce-form-appoint-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -66,6 +69,7 @@ ce-form-appoint-rejected-title = Denied: { $form }
 ce-form-appoint-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}
@@ -91,6 +95,7 @@ ce-form-transfer-approved-title = Approved: { $form }
 ce-form-transfer-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -102,6 +107,7 @@ ce-form-transfer-rejected-title = Denied: { $form }
 ce-form-transfer-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}

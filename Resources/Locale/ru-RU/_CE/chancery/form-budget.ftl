@@ -16,6 +16,7 @@ ce-form-salaries-approved-title = Одобрено: { $form }
 ce-form-salaries-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
@@ -28,6 +29,7 @@ ce-form-salaries-rejected-title = Отказано: { $form }
 ce-form-salaries-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}
@@ -53,6 +55,7 @@ ce-form-funding-approved-title = Одобрено: { $form }
 ce-form-funding-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
@@ -65,6 +68,7 @@ ce-form-funding-rejected-title = Отказано: { $form }
 ce-form-funding-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}

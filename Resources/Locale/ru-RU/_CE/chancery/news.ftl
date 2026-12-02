@@ -2,6 +2,8 @@ ce-news-title = Городские новости
 ce-news-letter =
     {"[head=2]ГОРОДСКИЕ НОВОСТИ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
+    ────────────────────────────
     { $body }
     ────────────────────────────
     {"[italic]Имперская канцелярия[/italic]"}
@@ -11,6 +13,7 @@ ce-news-head-overthrown = Место главы отдела «{ $department }»
 ce-news-head-overthrown-vacant = Место главы отдела «{ $department }» больше не занимает { $name }. Место главы пусто.
 ce-news-head-transferred = { $name } передаёт место главы отдела «{ $department }»: { $successor }.
 ce-news-head-left = { $name } покидает место главы отдела «{ $department }». Место главы пусто.
+ce-news-head-moved = { $name } занимает новое место и покидает место главы отдела «{ $department }». Место главы пусто.
 ce-news-head-dead = Признаётся мёртвым: { $name }, глава отдела «{ $department }». Место главы пусто.
 
 ce-news-governor-appointed = Губернатором назначается { $name }.

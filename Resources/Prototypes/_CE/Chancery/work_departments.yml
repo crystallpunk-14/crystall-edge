@@ -17,3 +17,8 @@
   id: Tavern
   department: CETavern
   head: CETavernmaster
+
+- type: workDepartment
+  id: Guard
+  department: CEGuard
+  head: CESheriff

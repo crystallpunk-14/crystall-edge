@@ -263,9 +263,15 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
 
         switch (field)
         {
-            case CEFormFieldResident:
-                return uint.TryParse(value, out var id) &&
-                       _records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out _);
+            case CEFormFieldResident residentField:
+            {
+                if (!uint.TryParse(value, out var id))
+                    return false;
+
+                var key = new StationRecordKey(id, station);
+                return _records.TryGetRecord<GeneralStationRecord>(key, out var record) &&
+                       residentField.IsAllowed(_proto, record.JobPrototype, _manifest.IsDeclaredDead(key));
+            }
             case CEFormFieldJob jobField:
                 return _proto.TryIndex<JobPrototype>(value, out var job) && jobField.IsAllowed(_proto, job);
             case CEFormFieldSum:
@@ -315,8 +321,7 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
 
         var station = GetStation(ent);
         var residents = station is { } s ? _mail.GetRecipients(s) : new();
-        var checklist = new List<CECertLine>();
-        var certified = false;
+        CECertView? checklist = null;
 
         if (station is { } stationUid &&
             _form.GetDeskPaper(ent) is { } paper &&
@@ -334,13 +339,24 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
             }
 
             var signed = _chancery.GetSignedIds(paper, stationUid);
-            certified = _chancery.BuildChecklist(form, stationUid, sender, signed, formComp.Values, checklist);
+            checklist = _chancery.BuildChecklist(form, stationUid, sender, signed, formComp.Values);
         }
 
         var staff = new Dictionary<string, List<uint>>();
         var budgets = new Dictionary<string, int>();
+        var jobs = new Dictionary<uint, string>();
+        var dead = new HashSet<uint>();
         if (station is { } cityStation)
         {
+            foreach (var resident in _chancery.GetResidents(cityStation))
+            {
+                if (resident.Job != null)
+                    jobs[resident.Id] = resident.Job;
+
+                if (resident.Dead)
+                    dead.Add(resident.Id);
+            }
+
             budgets = _salary.GetBudgets(cityStation);
             foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
             {
@@ -359,7 +375,7 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
 
         _ui.SetUiState(ent.Owner,
             CEAccountingDeskUiKey.Key,
-            new CEAccountingDeskUiState(residents, checklist, certified, staff, budgets, funding, hasGovernor));
+            new CEAccountingDeskUiState(residents, jobs, dead, checklist, staff, budgets, funding, hasGovernor));
     }
 
     /// <summary>

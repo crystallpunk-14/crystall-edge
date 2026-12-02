@@ -15,6 +15,7 @@ ce-form-appoint-governor-approved-title = Approved: { $form }
 ce-form-appoint-governor-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -26,6 +27,7 @@ ce-form-appoint-governor-rejected-title = Refused: { $form }
 ce-form-appoint-governor-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]REFUSED[/color]"}
@@ -51,6 +53,7 @@ ce-form-overthrow-governor-approved-title = Approved: { $form }
 ce-form-overthrow-governor-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -62,6 +65,7 @@ ce-form-overthrow-governor-rejected-title = Refused: { $form }
 ce-form-overthrow-governor-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]REFUSED[/color]"}
@@ -87,6 +91,7 @@ ce-form-transfer-governor-approved-title = Approved: { $form }
 ce-form-transfer-governor-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -98,6 +103,7 @@ ce-form-transfer-governor-rejected-title = Refused: { $form }
 ce-form-transfer-governor-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]REFUSED[/color]"}

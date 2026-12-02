@@ -27,7 +27,7 @@ public sealed partial class CECertTargetRank : CECertNode
     [DataField(required: true)]
     public CERank Rank;
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
         var text = Loc.GetString(Rank switch
         {
@@ -49,8 +49,7 @@ public sealed partial class CECertTargetRank : CECertNode
             }
         }
 
-        lines.Add(new CECertLine(text, depth, passed));
-        return passed;
+        return CECertView.Condition(text, passed);
     }
 
     public static CERank GetRank(IPrototypeManager proto, string? job)
@@ -73,27 +72,36 @@ public sealed partial class CECertHead : CECertNode
     [DataField(required: true)]
     public ProtoId<CEWorkDepartmentPrototype> Work;
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    /// <summary>
+    /// Key of a resident field: that resident never certifies, the one the form is about does not vote on it.
+    /// </summary>
+    [DataField]
+    public string? ExcludeField;
+
+    protected override CECertView Build(CECertContext ctx)
     {
         var work = ctx.Proto.Index(Work);
         var departmentName = Loc.GetString(ctx.Proto.Index(work.Department).Name);
+        var excluded = ctx.GetResident(ExcludeField);
 
-        var passed = false;
-        uint? head = null;
+        var view = new CECertView
+        {
+            Kind = CECertViewKind.Signer,
+            Text = Loc.GetString("ce-cert-department-head", ("department", departmentName)),
+            Department = departmentName,
+        };
         foreach (var resident in ctx.Residents)
         {
-            if (resident.Job != work.Head.Id)
+            if (resident.Job != work.Head.Id || resident.Id == excluded)
                 continue;
 
-            head ??= resident.Id;
-            passed |= ctx.Signed.Contains(resident.Id);
+            view.People.Add(ctx.Person(resident.Id));
+            view.Passed |= ctx.Signed.Contains(resident.Id);
         }
 
-        var text = head is { } id
-            ? Loc.GetString("ce-cert-department-head", ("department", departmentName), ("name", ctx.GetName(id)))
-            : Loc.GetString("ce-cert-head-vacant", ("department", departmentName));
-        lines.Add(new CECertLine(text, depth, passed));
-        return passed;
+        return view.People.Count > 0
+            ? view
+            : CECertView.Condition(Loc.GetString("ce-cert-head-vacant", ("department", departmentName)), false);
     }
 }
 
@@ -108,14 +116,24 @@ public sealed partial class CESignerGroupWork : CESignerGroup
     [DataField(required: true)]
     public LocId GroupName;
 
+    /// <summary>
+    /// Key of a resident field: that resident is not counted, the one the form is about does not vote on it.
+    /// </summary>
+    [DataField]
+    public string? ExcludeField;
+
     public override LocId Name => GroupName;
 
     public override HashSet<uint> GetMembers(CECertContext ctx)
     {
         var work = ctx.Proto.Index(Work);
+        var excluded = ctx.GetResident(ExcludeField);
         var result = new HashSet<uint>();
         foreach (var resident in ctx.Residents)
         {
+            if (resident.Id == excluded)
+                continue;
+
             if (resident.Job == work.Head.Id || work.IsStaff(ctx.Proto, resident.Job))
                 result.Add(resident.Id);
         }

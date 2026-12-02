@@ -1,4 +1,5 @@
 using Content.Server._CE.CrewManifest;
+using Content.Server._CE.DayCycle;
 using Content.Server._CE.Jobs;
 using Content.Server._CE.Mail;
 using Content.Shared._CE.Chancery;
@@ -16,6 +17,7 @@ namespace Content.Server._CE.Chancery;
 public sealed partial class CEDeathCertificateSystem : EntitySystem
 {
     [Dependency] private CECrewManifestSystem _manifest = default!;
+    [Dependency] private CEDayCounterSystem _dayCounter = default!;
     [Dependency] private CEJobChangeSystem _jobChange = default!;
     [Dependency] private CEMailSystem _mail = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -79,7 +81,7 @@ public sealed partial class CEDeathCertificateSystem : EntitySystem
         }
 
         // The declared dead gets their own letter, not the one the others read.
-        _mail.TrySendLetter(resident, Loc.GetString(DeadLetterText, ("name", record.Name)), Loc.GetString(DeadLetterTitle));
+        _mail.TrySendLetter(resident, Loc.GetString(DeadLetterText, ("name", record.Name), ("date", _dayCounter.GetDateText())), Loc.GetString(DeadLetterTitle));
     }
 
     [SubscribeLocalEvent]

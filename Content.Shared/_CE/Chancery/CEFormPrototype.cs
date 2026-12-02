@@ -97,7 +97,38 @@ public abstract partial class CEFormField
 /// <summary>
 /// A resident of the city. The value is the id of the city record.
 /// </summary>
-public sealed partial class CEFormFieldResident : CEFormField;
+public sealed partial class CEFormFieldResident : CEFormField
+{
+    /// <summary>
+    /// Offer only the residents of these ranks, everyone if empty.
+    /// </summary>
+    [DataField]
+    public List<CERank> Ranks = new();
+
+    /// <summary>
+    /// Offer only the staff of working departments: not the heads, the unemployed and the jobs outside departments.
+    /// </summary>
+    [DataField]
+    public bool StaffOnly;
+
+    /// <summary>
+    /// Offer the residents declared dead too.
+    /// </summary>
+    [DataField]
+    public bool AllowDead;
+
+    public bool IsAllowed(IPrototypeManager proto, string? job, bool dead)
+    {
+        if (dead && !AllowDead)
+            return false;
+
+        if (Ranks.Count > 0 && !Ranks.Contains(CECertTargetRank.GetRank(proto, job)))
+            return false;
+
+        return !StaffOnly ||
+               CEWorkDepartmentPrototype.TryFindByJob(proto, job, out var work) && work.IsStaff(proto, job);
+    }
+}
 
 /// <summary>
 /// A job of the city. The value is the job prototype id.

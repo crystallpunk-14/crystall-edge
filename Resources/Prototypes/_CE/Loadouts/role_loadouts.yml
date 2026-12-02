@@ -54,6 +54,19 @@
   - CEGeneralShoes
   - CEGeneralInstruments
 
+- type: roleLoadout
+  id: JobCEOfficer
+  groups:
+  - CEGeneralBag
+  - CESheriffHead
+  - CEGeneralEyes
+  - CEOfficerCloak
+  - CEGeneralGloves
+  - CESheriffShirt
+  - CESheriffPants
+  - CEGeneralShoes
+  - CEGeneralInstruments
+
 # Guild
 
 - type: roleLoadout

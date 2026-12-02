@@ -1,0 +1,45 @@
+- type: job
+  id: CEOfficer
+  setPreference: true
+  name: ce-job-name-officer
+  description: ce-job-desc-officer
+  playTimeTracker: CEJobOfficer
+  startingGear: CEOfficerGear
+  icon: CEJobIconOfficer
+  supervisors: ce-job-supervisors-sheriff
+  special:
+  - !type:CELearnSkillsSpecial
+    skills:
+    - MilitaryTraining
+
+- type: startingGear
+  id: CEOfficerGear
+  equipment:
+    belt: CEKeyRingOfficer
+    pocket1: CEWalletFilledOfficer
+  storage:
+    back:
+    - CEWeaponGunJustice
+
+- type: entity
+  id: CEWalletFilledOfficer
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #100cp total
+    - id: CECoinSilver5
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10
+
+- type: entity
+  id: CEKeyRingOfficer
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeySheriffStaff

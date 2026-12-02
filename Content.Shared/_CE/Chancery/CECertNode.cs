@@ -38,7 +38,7 @@ public sealed class CECertContext(
     public readonly Dictionary<string, string> Values = values;
 
     /// <summary>
-    /// Full name of a resident by record id, only for the texts of <see cref="CECertLine"/>.
+    /// Full name of a resident by record id, only for the texts of <see cref="CECertView"/>.
     /// </summary>
     public readonly Func<uint, string> GetName = getName;
 
@@ -48,6 +48,39 @@ public sealed class CECertContext(
     /// Everyone in the records of the city with the job they hold now, read once per context.
     /// </summary>
     public List<CECertResident> Residents => _residents ??= getResidents();
+
+    /// <summary>
+    /// The resident chosen in a resident field, null if the field is empty.
+    /// </summary>
+    public uint? GetResident(string? field)
+    {
+        return field != null && Values.TryGetValue(field, out var raw) && uint.TryParse(raw, out var id) ? id : null;
+    }
+
+    /// <summary>
+    /// The job the resident chosen in a resident field holds now.
+    /// </summary>
+    public string? GetResidentJob(string? field)
+    {
+        if (GetResident(field) is not { } id)
+            return null;
+
+        foreach (var resident in Residents)
+        {
+            if (resident.Id == id)
+                return resident.Job;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// One person as the desk window shows them.
+    /// </summary>
+    public CECertPerson Person(uint id)
+    {
+        return new CECertPerson(GetName(id), Signed.Contains(id));
+    }
 }
 
 /// <summary>
@@ -56,10 +89,86 @@ public sealed class CECertContext(
 public readonly record struct CECertResident(uint Id, string? Job, bool Dead = false);
 
 /// <summary>
-/// One line of the checklist the accounting desk shows: what is required and whether the paper has it already.
+/// What a node of the certification tree is, for the desk window.
 /// </summary>
 [Serializable, NetSerializable]
-public readonly record struct CECertLine(string Text, int Depth, bool Passed);
+public enum CECertViewKind : byte
+{
+    /// <summary>
+    /// Every child must pass.
+    /// </summary>
+    All,
+
+    /// <summary>
+    /// One child is enough.
+    /// </summary>
+    Any,
+
+    /// <summary>
+    /// A state of the city that no signature changes.
+    /// </summary>
+    Condition,
+
+    /// <summary>
+    /// The signature of one of <see cref="CECertView.People"/>.
+    /// </summary>
+    Signer,
+
+    /// <summary>
+    /// <see cref="CECertView.Need"/> signatures of <see cref="CECertView.People"/>.
+    /// </summary>
+    Threshold,
+
+    /// <summary>
+    /// <see cref="CECertView.Need"/> of the children, the votes of the departments.
+    /// </summary>
+    Council,
+}
+
+/// <summary>
+/// A node of the certification tree as it stands right now: the desk window draws it, the chancery reads whether it passed.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class CECertView
+{
+    public CECertViewKind Kind;
+
+    /// <summary>
+    /// The name of the way of certification this node starts, null if it starts none.
+    /// </summary>
+    public string? Title;
+
+    /// <summary>
+    /// The condition, who signs, or the group that signs.
+    /// </summary>
+    public string Text = string.Empty;
+
+    /// <summary>
+    /// The department this node is the vote of, for the votes of the council.
+    /// </summary>
+    public string? Department;
+
+    public bool Passed;
+
+    public int Have;
+
+    public int Need;
+
+    public List<CECertPerson> People = new();
+
+    public List<CECertView> Children = new();
+
+    public static CECertView Condition(string text, bool passed)
+    {
+        return new CECertView { Kind = CECertViewKind.Condition, Text = text, Passed = passed };
+    }
+}
+
+/// <summary>
+/// A person who may sign, by name, and whether they have.
+/// </summary>
+[Serializable, NetSerializable]
+public readonly record struct CECertPerson(string Name, bool Signed);
 
 /// <summary>
 /// A node of the certification tree: it passes when the form has enough signatures.
@@ -69,16 +178,30 @@ public readonly record struct CECertLine(string Text, int Depth, bool Passed);
 [MeansImplicitUse]
 public abstract partial class CECertNode
 {
+    /// <summary>
+    /// The name of the way of certification this node starts, shown as a card in the desk window.
+    /// </summary>
+    [DataField]
+    public LocId? Title;
+
     public bool Check(CECertContext ctx)
     {
-        return Describe(ctx, new List<CECertLine>(), 0);
+        return Describe(ctx).Passed;
     }
 
     /// <summary>
-    /// Checks the node and appends its checklist lines, the node itself first and what it consists of below.
+    /// Checks the node and everything it consists of.
     /// </summary>
-    /// <returns>Whether the node passes.</returns>
-    public abstract bool Describe(CECertContext ctx, List<CECertLine> lines, int depth);
+    public CECertView Describe(CECertContext ctx)
+    {
+        var view = Build(ctx);
+        if (Title is { } title)
+            view.Title = Loc.GetString(title);
+
+        return view;
+    }
+
+    protected abstract CECertView Build(CECertContext ctx);
 }
 
 /// <summary>
@@ -98,30 +221,33 @@ public sealed partial class CECertSigner : CECertNode
     [DataField]
     public bool Optional;
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
         if (Field == null)
         {
-            var passed = ctx.Sender is { } sender && ctx.Signed.Contains(sender);
-            lines.Add(new CECertLine(Loc.GetString("ce-cert-signer-sender"), depth, passed));
-            return passed;
+            var view = new CECertView { Kind = CECertViewKind.Signer, Text = Loc.GetString("ce-cert-signer-sender") };
+            if (ctx.Sender is { } sender)
+            {
+                view.People.Add(ctx.Person(sender));
+                view.Passed = ctx.Signed.Contains(sender);
+            }
+
+            return view;
         }
 
         if (Optional && (!ctx.Values.TryGetValue(Field, out var chosen) || string.IsNullOrEmpty(chosen)))
-        {
-            lines.Add(new CECertLine(Loc.GetString("ce-cert-signer-optional"), depth, true));
-            return true;
-        }
+            return CECertView.Condition(Loc.GetString("ce-cert-signer-optional"), true);
 
-        if (!ctx.Values.TryGetValue(Field, out var raw) || !uint.TryParse(raw, out var id))
-        {
-            lines.Add(new CECertLine(Loc.GetString("ce-cert-signer-unchosen"), depth, false));
-            return false;
-        }
+        if (ctx.GetResident(Field) is not { } id)
+            return CECertView.Condition(Loc.GetString("ce-cert-signer-unchosen"), false);
 
-        var signed = ctx.Signed.Contains(id);
-        lines.Add(new CECertLine(Loc.GetString("ce-cert-signer-resident", ("name", ctx.GetName(id))), depth, signed));
-        return signed;
+        return new CECertView
+        {
+            Kind = CECertViewKind.Signer,
+            Text = Loc.GetString("ce-cert-signer-resident"),
+            People = { ctx.Person(id) },
+            Passed = ctx.Signed.Contains(id),
+        };
     }
 }
 
@@ -133,19 +259,17 @@ public sealed partial class CECertAllOf : CECertNode
     [DataField(required: true)]
     public List<CECertNode> Nodes = new();
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
-        var index = lines.Count;
-        lines.Add(default);
-
-        var passed = true;
+        var view = new CECertView { Kind = CECertViewKind.All, Passed = true };
         foreach (var node in Nodes)
         {
-            passed &= node.Describe(ctx, lines, depth + 1);
+            var child = node.Describe(ctx);
+            view.Passed &= child.Passed;
+            view.Children.Add(child);
         }
 
-        lines[index] = new CECertLine(Loc.GetString("ce-cert-all"), depth, passed);
-        return passed;
+        return view;
     }
 }
 
@@ -157,19 +281,17 @@ public sealed partial class CECertAnyOf : CECertNode
     [DataField(required: true)]
     public List<CECertNode> Nodes = new();
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
-        var index = lines.Count;
-        lines.Add(default);
-
-        var passed = false;
+        var view = new CECertView { Kind = CECertViewKind.Any };
         foreach (var node in Nodes)
         {
-            passed |= node.Describe(ctx, lines, depth + 1);
+            var child = node.Describe(ctx);
+            view.Passed |= child.Passed;
+            view.Children.Add(child);
         }
 
-        lines[index] = new CECertLine(Loc.GetString("ce-cert-any"), depth, passed);
-        return passed;
+        return view;
     }
 }
 
@@ -204,23 +326,30 @@ public sealed partial class CECertDepartment : CECertNode
     [DataField]
     public string? DepartmentField;
 
+    /// <summary>
+    /// Key of a resident field: that resident never certifies, the one the form is about does not vote on it.
+    /// </summary>
+    [DataField]
+    public string? ExcludeField;
+
     [DataField]
     public float Fraction = 2f / 3f;
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
         if (!TryGetDepartment(ctx, out var work))
-        {
-            lines.Add(new CECertLine(Loc.GetString("ce-cert-department-unchosen"), depth, false));
-            return false;
-        }
+            return CECertView.Condition(Loc.GetString("ce-cert-department-unchosen"), false);
 
         var departmentName = Loc.GetString(ctx.Proto.Index(work.Department).Name);
+        var excluded = ctx.GetResident(ExcludeField);
 
         var heads = new List<uint>();
         var staff = new List<uint>();
         foreach (var resident in ctx.Residents)
         {
+            if (resident.Id == excluded || resident.Dead)
+                continue;
+
             if (resident.Job == work.Head.Id)
                 heads.Add(resident.Id);
             else if (work.IsStaff(ctx.Proto, resident.Job))
@@ -229,49 +358,49 @@ public sealed partial class CECertDepartment : CECertNode
 
         if (heads.Count > 0)
         {
-            var signed = false;
+            var view = new CECertView
+            {
+                Kind = CECertViewKind.Signer,
+                Text = Loc.GetString("ce-cert-department-head", ("department", departmentName)),
+                Department = departmentName,
+            };
             foreach (var head in heads)
             {
-                signed |= ctx.Signed.Contains(head);
+                view.People.Add(ctx.Person(head));
+                view.Passed |= ctx.Signed.Contains(head);
             }
 
-            lines.Add(new CECertLine(Loc.GetString("ce-cert-department-head",
-                    ("department", departmentName),
-                    ("name", ctx.GetName(heads[0]))),
-                depth,
-                signed));
-            return signed;
+            return view;
         }
 
         if (staff.Count == 0)
         {
-            lines.Add(new CECertLine(Loc.GetString("ce-cert-threshold-empty", ("group", departmentName)), depth, false));
-            return false;
+            var empty = CECertView.Condition(Loc.GetString("ce-cert-department-empty", ("department", departmentName)), false);
+            empty.Department = departmentName;
+            return empty;
         }
 
-        var need = Math.Max(1, (int) MathF.Ceiling(staff.Count * Fraction));
-        var have = 0;
+        var threshold = new CECertView
+        {
+            Kind = CECertViewKind.Threshold,
+            Text = Loc.GetString("ce-cert-department-staff", ("department", departmentName)),
+            Department = departmentName,
+            Need = Math.Max(1, (int) MathF.Ceiling(staff.Count * Fraction)),
+        };
         foreach (var member in staff)
         {
+            threshold.People.Add(ctx.Person(member));
             if (ctx.Signed.Contains(member))
-                have++;
+                threshold.Have++;
         }
 
-        var passed = have >= need;
-        lines.Add(new CECertLine(Loc.GetString("ce-cert-department-staff",
-                ("department", departmentName),
-                ("have", have),
-                ("need", need),
-                ("total", staff.Count)),
-            depth,
-            passed));
-        return passed;
+        threshold.Passed = threshold.Have >= threshold.Need;
+        return threshold;
     }
 
     private bool TryGetDepartment(CECertContext ctx, [NotNullWhen(true)] out CEWorkDepartmentPrototype? work)
     {
         work = null;
-        string? job = null;
 
         if (Work is { } fixedWork)
         {
@@ -285,23 +414,11 @@ public sealed partial class CECertDepartment : CECertNode
                    ctx.Proto.TryIndex<CEWorkDepartmentPrototype>(departmentId, out work);
         }
 
+        string? job = null;
         if (JobField != null)
-        {
             ctx.Values.TryGetValue(JobField, out job);
-        }
-        else if (ResidentField != null &&
-                 ctx.Values.TryGetValue(ResidentField, out var raw) &&
-                 uint.TryParse(raw, out var id))
-        {
-            foreach (var resident in ctx.Residents)
-            {
-                if (resident.Id == id)
-                {
-                    job = resident.Job;
-                    break;
-                }
-            }
-        }
+        else if (ResidentField != null)
+            job = ctx.GetResidentJob(ResidentField);
 
         return CEWorkDepartmentPrototype.TryFindByJob(ctx.Proto, job, out work);
     }
@@ -317,24 +434,20 @@ public sealed partial class CECertRef : CECertNode
     [DataField(required: true)]
     public ProtoId<CECertRulePrototype> Rule;
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
         if (ctx.RefDepth >= MaxDepth)
-            return false;
+            return CECertView.Condition(Loc.GetString("ce-cert-ref-loop"), false);
 
         var rule = ctx.Proto.Index(Rule);
         ctx.RefDepth++;
         try
         {
-            if (rule.Name == null)
-                return rule.Root.Describe(ctx, lines, depth);
+            var view = rule.Root.Describe(ctx);
+            if (rule.Name is { } name && view.Title == null)
+                view.Title = Loc.GetString(name);
 
-            var index = lines.Count;
-            lines.Add(default);
-
-            var passed = rule.Root.Describe(ctx, lines, depth + 1);
-            lines[index] = new CECertLine(Loc.GetString(rule.Name.Value), depth, passed);
-            return passed;
+            return view;
         }
         finally
         {
@@ -360,36 +473,32 @@ public sealed partial class CECertThreshold : CECertNode
     [DataField]
     public bool Strict;
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
         var members = Group.GetMembers(ctx);
         var groupName = Loc.GetString(Group.Name);
         if (members.Count == 0)
-        {
-            lines.Add(new CECertLine(Loc.GetString("ce-cert-threshold-empty", ("group", groupName)), depth, false));
-            return false;
-        }
+            return CECertView.Condition(Loc.GetString("ce-cert-threshold-empty", ("group", groupName)), false);
 
         var need = Strict
             ? (int) MathF.Floor(members.Count * Fraction) + 1
             : Math.Max(1, (int) MathF.Ceiling(members.Count * Fraction));
-        need = Math.Min(Math.Max(1, need), members.Count);
-        var have = 0;
+
+        var view = new CECertView
+        {
+            Kind = CECertViewKind.Threshold,
+            Text = groupName,
+            Need = Math.Min(Math.Max(1, need), members.Count),
+        };
         foreach (var member in members)
         {
+            view.People.Add(ctx.Person(member));
             if (ctx.Signed.Contains(member))
-                have++;
+                view.Have++;
         }
 
-        var passed = have >= need;
-        lines.Add(new CECertLine(Loc.GetString("ce-cert-threshold",
-                ("group", groupName),
-                ("have", have),
-                ("need", need),
-                ("total", members.Count)),
-            depth,
-            passed));
-        return passed;
+        view.Passed = view.Have >= view.Need;
+        return view;
     }
 }
 
@@ -419,7 +528,7 @@ public sealed partial class CECertRulePrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     /// <summary>
-    /// How the rule is named in the checklist. Without a name the rule is shown as its content.
+    /// The name of the way of certification the rule is, unless the node that refers to it names it.
     /// </summary>
     [DataField]
     public LocId? Name;

@@ -2,6 +2,8 @@ ce-news-title = City news
 ce-news-letter =
     {"[head=2]CITY NEWS[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
+    ────────────────────────────
     { $body }
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}
@@ -11,6 +13,7 @@ ce-news-head-overthrown = { $name } no longer holds the place of the head of the
 ce-news-head-overthrown-vacant = { $name } no longer holds the place of the head of the { $department } department. The place of the head is empty.
 ce-news-head-transferred = { $name } hands the place of the head of the { $department } department to { $successor }.
 ce-news-head-left = { $name } leaves the place of the head of the { $department } department. The place of the head is empty.
+ce-news-head-moved = { $name } takes a new place and leaves the place of the head of { $department }. The place of the head is empty.
 ce-news-head-dead = Declared dead: { $name }, head of the { $department } department. The place of the head is empty.
 
 ce-news-governor-appointed = { $name } is appointed governor.

@@ -1,5 +1,6 @@
 using Content.Server._CE.CrewManifest;
 using Content.Server._CE.Currency;
+using Content.Server._CE.DayCycle;
 using Content.Server._CE.Jobs;
 using Content.Server._CE.Mail;
 using Content.Shared._CE.Chancery;
@@ -24,6 +25,7 @@ public sealed partial class CESalarySystem : EntitySystem
 {
     [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private CECurrencySystem _currency = default!;
+    [Dependency] private CEDayCounterSystem _dayCounter = default!;
     [Dependency] private CEMailSystem _mail = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -323,7 +325,7 @@ public sealed partial class CESalarySystem : EntitySystem
             if (total <= 0)
                 continue;
 
-            SendSalary(member.Key, total, assigned, memberShare, departmentName);
+            SendSalary(member.Key, member.Name, total, assigned, memberShare, departmentName);
         }
 
         foreach (var member in members)
@@ -333,6 +335,7 @@ public sealed partial class CESalarySystem : EntitySystem
 
             _mail.TrySendLetter(member.Key,
                 Loc.GetString("ce-salary-head-text",
+                    ("date", _dayCounter.GetDateText()),
                     ("department", departmentName),
                     ("budget", Pretty(GetBudget(station, work))),
                     ("share", Pretty(share)),
@@ -360,17 +363,22 @@ public sealed partial class CESalarySystem : EntitySystem
 
             SendCoins(key,
                 funding.Governor,
-                Loc.GetString("ce-salary-governor-text", ("amount", Pretty(funding.Governor))),
+                Loc.GetString("ce-salary-governor-text",
+                    ("date", _dayCounter.GetDateText()),
+                    ("name", record.Name),
+                    ("amount", Pretty(funding.Governor))),
                 Loc.GetString("ce-salary-governor-title"));
             return;
         }
     }
 
-    private void SendSalary(StationRecordKey recipient, int total, int assigned, int share, string department)
+    private void SendSalary(StationRecordKey recipient, string name, int total, int assigned, int share, string department)
     {
         SendCoins(recipient,
             total,
             Loc.GetString("ce-salary-letter-text",
+                ("date", _dayCounter.GetDateText()),
+                ("name", name),
                 ("department", department),
                 ("amount", Pretty(total)),
                 ("assigned", Pretty(assigned)),

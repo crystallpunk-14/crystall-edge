@@ -1,5 +1,6 @@
 using Content.Server._CE.CrewManifest;
 using Content.Server._CE.Currency;
+using Content.Server._CE.DayCycle;
 using Content.Server._CE.Mail;
 using Content.Server._CE.Salary;
 using Content.Shared._CE.Chancery;
@@ -21,6 +22,7 @@ public sealed partial class CEChancerySystem : EntitySystem
 {
     [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private CECurrencySystem _currency = default!;
+    [Dependency] private CEDayCounterSystem _dayCounter = default!;
     [Dependency] private CEMailSystem _mail = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISerializationManager _serialization = default!;
@@ -67,16 +69,20 @@ public sealed partial class CEChancerySystem : EntitySystem
     private void Process(EntityUid station, CEChanceryEntry entry)
     {
         var requester = GetRequester(entry.Sender);
+        var date = _dayCounter.GetDateText();
 
         if (entry.Form is not { } formId || !_proto.TryIndex(formId, out var form))
         {
-            Send(entry.Sender, Loc.GetString(NotByFormTitle), Loc.GetString(NotByFormText, ("requester", requester)));
+            Send(entry.Sender,
+                Loc.GetString(NotByFormTitle),
+                Loc.GetString(NotByFormText, ("requester", requester), ("date", date)));
             return;
         }
 
         var args = GetFormArgs(form, entry.Values, station);
         args["requester"] = requester;
         args["form"] = Loc.GetString(form.Name);
+        args["date"] = date;
 
         // A resident declared dead is out of every other form until they cancel it themselves.
         foreach (var field in form.Fields)
@@ -139,6 +145,7 @@ public sealed partial class CEChancerySystem : EntitySystem
 
         var dead = _manifest.GetDeclaredDeadRecords();
         var title = Loc.GetString(NewsTitle);
+        var date = _dayCounter.GetDateText();
         foreach (var recipient in _mail.GetRecipients(station))
         {
             var key = new StationRecordKey(recipient.RecordId, station);
@@ -147,7 +154,7 @@ public sealed partial class CEChancerySystem : EntitySystem
 
             foreach (var body in news)
             {
-                Send(key, title, Loc.GetString(NewsLetter, ("body", body)));
+                Send(key, title, Loc.GetString(NewsLetter, ("body", body), ("date", date)));
             }
         }
     }
@@ -200,17 +207,15 @@ public sealed partial class CEChancerySystem : EntitySystem
     }
 
     /// <summary>
-    /// What the form still needs signed, as the checklist of the desk window.
+    /// What the form needs signed and what it has, as the checklist of the desk window.
     /// </summary>
-    /// <returns>Whether the signatures are enough right now.</returns>
-    public bool BuildChecklist(CEFormPrototype form,
+    public CECertView BuildChecklist(CEFormPrototype form,
         EntityUid station,
         uint? sender,
         HashSet<uint> signed,
-        Dictionary<string, string> values,
-        List<CECertLine> lines)
+        Dictionary<string, string> values)
     {
-        return form.Certification.Describe(CreateContext(station, sender, signed, values), lines, 0);
+        return form.Certification.Describe(CreateContext(station, sender, signed, values));
     }
 
     private void Reject(CEFormPrototype form, CEChanceryEntry entry, Dictionary<string, object> args, LocId reason)

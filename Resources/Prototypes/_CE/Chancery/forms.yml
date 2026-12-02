@@ -10,6 +10,7 @@
   - !type:CEFormFieldResident
     key: resident
     label: ce-form-field-resident
+    ranks: [ Ordinary ]
   - !type:CEFormFieldJob
     key: job
     label: ce-form-field-job
@@ -21,8 +22,13 @@
     nodes:
     - !type:CECertSigner
       field: resident
-    - !type:CECertDepartment
-      jobField: job
+    - !type:CECertAnyOf
+      nodes:
+      - !type:CECertDepartment
+        title: ce-cert-title-department
+        jobField: job
+      - !type:CECertGovernor
+        title: ce-cert-title-governor
   event: !type:CEFormHireEvent
     residentField: resident
     jobField: job
@@ -40,12 +46,20 @@
   description: ce-form-fire-description
   requirements:
   - ce-form-fire-requirements-department
+  - ce-form-fire-requirements-governor
   fields:
   - !type:CEFormFieldResident
     key: resident
     label: ce-form-field-resident
-  certification: !type:CECertDepartment
-    residentField: resident
+    staffOnly: true
+  certification: !type:CECertAnyOf
+    nodes:
+    - !type:CECertDepartment
+      title: ce-cert-title-department
+      residentField: resident
+      excludeField: resident
+    - !type:CECertGovernor
+      title: ce-cert-title-governor
   event: !type:CEFormFireEvent
     residentField: resident
   paperText: ce-form-fire-paper
@@ -72,7 +86,7 @@
 - type: form
   id: Overthrow
   name: ce-form-overthrow-name
-  category: Power
+  category: Staff
   description: ce-form-overthrow-description
   requirements:
   - ce-form-overthrow-requirements-governor
@@ -82,9 +96,11 @@
   - !type:CEFormFieldResident
     key: head
     label: ce-form-field-removed-head
+    ranks: [ Head ]
   - !type:CEFormFieldResident
     key: successor
     label: ce-form-field-successor-optional
+    ranks: [ Ordinary, Head ]
   certification: !type:CECertAllOf
     nodes:
     - !type:CECertTargetRank
@@ -92,19 +108,23 @@
       rank: Head
     - !type:CECertAnyOf
       nodes:
-      - !type:CECertGovernor {}
+      - !type:CECertGovernor
+        title: ce-cert-title-governor
       - !type:CECertAllOf
+        title: ce-cert-title-no-governor
         nodes:
         - !type:CECertGovernorPresent
           present: false
         - !type:CECertAnyOf
           nodes:
           - !type:CECertThreshold
+            title: ce-cert-title-staff
             group: !type:CESignerGroupStaff
               residentField: head
               groupName: ce-cert-group-department-staff
             fraction: 0.6666667
           - !type:CECertThreshold
+            title: ce-cert-title-petition
             group: !type:CESignerGroupResidents
               excludeField: head
               groupName: ce-cert-group-residents
@@ -135,6 +155,7 @@
   - !type:CEFormFieldResident
     key: candidate
     label: ce-form-field-candidate
+    ranks: [ Ordinary, Head ]
   - !type:CEFormFieldJob
     key: job
     label: ce-form-field-head-job
@@ -145,14 +166,17 @@
       field: candidate
     - !type:CECertAnyOf
       nodes:
-      - !type:CECertGovernor {}
+      - !type:CECertGovernor
+        title: ce-cert-title-governor
       - !type:CECertAllOf
+        title: ce-cert-title-no-governor
         nodes:
         - !type:CECertGovernorPresent
           present: false
         - !type:CECertAnyOf
           nodes:
           - !type:CECertThreshold
+            title: ce-cert-title-staff
             group: !type:CESignerGroupStaff
               jobField: job
               groupName: ce-cert-group-department-staff
@@ -180,6 +204,7 @@
   - !type:CEFormFieldResident
     key: successor
     label: ce-form-field-successor
+    ranks: [ Ordinary, Head ]
   certification: !type:CECertAllOf
     nodes:
     - !type:CECertSigner {}
@@ -206,9 +231,11 @@
   - !type:CEFormFieldResident
     key: resident
     label: ce-form-field-resident
+    allowDead: true
   certification: !type:CECertAnyOf
     nodes:
     - !type:CECertAllOf
+      title: ce-cert-title-target-ordinary
       nodes:
       - !type:CECertTargetRank
         field: resident
@@ -216,9 +243,11 @@
       - !type:CECertThreshold
         group: !type:CESignerGroupWork
           work: Hospital
+          excludeField: resident
           groupName: ce-cert-group-hospital
         fraction: 0
     - !type:CECertAllOf
+      title: ce-cert-title-target-head
       nodes:
       - !type:CECertTargetRank
         field: resident
@@ -226,6 +255,7 @@
       - !type:CECertRef
         rule: HospitalApproval
     - !type:CECertAllOf
+      title: ce-cert-title-target-governor
       nodes:
       - !type:CECertTargetRank
         field: resident
@@ -269,6 +299,7 @@
   - !type:CEFormFieldResident
     key: candidate
     label: ce-form-field-candidate
+    ranks: [ Ordinary, Head ]
   certification: !type:CECertAllOf
     nodes:
     - !type:CECertGovernorPresent
@@ -301,6 +332,7 @@
   - !type:CEFormFieldResident
     key: successor
     label: ce-form-field-successor-optional
+    ranks: [ Ordinary, Head ]
   certification: !type:CECertAllOf
     nodes:
     - !type:CECertGovernorPresent
@@ -333,6 +365,7 @@
   - !type:CEFormFieldResident
     key: successor
     label: ce-form-field-successor
+    ranks: [ Ordinary, Head ]
   certification: !type:CECertAllOf
     nodes:
     - !type:CECertSigner {}
