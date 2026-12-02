@@ -4,17 +4,29 @@
   - CEConstructibleMachine
   - BaseMachine
   name: mailbox
-  description: A magic mailbox. Hand it something to send to a resident of the city, or take what was sent to you.
+  description: Hand it something to send to a resident of the city, or take what was sent to you.
   categories: [ ForkFiltered ]
   components:
   - type: CEPackable
     result: CEMachineCoreMailbox
   - type: PlacementReplacement
     key: walls
+  - type: Fixtures
+    fixtures:
+      collision:
+        density: 200
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.1,0.1,0.1"
+        hard: true
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    offset: 0, 0.1
+    offset: 0, 0.25
     sprite: _CE/Structures/Industrial/mailbox.rsi
     layers:
     - state: base
@@ -22,13 +34,13 @@
       shader: unshaded
       map: ["enum.CEMailboxVisualLayers.Alert"]
       visible: false
+      offset: 0, 0.75
   - type: Icon
     sprite: _CE/Structures/Industrial/mailbox.rsi
     state: base
   - type: Clickable
   - type: InteractionOutline
   - type: CEMailbox
-    # Same as CEBookshelfWooden.
     whitelist:
       tags:
       - Document
