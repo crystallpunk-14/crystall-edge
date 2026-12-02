@@ -103,6 +103,15 @@ public sealed partial class CEPersonnelFormsSystem : EntitySystem
             return;
         }
 
+        // The governor has no department, and no head to tell.
+        if (record.JobPrototype == CEGovernor.Job.Id)
+        {
+            if (!_jobChange.TryChangeJob(mind.Value, Unemployed, out _))
+                args.Reject(ChangeFailed);
+
+            return;
+        }
+
         if (!CEWorkDepartmentPrototype.TryFindByJob(_proto, record.JobPrototype, out var work))
         {
             args.Reject(NotInDepartment);

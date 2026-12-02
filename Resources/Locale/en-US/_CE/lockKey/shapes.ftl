@@ -50,3 +50,8 @@ ce-lock-shape-pharmacy-shop = pharmacy
 ce-lock-shape-pharmacy-home = pharmacy owner's home
 ce-lock-shape-homegoods-shop = homegoods shop
 ce-lock-shape-homegoods-home = homegoods shop owner's home
+
+# Governor
+
+ce-lock-shape-council-hall = council hall
+ce-lock-shape-governor-room = governor's office

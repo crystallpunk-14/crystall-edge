@@ -1,6 +1,7 @@
 ce-form-overthrow-name = Overthrow of the head
 ce-form-overthrow-description = Removes the head of a department. The former head becomes unemployed. A successor can be named, otherwise the place stays empty.
-ce-form-overthrow-requirements-staff = Two thirds of the department staff, the head does not count. A named successor from the department counts too.
+ce-form-overthrow-requirements-governor = If the city has a governor: the personal signature of the governor, there is no other way.
+ce-form-overthrow-requirements-staff = If there is no governor: two thirds of the department staff, the head does not count, a named successor from the department counts. Or more than half of the residents of the city.
 ce-form-overthrow-requirements-successor = Personal signature of the successor, if one is named.
 ce-form-overthrow-paper =
     {"[head=2]OVERTHROW OF THE HEAD[/head]"}
@@ -38,7 +39,8 @@ ce-form-overthrow-rejected-text =
 ce-form-appoint-name = Appointment of a head
 ce-form-appoint-description = Puts a resident on the empty place of the head of a department.
 ce-form-appoint-requirements-candidate = Personal signature of the candidate.
-ce-form-appoint-requirements-staff = Two thirds of the department staff.
+ce-form-appoint-requirements-governor = If the city has a governor: the personal signature of the governor, there is no other way.
+ce-form-appoint-requirements-staff = If there is no governor: two thirds of the department staff, or more than half of the residents of the city.
 ce-form-appoint-paper =
     {"[head=2]APPOINTMENT OF A HEAD[/head]"}
     ────────────────────────────

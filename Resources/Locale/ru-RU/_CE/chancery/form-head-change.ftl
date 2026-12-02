@@ -1,6 +1,7 @@
 ce-form-overthrow-name = Свержение главы
 ce-form-overthrow-description = Снимает главу отдела. Прежний глава становится безработным. Можно назвать преемника, иначе место останется пустым.
-ce-form-overthrow-requirements-staff = Две трети сотрудников отдела, глава в счёт не входит. Названный преемник из отдела входит в счёт.
+ce-form-overthrow-requirements-governor = Если в городе есть губернатор: личная подпись губернатора, других путей нет.
+ce-form-overthrow-requirements-staff = Если губернатора нет: две трети сотрудников отдела, глава в счёт не входит, названный преемник из отдела входит в счёт. Либо больше половины жителей города.
 ce-form-overthrow-requirements-successor = Личная подпись преемника, если он назван.
 ce-form-overthrow-paper =
     {"[head=2]СВЕРЖЕНИЕ ГЛАВЫ[/head]"}
@@ -38,7 +39,8 @@ ce-form-overthrow-rejected-text =
 ce-form-appoint-name = Назначение главы
 ce-form-appoint-description = Ставит жителя на пустое место главы отдела.
 ce-form-appoint-requirements-candidate = Личная подпись кандидата.
-ce-form-appoint-requirements-staff = Две трети сотрудников отдела.
+ce-form-appoint-requirements-governor = Если в городе есть губернатор: личная подпись губернатора, других путей нет.
+ce-form-appoint-requirements-staff = Если губернатора нет: две трети сотрудников отдела либо больше половины жителей города.
 ce-form-appoint-paper =
     {"[head=2]НАЗНАЧЕНИЕ ГЛАВЫ[/head]"}
     ────────────────────────────

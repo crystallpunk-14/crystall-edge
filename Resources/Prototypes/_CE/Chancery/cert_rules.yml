@@ -1,0 +1,18 @@
+# The council of the heads: two thirds of the working departments, one vote each.
+- type: certRule
+  id: Council
+  root: !type:CECertCouncil
+    fraction: 0.6666667
+
+# The hospital speaks for the death of a head or of the governor: the warden, or two thirds of the hospital.
+- type: certRule
+  id: HospitalApproval
+  root: !type:CECertAnyOf
+    nodes:
+    - !type:CECertHead
+      work: Hospital
+    - !type:CECertThreshold
+      group: !type:CESignerGroupWork
+        work: Hospital
+        groupName: ce-cert-group-hospital
+      fraction: 0.6666667

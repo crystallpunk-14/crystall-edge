@@ -18,7 +18,18 @@
 - type: startingGear
   id: CEGovernorGear
   equipment:
+    belt: CEKeyRingGovernor
     pocket1: CEWalletFilledGovernor
+
+- type: entity
+  id: CEKeyRingGovernor
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyCouncilHall
+    - id: CEKeyGovernorRoom
 
 - type: entity
   id: CEWalletFilledGovernor

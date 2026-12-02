@@ -30,3 +30,6 @@ ce-chancery-reason-head-changed = указанный в форме житель 
 ce-chancery-reason-same-resident = преемником назван сам глава
 ce-chancery-reason-not-head-job = профессия не является местом главы отдела
 ce-chancery-reason-not-vacant = место главы не пусто
+ce-chancery-reason-governor-not-vacant = место губернатора не пусто
+ce-chancery-reason-no-governor = в городе нет губернатора
+ce-chancery-reason-not-governor = заявитель не является губернатором

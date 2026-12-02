@@ -12,6 +12,7 @@ ce-form-death-name = Death certificate
 ce-form-death-description = Declares a resident dead: they lose the job, the salary and the right to sign, and their place is freed. The chancery does not check whether they are really dead.
 ce-form-death-requirements-ordinary = For an ordinary employee or an unemployed: the signature of any employee of the Hospital.
 ce-form-death-requirements-head = For a head of a department: the signature of the Warden or of two thirds of the Hospital staff.
+ce-form-death-requirements-governor = For the governor: the same as for a head, and also the approval of two thirds of the council of the heads.
 ce-form-death-paper =
     {"[head=2]DEATH CERTIFICATE[/head]"}
     ────────────────────────────

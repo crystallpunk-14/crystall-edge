@@ -9,7 +9,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._CE.Chancery;
 
 /// <summary>
-/// What the forms of a change of the head do once the chancery approves them: only the jobs of the characters change.
+/// What the forms of a change of the head or of the governor do once the chancery approves them: only the jobs of the
+/// characters change. Who may sign for a change is the business of the certification of the form, not of this system.
 /// Every check is made before the first change, so a refused form leaves everything as it was.
 /// </summary>
 public sealed partial class CEHeadChangeSystem : EntitySystem
@@ -27,6 +28,9 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
     private static readonly LocId SameResident = "ce-chancery-reason-same-resident";
     private static readonly LocId NotHeadJob = "ce-chancery-reason-not-head-job";
     private static readonly LocId NotVacant = "ce-chancery-reason-not-vacant";
+    private static readonly LocId GovernorNotVacant = "ce-chancery-reason-governor-not-vacant";
+    private static readonly LocId NoGovernor = "ce-chancery-reason-no-governor";
+    private static readonly LocId NotGovernor = "ce-chancery-reason-not-governor";
     private static readonly LocId ChangeFailed = "ce-chancery-reason-job-change-failed";
 
     [SubscribeLocalEvent]
@@ -44,7 +48,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         if (!TryGetSuccessor(args, args.SuccessorField, head, out var successor, out var successorMind, out var successorJob))
             return;
 
-        Replace(args, work, head, headMind, headJob, successor, successorMind, successorJob);
+        Replace(args, work.Head, work, head, headMind, headJob, successor, successorMind, successorJob);
     }
 
     [SubscribeLocalEvent]
@@ -102,14 +106,79 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
             return;
         }
 
-        Replace(args, work, args.Sender, mind, job, successor, successorMind, successorJob);
+        Replace(args, work.Head, work, args.Sender, mind, job, successor, successorMind, successorJob);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnAppointGovernor(EntityUid uid, CEChanceryQueueComponent comp, CEFormAppointGovernorEvent args)
+    {
+        // Only an empty place is filled by this form: a sitting governor is removed by the other form.
+        if (TryFindGovernor(args.Station, out _))
+        {
+            args.Reject(GovernorNotVacant);
+            return;
+        }
+
+        if (!TryGetResident(args, args.CandidateField, out var candidate, out var candidateMind, out var candidateJob))
+            return;
+
+        if (!_jobChange.TryChangeJob(candidateMind, CEGovernor.Job, out _))
+        {
+            args.Reject(ChangeFailed);
+            return;
+        }
+
+        args.AddRecipient(candidate);
+        AddHeadsOfJob(args, candidateJob);
+        AddAllHeads(args);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnOverthrowGovernor(EntityUid uid, CEChanceryQueueComponent comp, CEFormOverthrowGovernorEvent args)
+    {
+        // The governor is checked as they are at dawn: if the place has been left since the paper was written, it is refused.
+        if (!TryFindGovernor(args.Station, out var governor) ||
+            !TryGetResident(args, governor, out var governorMind, out var governorJob))
+        {
+            args.Reject(NoGovernor);
+            return;
+        }
+
+        if (!TryGetSuccessor(args, args.SuccessorField, governor, out var successor, out var successorMind, out var successorJob))
+            return;
+
+        Replace(args, CEGovernor.Job, null, governor, governorMind, governorJob, successor, successorMind, successorJob);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnTransferGovernor(EntityUid uid, CEChanceryQueueComponent comp, CEFormTransferGovernorEvent args)
+    {
+        // Only the sitting governor can hand the place over.
+        if (!TryGetResident(args, args.Sender, out var mind, out var job) || job != CEGovernor.Job.Id)
+        {
+            args.Reject(NotGovernor);
+            return;
+        }
+
+        if (!TryGetSuccessor(args, args.SuccessorField, args.Sender, out var successor, out var successorMind, out var successorJob))
+            return;
+
+        if (successor == null)
+        {
+            args.Reject(NoResident);
+            return;
+        }
+
+        Replace(args, CEGovernor.Job, null, args.Sender, mind, job, successor, successorMind, successorJob);
     }
 
     /// <summary>
-    /// Makes the removed head unemployed and, if there is one, the successor into the place. The checks were made already.
+    /// Makes the removed holder of a place unemployed and, if there is one, the successor into the place.
+    /// The checks were made already.
     /// </summary>
     private void Replace(CEFormEvent args,
-        CEWorkDepartmentPrototype work,
+        ProtoId<JobPrototype> seat,
+        CEWorkDepartmentPrototype? work,
         StationRecordKey head,
         EntityUid headMind,
         string? headJob,
@@ -123,7 +192,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
             return;
         }
 
-        if (successor != null && !_jobChange.TryChangeJob(successorMind, work.Head, out _))
+        if (successor != null && !_jobChange.TryChangeJob(successorMind, seat, out _))
         {
             // The place must not stay half changed: the old head gets it back.
             _jobChange.TryChangeJob(headMind, headJob!, out _);
@@ -138,7 +207,10 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
             AddHeadsOfJob(args, successorJob);
         }
 
-        AddHeads(args, work);
+        if (work != null)
+            AddHeads(args, work);
+        else
+            AddAllHeads(args);
     }
 
     /// <summary>
@@ -206,6 +278,32 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         mind = found.Value;
         job = record.JobPrototype;
         return true;
+    }
+
+    private bool TryFindGovernor(EntityUid station, out StationRecordKey governor)
+    {
+        foreach (var (id, record) in _records.GetRecordsOfType<GeneralStationRecord>(station))
+        {
+            if (record.JobPrototype != CEGovernor.Job.Id)
+                continue;
+
+            governor = new StationRecordKey(id, station);
+            return true;
+        }
+
+        governor = default;
+        return false;
+    }
+
+    /// <summary>
+    /// Every head of a working department learns that the governor changed.
+    /// </summary>
+    private void AddAllHeads(CEFormEvent args)
+    {
+        foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
+        {
+            AddHeads(args, work);
+        }
     }
 
     private void AddHeadsOfJob(CEFormEvent args, string? job)

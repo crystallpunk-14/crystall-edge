@@ -3,23 +3,38 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._CE.Chancery;
 
 /// <summary>
-/// Passes when the resident chosen in a field is, or is not, the head of a working department.
-/// Lets one form ask for different signatures for a head and for everyone else.
+/// The place of a resident in the city, as far as the forms care.
+/// </summary>
+public enum CERank
+{
+    /// <summary>
+    /// Neither a head of a working department nor the governor.
+    /// </summary>
+    Ordinary,
+    Head,
+    Governor,
+}
+
+/// <summary>
+/// Passes when the resident chosen in a field has the rank. Lets one form ask for different signatures
+/// for the governor, a head and for everyone else.
 /// </summary>
 public sealed partial class CECertTargetRank : CECertNode
 {
     [DataField(required: true)]
     public string Field = string.Empty;
 
-    /// <summary>
-    /// Whether the chosen resident must be a head to pass.
-    /// </summary>
-    [DataField]
-    public bool Head;
+    [DataField(required: true)]
+    public CERank Rank;
 
     public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
     {
-        var text = Loc.GetString(Head ? "ce-cert-target-head" : "ce-cert-target-not-head");
+        var text = Loc.GetString(Rank switch
+        {
+            CERank.Governor => "ce-cert-target-governor",
+            CERank.Head => "ce-cert-target-head",
+            _ => "ce-cert-target-ordinary",
+        });
 
         var passed = false;
         if (ctx.Values.TryGetValue(Field, out var raw) && uint.TryParse(raw, out var id))
@@ -29,7 +44,7 @@ public sealed partial class CECertTargetRank : CECertNode
                 if (resident.Id != id)
                     continue;
 
-                passed = IsHead(ctx.Proto, resident.Job) == Head;
+                passed = GetRank(ctx.Proto, resident.Job) == Rank;
                 break;
             }
         }
@@ -38,9 +53,14 @@ public sealed partial class CECertTargetRank : CECertNode
         return passed;
     }
 
-    private static bool IsHead(IPrototypeManager proto, string? job)
+    public static CERank GetRank(IPrototypeManager proto, string? job)
     {
-        return CEWorkDepartmentPrototype.TryFindByJob(proto, job, out var work) && work.Head.Id == job;
+        if (job == CEGovernor.Job.Id)
+            return CERank.Governor;
+
+        return CEWorkDepartmentPrototype.TryFindByJob(proto, job, out var work) && work.Head.Id == job
+            ? CERank.Head
+            : CERank.Ordinary;
     }
 }
 

@@ -2685,6 +2685,14 @@ ent-CEKeySheriffStaff = { ent-CEKeySheriffBase }
     .desc = { ent-CEKeySheriffBase.desc }
     .suffix = Персонал шерифа
 
+ent-CEKeyCouncilHall = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Здание совета
+
+ent-CEKeyGovernorRoom = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Кабинет губернатора
+
 ent-CEKeyTavernHall = { ent-CEKeyIronBlank }
     .desc = { ent-CEKeyIronBlank.desc }
     .suffix = Зал таверны
@@ -2985,6 +2993,22 @@ ent-CEIronDoorSheriffStaff = { ent-CEIronDoor }
 ent-CEIronDoorSheriffStaffMirrored = { ent-CEIronDoorMirrored }
     .desc = { ent-CEIronDoorMirrored.desc }
     .suffix = Персонал шерифа, Отзеркалено
+
+ent-CEIronDoorCouncilHall = { ent-CEIronDoorWindowed }
+    .desc = { ent-CEIronDoorWindowed.desc }
+    .suffix = Здание совета
+
+ent-CEIronDoorCouncilHallMirrored = { ent-CEIronDoorWindowedMirrored }
+    .desc = { ent-CEIronDoorWindowedMirrored.desc }
+    .suffix = Здание совета, Отзеркалено
+
+ent-CEIronDoorGovernorRoom = { ent-CEIronDoor }
+    .desc = { ent-CEIronDoor.desc }
+    .suffix = Кабинет губернатора
+
+ent-CEIronDoorGovernorRoomMirrored = { ent-CEIronDoorMirrored }
+    .desc = { ent-CEIronDoorMirrored.desc }
+    .suffix = Кабинет губернатора, Отзеркалено
 
 ent-CEWoodenDoorTavernHall = { ent-CEWoodenDoorWindowed }
     .desc = { ent-CEWoodenDoorWindowed.desc }
@@ -4287,6 +4311,10 @@ ent-CEWalletFilledGuildmaster = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
+ent-CEWalletFilledGovernor = { ent-CEWallet }
+    .desc = { ent-CEWallet.desc }
+    .suffix = Пусто
+
 ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
     .desc = { ent-CEGoldChest.desc }
     .suffix = Filled, Guildmaster
@@ -4294,6 +4322,10 @@ ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
 ent-CEBedsideTableFilledGuildmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Guildmaster
+
+ent-CEBedsideTableFilledGovernor = { ent-CEBedsideTableWooden }
+    .desc = { ent-CEBedsideTableWooden.desc }
+    .suffix = Filled, Governor
 
 ent-CEKeyRingGuildmaster = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
@@ -4304,6 +4336,10 @@ ent-CEWalletFilledSheriff = { ent-CEWallet }
     .suffix = Пусто
 
 ent-CEKeyRingSheriff = { ent-CEBaseKeyRing }
+    .desc = { ent-CEBaseKeyRing.desc }
+    .suffix = Пусто
+
+ent-CEKeyRingGovernor = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 

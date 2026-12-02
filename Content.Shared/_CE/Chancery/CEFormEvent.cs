@@ -119,6 +119,34 @@ public sealed partial class CEFormTransferEvent : CEFormEvent
 }
 
 /// <summary>
+/// Puts a resident on the empty place of the governor.
+/// </summary>
+public sealed partial class CEFormAppointGovernorEvent : CEFormEvent
+{
+    [DataField]
+    public string CandidateField = "candidate";
+}
+
+/// <summary>
+/// Removes the governor, who becomes unemployed. A successor may be named, without one the place becomes empty
+/// and the first resident to join the round from the lobby takes it.
+/// </summary>
+public sealed partial class CEFormOverthrowGovernorEvent : CEFormEvent
+{
+    [DataField]
+    public string SuccessorField = "successor";
+}
+
+/// <summary>
+/// The sender, the governor, gives the place to a successor and becomes unemployed.
+/// </summary>
+public sealed partial class CEFormTransferGovernorEvent : CEFormEvent
+{
+    [DataField]
+    public string SuccessorField = "successor";
+}
+
+/// <summary>
 /// Declares a resident dead: they lose the job and the record shows them dead. The chancery does not check the body.
 /// </summary>
 public sealed partial class CEFormDeathEvent : CEFormEvent

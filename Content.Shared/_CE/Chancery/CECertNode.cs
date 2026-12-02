@@ -51,9 +51,9 @@ public sealed class CECertContext(
 }
 
 /// <summary>
-/// A resident as the certification sees them: record id and the job in the record.
+/// A resident as the certification sees them: record id, the job in the record and whether they are declared dead.
 /// </summary>
-public readonly record struct CECertResident(uint Id, string? Job);
+public readonly record struct CECertResident(uint Id, string? Job, bool Dead = false);
 
 /// <summary>
 /// One line of the checklist the accounting desk shows: what is required and whether the paper has it already.
@@ -192,6 +192,12 @@ public sealed partial class CECertDepartment : CECertNode
     [DataField]
     public string? ResidentField;
 
+    /// <summary>
+    /// A fixed department, for the nodes that count departments one by one.
+    /// </summary>
+    [DataField]
+    public ProtoId<CEWorkDepartmentPrototype>? Work;
+
     [DataField]
     public float Fraction = 2f / 3f;
 
@@ -260,6 +266,12 @@ public sealed partial class CECertDepartment : CECertNode
     {
         work = null;
         string? job = null;
+
+        if (Work is { } fixedWork)
+        {
+            work = ctx.Proto.Index(fixedWork);
+            return true;
+        }
 
         if (JobField != null)
         {
@@ -330,6 +342,12 @@ public sealed partial class CECertThreshold : CECertNode
     [DataField(required: true)]
     public float Fraction;
 
+    /// <summary>
+    /// More than the fraction instead of at least the fraction: with 0.5 it is more than half of the group.
+    /// </summary>
+    [DataField]
+    public bool Strict;
+
     public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
     {
         var members = Group.GetMembers(ctx);
@@ -340,7 +358,10 @@ public sealed partial class CECertThreshold : CECertNode
             return false;
         }
 
-        var need = Math.Max(1, (int) MathF.Ceiling(members.Count * Fraction));
+        var need = Strict
+            ? (int) MathF.Floor(members.Count * Fraction) + 1
+            : Math.Max(1, (int) MathF.Ceiling(members.Count * Fraction));
+        need = Math.Min(Math.Max(1, need), members.Count);
         var have = 0;
         foreach (var member in members)
         {

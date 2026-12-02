@@ -30,3 +30,6 @@ ce-chancery-reason-head-changed = the resident named in the form no longer leads
 ce-chancery-reason-same-resident = the successor is the head themselves
 ce-chancery-reason-not-head-job = the job is not the place of the head of a department
 ce-chancery-reason-not-vacant = the place of the head is not empty
+ce-chancery-reason-governor-not-vacant = the place of the governor is not empty
+ce-chancery-reason-no-governor = the city has no governor
+ce-chancery-reason-not-governor = the applicant is not the governor

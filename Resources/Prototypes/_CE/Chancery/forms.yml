@@ -71,6 +71,7 @@
   category: Power
   description: ce-form-overthrow-description
   requirements:
+  - ce-form-overthrow-requirements-governor
   - ce-form-overthrow-requirements-staff
   - ce-form-overthrow-requirements-successor
   fields:
@@ -84,12 +85,27 @@
     nodes:
     - !type:CECertTargetRank
       field: head
-      head: true
-    - !type:CECertThreshold
-      group: !type:CESignerGroupStaff
-        residentField: head
-        groupName: ce-cert-group-department-staff
-      fraction: 0.6666667
+      rank: Head
+    - !type:CECertAnyOf
+      nodes:
+      - !type:CECertGovernor {}
+      - !type:CECertAllOf
+        nodes:
+        - !type:CECertGovernorPresent
+          present: false
+        - !type:CECertAnyOf
+          nodes:
+          - !type:CECertThreshold
+            group: !type:CESignerGroupStaff
+              residentField: head
+              groupName: ce-cert-group-department-staff
+            fraction: 0.6666667
+          - !type:CECertThreshold
+            group: !type:CESignerGroupResidents
+              excludeField: head
+              groupName: ce-cert-group-residents
+            fraction: 0.5
+            strict: true
     - !type:CECertSigner
       field: successor
       optional: true
@@ -109,6 +125,7 @@
   description: ce-form-appoint-description
   requirements:
   - ce-form-appoint-requirements-candidate
+  - ce-form-appoint-requirements-governor
   - ce-form-appoint-requirements-staff
   fields:
   - !type:CEFormFieldResident
@@ -122,11 +139,25 @@
     nodes:
     - !type:CECertSigner
       field: candidate
-    - !type:CECertThreshold
-      group: !type:CESignerGroupStaff
-        jobField: job
-        groupName: ce-cert-group-department-staff
-      fraction: 0.6666667
+    - !type:CECertAnyOf
+      nodes:
+      - !type:CECertGovernor {}
+      - !type:CECertAllOf
+        nodes:
+        - !type:CECertGovernorPresent
+          present: false
+        - !type:CECertAnyOf
+          nodes:
+          - !type:CECertThreshold
+            group: !type:CESignerGroupStaff
+              jobField: job
+              groupName: ce-cert-group-department-staff
+            fraction: 0.6666667
+          - !type:CECertThreshold
+            group: !type:CESignerGroupResidents
+              groupName: ce-cert-group-residents
+            fraction: 0.5
+            strict: true
   event: !type:CEFormAppointHeadEvent
     candidateField: candidate
     jobField: job
@@ -169,6 +200,7 @@
   requirements:
   - ce-form-death-requirements-ordinary
   - ce-form-death-requirements-head
+  - ce-form-death-requirements-governor
   fields:
   - !type:CEFormFieldResident
     key: resident
@@ -179,7 +211,7 @@
       nodes:
       - !type:CECertTargetRank
         field: resident
-        head: false
+        rank: Ordinary
       - !type:CECertThreshold
         group: !type:CESignerGroupWork
           work: Hospital
@@ -189,16 +221,18 @@
       nodes:
       - !type:CECertTargetRank
         field: resident
-        head: true
-      - !type:CECertAnyOf
-        nodes:
-        - !type:CECertHead
-          work: Hospital
-        - !type:CECertThreshold
-          group: !type:CESignerGroupWork
-            work: Hospital
-            groupName: ce-cert-group-hospital
-          fraction: 0.6666667
+        rank: Head
+      - !type:CECertRef
+        rule: HospitalApproval
+    - !type:CECertAllOf
+      nodes:
+      - !type:CECertTargetRank
+        field: resident
+        rank: Governor
+      - !type:CECertRef
+        rule: HospitalApproval
+      - !type:CECertRef
+        rule: Council
   event: !type:CEFormDeathEvent
     residentField: resident
   paperText: ce-form-death-paper
@@ -221,3 +255,99 @@
   approvedText: ce-form-revoke-approved-text
   rejectedTitle: ce-form-revoke-rejected-title
   rejectedText: ce-form-revoke-rejected-text
+
+- type: form
+  id: AppointGovernor
+  name: ce-form-appoint-governor-name
+  category: Power
+  description: ce-form-appoint-governor-description
+  requirements:
+  - ce-form-appoint-governor-requirements-candidate
+  - ce-form-appoint-governor-requirements-support
+  fields:
+  - !type:CEFormFieldResident
+    key: candidate
+    label: ce-form-field-candidate
+  certification: !type:CECertAllOf
+    nodes:
+    - !type:CECertGovernorPresent
+      present: false
+    - !type:CECertSigner
+      field: candidate
+    - !type:CECertAnyOf
+      nodes:
+      - !type:CECertThreshold
+        group: !type:CESignerGroupResidents
+          groupName: ce-cert-group-residents
+        fraction: 0.5
+        strict: true
+      - !type:CECertRef
+        rule: Council
+  event: !type:CEFormAppointGovernorEvent
+    candidateField: candidate
+  paperText: ce-form-appoint-governor-paper
+  approvedTitle: ce-form-appoint-governor-approved-title
+  approvedText: ce-form-appoint-governor-approved-text
+  rejectedTitle: ce-form-appoint-governor-rejected-title
+  rejectedText: ce-form-appoint-governor-rejected-text
+
+- type: form
+  id: OverthrowGovernor
+  name: ce-form-overthrow-governor-name
+  category: Power
+  description: ce-form-overthrow-governor-description
+  requirements:
+  - ce-form-overthrow-governor-requirements-support
+  - ce-form-overthrow-governor-requirements-successor
+  fields:
+  - !type:CEFormFieldResident
+    key: successor
+    label: ce-form-field-successor-optional
+  certification: !type:CECertAllOf
+    nodes:
+    - !type:CECertGovernorPresent
+    - !type:CECertAnyOf
+      nodes:
+      - !type:CECertThreshold
+        group: !type:CESignerGroupResidents
+          excludeGovernor: true
+          groupName: ce-cert-group-residents
+        fraction: 0.5
+        strict: true
+      - !type:CECertRef
+        rule: Council
+    - !type:CECertSigner
+      field: successor
+      optional: true
+  event: !type:CEFormOverthrowGovernorEvent
+    successorField: successor
+  paperText: ce-form-overthrow-governor-paper
+  approvedTitle: ce-form-overthrow-governor-approved-title
+  approvedText: ce-form-overthrow-governor-approved-text
+  rejectedTitle: ce-form-overthrow-governor-rejected-title
+  rejectedText: ce-form-overthrow-governor-rejected-text
+
+- type: form
+  id: TransferGovernor
+  name: ce-form-transfer-governor-name
+  category: Power
+  description: ce-form-transfer-governor-description
+  requirements:
+  - ce-form-transfer-governor-requirements-governor
+  - ce-form-transfer-governor-requirements-successor
+  fields:
+  - !type:CEFormFieldResident
+    key: successor
+    label: ce-form-field-successor
+  certification: !type:CECertAllOf
+    nodes:
+    - !type:CECertSigner {}
+    - !type:CECertSigner
+      field: successor
+  event: !type:CEFormTransferGovernorEvent
+    successorField: successor
+  paperText: ce-form-transfer-governor-paper
+  approvedTitle: ce-form-transfer-governor-approved-title
+  approvedText: ce-form-transfer-governor-approved-text
+  rejectedTitle: ce-form-transfer-governor-rejected-title
+  rejectedText: ce-form-transfer-governor-rejected-text

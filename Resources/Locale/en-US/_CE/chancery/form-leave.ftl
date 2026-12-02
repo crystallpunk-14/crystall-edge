@@ -1,5 +1,5 @@
 ce-form-leave-name = Resignation
-ce-form-leave-description = The applicant leaves their department of their own will and becomes unemployed. A head of a department may do this too, then the place of the head is left empty.
+ce-form-leave-description = The applicant leaves their department of their own will and becomes unemployed. A head of a department or the governor may do this too, then their place is left empty.
 ce-form-leave-requirements-signature = Personal signature of the applicant.
 ce-form-leave-paper =
     {"[head=2]RESIGNATION[/head]"}
