@@ -16,3 +16,5 @@ ce-form-field-head-job = Job of the head
 ce-form-field-salary = Salary
 ce-form-field-department = Department
 ce-form-field-salaries = Salaries of the staff
+ce-form-field-funding = Funding distribution
+ce-form-funding-governor = Governor

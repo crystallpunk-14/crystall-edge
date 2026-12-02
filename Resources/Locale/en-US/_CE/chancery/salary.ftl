@@ -27,3 +27,14 @@ ce-salary-widget-left = Not assigned: { $left }
 ce-salary-widget-over = Assigned over the funding: { $over }
 ce-salary-widget-pick = Pick a department.
 ce-salary-widget-empty = The department has no staff.
+ce-funding-widget-total = City funding: { $total }
+ce-funding-widget-left = Left for the departments equally: { $left }
+ce-salary-governor-title = Income of the governor
+ce-salary-governor-text =
+    {"[head=2]INCOME OF THE GOVERNOR[/head]"}
+    ────────────────────────────
+    {"[bold]Total:[/bold] "}{ $amount }
+    ────────────────────────────
+    The income is enclosed in a wallet.
+    ────────────────────────────
+    {"[italic]Imperial Chancery[/italic]"}

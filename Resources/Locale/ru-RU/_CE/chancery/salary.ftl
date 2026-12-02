@@ -27,3 +27,14 @@ ce-salary-widget-left = Не распределено: { $left }
 ce-salary-widget-over = Распределено сверх финансирования: { $over }
 ce-salary-widget-pick = Выберите отдел.
 ce-salary-widget-empty = В отделе нет сотрудников.
+ce-funding-widget-total = Финансирование города: { $total }
+ce-funding-widget-left = Поровну отделам: { $left }
+ce-salary-governor-title = Доход губернатора
+ce-salary-governor-text =
+    {"[head=2]ДОХОД ГУБЕРНАТОРА[/head]"}
+    ────────────────────────────
+    {"[bold]К выплате:[/bold] "}{ $amount }
+    ────────────────────────────
+    Выплата произведена: доход вложен в кошель.
+    ────────────────────────────
+    {"[italic]Имперская канцелярия[/italic]"}

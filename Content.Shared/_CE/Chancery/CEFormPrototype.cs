@@ -185,6 +185,56 @@ public sealed partial class CEFormFieldSalaries : CEFormField
 }
 
 /// <summary>
+/// How the funding of the city is shared: a sum for every working department and for the governor.
+/// The value is a list of <c>line:sum</c> pairs separated by commas, where the line is the id of a working department
+/// or <see cref="GovernorLine"/>, see <see cref="Parse"/>.
+/// </summary>
+public sealed partial class CEFormFieldFunding : CEFormField
+{
+    /// <summary>
+    /// The line of the governor, the rest are ids of working departments.
+    /// </summary>
+    public const string GovernorLine = "governor";
+
+    public static string Serialize(IEnumerable<KeyValuePair<string, int>> lines)
+    {
+        var parts = new List<string>();
+        foreach (var (line, sum) in lines)
+        {
+            parts.Add($"{line}:{sum}");
+        }
+
+        return string.Join(',', parts);
+    }
+
+    /// <summary>
+    /// False if the value is not a well-formed list of lines and sums.
+    /// </summary>
+    public static bool TryParse(string value, out Dictionary<string, int> result)
+    {
+        result = new Dictionary<string, int>();
+        if (value.Length == 0)
+            return true;
+
+        foreach (var part in value.Split(','))
+        {
+            var pair = part.Split(':');
+            if (pair.Length != 2 ||
+                pair[0].Length == 0 ||
+                !int.TryParse(pair[1], out var sum) ||
+                sum < 0 ||
+                sum > CEFormFieldSum.MaxSum ||
+                !result.TryAdd(pair[0], sum))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+/// <summary>
 /// A sum of money in the smallest coins.
 /// </summary>
 public sealed partial class CEFormFieldSum : CEFormField

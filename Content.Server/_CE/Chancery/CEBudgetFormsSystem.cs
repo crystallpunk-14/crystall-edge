@@ -16,6 +16,8 @@ public sealed partial class CEBudgetFormsSystem : EntitySystem
     private static readonly LocId BadSalaries = "ce-chancery-reason-bad-salaries";
     private static readonly LocId NotInDepartment = "ce-chancery-reason-not-in-department";
     private static readonly LocId OverBudget = "ce-chancery-reason-over-budget";
+    private static readonly LocId BadFunding = "ce-chancery-reason-bad-funding";
+    private static readonly LocId OverFunding = "ce-chancery-reason-over-funding";
 
     [SubscribeLocalEvent]
     private void OnSalaries(EntityUid uid, CEChanceryQueueComponent comp, CEFormSalariesEvent args)
@@ -60,6 +62,44 @@ public sealed partial class CEBudgetFormsSystem : EntitySystem
             salaries.TryGetValue(member.Key.Id, out var sum);
             _salary.SetAssigned(member.Mind, work, sum);
         }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnFunding(EntityUid uid, CEChanceryQueueComponent comp, CEFormFundingEvent args)
+    {
+        if (!args.Values.TryGetValue(args.FundingField, out var raw) ||
+            !CEFormFieldFunding.TryParse(raw, out var lines))
+        {
+            args.Reject(BadFunding);
+            return;
+        }
+
+        var total = 0;
+        foreach (var (line, sum) in lines)
+        {
+            if (line != CEFormFieldFunding.GovernorLine && !_proto.HasIndex<CEWorkDepartmentPrototype>(line))
+            {
+                args.Reject(BadFunding);
+                return;
+            }
+
+            total += sum;
+        }
+
+        // Without a governor there is no line for them.
+        if (lines.GetValueOrDefault(CEFormFieldFunding.GovernorLine) > 0 && !_salary.HasGovernor(args.Station))
+        {
+            args.Reject(BadFunding);
+            return;
+        }
+
+        if (total > _salary.GetTotal(args.Station))
+        {
+            args.Reject(OverFunding);
+            return;
+        }
+
+        _salary.SetFunding(args.Station, lines);
     }
 
     private bool TryGetDepartment(CEFormEvent args, string field, out CEWorkDepartmentPrototype work)

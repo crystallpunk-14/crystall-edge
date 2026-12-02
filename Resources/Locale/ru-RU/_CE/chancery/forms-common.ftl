@@ -16,3 +16,5 @@ ce-form-field-head-job = Профессия главы
 ce-form-field-salary = Жалование
 ce-form-field-department = Отдел
 ce-form-field-salaries = Жалование сотрудников
+ce-form-field-funding = Распределение финансирования
+ce-form-funding-governor = Губернатор

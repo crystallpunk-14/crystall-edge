@@ -29,7 +29,6 @@
     interfaces:
       enum.CEAccountingDeskUiKey.Key:
         type: CEAccountingDeskBoundUserInterface
-  - type: Climbable
   - type: ItemSlots
     slots:
       paper:

@@ -291,6 +291,31 @@ public sealed partial class CEChancerySystem : EntitySystem
         return string.Join('\n', lines);
     }
 
+    /// <summary>
+    /// One line per department and for the governor: the name and the sum in coins.
+    /// </summary>
+    private string FormatFunding(string raw)
+    {
+        if (!CEFormFieldFunding.TryParse(raw, out var lines) || lines.Count == 0)
+            return Loc.GetString("ce-form-value-empty");
+
+        var result = new List<string>();
+        foreach (var (line, sum) in lines)
+        {
+            string name;
+            if (line == CEFormFieldFunding.GovernorLine)
+                name = Loc.GetString("ce-form-funding-governor");
+            else if (_proto.TryIndex<CEWorkDepartmentPrototype>(line, out var work))
+                name = Loc.GetString(_proto.Index(work.Department).Name);
+            else
+                continue;
+
+            result.Add($"{name}: {PrettySum(sum)}");
+        }
+
+        return string.Join('\n', result);
+    }
+
     private string FormatValue(CEFormField field, string? raw, EntityUid station)
     {
         if (string.IsNullOrEmpty(raw))
@@ -313,6 +338,8 @@ public sealed partial class CEChancerySystem : EntitySystem
                     : Loc.GetString("ce-form-value-empty");
             case CEFormFieldSalaries:
                 return FormatSalaries(raw, station);
+            case CEFormFieldFunding:
+                return FormatFunding(raw);
             case CEFormFieldSum:
                 return int.TryParse(raw, out var sum)
                     ? PrettySum(sum)

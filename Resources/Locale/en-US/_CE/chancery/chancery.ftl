@@ -36,3 +36,5 @@ ce-chancery-reason-not-governor = the applicant is not the governor
 ce-chancery-reason-no-department = no department is named
 ce-chancery-reason-bad-salaries = the salaries are written wrongly
 ce-chancery-reason-over-budget = the salaries are over the funding of the department
+ce-chancery-reason-bad-funding = the distribution of the funding is malformed
+ce-chancery-reason-over-funding = the distribution is over the funding of the city

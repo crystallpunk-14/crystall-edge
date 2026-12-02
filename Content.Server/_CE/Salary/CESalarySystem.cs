@@ -31,6 +31,7 @@ public sealed partial class CESalarySystem : EntitySystem
     [Dependency] private StationRecordsSystem _records = default!;
 
     [Dependency] private EntityQuery<CESalaryComponent> _salaryQuery = default!;
+    [Dependency] private EntityQuery<CECityFundingComponent> _fundingQuery = default!;
 
     private static readonly EntProtoId WalletPrototype = "CEWallet";
 
@@ -43,6 +44,7 @@ public sealed partial class CESalarySystem : EntitySystem
     private void OnRecordsStartup(Entity<StationRecordsComponent> ent, ref ComponentStartup args)
     {
         EnsureComp<CEBudgetComponent>(ent);
+        EnsureComp<CECityFundingComponent>(ent);
     }
 
     public override void Update(float frameTime)
@@ -62,6 +64,16 @@ public sealed partial class CESalarySystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnJobChanged(ref CEJobChangedEvent args)
     {
+        // The income of the governor is theirs alone: it ends with the post, the shares of the departments stay.
+        if (args.OldJob == CEGovernor.Job)
+        {
+            var funding = EntityQueryEnumerator<CECityFundingComponent>();
+            while (funding.MoveNext(out _, out var comp))
+            {
+                comp.Governor = 0;
+            }
+        }
+
         if (CEWorkDepartmentPrototype.TryFindByJob(_proto, args.NewJob, out var work))
         {
             var salary = EnsureComp<CESalaryComponent>(args.Mind);
@@ -91,6 +103,15 @@ public sealed partial class CESalarySystem : EntitySystem
                     Log.Error($"Salary of {work.ID} failed: {e}");
                 }
             }
+
+            try
+            {
+                PayGovernor(station);
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Income of the governor failed: {e}");
+            }
         }
     }
 
@@ -103,11 +124,79 @@ public sealed partial class CESalarySystem : EntitySystem
     }
 
     /// <summary>
-    /// What the department gets at the next dawn.
+    /// All the funding of the city at the next dawn: the budgets of every working department as they are by the peak online.
+    /// </summary>
+    public int GetTotal(EntityUid station)
+    {
+        var peak = Math.Max(GetPeak(station), _player.PlayerCount);
+        var total = 0;
+        foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
+        {
+            total += work.GetBudget(peak);
+        }
+
+        return total;
+    }
+
+    public bool HasGovernor(EntityUid station)
+    {
+        foreach (var (_, record) in _records.GetRecordsOfType<GeneralStationRecord>(station))
+        {
+            if (record.JobPrototype == CEGovernor.Job.Id)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// The sums the form of the funding named for the departments and the governor, nothing if there was no form.
+    /// </summary>
+    public Dictionary<string, int> GetFunding(EntityUid station)
+    {
+        var result = new Dictionary<string, int>();
+        if (!_fundingQuery.TryComp(station, out var funding))
+            return result;
+
+        foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
+        {
+            result[work.ID] = funding.Departments.GetValueOrDefault(work.ID);
+        }
+
+        result[CEFormFieldFunding.GovernorLine] = funding.Governor;
+        return result;
+    }
+
+    public void SetFunding(EntityUid station, Dictionary<string, int> lines)
+    {
+        var funding = EnsureComp<CECityFundingComponent>(station);
+        funding.Departments.Clear();
+        foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
+        {
+            funding.Departments[work.ID] = lines.GetValueOrDefault(work.ID);
+        }
+
+        funding.Governor = lines.GetValueOrDefault(CEFormFieldFunding.GovernorLine);
+    }
+
+    /// <summary>
+    /// What the department gets at the next dawn: its own line of the funding form and an equal part of what no line took.
     /// </summary>
     public int GetBudget(EntityUid station, CEWorkDepartmentPrototype work)
     {
-        return work.GetBudget(Math.Max(GetPeak(station), _player.PlayerCount));
+        var lines = GetFunding(station);
+        var count = 0;
+        var shared = 0;
+        foreach (var other in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
+        {
+            count++;
+            shared += lines.GetValueOrDefault(other.ID);
+        }
+
+        shared += lines.GetValueOrDefault(CEFormFieldFunding.GovernorLine);
+
+        var rest = Math.Max(0, GetTotal(station) - shared);
+        return lines.GetValueOrDefault(work.ID) + (count > 0 ? rest / count : 0);
     }
 
     /// <summary>
@@ -173,10 +262,21 @@ public sealed partial class CESalarySystem : EntitySystem
         var left = budget;
         var result = new Dictionary<uint, (int, int)>();
 
-        // The assigned salaries never go over the budget: the checks of the forms keep it so, this is the last safeguard.
+        // A budget smaller than the assigned salaries shrinks all of them in proportion. The assignments stay as they are
+        // and come back with the budget.
+        var assignedTotal = 0;
         foreach (var member in members)
         {
-            var assigned = Math.Min(GetAssigned(member.Mind, work), left);
+            assignedTotal += GetAssigned(member.Mind, work);
+        }
+
+        foreach (var member in members)
+        {
+            var assigned = GetAssigned(member.Mind, work);
+            if (assignedTotal > budget)
+                assigned = (int) ((long) assigned * budget / assignedTotal);
+
+            assigned = Math.Min(assigned, left);
             left -= assigned;
             result[member.Key.Id] = (assigned, 0);
         }
@@ -229,7 +329,44 @@ public sealed partial class CESalarySystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// The personal income of the governor from the funding form, paid like a salary.
+    /// </summary>
+    private void PayGovernor(EntityUid station)
+    {
+        if (!_fundingQuery.TryComp(station, out var funding) || funding.Governor <= 0)
+            return;
+
+        foreach (var (id, record) in _records.GetRecordsOfType<GeneralStationRecord>(station))
+        {
+            if (record.JobPrototype != CEGovernor.Job.Id)
+                continue;
+
+            var key = new StationRecordKey(id, station);
+            if (!_manifest.TryGetMindByRecord(key, out _) || !_mail.CanReach(key))
+                continue;
+
+            SendCoins(key,
+                funding.Governor,
+                Loc.GetString("ce-salary-governor-text", ("amount", Pretty(funding.Governor))),
+                Loc.GetString("ce-salary-governor-title"));
+            return;
+        }
+    }
+
     private void SendSalary(StationRecordKey recipient, int total, int assigned, int share, string department)
+    {
+        SendCoins(recipient,
+            total,
+            Loc.GetString("ce-salary-letter-text",
+                ("department", department),
+                ("amount", Pretty(total)),
+                ("assigned", Pretty(assigned)),
+                ("share", Pretty(share))),
+            Loc.GetString("ce-salary-letter-title", ("department", department)));
+    }
+
+    private void SendCoins(StationRecordKey recipient, int total, string text, string title)
     {
         var coords = _mail.GetStorageCoordinates();
         var wallet = Spawn(WalletPrototype, coords);
@@ -240,13 +377,7 @@ public sealed partial class CESalarySystem : EntitySystem
                 _mail.TrySendParcel(recipient, coin);
         }
 
-        _mail.TrySendLetter(recipient,
-            Loc.GetString("ce-salary-letter-text",
-                ("department", department),
-                ("amount", Pretty(total)),
-                ("assigned", Pretty(assigned)),
-                ("share", Pretty(share))),
-            Loc.GetString("ce-salary-letter-title", ("department", department)));
+        _mail.TrySendLetter(recipient, text, title);
 
         if (!_mail.TrySendParcel(recipient, wallet))
             QueueDel(wallet);

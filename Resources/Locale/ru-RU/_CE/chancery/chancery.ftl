@@ -36,3 +36,5 @@ ce-chancery-reason-not-governor = заявитель не является гу�
 ce-chancery-reason-no-department = отдел не указан
 ce-chancery-reason-bad-salaries = жалование указано неверно
 ce-chancery-reason-over-budget = жалование превышает финансирование отдела
+ce-chancery-reason-bad-funding = распределение финансирования составлено неверно
+ce-chancery-reason-over-funding = распределение превышает финансирование города

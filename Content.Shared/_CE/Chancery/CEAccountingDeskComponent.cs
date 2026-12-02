@@ -37,9 +37,21 @@ public sealed class CEAccountingDeskUiState(
     List<CECertLine> checklist,
     bool certified,
     Dictionary<string, List<uint>> staff,
-    Dictionary<string, int> budgets)
+    Dictionary<string, int> budgets,
+    int funding,
+    bool hasGovernor)
     : BoundUserInterfaceState
 {
+    /// <summary>
+    /// All the funding of the city at the next dawn, which the form of the funding shares.
+    /// </summary>
+    public readonly int Funding = funding;
+
+    /// <summary>
+    /// Whether the city has a governor, who has a line of the funding.
+    /// </summary>
+    public readonly bool HasGovernor = hasGovernor;
+
     public readonly List<CEMailRecipient> Residents = residents;
 
     /// <summary>

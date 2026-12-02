@@ -101,6 +101,16 @@ public sealed partial class CEFormSalariesEvent : CEFormEvent
 }
 
 /// <summary>
+/// Shares the funding of the city between the working departments and the governor. What is not shared goes
+/// to the departments equally.
+/// </summary>
+public sealed partial class CEFormFundingEvent : CEFormEvent
+{
+    [DataField]
+    public string FundingField = "funding";
+}
+
+/// <summary>
 /// Fires a resident from a working department: they become unemployed. Not for the head of a department.
 /// </summary>
 public sealed partial class CEFormFireEvent : CEFormEvent

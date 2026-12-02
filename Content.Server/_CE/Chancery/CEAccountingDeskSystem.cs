@@ -252,6 +252,8 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
                 return _proto.HasIndex<CEWorkDepartmentPrototype>(value);
             case CEFormFieldSalaries:
                 return CEFormFieldSalaries.TryParse(value, out _);
+            case CEFormFieldFunding:
+                return CEFormFieldFunding.TryParse(value, out _);
             default:
                 return false;
         }
@@ -330,7 +332,12 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
             }
         }
 
-        _ui.SetUiState(ent.Owner, CEAccountingDeskUiKey.Key, new CEAccountingDeskUiState(residents, checklist, certified, staff, budgets));
+        var funding = station is { } fundedStation ? _salary.GetTotal(fundedStation) : 0;
+        var hasGovernor = station is { } governedStation && _salary.HasGovernor(governedStation);
+
+        _ui.SetUiState(ent.Owner,
+            CEAccountingDeskUiKey.Key,
+            new CEAccountingDeskUiState(residents, checklist, certified, staff, budgets, funding, hasGovernor));
     }
 
     /// <summary>

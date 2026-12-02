@@ -44,6 +44,8 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
     private List<CEMailRecipient> _residents = new();
     private Dictionary<string, List<uint>> _staff = new();
     private Dictionary<string, int> _budgets = new();
+    private int _funding;
+    private bool _hasGovernor;
     private string _staffKey = string.Empty;
     private List<CECertLine> _checklist = new();
     private bool _certified;
@@ -80,8 +82,10 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         _certified = state.Certified;
         _staff = state.Staff;
         _budgets = state.Budgets;
+        _funding = state.Funding;
+        _hasGovernor = state.HasGovernor;
 
-        var staffKey = string.Join(';', _staff.OrderBy(pair => pair.Key).Select(pair => $"{pair.Key}={string.Join(',', pair.Value)}:{_budgets.GetValueOrDefault(pair.Key)}"));
+        var staffKey = string.Join(';', _staff.OrderBy(pair => pair.Key).Select(pair => $"{pair.Key}={string.Join(',', pair.Value)}:{_budgets.GetValueOrDefault(pair.Key)}")) + $"|{_funding}:{_hasGovernor}";
         var staffChanged = staffKey != _staffKey;
         _staffKey = staffKey;
 
@@ -340,6 +344,11 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
                     _root.AddChild(BuildSalaries(key, department, value ?? string.Empty, signed));
                     break;
                 }
+                case CEFormFieldFunding:
+                {
+                    _root.AddChild(BuildFunding(key, value ?? string.Empty, signed));
+                    break;
+                }
                 default:
                 {
                     var edit = new LineEdit { Text = value ?? string.Empty, Editable = !signed };
@@ -454,6 +463,108 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
             void Send()
             {
                 OnSetField?.Invoke(key, CEFormFieldSalaries.Serialize(staff.Select(s => new KeyValuePair<uint, int>(s, sums.GetValueOrDefault(s)))));
+            }
+
+            edit.OnTextEntered += _ => Send();
+            edit.OnFocusExit += _ => Send();
+
+            AddCoins(coins, sums.GetValueOrDefault(id));
+            row.AddChild(edit);
+            row.AddChild(coins);
+            list.AddChild(row);
+        }
+
+        Summarize();
+        return panel;
+    }
+
+    /// <summary>
+    /// A sum of coins for every working department and for the governor, if there is one, with the whole funding
+    /// of the city and what is left of it. Whatever is left goes to the departments equally.
+    /// </summary>
+    private Control BuildFunding(string key, string value, bool signed)
+    {
+        var panel = new PanelContainer();
+        panel.AddStyleClass(StyleClass.PanelDark);
+        var list = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 5, Margin = new Thickness(8) };
+        panel.AddChild(list);
+
+        CEFormFieldFunding.TryParse(value, out var sums);
+
+        var lines = new List<(string Id, string Name)>();
+        foreach (var work in _prototype.EnumeratePrototypes<CEWorkDepartmentPrototype>()
+                     .OrderBy(d => Loc.GetString(_prototype.Index(d.Department).Name)))
+        {
+            lines.Add((work.ID, Loc.GetString(_prototype.Index(work.Department).Name)));
+        }
+
+        if (_hasGovernor)
+            lines.Add((CEFormFieldFunding.GovernorLine, Loc.GetString("ce-form-funding-governor")));
+
+        var totalBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+        var leftBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+        list.AddChild(totalBox);
+        list.AddChild(leftBox);
+        list.AddChild(new HLine());
+
+        void Summarize()
+        {
+            var assigned = 0;
+            foreach (var (id, _) in lines)
+            {
+                assigned += sums.GetValueOrDefault(id);
+            }
+
+            totalBox.RemoveAllChildren();
+            totalBox.AddChild(new Label { Text = Loc.GetString("ce-funding-widget-total", ("total", string.Empty)), VerticalAlignment = Control.VAlignment.Center });
+            AddCoins(totalBox, _funding);
+
+            leftBox.RemoveAllChildren();
+            var over = assigned > _funding;
+            leftBox.AddChild(new Label
+            {
+                Text = over
+                    ? Loc.GetString("ce-salary-widget-over", ("over", string.Empty))
+                    : Loc.GetString("ce-funding-widget-left", ("left", string.Empty)),
+                FontColorOverride = over ? StyleNano.DangerousRedFore : null,
+                VerticalAlignment = Control.VAlignment.Center,
+            });
+            AddCoins(leftBox, Math.Abs(_funding - assigned));
+        }
+
+        foreach (var (id, name) in lines)
+        {
+            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8 };
+            row.AddChild(new Label
+            {
+                Text = name,
+                HorizontalExpand = true,
+                ClipText = true,
+                VerticalAlignment = Control.VAlignment.Center,
+            });
+
+            var coins = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4, MinWidth = 120 };
+            var edit = new LineEdit
+            {
+                Text = sums.GetValueOrDefault(id).ToString(),
+                Editable = !signed,
+                MinWidth = 70,
+            };
+
+            var line = id;
+            edit.OnTextChanged += args =>
+            {
+                var parsed = int.TryParse(args.Text, out var sum) ? Math.Clamp(sum, 0, CEFormFieldSum.MaxSum) : 0;
+                sums[line] = parsed;
+                coins.RemoveAllChildren();
+                AddCoins(coins, parsed);
+                Summarize();
+            };
+
+            // The server gets the whole list once the person stops typing.
+            void Send()
+            {
+                OnSetField?.Invoke(key, CEFormFieldFunding.Serialize(lines.Select(l => new KeyValuePair<string, int>(l.Id, sums.GetValueOrDefault(l.Id)))));
             }
 
             edit.OnTextEntered += _ => Send();
