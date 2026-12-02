@@ -21,7 +21,7 @@ ce-form-death-paper =
     ────────────────────────────
     We certify the death of the resident named above.
     ────────────────────────────
-    {"[italic]Signatures of the Hospital staff:[/italic]"}
+    {"[italic]Signatures of the Hospital staff and, for the governor, of the council of the heads:[/italic]"}
 ce-form-death-approved-title = Approved: { $form }
 ce-form-death-approved-text =
     {"[head=2]NOTICE[/head]"}

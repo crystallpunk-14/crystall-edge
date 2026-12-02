@@ -4,6 +4,25 @@
   root: !type:CECertCouncil
     fraction: 0.6666667
 
+# The petition of the city: more than half of the residents, the declared dead do not count.
+- type: certRule
+  id: CityPetition
+  root: !type:CECertThreshold
+    group: !type:CESignerGroupResidents
+      groupName: ce-cert-group-residents
+    fraction: 0.5
+    strict: true
+
+# The same, to remove the governor: the governor does not count.
+- type: certRule
+  id: CityPetitionExceptGovernor
+  root: !type:CECertThreshold
+    group: !type:CESignerGroupResidents
+      excludeGovernor: true
+      groupName: ce-cert-group-residents
+    fraction: 0.5
+    strict: true
+
 # The hospital speaks for the death of a head or of the governor: the warden, or two thirds of the hospital.
 - type: certRule
   id: HospitalApproval

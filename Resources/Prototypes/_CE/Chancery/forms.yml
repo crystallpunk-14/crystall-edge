@@ -153,11 +153,8 @@
               jobField: job
               groupName: ce-cert-group-department-staff
             fraction: 0.6666667
-          - !type:CECertThreshold
-            group: !type:CESignerGroupResidents
-              groupName: ce-cert-group-residents
-            fraction: 0.5
-            strict: true
+          - !type:CECertRef
+            rule: CityPetition
   event: !type:CEFormAppointHeadEvent
     candidateField: candidate
     jobField: job
@@ -276,11 +273,8 @@
       field: candidate
     - !type:CECertAnyOf
       nodes:
-      - !type:CECertThreshold
-        group: !type:CESignerGroupResidents
-          groupName: ce-cert-group-residents
-        fraction: 0.5
-        strict: true
+      - !type:CECertRef
+        rule: CityPetition
       - !type:CECertRef
         rule: Council
   event: !type:CEFormAppointGovernorEvent
@@ -308,12 +302,8 @@
     - !type:CECertGovernorPresent
     - !type:CECertAnyOf
       nodes:
-      - !type:CECertThreshold
-        group: !type:CESignerGroupResidents
-          excludeGovernor: true
-          groupName: ce-cert-group-residents
-        fraction: 0.5
-        strict: true
+      - !type:CECertRef
+        rule: CityPetitionExceptGovernor
       - !type:CECertRef
         rule: Council
     - !type:CECertSigner

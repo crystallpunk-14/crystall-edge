@@ -118,6 +118,21 @@ public sealed partial class CECrewManifestSystem : EntitySystem
     }
 
     /// <summary>
+    ///     Every manifest record whose character was declared dead by the chancery, in one pass.
+    /// </summary>
+    public HashSet<StationRecordKey> GetDeclaredDeadRecords()
+    {
+        var result = new HashSet<StationRecordKey>();
+        var query = EntityQueryEnumerator<CECharacterRecordComponent, CEDeclaredDeadComponent>();
+        while (query.MoveNext(out _, out var record, out _))
+        {
+            result.Add(record.Record);
+        }
+
+        return result;
+    }
+
+    /// <summary>
     ///     Whether the character owning a manifest record was declared dead by the chancery.
     /// </summary>
     public bool IsDeclaredDead(StationRecordKey key)

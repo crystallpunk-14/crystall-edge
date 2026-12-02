@@ -144,9 +144,10 @@ public sealed partial class CEChancerySystem : EntitySystem
     public List<CECertResident> GetResidents(EntityUid station)
     {
         var result = new List<CECertResident>();
+        var dead = _manifest.GetDeclaredDeadRecords();
         foreach (var (id, record) in _records.GetRecordsOfType<GeneralStationRecord>(station))
         {
-            result.Add(new CECertResident(id, record.JobPrototype, _manifest.IsDeclaredDead(new StationRecordKey(id, station))));
+            result.Add(new CECertResident(id, record.JobPrototype, dead.Contains(new StationRecordKey(id, station))));
         }
 
         return result;
