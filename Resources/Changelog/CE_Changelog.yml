@@ -2041,3 +2041,22 @@
   id: 1168
   time: '2026-12-02T13:50:35.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/618
+- author: TheShuEd
+  changes:
+  - message: Salaries no longer come in wallets. They just come as cash.
+    type: Tweak
+  - message: "There have been a lot of changes to the bureaucracy\u2014why should\
+      \ I describe them if no one reads the changelog, and almost no one has even\
+      \ had a chance to get familiar with the basic bureaucracy yet?"
+    type: Tweak
+  - message: The Solution Normalizer has been restored and once again replaces the
+      Alchemy Tuner. The effects of weakening reagents and extending their duration
+      are now provided by plain water.
+    type: Tweak
+  - message: The reagent sandbox interface is now significantly more user-friendly.
+    type: Tweak
+  - message: Alchemical solutions now work on the dead!
+    type: Fix
+  id: 1169
+  time: '2026-12-02T23:21:35.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/619
