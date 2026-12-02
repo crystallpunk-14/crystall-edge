@@ -253,10 +253,13 @@ public sealed partial class CESalarySystem : EntitySystem
     }
 
     /// <summary>
-    /// A sum as coins in words, without markup.
+    /// A sum as coins in words, without markup. Nothing is a dash.
     /// </summary>
     public string Pretty(int sum)
     {
+        if (sum <= 0)
+            return "—";
+
         return FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim();
     }
 }

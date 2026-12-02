@@ -10,8 +10,7 @@
   - type: CEPackable
     result: CEMachineCoreAccountingDesk
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
+    snapCardinals: true
     sprite: _CE/Structures/Furniture/Tables/accounting_desk.rsi
     state: icon
   - type: Icon
@@ -30,6 +29,7 @@
     interfaces:
       enum.CEAccountingDeskUiKey.Key:
         type: CEAccountingDeskBoundUserInterface
+  - type: Climbable
   - type: ItemSlots
     slots:
       paper:

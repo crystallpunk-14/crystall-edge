@@ -22,30 +22,6 @@ ce-salary-head-text =
     { $list }
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}
-ce-salary-report-title = Salary report: { $department }
-ce-salary-report-text =
-    {"[head=2]SALARY REPORT[/head]"}
-    ────────────────────────────
-    {"[bold]Department:[/bold] "}{ $department }
-    {"[bold]Funding:[/bold] "}{ $budget }
-    {"[bold]Not assigned:[/bold] "}{ $left }
-    {"[bold]Share of the rest for everyone:[/bold] "}{ $share }
-    ────────────────────────────
-    {"[bold]Assigned:[/bold]"}
-    { $list }
-    ────────────────────────────
-    {"[italic]Imperial Chancery[/italic]"}
-ce-salary-funding-title = Funding volume: { $department }
-ce-salary-funding-text =
-    {"[head=2]FUNDING VOLUME[/head]"}
-    ────────────────────────────
-    {"[bold]Department:[/bold] "}{ $department }
-    {"[bold]Base:[/bold] "}{ $base }
-    {"[bold]For every resident of the peak:[/bold] "}{ $perPlayer }
-    {"[bold]Peak of residents:[/bold] "}{ $peak }
-    {"[bold]Allotted for the dawn:[/bold] "}{ $budget }
-    ────────────────────────────
-    {"[italic]Imperial Chancery[/italic]"}
 ce-salary-widget-budget = Funding: { $budget }
 ce-salary-widget-left = Not assigned: { $left }
 ce-salary-widget-over = Assigned over the funding: { $over }

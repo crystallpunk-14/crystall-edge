@@ -3,30 +3,30 @@ ce-form-appoint-governor-description = Ставит жителя на пусто
 ce-form-appoint-governor-requirements-candidate = Личная подпись кандидата.
 ce-form-appoint-governor-requirements-support = Больше половины жителей города либо две трети совета глав.
 ce-form-appoint-governor-paper =
-    {"[head=2]НАЗНАЧЕНИЕ ГУБЕРНАТОРА[/head]"}
+    {"[head=2]ПРИКАЗ О НАЗНАЧЕНИИ ГУБЕРНАТОРА[/head]"}
     ────────────────────────────
-    {"[bold]Кому:[/bold] "}Имперская канцелярия
+    {"[bold]Адресат:[/bold] "}Имперская канцелярия
     {"[bold]Кандидат:[/bold] "}{ $candidate }
     ────────────────────────────
-    Прошу назначить названное лицо на пустое место губернатора.
+    Прошу назначить указанное лицо на вакантную должность губернатора.
     ────────────────────────────
     {"[italic]Подписи кандидата и города:[/italic]"}
 ce-form-appoint-governor-approved-title = Одобрено: { $form }
 ce-form-appoint-governor-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
-    {"[bold]Запрос:[/bold] "}{ $form }
+    {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
     ────────────────────────────
-    Согласно запросу от { $requester }, { $candidate } назначен губернатором.
+    Рассмотрев запрос { $requester }, канцелярия постановила: назначить { $candidate } губернатором.
     ────────────────────────────
     {"[italic]Имперская канцелярия[/italic]"}
 ce-form-appoint-governor-rejected-title = Отказано: { $form }
 ce-form-appoint-governor-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
-    {"[bold]Запрос:[/bold] "}{ $form }
+    {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}
     ────────────────────────────
@@ -39,30 +39,30 @@ ce-form-overthrow-governor-description = Снимает губернатора, 
 ce-form-overthrow-governor-requirements-support = Больше половины жителей города (губернатор в счёт не входит) либо две трети совета глав.
 ce-form-overthrow-governor-requirements-successor = Личная подпись преемника, если он назван.
 ce-form-overthrow-governor-paper =
-    {"[head=2]СНЯТИЕ ГУБЕРНАТОРА[/head]"}
+    {"[head=2]ПРИКАЗ ОБ ОСВОБОЖДЕНИИ ОТ ДОЛЖНОСТИ ГУБЕРНАТОРА[/head]"}
     ────────────────────────────
-    {"[bold]Кому:[/bold] "}Имперская канцелярия
+    {"[bold]Адресат:[/bold] "}Имперская канцелярия
     {"[bold]Преемник:[/bold] "}{ $successor }
     ────────────────────────────
-    Прошу снять действующего губернатора и сделать его безработным.
+    Прошу освободить действующего губернатора от должности.
     ────────────────────────────
     {"[italic]Подписи города и преемника:[/italic]"}
 ce-form-overthrow-governor-approved-title = Одобрено: { $form }
 ce-form-overthrow-governor-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
-    {"[bold]Запрос:[/bold] "}{ $form }
+    {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
     ────────────────────────────
-    Согласно запросу от { $requester }, губернатор снят с места. Преемник: { $successor }.
+    Рассмотрев запрос { $requester }, канцелярия постановила: освободить губернатора от должности; преемник: { $successor }.
     ────────────────────────────
     {"[italic]Имперская канцелярия[/italic]"}
 ce-form-overthrow-governor-rejected-title = Отказано: { $form }
 ce-form-overthrow-governor-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
-    {"[bold]Запрос:[/bold] "}{ $form }
+    {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}
     ────────────────────────────
@@ -75,30 +75,30 @@ ce-form-transfer-governor-description = Губернатор отдаёт мес
 ce-form-transfer-governor-requirements-governor = Личная подпись губернатора.
 ce-form-transfer-governor-requirements-successor = Личная подпись преемника.
 ce-form-transfer-governor-paper =
-    {"[head=2]ПЕРЕДАЧА ДОЛЖНОСТИ ГУБЕРНАТОРА[/head]"}
+    {"[head=2]ЗАЯВЛЕНИЕ О ПЕРЕДАЧЕ ДОЛЖНОСТИ ГУБЕРНАТОРА[/head]"}
     ────────────────────────────
-    {"[bold]Кому:[/bold] "}Имперская канцелярия
+    {"[bold]Адресат:[/bold] "}Имперская канцелярия
     {"[bold]Преемник:[/bold] "}{ $successor }
     ────────────────────────────
-    Передаю своё место названному лицу и становлюсь безработным.
+    Передаю свою должность указанному лицу и освобождаюсь от службы.
     ────────────────────────────
     {"[italic]Подписи губернатора и преемника:[/italic]"}
 ce-form-transfer-governor-approved-title = Одобрено: { $form }
 ce-form-transfer-governor-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
-    {"[bold]Запрос:[/bold] "}{ $form }
+    {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
     ────────────────────────────
-    Согласно запросу от { $requester }, должность губернатора передана: { $successor }.
+    Рассмотрев запрос { $requester }, канцелярия постановила: принять передачу должности губернатора; преемник: { $successor }.
     ────────────────────────────
     {"[italic]Имперская канцелярия[/italic]"}
 ce-form-transfer-governor-rejected-title = Отказано: { $form }
 ce-form-transfer-governor-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
-    {"[bold]Запрос:[/bold] "}{ $form }
+    {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}
     ────────────────────────────

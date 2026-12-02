@@ -43,11 +43,7 @@
   - type: CEMailbox
     whitelist:
       tags:
-      - Document
-      - Folder
-      - Write
-      - Book
-      - CEWallet
+      - Docume      - CEWallet # CrystallEdge: salary comes in wallets, pla
     maxItemSize: Normal
     sendSound:
       path: /Audio/Effects/unwrap.ogg

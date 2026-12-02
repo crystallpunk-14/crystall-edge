@@ -263,6 +263,14 @@ public sealed partial class CEChancerySystem : EntitySystem
     }
 
     /// <summary>
+    /// A sum as coins in words, without markup. Nothing is a dash.
+    /// </summary>
+    private string PrettySum(int sum)
+    {
+        return sum <= 0 ? "—" : FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim();
+    }
+
+    /// <summary>
     /// One line per person: the name and the sum in coins.
     /// </summary>
     private string FormatSalaries(string raw, EntityUid station)
@@ -276,7 +284,7 @@ public sealed partial class CEChancerySystem : EntitySystem
             var name = _records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out var record)
                 ? record.Name
                 : Loc.GetString("ce-form-value-empty");
-            var pretty = FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim();
+            var pretty = PrettySum(sum);
             lines.Add($"{name}: {pretty}");
         }
 
@@ -307,7 +315,7 @@ public sealed partial class CEChancerySystem : EntitySystem
                 return FormatSalaries(raw, station);
             case CEFormFieldSum:
                 return int.TryParse(raw, out var sum)
-                    ? FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim()
+                    ? PrettySum(sum)
                     : Loc.GetString("ce-form-value-empty");
             default:
                 return raw;

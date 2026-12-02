@@ -101,24 +101,6 @@ public sealed partial class CEFormSalariesEvent : CEFormEvent
 }
 
 /// <summary>
-/// Tells the sender the salaries of their working department.
-/// </summary>
-public sealed partial class CEFormSalaryReportEvent : CEFormEvent
-{
-    [DataField]
-    public string DepartmentField = "department";
-}
-
-/// <summary>
-/// Tells the sender the funding of their working department.
-/// </summary>
-public sealed partial class CEFormFundingEvent : CEFormEvent
-{
-    [DataField]
-    public string DepartmentField = "department";
-}
-
-/// <summary>
 /// Fires a resident from a working department: they become unemployed. Not for the head of a department.
 /// </summary>
 public sealed partial class CEFormFireEvent : CEFormEvent
