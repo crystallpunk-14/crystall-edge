@@ -130,6 +130,61 @@ public sealed partial class CEFormFieldJob : CEFormField
 }
 
 /// <summary>
+/// A working department. The value is the id of the <see cref="CEWorkDepartmentPrototype"/>.
+/// </summary>
+public sealed partial class CEFormFieldWorkDepartment : CEFormField;
+
+/// <summary>
+/// A salary for every person of a working department, chosen in another field of the form.
+/// The value is a list of <c>record id:sum</c> pairs separated by commas, see <see cref="Parse"/>.
+/// </summary>
+public sealed partial class CEFormFieldSalaries : CEFormField
+{
+    /// <summary>
+    /// Key of the <see cref="CEFormFieldWorkDepartment"/> field whose staff are listed.
+    /// </summary>
+    [DataField(required: true)]
+    public string DepartmentField = string.Empty;
+
+    public static string Serialize(IEnumerable<KeyValuePair<uint, int>> salaries)
+    {
+        var parts = new List<string>();
+        foreach (var (id, sum) in salaries)
+        {
+            parts.Add($"{id}:{sum}");
+        }
+
+        return string.Join(',', parts);
+    }
+
+    /// <summary>
+    /// False if the value is not a well-formed list of record ids and sums.
+    /// </summary>
+    public static bool TryParse(string value, out Dictionary<uint, int> result)
+    {
+        result = new Dictionary<uint, int>();
+        if (value.Length == 0)
+            return true;
+
+        foreach (var part in value.Split(','))
+        {
+            var pair = part.Split(':');
+            if (pair.Length != 2 ||
+                !uint.TryParse(pair[0], out var id) ||
+                !int.TryParse(pair[1], out var sum) ||
+                sum < 0 ||
+                sum > CEFormFieldSum.MaxSum ||
+                !result.TryAdd(id, sum))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+/// <summary>
 /// A sum of money in the smallest coins.
 /// </summary>
 public sealed partial class CEFormFieldSum : CEFormField

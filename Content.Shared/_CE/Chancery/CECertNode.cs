@@ -198,6 +198,12 @@ public sealed partial class CECertDepartment : CECertNode
     [DataField]
     public ProtoId<CEWorkDepartmentPrototype>? Work;
 
+    /// <summary>
+    /// Key of a <see cref="CEFormFieldWorkDepartment"/> field: the department chosen there certifies.
+    /// </summary>
+    [DataField]
+    public string? DepartmentField;
+
     [DataField]
     public float Fraction = 2f / 3f;
 
@@ -271,6 +277,12 @@ public sealed partial class CECertDepartment : CECertNode
         {
             work = ctx.Proto.Index(fixedWork);
             return true;
+        }
+
+        if (DepartmentField != null)
+        {
+            return ctx.Values.TryGetValue(DepartmentField, out var departmentId) &&
+                   ctx.Proto.TryIndex<CEWorkDepartmentPrototype>(departmentId, out work);
         }
 
         if (JobField != null)

@@ -1,5 +1,6 @@
 using Content.Server._CE.CrewManifest;
 using Content.Server._CE.Mail;
+using Content.Server._CE.Salary;
 using Content.Shared._CE.Chancery;
 using Content.Shared._CE.Paper;
 using Content.Shared.Containers.ItemSlots;
@@ -26,6 +27,7 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
     [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private CEFormSystem _form = default!;
     [Dependency] private CEMailSystem _mail = default!;
+    [Dependency] private CESalarySystem _salary = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private PaperSystem _paper = default!;
@@ -152,6 +154,17 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
             return;
 
         comp.Values[args.Key] = args.Value;
+
+        // The list of salaries starts from the ones the chosen department has now.
+        if (field is CEFormFieldWorkDepartment)
+        {
+            foreach (var other in form.Fields)
+            {
+                if (other is CEFormFieldSalaries salaries && salaries.DepartmentField == args.Key)
+                    comp.Values[other.Key] = GetCurrentSalaries(station, args.Value);
+            }
+        }
+
         Dirty(paper, comp);
         RenderPaper(ent, paper, form, comp);
         UpdateUi(ent);
@@ -206,6 +219,20 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
         _paper.SetContent(paper, Loc.GetString(form.PaperText, CEChancerySystem.ToArgs(args)));
     }
 
+    private string GetCurrentSalaries(EntityUid station, string department)
+    {
+        if (!_proto.TryIndex<CEWorkDepartmentPrototype>(department, out var work))
+            return string.Empty;
+
+        var current = new List<KeyValuePair<uint, int>>();
+        foreach (var member in _salary.GetMembers(station, work))
+        {
+            current.Add(new KeyValuePair<uint, int>(member.Key.Id, _salary.GetAssigned(member.Mind, work)));
+        }
+
+        return CEFormFieldSalaries.Serialize(current);
+    }
+
     private bool IsValid(CEFormField field, string value, EntityUid station)
     {
         // An empty value clears the setting.
@@ -221,6 +248,10 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
                 return _proto.TryIndex<JobPrototype>(value, out var job) && jobField.IsAllowed(_proto, job);
             case CEFormFieldSum:
                 return int.TryParse(value, out var sum) && sum >= 0 && sum <= CEFormFieldSum.MaxSum;
+            case CEFormFieldWorkDepartment:
+                return _proto.HasIndex<CEWorkDepartmentPrototype>(value);
+            case CEFormFieldSalaries:
+                return CEFormFieldSalaries.TryParse(value, out _);
             default:
                 return false;
         }
@@ -282,7 +313,24 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
             certified = _chancery.BuildChecklist(form, stationUid, sender, signed, formComp.Values, checklist);
         }
 
-        _ui.SetUiState(ent.Owner, CEAccountingDeskUiKey.Key, new CEAccountingDeskUiState(residents, checklist, certified));
+        var staff = new Dictionary<string, List<uint>>();
+        var budgets = new Dictionary<string, int>();
+        if (station is { } cityStation)
+        {
+            foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
+            {
+                var ids = new List<uint>();
+                foreach (var member in _salary.GetMembers(cityStation, work))
+                {
+                    ids.Add(member.Key.Id);
+                }
+
+                staff[work.ID] = ids;
+                budgets[work.ID] = _salary.GetBudget(cityStation, work);
+            }
+        }
+
+        _ui.SetUiState(ent.Owner, CEAccountingDeskUiKey.Key, new CEAccountingDeskUiState(residents, checklist, certified, staff, budgets));
     }
 
     /// <summary>

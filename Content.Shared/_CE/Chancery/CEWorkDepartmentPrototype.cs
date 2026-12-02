@@ -26,6 +26,23 @@ public sealed partial class CEWorkDepartmentPrototype : IPrototype
     [DataField(required: true)]
     public ProtoId<JobPrototype> Head;
 
+    /// <summary>
+    /// What the department gets at every dawn whatever its staff: the base of the budget.
+    /// </summary>
+    [DataField]
+    public int BaseBudget = 50;
+
+    /// <summary>
+    /// How much the budget grows for every player of the peak online of the round.
+    /// </summary>
+    [DataField]
+    public int BudgetPerPeak = 5;
+
+    public int GetBudget(int peakOnline)
+    {
+        return BaseBudget + BudgetPerPeak * peakOnline;
+    }
+
     public static bool TryFindByJob(IPrototypeManager proto,
         string? job,
         [NotNullWhen(true)] out CEWorkDepartmentPrototype? result)

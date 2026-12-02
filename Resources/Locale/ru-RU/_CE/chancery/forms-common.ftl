@@ -13,3 +13,6 @@ ce-form-field-successor = Преемник
 ce-form-field-successor-optional = Преемник (необязательно)
 ce-form-field-candidate = Кандидат
 ce-form-field-head-job = Профессия главы
+ce-form-field-salary = Жалование
+ce-form-field-department = Отдел
+ce-form-field-salaries = Жалование сотрудников

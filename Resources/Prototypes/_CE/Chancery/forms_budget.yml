@@ -1,0 +1,65 @@
+- type: form
+  id: Salaries
+  name: ce-form-salaries-name
+  category: Finance
+  description: ce-form-salaries-description
+  requirements:
+  - ce-form-salaries-requirements-department
+  fields:
+  - !type:CEFormFieldWorkDepartment
+    key: department
+    label: ce-form-field-department
+  - !type:CEFormFieldSalaries
+    key: salaries
+    label: ce-form-field-salaries
+    departmentField: department
+  certification: !type:CECertDepartment
+    departmentField: department
+  event: !type:CEFormSalariesEvent
+    departmentField: department
+    salariesField: salaries
+  paperText: ce-form-salaries-paper
+  approvedTitle: ce-form-salaries-approved-title
+  approvedText: ce-form-salaries-approved-text
+  rejectedTitle: ce-form-salaries-rejected-title
+  rejectedText: ce-form-salaries-rejected-text
+
+- type: form
+  id: SalaryReport
+  name: ce-form-salary-report-name
+  category: Finance
+  description: ce-form-salary-report-description
+  requirements:
+  - ce-form-salary-report-requirements-signature
+  fields:
+  - !type:CEFormFieldWorkDepartment
+    key: department
+    label: ce-form-field-department
+  certification: !type:CECertSigner {}
+  event: !type:CEFormSalaryReportEvent
+    departmentField: department
+  paperText: ce-form-salary-report-paper
+  approvedTitle: ce-form-salary-report-approved-title
+  approvedText: ce-form-salary-report-approved-text
+  rejectedTitle: ce-form-salary-report-rejected-title
+  rejectedText: ce-form-salary-report-rejected-text
+
+- type: form
+  id: Funding
+  name: ce-form-funding-name
+  category: Finance
+  description: ce-form-funding-description
+  requirements:
+  - ce-form-funding-requirements-signature
+  fields:
+  - !type:CEFormFieldWorkDepartment
+    key: department
+    label: ce-form-field-department
+  certification: !type:CECertSigner {}
+  event: !type:CEFormFundingEvent
+    departmentField: department
+  paperText: ce-form-funding-paper
+  approvedTitle: ce-form-funding-approved-title
+  approvedText: ce-form-funding-approved-text
+  rejectedTitle: ce-form-funding-rejected-title
+  rejectedText: ce-form-funding-rejected-text

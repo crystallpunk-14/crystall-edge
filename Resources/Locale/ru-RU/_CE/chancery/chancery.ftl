@@ -33,3 +33,6 @@ ce-chancery-reason-not-vacant = место главы не пусто
 ce-chancery-reason-governor-not-vacant = место губернатора не пусто
 ce-chancery-reason-no-governor = в городе нет губернатора
 ce-chancery-reason-not-governor = заявитель не является губернатором
+ce-chancery-reason-no-department = отдел не указан
+ce-chancery-reason-bad-salaries = жалование указано неверно
+ce-chancery-reason-over-budget = жалование превышает финансирование отдела

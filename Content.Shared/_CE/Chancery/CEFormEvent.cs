@@ -79,6 +79,43 @@ public sealed partial class CEFormHireEvent : CEFormEvent
 
     [DataField]
     public string JobField = "job";
+
+    /// <summary>
+    /// Key of the sum field: the salary of the hired in the new department.
+    /// </summary>
+    [DataField]
+    public string SalaryField = "salary";
+}
+
+/// <summary>
+/// Sets the salary of every person of a working department, the head too. Whoever is not listed gets nothing assigned
+/// and shares what is left of the budget.
+/// </summary>
+public sealed partial class CEFormSalariesEvent : CEFormEvent
+{
+    [DataField]
+    public string DepartmentField = "department";
+
+    [DataField]
+    public string SalariesField = "salaries";
+}
+
+/// <summary>
+/// Tells the sender the salaries of their working department.
+/// </summary>
+public sealed partial class CEFormSalaryReportEvent : CEFormEvent
+{
+    [DataField]
+    public string DepartmentField = "department";
+}
+
+/// <summary>
+/// Tells the sender the funding of their working department.
+/// </summary>
+public sealed partial class CEFormFundingEvent : CEFormEvent
+{
+    [DataField]
+    public string DepartmentField = "department";
 }
 
 /// <summary>

@@ -13,3 +13,6 @@ ce-form-field-successor = Successor
 ce-form-field-successor-optional = Successor (optional)
 ce-form-field-candidate = Candidate
 ce-form-field-head-job = Job of the head
+ce-form-field-salary = Salary
+ce-form-field-department = Department
+ce-form-field-salaries = Salaries of the staff

@@ -1,5 +1,6 @@
 using Content.Server._CE.CrewManifest;
 using Content.Server._CE.Jobs;
+using Content.Server._CE.Salary;
 using Content.Shared._CE.Chancery;
 using Content.Shared.Roles;
 using Content.Shared.StationRecords;
@@ -16,6 +17,7 @@ public sealed partial class CEPersonnelFormsSystem : EntitySystem
 {
     [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private CEJobChangeSystem _jobChange = default!;
+    [Dependency] private CESalarySystem _salary = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private StationRecordsSystem _records = default!;
 
@@ -27,6 +29,7 @@ public sealed partial class CEPersonnelFormsSystem : EntitySystem
     private static readonly LocId NotInDepartment = "ce-chancery-reason-not-in-department";
     private static readonly LocId AlreadyHolds = "ce-chancery-reason-already-holds";
     private static readonly LocId ChangeFailed = "ce-chancery-reason-job-change-failed";
+    private static readonly LocId OverBudget = "ce-chancery-reason-over-budget";
 
     [SubscribeLocalEvent]
     private void OnHire(EntityUid uid, CEChanceryQueueComponent comp, CEFormHireEvent args)
@@ -54,11 +57,31 @@ public sealed partial class CEPersonnelFormsSystem : EntitySystem
             return;
         }
 
+        // The salary of the hired comes out of the budget of the new department, with what the others are assigned.
+        var salary = 0;
+        if (args.Values.TryGetValue(args.SalaryField, out var rawSalary) && !string.IsNullOrEmpty(rawSalary))
+            int.TryParse(rawSalary, out salary);
+
+        var assigned = salary;
+        foreach (var member in _salary.GetMembers(args.Station, newWork))
+        {
+            if (member.Mind != mind)
+                assigned += _salary.GetAssigned(member.Mind, newWork);
+        }
+
+        if (assigned > _salary.GetBudget(args.Station, newWork))
+        {
+            args.Reject(OverBudget);
+            return;
+        }
+
         if (!_jobChange.TryChangeJob(mind, newJob!, out _))
         {
             args.Reject(ChangeFailed);
             return;
         }
+
+        _salary.SetAssigned(mind, newWork, salary);
 
         args.AddRecipient(resident);
         AddHeads(args, newWork);

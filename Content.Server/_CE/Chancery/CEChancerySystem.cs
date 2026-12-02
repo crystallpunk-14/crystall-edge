@@ -262,6 +262,27 @@ public sealed partial class CEChancerySystem : EntitySystem
         return result;
     }
 
+    /// <summary>
+    /// One line per person: the name and the sum in coins.
+    /// </summary>
+    private string FormatSalaries(string raw, EntityUid station)
+    {
+        if (!CEFormFieldSalaries.TryParse(raw, out var salaries) || salaries.Count == 0)
+            return Loc.GetString("ce-form-value-empty");
+
+        var lines = new List<string>();
+        foreach (var (id, sum) in salaries)
+        {
+            var name = _records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out var record)
+                ? record.Name
+                : Loc.GetString("ce-form-value-empty");
+            var pretty = FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim();
+            lines.Add($"{name}: {pretty}");
+        }
+
+        return string.Join('\n', lines);
+    }
+
     private string FormatValue(CEFormField field, string? raw, EntityUid station)
     {
         if (string.IsNullOrEmpty(raw))
@@ -278,6 +299,12 @@ public sealed partial class CEChancerySystem : EntitySystem
                 return _proto.TryIndex<JobPrototype>(raw, out var job)
                     ? Loc.GetString(job.Name)
                     : Loc.GetString("ce-form-value-empty");
+            case CEFormFieldWorkDepartment:
+                return _proto.TryIndex<CEWorkDepartmentPrototype>(raw, out var work)
+                    ? Loc.GetString(_proto.Index(work.Department).Name)
+                    : Loc.GetString("ce-form-value-empty");
+            case CEFormFieldSalaries:
+                return FormatSalaries(raw, station);
             case CEFormFieldSum:
                 return int.TryParse(raw, out var sum)
                     ? FormattedMessage.RemoveMarkupPermissive(_currency.GetCurrencyPrettyString(sum)).Trim()

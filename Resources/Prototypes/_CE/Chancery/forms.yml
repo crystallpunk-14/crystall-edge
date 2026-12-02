@@ -14,6 +14,9 @@
     key: job
     label: ce-form-field-job
     staffOnly: true
+  - !type:CEFormFieldSum
+    key: salary
+    label: ce-form-field-salary
   certification: !type:CECertAllOf
     nodes:
     - !type:CECertSigner
@@ -23,6 +26,7 @@
   event: !type:CEFormHireEvent
     residentField: resident
     jobField: job
+    salaryField: salary
   paperText: ce-form-hire-paper
   approvedTitle: ce-form-hire-approved-title
   approvedText: ce-form-hire-approved-text

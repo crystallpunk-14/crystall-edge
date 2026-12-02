@@ -33,3 +33,6 @@ ce-chancery-reason-not-vacant = the place of the head is not empty
 ce-chancery-reason-governor-not-vacant = the place of the governor is not empty
 ce-chancery-reason-no-governor = the city has no governor
 ce-chancery-reason-not-governor = the applicant is not the governor
+ce-chancery-reason-no-department = no department is named
+ce-chancery-reason-bad-salaries = the salaries are written wrongly
+ce-chancery-reason-over-budget = the salaries are over the funding of the department

@@ -8,6 +8,7 @@ ce-form-hire-paper =
     {"[bold]To:[/bold] "}Imperial Chancery
     {"[bold]Hired:[/bold] "}{ $resident }
     {"[bold]Job:[/bold] "}{ $job }
+    {"[bold]Salary:[/bold] "}{ $salary }
     ────────────────────────────
     I ask to enter the named person into the stated job.
     ────────────────────────────
@@ -20,7 +21,7 @@ ce-form-hire-approved-text =
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
     ────────────────────────────
-    At the request of { $requester }, { $resident } is hired as { $job }.
+    At the request of { $requester }, { $resident } is hired as { $job }, salary: { $salary }.
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}
 ce-form-hire-rejected-title = Denied: { $form }

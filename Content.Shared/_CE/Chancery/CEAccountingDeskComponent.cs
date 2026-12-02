@@ -32,10 +32,25 @@ public enum CEAccountingDeskUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class CEAccountingDeskUiState(List<CEMailRecipient> residents, List<CECertLine> checklist, bool certified)
+public sealed class CEAccountingDeskUiState(
+    List<CEMailRecipient> residents,
+    List<CECertLine> checklist,
+    bool certified,
+    Dictionary<string, List<uint>> staff,
+    Dictionary<string, int> budgets)
     : BoundUserInterfaceState
 {
     public readonly List<CEMailRecipient> Residents = residents;
+
+    /// <summary>
+    /// Record ids of the people of every working department, the head too, by the id of the department.
+    /// </summary>
+    public readonly Dictionary<string, List<uint>> Staff = staff;
+
+    /// <summary>
+    /// What every working department gets at the next dawn, by the id of the department.
+    /// </summary>
+    public readonly Dictionary<string, int> Budgets = budgets;
 
     /// <summary>
     /// What the form in the slot needs signed, empty if there is no form.

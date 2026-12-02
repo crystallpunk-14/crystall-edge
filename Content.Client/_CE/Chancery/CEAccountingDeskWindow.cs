@@ -42,6 +42,9 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
 
     private Entity<CEAccountingDeskComponent> _desk;
     private List<CEMailRecipient> _residents = new();
+    private Dictionary<string, List<uint>> _staff = new();
+    private Dictionary<string, int> _budgets = new();
+    private string _staffKey = string.Empty;
     private List<CECertLine> _checklist = new();
     private bool _certified;
     private BoxContainer? _checklistBox;
@@ -75,9 +78,15 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         _residents = state.Residents;
         _checklist = state.Checklist;
         _certified = state.Certified;
+        _staff = state.Staff;
+        _budgets = state.Budgets;
+
+        var staffKey = string.Join(';', _staff.OrderBy(pair => pair.Key).Select(pair => $"{pair.Key}={string.Join(',', pair.Value)}:{_budgets.GetValueOrDefault(pair.Key)}"));
+        var staffChanged = staffKey != _staffKey;
+        _staffKey = staffKey;
 
         // Typing in a field must survive the answer of the server: only the checklist is redrawn.
-        if (residentsChanged || _checklistBox == null)
+        if (residentsChanged || staffChanged || _checklistBox == null)
             Rebuild();
         else
             BuildChecklist();
@@ -105,7 +114,20 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
             return $"blank:{_category}";
 
         if (_entity.TryGetComponent<CEFormComponent>(paper, out var form))
-            return $"form:{paper}:{form.Form}:{_form.IsSigned(paper)}:{_residents.Count}";
+        {
+            // A salary list is drawn for the department chosen in the form, so the choice is part of the stage.
+            var departments = string.Empty;
+            if (_prototype.TryIndex(form.Form, out var proto))
+            {
+                foreach (var field in proto.Fields)
+                {
+                    if (field is CEFormFieldWorkDepartment && form.Values.TryGetValue(field.Key, out var chosen))
+                        departments += $"{field.Key}={chosen};";
+                }
+            }
+
+            return $"form:{paper}:{form.Form}:{_form.IsSigned(paper)}:{_residents.Count}:{departments}";
+        }
 
         return "empty";
     }
@@ -288,6 +310,36 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
                     _root.AddChild(option);
                     break;
                 }
+                case CEFormFieldWorkDepartment:
+                {
+                    var option = new OptionButton { Disabled = signed };
+                    option.AddItem(Loc.GetString("ce-accounting-desk-none"), 0);
+                    var departments = _prototype.EnumeratePrototypes<CEWorkDepartmentPrototype>()
+                        .OrderBy(d => Loc.GetString(_prototype.Index(d.Department).Name))
+                        .ToList();
+                    var selected = 0;
+                    for (var i = 0; i < departments.Count; i++)
+                    {
+                        option.AddItem(Loc.GetString(_prototype.Index(departments[i].Department).Name), i + 1);
+                        if (value == departments[i].ID)
+                            selected = i + 1;
+                    }
+
+                    option.SelectId(selected);
+                    option.OnItemSelected += args =>
+                    {
+                        args.Button.SelectId(args.Id);
+                        OnSetField?.Invoke(key, args.Id == 0 ? string.Empty : departments[args.Id - 1].ID);
+                    };
+                    _root.AddChild(option);
+                    break;
+                }
+                case CEFormFieldSalaries salariesField:
+                {
+                    comp.Values.TryGetValue(salariesField.DepartmentField, out var department);
+                    _root.AddChild(BuildSalaries(key, department, value ?? string.Empty, signed));
+                    break;
+                }
                 default:
                 {
                     var edit = new LineEdit { Text = value ?? string.Empty, Editable = !signed };
@@ -307,6 +359,143 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         _checklistBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4 };
         _root.AddChild(_checklistBox);
         BuildChecklist();
+    }
+
+    private static readonly (string State, int Value)[] Coins = [("p", 1000), ("g", 100), ("s", 10), ("c", 1)];
+
+    /// <summary>
+    /// A name and a sum of coins for every person of the chosen department, with the coins drawn as they will be paid
+    /// and what is left of the funding. A sum is sent to the server when the field is left.
+    /// </summary>
+    private Control BuildSalaries(string key, string? department, string value, bool signed)
+    {
+        var panel = new PanelContainer();
+        panel.AddStyleClass(StyleClass.PanelDark);
+        var list = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 5, Margin = new Thickness(8) };
+        panel.AddChild(list);
+
+        if (string.IsNullOrEmpty(department) || !_staff.TryGetValue(department, out var staff))
+        {
+            list.AddChild(Text(Loc.GetString("ce-salary-widget-pick"), StyleNano.ConcerningOrangeFore));
+            return panel;
+        }
+
+        if (staff.Count == 0)
+        {
+            list.AddChild(Text(Loc.GetString("ce-salary-widget-empty"), StyleNano.ConcerningOrangeFore));
+            return panel;
+        }
+
+        CEFormFieldSalaries.TryParse(value, out var sums);
+        var budget = _budgets.GetValueOrDefault(department);
+
+        var budgetBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+        var leftBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+        list.AddChild(budgetBox);
+        list.AddChild(leftBox);
+        list.AddChild(new HLine());
+
+        void Summarize()
+        {
+            var assigned = 0;
+            foreach (var id in staff)
+            {
+                assigned += sums.GetValueOrDefault(id);
+            }
+
+            budgetBox.RemoveAllChildren();
+            budgetBox.AddChild(new Label { Text = Loc.GetString("ce-salary-widget-budget", ("budget", string.Empty)), VerticalAlignment = Control.VAlignment.Center });
+            AddCoins(budgetBox, budget);
+
+            leftBox.RemoveAllChildren();
+            var over = assigned > budget;
+            leftBox.AddChild(new Label
+            {
+                Text = over
+                    ? Loc.GetString("ce-salary-widget-over", ("over", string.Empty))
+                    : Loc.GetString("ce-salary-widget-left", ("left", string.Empty)),
+                FontColorOverride = over ? StyleNano.DangerousRedFore : null,
+                VerticalAlignment = Control.VAlignment.Center,
+            });
+            AddCoins(leftBox, Math.Abs(budget - assigned));
+        }
+
+        foreach (var id in staff)
+        {
+            var resident = _residents.FirstOrDefault(r => r.RecordId == id);
+            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8 };
+            row.AddChild(new Label
+            {
+                Text = $"{resident.Name}, {resident.JobTitle}",
+                HorizontalExpand = true,
+                ClipText = true,
+                VerticalAlignment = Control.VAlignment.Center,
+            });
+
+            var coins = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4, MinWidth = 120 };
+            var edit = new LineEdit
+            {
+                Text = sums.GetValueOrDefault(id).ToString(),
+                Editable = !signed,
+                MinWidth = 70,
+            };
+
+            var recordId = id;
+            edit.OnTextChanged += args =>
+            {
+                var parsed = int.TryParse(args.Text, out var sum) ? Math.Clamp(sum, 0, CEFormFieldSum.MaxSum) : 0;
+                sums[recordId] = parsed;
+                coins.RemoveAllChildren();
+                AddCoins(coins, parsed);
+                Summarize();
+            };
+
+            // The server gets the whole list once the person stops typing.
+            void Send()
+            {
+                OnSetField?.Invoke(key, CEFormFieldSalaries.Serialize(staff.Select(s => new KeyValuePair<uint, int>(s, sums.GetValueOrDefault(s)))));
+            }
+
+            edit.OnTextEntered += _ => Send();
+            edit.OnFocusExit += _ => Send();
+
+            AddCoins(coins, sums.GetValueOrDefault(id));
+            row.AddChild(edit);
+            row.AddChild(coins);
+            list.AddChild(row);
+        }
+
+        Summarize();
+        return panel;
+    }
+
+    /// <summary>
+    /// A sum as the coins it is paid in: an icon and a count for every denomination.
+    /// </summary>
+    private void AddCoins(BoxContainer box, int sum)
+    {
+        if (sum <= 0)
+        {
+            box.AddChild(new Label { Text = "0", VerticalAlignment = Control.VAlignment.Center });
+            return;
+        }
+
+        foreach (var (state, value) in Coins)
+        {
+            var count = sum / value;
+            sum %= value;
+            if (count <= 0)
+                continue;
+
+            box.AddChild(new TextureRect
+            {
+                Texture = _sprite.Frame0(new SpriteSpecifier.Rsi(new ResPath("/Textures/_CE/Interface/coins.rsi"), state)),
+                MinSize = new Vector2(20, 20),
+                Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                VerticalAlignment = Control.VAlignment.Center,
+            });
+            box.AddChild(new Label { Text = count.ToString(), VerticalAlignment = Control.VAlignment.Center });
+        }
     }
 
     /// <summary>
