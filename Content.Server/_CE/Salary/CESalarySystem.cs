@@ -184,19 +184,31 @@ public sealed partial class CESalarySystem : EntitySystem
     /// </summary>
     public int GetBudget(EntityUid station, CEWorkDepartmentPrototype work)
     {
+        return GetBudgets(station).GetValueOrDefault(work.ID);
+    }
+
+    /// <summary>
+    /// What every working department gets at the next dawn, by the id of the department.
+    /// </summary>
+    public Dictionary<string, int> GetBudgets(EntityUid station)
+    {
         var lines = GetFunding(station);
+        var shared = lines.GetValueOrDefault(CEFormFieldFunding.GovernorLine);
         var count = 0;
-        var shared = 0;
-        foreach (var other in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
+        foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
         {
             count++;
-            shared += lines.GetValueOrDefault(other.ID);
+            shared += lines.GetValueOrDefault(work.ID);
         }
 
-        shared += lines.GetValueOrDefault(CEFormFieldFunding.GovernorLine);
+        var part = count > 0 ? Math.Max(0, GetTotal(station) - shared) / count : 0;
+        var result = new Dictionary<string, int>();
+        foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
+        {
+            result[work.ID] = lines.GetValueOrDefault(work.ID) + part;
+        }
 
-        var rest = Math.Max(0, GetTotal(station) - shared);
-        return lines.GetValueOrDefault(work.ID) + (count > 0 ? rest / count : 0);
+        return result;
     }
 
     /// <summary>

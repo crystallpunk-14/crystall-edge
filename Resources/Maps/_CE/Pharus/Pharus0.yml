@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 11/29/2026 20:16:55
-  entityCount: 1268
+  time: 12/02/2026 13:06:22
+  entityCount: 1271
 maps:
 - 1
 grids:
@@ -373,6 +373,18 @@ entities:
             32,-40: []
             32,-39: []
     - type: LightTree
+- proto: CEAccountingDesk
+  entities:
+  - uid: 1178
+    components:
+    - type: Transform
+      parent: 1
+      pos: 13.5,-35.5
+  - uid: 1188
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,-18.5
 - proto: CEArmchairDarkPillowGreen
   entities:
   - uid: 156
@@ -1633,17 +1645,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 22.433294,-15.875463
-- proto: CEClothingCloakHospitalWarden
-  entities:
-  - uid: 1098
-    components:
-    - type: Transform
-      parent: 1097
-    - type: Clothing
-      inSlotFlag: CLOAK
-      inSlot: cloak
-    - type: Physics
-      canCollide: False
 - proto: CEClothingCloakVampireBlue
   entities:
   - uid: 328
@@ -2512,11 +2513,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 37.5,-17.5
-  - uid: 698
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.5,-10.5
   - uid: 1056
     components:
     - type: Transform
@@ -2552,6 +2548,28 @@ entities:
     - type: Transform
       parent: 1
       pos: -3.5,-25.5
+- proto: CEMailbox
+  entities:
+  - uid: 237
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-36.5
+  - uid: 698
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-10.5
+  - uid: 1097
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.5,-17.5
+  - uid: 1098
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-18.5
 - proto: CEMannequinHumanMale
   entities:
   - uid: 285
@@ -2603,74 +2621,6 @@ entities:
           occludes: False
         mask: !type:ContainerSlot
           ent: 350
-          showEnts: False
-          occludes: False
-        head: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        back: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        pocket1: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        pocket2: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-  - uid: 1097
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 11.5,-36.5
-    - type: ContainerContainer
-      containers:
-        shirt: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        pants: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        gloves: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        shoes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        outerClothing: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        cloak: !type:ContainerSlot
-          ent: 1098
-          showEnts: False
-          occludes: False
-        eyes: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        belt: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        belt2: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        neck: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: False
-        mask: !type:ContainerSlot
-          ent: null
           showEnts: False
           occludes: False
         head: !type:ContainerSlot
@@ -4163,6 +4113,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 19.5,-38.5
+- proto: CEResidentRegistry
+  entities:
+  - uid: 1189
+    components:
+    - type: Transform
+      parent: 1
+      pos: 27.5,-18.5
 - proto: CERubberStampApproved
   entities:
   - uid: 1139
@@ -4389,12 +4346,11 @@ entities:
       pos: 19.5,-39.5
 - proto: CESpawnPointTavernmaster
   entities:
-  - uid: 237
+  - uid: 1190
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
-      pos: 12.5,-17.5
+      pos: 13.5,-17.5
 - proto: CESpawnPointTechnician
   entities:
   - uid: 912

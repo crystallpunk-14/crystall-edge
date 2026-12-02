@@ -71,3 +71,4 @@
     - id: CEKeyGuildInner
     - id: CEKeyGuildStorage
     - id: CEKeyGuildmasterRoom
+    - id: CEKeyCouncilHall

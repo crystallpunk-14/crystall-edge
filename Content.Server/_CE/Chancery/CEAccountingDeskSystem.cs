@@ -73,6 +73,17 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
         var comp = EnsureComp<CEFormComponent>(paper);
         comp.Form = args.Form;
         comp.Values.Clear();
+
+        // The funding starts from how it is shared now, so a form left as it is changes nothing.
+        if (GetStation(ent) is { } station)
+        {
+            foreach (var field in form.Fields)
+            {
+                if (field is CEFormFieldFunding)
+                    comp.Values[field.Key] = GetCurrentFunding(station);
+            }
+        }
+
         Dirty(paper, comp);
 
         // From now on the paper is what the form says, no hand writes on it.
@@ -233,6 +244,17 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
         return CEFormFieldSalaries.Serialize(current);
     }
 
+    private string GetCurrentFunding(EntityUid station)
+    {
+        var lines = _salary.GetFunding(station);
+
+        // Nobody to pay: the governor has no line.
+        if (!_salary.HasGovernor(station))
+            lines.Remove(CEFormFieldFunding.GovernorLine);
+
+        return CEFormFieldFunding.Serialize(lines);
+    }
+
     private bool IsValid(CEFormField field, string value, EntityUid station)
     {
         // An empty value clears the setting.
@@ -319,6 +341,7 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
         var budgets = new Dictionary<string, int>();
         if (station is { } cityStation)
         {
+            budgets = _salary.GetBudgets(cityStation);
             foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
             {
                 var ids = new List<uint>();
@@ -328,7 +351,6 @@ public sealed partial class CEAccountingDeskSystem : EntitySystem
                 }
 
                 staff[work.ID] = ids;
-                budgets[work.ID] = _salary.GetBudget(cityStation, work);
             }
         }
 
