@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Numerics;
 
 namespace Content.Shared._CE.Alchemy.Effects;
@@ -19,6 +20,28 @@ public sealed partial class Scale : CEAlchemyEffect
     /// </summary>
     [DataField]
     public float Min = -1f;
+
+    public override string GuidebookText()
+    {
+        if (MathHelper.CloseTo(PerUnit.X, PerUnit.Y))
+            return AxisText("ce-alchemy-effect-scale", PerUnit.X);
+
+        var lines = new List<string>(2);
+        if (PerUnit.X != 0)
+            lines.Add(AxisText("ce-alchemy-effect-scale-horizontal", PerUnit.X));
+
+        if (PerUnit.Y != 0)
+            lines.Add(AxisText("ce-alchemy-effect-scale-vertical", PerUnit.Y));
+
+        return string.Join("\n", lines);
+    }
+
+    private static string AxisText(string key, float perUnit)
+    {
+        var sign = perUnit > 0 ? "+" : "-";
+        var percent = MathF.Round(MathF.Abs(perUnit) * 100f);
+        return Loc.GetString(key, ("percent", sign + percent.ToString(CultureInfo.InvariantCulture)));
+    }
 
     public override void Apply(ref CEAlchemyState state, CEAlchemyApplyArgs args)
     {

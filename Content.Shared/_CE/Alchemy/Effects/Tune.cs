@@ -13,6 +13,11 @@ public sealed partial class Tune : CEAlchemyEffect
     [DataField(required: true)]
     public float PerShare;
 
+    public override string GuidebookText()
+    {
+        return Loc.GetString(PerShare < 0 ? "ce-alchemy-effect-tune-extend" : "ce-alchemy-effect-tune-concentrate");
+    }
+
     public override void Apply(ref CEAlchemyState state, CEAlchemyApplyArgs args)
     {
         state.TuneSum += args.Amount * PerShare;

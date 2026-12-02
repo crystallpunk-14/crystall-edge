@@ -1,0 +1,10 @@
+ce-alchemy-effect-move-to-point = Тянет маркер раствора к своей точке на карте.
+ce-alchemy-effect-rotate-clockwise = Поворачивает маркер вокруг центра по часовой стрелке на {$degrees}° за ед.
+ce-alchemy-effect-rotate-counterclockwise = Поворачивает маркер вокруг центра против часовой стрелки на {$degrees}° за ед.
+ce-alchemy-effect-rotate-limit = Не больше {$degrees}° за одно добавление.
+ce-alchemy-effect-scale = Удаление маркера от центра: {$percent}% за ед.
+ce-alchemy-effect-scale-horizontal = Удаление маркера от центра по горизонтали: {$percent}% за ед.
+ce-alchemy-effect-scale-vertical = Удаление маркера от центра по вертикали: {$percent}% за ед.
+ce-alchemy-effect-tune-extend = Чем больше его доля в растворе, тем эффекты слабее и дольше.
+ce-alchemy-effect-tune-concentrate = Чем больше его доля в растворе, тем эффекты сильнее и короче.
+ce-alchemy-effect-power = Усиливает эффект зелья на {$power} за единицу раствора.

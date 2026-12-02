@@ -107,7 +107,7 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         var reagents = new List<ReagentPrototype>();
         foreach (var reagent in _prototype.EnumeratePrototypes<ReagentPrototype>())
         {
-            if (reagent.AlchemyEffects.Count > 0 && reagent.ID != MixtureReagent)
+            if ((reagent.AlchemyEffects.Count > 0 || reagent.AlchemyPower > 0) && reagent.ID != MixtureReagent)
                 reagents.Add(reagent);
         }
 
@@ -156,7 +156,7 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         {
             Text = reagent.LocalizedName,
             HorizontalExpand = true,
-            ToolTip = reagent.LocalizedDescription,
+            ToolTip = GetAlchemyDescription(reagent),
             ClipText = true,
             Margin = new Thickness(-1, 0, 0, 0),
         };
@@ -188,6 +188,26 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         });
 
         return row;
+    }
+
+    /// <summary>
+    /// What the reagent does in alchemy: its power and every alchemy effect, one per line.
+    /// </summary>
+    private static string GetAlchemyDescription(ReagentPrototype reagent)
+    {
+        var lines = new List<string>();
+        foreach (var effect in reagent.AlchemyEffects)
+        {
+            lines.Add(effect.GuidebookText());
+        }
+
+        if (reagent.AlchemyPower > 0)
+        {
+            lines.Add(Loc.GetString("ce-alchemy-effect-power",
+                ("power", reagent.AlchemyPower.ToString("0.##", CultureInfo.InvariantCulture))));
+        }
+
+        return string.Join("\n", lines);
     }
 
     private static bool HasCarrier(ReagentPrototype reagent)
