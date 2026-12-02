@@ -14,7 +14,7 @@
     result: CEMachineCoreRecycler
   - type: AmbientSound
     enabled: false
-    volume: -8
+    volume: -14
     range: 5
     sound:
       path: /Audio/Ambience/Objects/circular_saw.ogg

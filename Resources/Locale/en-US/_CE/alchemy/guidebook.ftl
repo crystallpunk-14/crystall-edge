@@ -6,6 +6,7 @@ ce-guidebook-alchemy-no-ingredients = [color=#8e9a9a]No ingredients with alchemi
 ce-guidebook-alchemy-kind-ingredient = ingredient
 ce-guidebook-alchemy-kind-base = base
 ce-guidebook-alchemy-kind-modifier = modifier
+ce-guidebook-alchemy-clear = Clear recipe
 ce-guidebook-alchemy-copy = Copy recipe
 ce-guidebook-alchemy-legend = [color=#ffd86b]●[/color] solution marker
 ce-guidebook-alchemy-map-zone-hover = {$zone} — {$percent}%

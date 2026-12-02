@@ -79,6 +79,11 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
             _doseFollowsMax = DoseSlider.Value >= DoseSlider.MaxValue - 0.05f;
             Rebuild();
         };
+        ClearButton.OnPressed += _ =>
+        {
+            _steps.Clear();
+            Rebuild();
+        };
         CopyButton.OnPressed += _ => _clipboard.SetText(BuildRecipeText());
 
         Rebuild();
@@ -283,6 +288,7 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
 
         UpdatePreview();
 
+        ClearButton.Disabled = _steps.Count == 0;
         CopyButton.Disabled = _steps.Count == 0;
     }
 

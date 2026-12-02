@@ -6,6 +6,7 @@ ce-guidebook-alchemy-no-ingredients = [color=#8e9a9a]Нет ингредиент
 ce-guidebook-alchemy-kind-ingredient = ингредиент
 ce-guidebook-alchemy-kind-base = основа
 ce-guidebook-alchemy-kind-modifier = модификатор
+ce-guidebook-alchemy-clear = Очистить рецепт
 ce-guidebook-alchemy-copy = Скопировать рецепт
 ce-guidebook-alchemy-legend = [color=#ffd86b]●[/color] маркер раствора
 ce-guidebook-alchemy-map-zone-hover = {$zone} — {$percent}%
