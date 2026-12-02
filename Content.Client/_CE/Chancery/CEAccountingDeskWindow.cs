@@ -926,7 +926,7 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
     /// </summary>
     private static string Capitalize(string text)
     {
-        return FormattedMessage.EscapeText(text.Length == 0 ? text : char.ToUpper(text[0]) + text.Substring(1));
+        return FormattedMessage.EscapeText(text.Length == 0 ? text : text.Substring(0, 1).ToUpper() + text.Substring(1));
     }
 
     private static ContainerButton NewButton()
