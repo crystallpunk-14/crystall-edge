@@ -9,7 +9,7 @@ ce-salary-letter-text =
     {"[bold]Share of the rest:[/bold] "}{ $share }
     {"[bold]Total:[/bold] "}{ $amount }
     ────────────────────────────
-    The salary is enclosed in a wallet.
+    The salary has been sent by mail.
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}
 ce-salary-head-title = Funding: { $department }
@@ -40,6 +40,6 @@ ce-salary-governor-text =
     {"[bold]Recipient:[/bold] "}{ $name }
     {"[bold]Total:[/bold] "}{ $amount }
     ────────────────────────────
-    The income is enclosed in a wallet.
+    The income has been sent by mail.
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}
