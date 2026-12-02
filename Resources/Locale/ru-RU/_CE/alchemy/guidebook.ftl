@@ -1,7 +1,5 @@
 ce-guidebook-alchemy-title = Песочница рецептов
 ce-guidebook-alchemy-ingredients = Ингредиенты
-ce-guidebook-alchemy-amount = Объём:
-ce-guidebook-alchemy-add = Добавить
 ce-guidebook-alchemy-recipe = Рецепт по порядку
 ce-guidebook-alchemy-recipe-empty = [color=#8e9a9a]Нажмите на ингредиент, чтобы добавить шаг.[/color]
 ce-guidebook-alchemy-no-ingredients = [color=#8e9a9a]Нет ингредиентов с алхимическими свойствами.[/color]

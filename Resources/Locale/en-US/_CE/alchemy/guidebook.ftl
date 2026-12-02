@@ -1,7 +1,5 @@
 ce-guidebook-alchemy-title = Recipe sandbox
 ce-guidebook-alchemy-ingredients = Ingredients
-ce-guidebook-alchemy-amount = Volume:
-ce-guidebook-alchemy-add = Add
 ce-guidebook-alchemy-recipe = Recipe in order
 ce-guidebook-alchemy-recipe-empty = [color=#8e9a9a]Click an ingredient to add a step.[/color]
 ce-guidebook-alchemy-no-ingredients = [color=#8e9a9a]No ingredients with alchemical properties.[/color]
