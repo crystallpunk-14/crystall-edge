@@ -33,6 +33,8 @@ public sealed partial class CEChancerySystem : EntitySystem
     private static readonly LocId NotEnoughSignatures = "ce-chancery-reason-signatures";
     private static readonly LocId UnknownForm = "ce-chancery-reason-unknown-form";
     private static readonly LocId ResidentDead = "ce-chancery-reason-resident-dead";
+    private static readonly LocId NewsTitle = "ce-news-title";
+    private static readonly LocId NewsLetter = "ce-news-letter";
 
     [SubscribeLocalEvent(before: [typeof(CESalarySystem)])]
     private void OnStartDay(CEGlobalStartDayEvent args)
@@ -117,11 +119,36 @@ public sealed partial class CEChancerySystem : EntitySystem
                 Send(recipient, title, text);
         }
 
+        SendNews(station, ev.News);
+
         // After the letters: the oldest thing in the mailbox is read first.
         foreach (var (recipient, parcel) in ev.Parcels)
         {
             if (!_mail.TrySendParcel(recipient, parcel))
                 QueueDel(parcel);
+        }
+    }
+
+    /// <summary>
+    /// Every resident, but the declared dead, gets each piece of news as a letter.
+    /// </summary>
+    private void SendNews(EntityUid station, List<string> news)
+    {
+        if (news.Count == 0)
+            return;
+
+        var dead = _manifest.GetDeclaredDeadRecords();
+        var title = Loc.GetString(NewsTitle);
+        foreach (var recipient in _mail.GetRecipients(station))
+        {
+            var key = new StationRecordKey(recipient.RecordId, station);
+            if (dead.Contains(key))
+                continue;
+
+            foreach (var body in news)
+            {
+                Send(key, title, Loc.GetString(NewsLetter, ("body", body)));
+            }
         }
     }
 

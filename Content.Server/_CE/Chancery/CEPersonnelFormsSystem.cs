@@ -107,8 +107,12 @@ public sealed partial class CEPersonnelFormsSystem : EntitySystem
         if (record.JobPrototype == CEGovernor.Job.Id)
         {
             if (!_jobChange.TryChangeJob(mind.Value, Unemployed, out _))
+            {
                 args.Reject(ChangeFailed);
+                return;
+            }
 
+            args.AddNews("ce-news-governor-left", ("name", record.Name));
             return;
         }
 
@@ -126,6 +130,14 @@ public sealed partial class CEPersonnelFormsSystem : EntitySystem
 
         // The head who leaves does not write to themselves: the sender gets the answer anyway.
         AddHeads(args, work);
+
+        // The city hears only of the leaving of a head, not of the staff.
+        if (work.Head.Id == record.JobPrototype)
+        {
+            args.AddNews("ce-news-head-left",
+                ("name", record.Name),
+                ("department", Loc.GetString(_proto.Index(work.Department).Name)));
+        }
     }
 
     private bool TryGetResident(CEFormEvent args,

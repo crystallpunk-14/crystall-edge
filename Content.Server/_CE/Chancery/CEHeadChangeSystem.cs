@@ -48,7 +48,8 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         if (!TryGetSuccessor(args, args.SuccessorField, head, out var successor, out var successorMind, out var successorJob))
             return;
 
-        Replace(args, work.Head, work, head, headMind, headJob, successor, successorMind, successorJob);
+        if (Replace(args, work.Head, work, head, headMind, headJob, successor, successorMind, successorJob))
+            AddChangeNews(args, work, head, successor, "overthrown");
     }
 
     [SubscribeLocalEvent]
@@ -83,6 +84,9 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         args.AddRecipient(candidate);
         AddHeadsOfJob(args, candidateJob);
         AddHeads(args, work);
+        args.AddNews("ce-news-head-appointed",
+            ("name", GetName(candidate)),
+            ("department", GetDepartmentName(work)));
     }
 
     [SubscribeLocalEvent]
@@ -106,7 +110,8 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
             return;
         }
 
-        Replace(args, work.Head, work, args.Sender, mind, job, successor, successorMind, successorJob);
+        if (Replace(args, work.Head, work, args.Sender, mind, job, successor, successorMind, successorJob))
+            AddChangeNews(args, work, args.Sender, successor, "transferred");
     }
 
     [SubscribeLocalEvent]
@@ -130,7 +135,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
 
         args.AddRecipient(candidate);
         AddHeadsOfJob(args, candidateJob);
-        AddAllHeads(args);
+        args.AddNews("ce-news-governor-appointed", ("name", GetName(candidate)));
     }
 
     [SubscribeLocalEvent]
@@ -147,7 +152,8 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         if (!TryGetSuccessor(args, args.SuccessorField, governor, out var successor, out var successorMind, out var successorJob))
             return;
 
-        Replace(args, CEGovernor.Job, null, governor, governorMind, governorJob, successor, successorMind, successorJob);
+        if (Replace(args, CEGovernor.Job, null, governor, governorMind, governorJob, successor, successorMind, successorJob))
+            AddChangeNews(args, null, governor, successor, "overthrown");
     }
 
     [SubscribeLocalEvent]
@@ -169,14 +175,16 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
             return;
         }
 
-        Replace(args, CEGovernor.Job, null, args.Sender, mind, job, successor, successorMind, successorJob);
+        if (Replace(args, CEGovernor.Job, null, args.Sender, mind, job, successor, successorMind, successorJob))
+            AddChangeNews(args, null, args.Sender, successor, "transferred");
     }
 
     /// <summary>
     /// Makes the removed holder of a place unemployed and, if there is one, the successor into the place.
     /// The checks were made already.
     /// </summary>
-    private void Replace(CEFormEvent args,
+    /// <returns>Whether the place changed hands.</returns>
+    private bool Replace(CEFormEvent args,
         ProtoId<JobPrototype> seat,
         CEWorkDepartmentPrototype? work,
         StationRecordKey head,
@@ -189,7 +197,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         if (!_jobChange.TryChangeJob(headMind, Unemployed, out _))
         {
             args.Reject(ChangeFailed);
-            return;
+            return false;
         }
 
         if (successor != null && !_jobChange.TryChangeJob(successorMind, seat, out _))
@@ -197,7 +205,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
             // The place must not stay half changed: the old head gets it back.
             _jobChange.TryChangeJob(headMind, headJob!, out _);
             args.Reject(ChangeFailed);
-            return;
+            return false;
         }
 
         args.AddRecipient(head);
@@ -209,8 +217,8 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
 
         if (work != null)
             AddHeads(args, work);
-        else
-            AddAllHeads(args);
+
+        return true;
     }
 
     /// <summary>
@@ -296,14 +304,31 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
     }
 
     /// <summary>
-    /// Every head of a working department learns that the governor changed.
+    /// The news of a place that changed hands: a head or the governor is removed or hands the place over.
     /// </summary>
-    private void AddAllHeads(CEFormEvent args)
+    /// <param name="kind">The end of the key of the text: overthrown or transferred.</param>
+    private void AddChangeNews(CEFormEvent args,
+        CEWorkDepartmentPrototype? work,
+        StationRecordKey oldHolder,
+        StationRecordKey? successor,
+        string kind)
     {
-        foreach (var work in _proto.EnumeratePrototypes<CEWorkDepartmentPrototype>())
-        {
-            AddHeads(args, work);
-        }
+        var who = work != null ? "head" : "governor";
+        var vacant = successor == null && kind == "overthrown" ? "-vacant" : string.Empty;
+        args.AddNews($"ce-news-{who}-{kind}{vacant}",
+            ("name", GetName(oldHolder)),
+            ("successor", successor is { } key ? GetName(key) : string.Empty),
+            ("department", work != null ? GetDepartmentName(work) : string.Empty));
+    }
+
+    private string GetName(StationRecordKey key)
+    {
+        return _records.TryGetRecord<GeneralStationRecord>(key, out var record) ? record.Name : string.Empty;
+    }
+
+    private string GetDepartmentName(CEWorkDepartmentPrototype work)
+    {
+        return Loc.GetString(_proto.Index(work.Department).Name);
     }
 
     private void AddHeadsOfJob(CEFormEvent args, string? job)

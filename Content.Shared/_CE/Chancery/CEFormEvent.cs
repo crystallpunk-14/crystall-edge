@@ -35,6 +35,12 @@ public abstract partial class CEFormEvent : EntityEventArgs
     public List<(StationRecordKey Recipient, EntityUid Parcel)> Parcels = new();
 
     /// <summary>
+    /// City news the approved form makes: every resident gets each of them as a letter after the answers.
+    /// Texts are already localized.
+    /// </summary>
+    public List<string> News = new();
+
+    /// <summary>
     /// Why the form was refused, null while it is not. Set it before any change is made.
     /// </summary>
     public LocId? RejectReason;
@@ -42,6 +48,14 @@ public abstract partial class CEFormEvent : EntityEventArgs
     public void Reject(LocId reason)
     {
         RejectReason = reason;
+    }
+
+    /// <summary>
+    /// Tells the whole city about a change of power. Call it only once the change is made.
+    /// </summary>
+    public void AddNews(LocId body, params (string, object)[] args)
+    {
+        News.Add(Loc.GetString(body, args));
     }
 
     public void AddParcel(StationRecordKey recipient, EntityUid parcel)

@@ -57,9 +57,20 @@ public sealed partial class CEDeathCertificateSystem : EntitySystem
         EnsureComp<CEDeclaredDeadComponent>(mind.Value);
         _manifest.SetRecordDead(resident);
 
+        if (oldJob == CEGovernor.Job.Id)
+            args.AddNews("ce-news-governor-dead", ("name", record.Name));
+
         // The department the person worked in learns that its place is empty.
         if (CEWorkDepartmentPrototype.TryFindByJob(_proto, oldJob, out var work))
         {
+            // The city hears only of the death of a head, not of the staff.
+            if (work.Head.Id == oldJob)
+            {
+                args.AddNews("ce-news-head-dead",
+                    ("name", record.Name),
+                    ("department", Loc.GetString(_proto.Index(work.Department).Name)));
+            }
+
             foreach (var (headId, headRecord) in _records.GetRecordsOfType<GeneralStationRecord>(args.Station))
             {
                 if (headRecord.JobPrototype == work.Head.Id)
