@@ -92,6 +92,12 @@ public sealed partial class CECertSigner : CECertNode
     [DataField]
     public string? Field;
 
+    /// <summary>
+    /// The field may stay empty: then nobody has to sign, but a resident who is chosen always signs.
+    /// </summary>
+    [DataField]
+    public bool Optional;
+
     public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
     {
         if (Field == null)
@@ -99,6 +105,12 @@ public sealed partial class CECertSigner : CECertNode
             var passed = ctx.Sender is { } sender && ctx.Signed.Contains(sender);
             lines.Add(new CECertLine(Loc.GetString("ce-cert-signer-sender"), depth, passed));
             return passed;
+        }
+
+        if (Optional && (!ctx.Values.TryGetValue(Field, out var chosen) || string.IsNullOrEmpty(chosen)))
+        {
+            lines.Add(new CECertLine(Loc.GetString("ce-cert-signer-optional"), depth, true));
+            return true;
         }
 
         if (!ctx.Values.TryGetValue(Field, out var raw) || !uint.TryParse(raw, out var id))

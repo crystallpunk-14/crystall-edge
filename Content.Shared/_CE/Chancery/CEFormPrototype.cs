@@ -110,10 +110,19 @@ public sealed partial class CEFormFieldJob : CEFormField
     [DataField]
     public bool StaffOnly;
 
+    /// <summary>
+    /// Offer only the jobs of the heads of working departments.
+    /// </summary>
+    [DataField]
+    public bool HeadsOnly;
+
     public bool IsAllowed(IPrototypeManager proto, JobPrototype job)
     {
         if (!job.SetPreference)
             return false;
+
+        if (HeadsOnly)
+            return CEWorkDepartmentPrototype.TryFindByJob(proto, job.ID, out var headWork) && headWork.Head.Id == job.ID;
 
         return !StaffOnly ||
                CEWorkDepartmentPrototype.TryFindByJob(proto, job.ID, out var work) && work.IsStaff(proto, job.ID);

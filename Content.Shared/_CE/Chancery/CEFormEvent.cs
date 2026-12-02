@@ -82,6 +82,43 @@ public sealed partial class CEFormFireEvent : CEFormEvent
 public sealed partial class CEFormLeaveEvent : CEFormEvent;
 
 /// <summary>
+/// Removes the head of a working department, who becomes unemployed.
+/// A successor may be named, without one the place of the head becomes empty.
+/// </summary>
+public sealed partial class CEFormOverthrowEvent : CEFormEvent
+{
+    /// <summary>
+    /// The head who is removed.
+    /// </summary>
+    [DataField]
+    public string HeadField = "head";
+
+    [DataField]
+    public string SuccessorField = "successor";
+}
+
+/// <summary>
+/// Puts a resident on the empty place of the head of a working department.
+/// </summary>
+public sealed partial class CEFormAppointHeadEvent : CEFormEvent
+{
+    [DataField]
+    public string CandidateField = "candidate";
+
+    [DataField]
+    public string JobField = "job";
+}
+
+/// <summary>
+/// The sender, a head, gives the place to a successor and becomes unemployed.
+/// </summary>
+public sealed partial class CEFormTransferEvent : CEFormEvent
+{
+    [DataField]
+    public string SuccessorField = "successor";
+}
+
+/// <summary>
 /// Declares a resident dead: they lose the job and the record shows them dead. The chancery does not check the body.
 /// </summary>
 public sealed partial class CEFormDeathEvent : CEFormEvent

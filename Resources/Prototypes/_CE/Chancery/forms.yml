@@ -66,6 +66,102 @@
   rejectedText: ce-form-leave-rejected-text
 
 - type: form
+  id: Overthrow
+  name: ce-form-overthrow-name
+  category: Power
+  description: ce-form-overthrow-description
+  requirements:
+  - ce-form-overthrow-requirements-staff
+  - ce-form-overthrow-requirements-successor
+  fields:
+  - !type:CEFormFieldResident
+    key: head
+    label: ce-form-field-removed-head
+  - !type:CEFormFieldResident
+    key: successor
+    label: ce-form-field-successor-optional
+  certification: !type:CECertAllOf
+    nodes:
+    - !type:CECertTargetRank
+      field: head
+      head: true
+    - !type:CECertThreshold
+      group: !type:CESignerGroupStaff
+        residentField: head
+        groupName: ce-cert-group-department-staff
+      fraction: 0.6666667
+    - !type:CECertSigner
+      field: successor
+      optional: true
+  event: !type:CEFormOverthrowEvent
+    headField: head
+    successorField: successor
+  paperText: ce-form-overthrow-paper
+  approvedTitle: ce-form-overthrow-approved-title
+  approvedText: ce-form-overthrow-approved-text
+  rejectedTitle: ce-form-overthrow-rejected-title
+  rejectedText: ce-form-overthrow-rejected-text
+
+- type: form
+  id: AppointHead
+  name: ce-form-appoint-name
+  category: Power
+  description: ce-form-appoint-description
+  requirements:
+  - ce-form-appoint-requirements-candidate
+  - ce-form-appoint-requirements-staff
+  fields:
+  - !type:CEFormFieldResident
+    key: candidate
+    label: ce-form-field-candidate
+  - !type:CEFormFieldJob
+    key: job
+    label: ce-form-field-head-job
+    headsOnly: true
+  certification: !type:CECertAllOf
+    nodes:
+    - !type:CECertSigner
+      field: candidate
+    - !type:CECertThreshold
+      group: !type:CESignerGroupStaff
+        jobField: job
+        groupName: ce-cert-group-department-staff
+      fraction: 0.6666667
+  event: !type:CEFormAppointHeadEvent
+    candidateField: candidate
+    jobField: job
+  paperText: ce-form-appoint-paper
+  approvedTitle: ce-form-appoint-approved-title
+  approvedText: ce-form-appoint-approved-text
+  rejectedTitle: ce-form-appoint-rejected-title
+  rejectedText: ce-form-appoint-rejected-text
+
+- type: form
+  id: TransferHead
+  name: ce-form-transfer-name
+  category: Power
+  description: ce-form-transfer-description
+  requirements:
+  - ce-form-transfer-requirements-head
+  - ce-form-transfer-requirements-successor
+  fields:
+  - !type:CEFormFieldResident
+    key: successor
+    label: ce-form-field-successor
+  certification: !type:CECertAllOf
+    nodes:
+    - !type:CECertSigner {}
+    - !type:CECertSigner
+      field: successor
+  event: !type:CEFormTransferEvent
+    successorField: successor
+  paperText: ce-form-transfer-paper
+  approvedTitle: ce-form-transfer-approved-title
+  approvedText: ce-form-transfer-approved-text
+  rejectedTitle: ce-form-transfer-rejected-title
+  rejectedText: ce-form-transfer-rejected-text
+
+- type: form
   id: DeathCertificate
   name: ce-form-death-name
   category: Medicine

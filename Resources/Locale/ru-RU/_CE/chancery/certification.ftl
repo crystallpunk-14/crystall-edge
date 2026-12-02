@@ -12,3 +12,5 @@ ce-cert-target-head = житель, указанный в форме, возгл
 ce-cert-target-not-head = житель, указанный в форме, не возглавляет отдел
 ce-cert-head-vacant = подпись главы отдела «{ $department }» (место главы пусто)
 ce-cert-group-hospital = сотрудники Госпиталя
+ce-cert-signer-optional = личная подпись преемника, если он назван
+ce-cert-group-department-staff = сотрудники отдела

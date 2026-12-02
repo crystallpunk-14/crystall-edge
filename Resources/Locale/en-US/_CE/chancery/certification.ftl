@@ -12,3 +12,5 @@ ce-cert-target-head = the resident named in the form leads a department
 ce-cert-target-not-head = the resident named in the form does not lead a department
 ce-cert-head-vacant = signature of the head of { $department } (the place of the head is empty)
 ce-cert-group-hospital = the staff of the Hospital
+ce-cert-signer-optional = personal signature of the successor, if one is named
+ce-cert-group-department-staff = the staff of the department
