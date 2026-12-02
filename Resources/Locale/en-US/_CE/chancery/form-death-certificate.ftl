@@ -4,6 +4,8 @@ ce-chancery-dead-letter-title = You were declared dead
 ce-chancery-dead-letter-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
+    ────────────────────────────
     { $name }, you were declared dead. If you are reading this letter anyway, send the chancery a personally signed form and we will review your status.
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}
@@ -26,6 +28,7 @@ ce-form-death-approved-title = Approved: { $form }
 ce-form-death-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -37,6 +40,7 @@ ce-form-death-rejected-title = Denied: { $form }
 ce-form-death-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}

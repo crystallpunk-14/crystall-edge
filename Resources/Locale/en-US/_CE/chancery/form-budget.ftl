@@ -16,6 +16,7 @@ ce-form-salaries-approved-title = Approved: { $form }
 ce-form-salaries-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -28,6 +29,7 @@ ce-form-salaries-rejected-title = Denied: { $form }
 ce-form-salaries-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}
@@ -53,6 +55,7 @@ ce-form-funding-approved-title = Approved: { $form }
 ce-form-funding-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -65,6 +68,7 @@ ce-form-funding-rejected-title = Denied: { $form }
 ce-form-funding-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}

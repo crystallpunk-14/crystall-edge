@@ -1,12 +1,14 @@
 # The council of the heads: two thirds of the working departments, one vote each.
 - type: certRule
   id: Council
+  name: ce-cert-title-council
   root: !type:CECertCouncil
     fraction: 0.6666667
 
 # The petition of the city: more than half of the residents, the declared dead do not count.
 - type: certRule
   id: CityPetition
+  name: ce-cert-title-petition
   root: !type:CECertThreshold
     group: !type:CESignerGroupResidents
       groupName: ce-cert-group-residents
@@ -16,6 +18,7 @@
 # The same, to remove the governor: the governor does not count.
 - type: certRule
   id: CityPetitionExceptGovernor
+  name: ce-cert-title-petition
   root: !type:CECertThreshold
     group: !type:CESignerGroupResidents
       excludeGovernor: true
@@ -24,14 +27,19 @@
     strict: true
 
 # The hospital speaks for the death of a head or of the governor: the warden, or two thirds of the hospital.
+# Only for forms with a resident field: the one declared dead does not sign for it.
 - type: certRule
   id: HospitalApproval
   root: !type:CECertAnyOf
     nodes:
     - !type:CECertHead
+      title: ce-cert-title-warden
       work: Hospital
+      excludeField: resident
     - !type:CECertThreshold
+      title: ce-cert-title-hospital-staff
       group: !type:CESignerGroupWork
         work: Hospital
+        excludeField: resident
         groupName: ce-cert-group-hospital
       fraction: 0.6666667

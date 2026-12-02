@@ -52,7 +52,7 @@
   alchemyPower: 1.2
   alchemyEffects:
   - !type:MoveToPoint
-    pos: -0.14, 0.03
+    pos: -0.64, 0.03
 
 - type: reagent
   id: CEBloodGoblin
@@ -60,10 +60,8 @@
   desc: ce-reagent-desc-blood-goblin
   name: ce-reagent-name-blood-goblin
   color: "#344220"
-  alchemyPower: 1.0
-  alchemyEffects:
-  - !type:MoveToPoint
-    pos: 0.10, 0.46
+  alchemyPower: 2
+  alchemyEffects: []
 
 - type: reagent
   id: CEBloodCarcat

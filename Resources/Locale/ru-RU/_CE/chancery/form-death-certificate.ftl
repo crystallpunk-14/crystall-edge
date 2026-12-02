@@ -4,6 +4,8 @@ ce-chancery-dead-letter-title = Вы признаны мёртвым
 ce-chancery-dead-letter-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
+    ────────────────────────────
     { $name }, на основании свидетельства о смерти Вы признаны умершим. Для отмены записи направьте в канцелярию заявление, заверенное Вашей личной подписью.
     ────────────────────────────
     {"[italic]Имперская канцелярия[/italic]"}
@@ -26,6 +28,7 @@ ce-form-death-approved-title = Одобрено: { $form }
 ce-form-death-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
@@ -37,6 +40,7 @@ ce-form-death-rejected-title = Отказано: { $form }
 ce-form-death-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}

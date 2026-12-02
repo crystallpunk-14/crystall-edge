@@ -2,18 +2,21 @@ ce-salary-letter-title = Salary: { $department }
 ce-salary-letter-text =
     {"[head=2]SALARY[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
+    {"[bold]Recipient:[/bold] "}{ $name }
     {"[bold]Department:[/bold] "}{ $department }
     {"[bold]Assigned:[/bold] "}{ $assigned }
     {"[bold]Share of the rest:[/bold] "}{ $share }
     {"[bold]Total:[/bold] "}{ $amount }
     ────────────────────────────
-    The salary is enclosed in a wallet.
+    The salary has been sent by mail.
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}
 ce-salary-head-title = Funding: { $department }
 ce-salary-head-text =
     {"[head=2]DEPARTMENT FUNDING[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Department:[/bold] "}{ $department }
     {"[bold]Allotted for the dawn:[/bold] "}{ $budget }
     {"[bold]Share of the rest for everyone:[/bold] "}{ $share }
@@ -33,8 +36,10 @@ ce-salary-governor-title = Income of the governor
 ce-salary-governor-text =
     {"[head=2]INCOME OF THE GOVERNOR[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
+    {"[bold]Recipient:[/bold] "}{ $name }
     {"[bold]Total:[/bold] "}{ $amount }
     ────────────────────────────
-    The income is enclosed in a wallet.
+    The income has been sent by mail.
     ────────────────────────────
     {"[italic]Imperial Chancery[/italic]"}

@@ -5,3 +5,4 @@ ce-job-supervisors-command = всем представителям власти
 ce-job-supervisors-brigadier = бригадиру
 ce-job-supervisors-guildmaster = гильдмастеру
 ce-job-supervisors-hospital-warden = смотрителю госпиталя
+ce-job-supervisors-sheriff = шерифу

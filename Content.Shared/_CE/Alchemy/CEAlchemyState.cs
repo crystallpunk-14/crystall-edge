@@ -32,6 +32,23 @@ public struct CEAlchemyState
     public float Power;
 
     /// <summary>
+    /// Sum of amount * <c>perShare</c> over all poured reagents that tune the mixture.
+    /// </summary>
+    public float TuneSum;
+
+    /// <summary>
+    /// Tuning from -1 (weaker and longer) to +1 (stronger and shorter): depends on shares in the volume,
+    /// not on the batch size or the pour order.
+    /// </summary>
+    public readonly float Tune => Volume > 0 ? Math.Clamp(TuneSum / Volume, -1f, 1f) : 0f;
+
+    /// <summary>
+    /// Strength multiplier of the tuning, 2^(3 * Tune). The mixture is metabolized faster by the same factor,
+    /// so strength times duration stays constant.
+    /// </summary>
+    public readonly float Multiplier => MathF.Pow(2f, 3f * Tune);
+
+    /// <summary>
     /// Distance from every zone center to the closest point of the marker path.
     /// Empty while the marker has not been touched by any alchemy effect.
     /// </summary>

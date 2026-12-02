@@ -13,6 +13,7 @@ ce-form-revoke-approved-title = Approved: { $form }
 ce-form-revoke-approved-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=green]APPROVED[/color]"}
@@ -24,6 +25,7 @@ ce-form-revoke-rejected-title = Denied: { $form }
 ce-form-revoke-rejected-text =
     {"[head=2]NOTICE[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Request:[/bold] "}{ $form }
     {"[bold]Applicant:[/bold] "}{ $requester }
     {"[bold]Decision:[/bold] [color=red]DENIED[/color]"}

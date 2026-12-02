@@ -6,7 +6,4 @@ ce-accounting-desk-none = —
 ce-accounting-desk-send = Send the request to the Empire
 ce-accounting-desk-empty = The slot is empty. Place a clean sheet of paper in it.
 ce-accounting-desk-signed = The form is signed. Its settings are locked and cannot be changed.
-ce-accounting-desk-cert-title = Required signatures
 ce-accounting-desk-cert-hint = Take the sheet out of the desk, sign it with a pen and place it back.
-ce-accounting-desk-cert-ok = Enough signatures have been collected.
-ce-accounting-desk-cert-fail = Not enough signatures have been collected: the request will be refused.

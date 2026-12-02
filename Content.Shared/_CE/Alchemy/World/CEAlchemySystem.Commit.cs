@@ -131,24 +131,6 @@ public sealed partial class CEAlchemySystem
     }
 
     /// <summary>
-    /// Replaces an entry of the alchemy mixture with the same quantity but other data.
-    /// For tuning devices that change <see cref="CEAlchemyData.Tune"/>.
-    /// </summary>
-    public bool TryReplaceData(Entity<SolutionComponent> soln, ReagentId mixture, CEAlchemyData newData)
-    {
-        if (_timing.ApplyingState || mixture.Prototype != MixtureReagent)
-            return false;
-
-        if (!soln.Comp.Solution.TryGetReagent(mixture, out var existing))
-            return false;
-
-        soln.Comp.Solution.RemoveReagent(existing);
-        soln.Comp.Solution.AddReagent(new ReagentId(MixtureReagent, new List<ReagentData> { newData }), existing.Quantity);
-        _solution.UpdateChemicals(soln, false);
-        return true;
-    }
-
-    /// <summary>
     /// Commits the mixable solution of a vessel.
     /// </summary>
     public CEAlchemyCommitResult TryCommitVessel(EntityUid vessel, EntityUid? user)

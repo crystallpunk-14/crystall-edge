@@ -8,7 +8,7 @@ public sealed partial class CECertGovernorPresent : CECertNode
     [DataField]
     public bool Present = true;
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
         var exists = false;
         foreach (var resident in ctx.Residents)
@@ -20,9 +20,8 @@ public sealed partial class CECertGovernorPresent : CECertNode
             break;
         }
 
-        var passed = exists == Present;
-        lines.Add(new CECertLine(Loc.GetString(Present ? "ce-cert-governor-exists" : "ce-cert-governor-absent"), depth, passed));
-        return passed;
+        return CECertView.Condition(Loc.GetString(Present ? "ce-cert-governor-exists" : "ce-cert-governor-absent"),
+            exists == Present);
     }
 }
 
@@ -31,24 +30,19 @@ public sealed partial class CECertGovernorPresent : CECertNode
 /// </summary>
 public sealed partial class CECertGovernor : CECertNode
 {
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
-        var passed = false;
-        uint? governor = null;
+        var view = new CECertView { Kind = CECertViewKind.Signer, Text = Loc.GetString("ce-cert-governor-signed") };
         foreach (var resident in ctx.Residents)
         {
             if (resident.Job != CEGovernor.Job.Id)
                 continue;
 
-            governor ??= resident.Id;
-            passed |= ctx.Signed.Contains(resident.Id);
+            view.People.Add(ctx.Person(resident.Id));
+            view.Passed |= ctx.Signed.Contains(resident.Id);
         }
 
-        var text = governor is { } id
-            ? Loc.GetString("ce-cert-governor-signed", ("name", ctx.GetName(id)))
-            : Loc.GetString("ce-cert-governor-vacant");
-        lines.Add(new CECertLine(text, depth, passed));
-        return passed;
+        return view.People.Count > 0 ? view : CECertView.Condition(Loc.GetString("ce-cert-governor-vacant"), false);
     }
 }
 
@@ -62,30 +56,23 @@ public sealed partial class CECertCouncil : CECertNode
     [DataField]
     public float Fraction = 2f / 3f;
 
-    public override bool Describe(CECertContext ctx, List<CECertLine> lines, int depth)
+    protected override CECertView Build(CECertContext ctx)
     {
-        var index = lines.Count;
-        lines.Add(default);
-
-        var total = 0;
-        var have = 0;
+        var view = new CECertView { Kind = CECertViewKind.Council, Text = Loc.GetString("ce-cert-council") };
         foreach (var work in GetDepartments(ctx))
         {
-            var vote = new CECertDepartment { Work = work.ID, Fraction = Fraction };
-            total++;
-            if (vote.Describe(ctx, lines, depth + 1))
-                have++;
+            var vote = new CECertDepartment { Work = work.ID, Fraction = Fraction }.Describe(ctx);
+            view.Children.Add(vote);
+            if (vote.Passed)
+                view.Have++;
         }
 
-        var need = Math.Max(1, (int) MathF.Ceiling(total * Fraction));
-        var passed = total > 0 && have >= need;
-        lines[index] = new CECertLine(Loc.GetString("ce-cert-council",
-                ("have", have),
-                ("need", need),
-                ("total", total)),
-            depth,
-            passed);
-        return passed;
+        if (view.Children.Count == 0)
+            return CECertView.Condition(Loc.GetString("ce-cert-council-empty"), false);
+
+        view.Need = Math.Max(1, (int) MathF.Ceiling(view.Children.Count * Fraction));
+        view.Passed = view.Have >= view.Need;
+        return view;
     }
 
     /// <summary>

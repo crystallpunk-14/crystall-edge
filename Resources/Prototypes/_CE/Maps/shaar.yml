@@ -26,6 +26,7 @@
             #Citizens
             CEBard: [ 2, 2 ]
             CESheriff: [ 1, 1 ]
+            CEOfficer: [ 0, 0 ]
             CETownfolk: [ -1, -1 ]
         - type: CEStationWildlands
           config: Shaar

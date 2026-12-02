@@ -19,7 +19,6 @@ CEMachineFrame: null
 # 2026-11-24
 CEBloodpack: null
 CEBloodpack10: null
-CESolutionNormalizer: CEAlchemyTuner
 
 # 2025-11-08
 CEWallFrameStonebrick: CEWallFrameStoneBrick
@@ -1993,3 +1992,6 @@ VisitorClownSpawner: null
 
 # P.s. Dont paste CrystallEdge migrations here, we have dedicated CE block in start of this file
 
+
+# 2026-12-02
+CEAlchemyTuner: CESolutionNormalizer

@@ -1,6 +1,7 @@
-ce-form-fire-name = Увольнение
-ce-form-fire-description = Увольняет жителя из его отдела. Уволенный становится безработным, его согласие не нужно.
-ce-form-fire-requirements-department = Заверение главы отдела, либо двух третей сотрудников отдела, в случае отсутствия главы.
+ce-form-fire-name = Увольнение работника
+ce-form-fire-description = Увольняет рядового сотрудника из его отдела. Уволенный становится безработным, его согласие не нужно. Главу отдела снимают формой «Отстранение главы отдела».
+ce-form-fire-requirements-department = Заверение главы отдела, либо двух третей сотрудников отдела, если главы нет. Увольняемый в счёт не входит.
+ce-form-fire-requirements-governor = Либо подпись губернатора.
 ce-form-fire-paper =
     {"[head=2]ПРИКАЗ О ПРЕКРАЩЕНИИ СЛУЖБЫ[/head]"}
     ────────────────────────────
@@ -14,6 +15,7 @@ ce-form-fire-approved-title = Одобрено: { $form }
 ce-form-fire-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
@@ -25,6 +27,7 @@ ce-form-fire-rejected-title = Отказано: { $form }
 ce-form-fire-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}

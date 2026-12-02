@@ -7,6 +7,8 @@ ce-job-desc-governor = Stands above the heads of departments: appoints and remov
 
 ce-job-name-sheriff = Sheriff
 ce-job-desc-sheriff = The most dangerous resident of the city, armed with heavy military weaponry, tasked with defending the city from dark creatures, and with absolutely no secret hidden identities behind their back. Die if you must, but protect this city.
+ce-job-name-officer = Officer
+ce-job-desc-officer = Serves under the Sheriff and defends the city from dark creatures. Hired by the Sheriff through the chancery.
 
 # Tavern
 

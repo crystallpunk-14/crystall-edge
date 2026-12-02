@@ -7,6 +7,7 @@ ce-chancery-not-by-form-title = Refusal: request not accepted for consideration
 ce-chancery-not-by-form-text =
     {"[head=2]REFUSAL[/head]"}
     ────────────────────────────
+    {"[bold]Date:[/bold] "}{ $date }
     {"[bold]Applicant:[/bold] "}{ $requester }
     ────────────────────────────
     The request was not drawn up in the established form and is not accepted for consideration.
@@ -20,6 +21,7 @@ ce-chancery-reason-bad-sum = the sum is not valid
 ce-chancery-reason-no-resident = the resident was not found or cannot receive the payment
 ce-chancery-reason-not-hirable = the job is not a place of a working department or is the place of its head
 ce-chancery-reason-is-head = the head of a department is changed by the forms of a change of the head
+ce-chancery-reason-is-governor = the governor is changed only by the forms of the governor
 ce-chancery-reason-not-in-department = the resident does not work in a department
 ce-chancery-reason-already-holds = the resident already holds this job
 ce-chancery-reason-job-change-failed = the job of the resident cannot be changed now

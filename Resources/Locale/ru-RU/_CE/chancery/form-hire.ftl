@@ -1,7 +1,7 @@
 ce-form-hire-name = Найм
 ce-form-hire-description = Принимает жителя на профессию отдела. Жителя другого отдела переводят без его прежнего главы.
 ce-form-hire-requirements-signature = Личная подпись нанимаемого.
-ce-form-hire-requirements-department = Заверение главы нового отдела, либо двух третей сотрудников отдела, в случае отсутствия главы.
+ce-form-hire-requirements-department = Заверение главы нового отдела, либо двух третей сотрудников отдела, если главы нет. Либо подпись губернатора.
 ce-form-hire-paper =
     {"[head=2]ПРИКАЗ О ПРИЁМЕ НА СЛУЖБУ[/head]"}
     ────────────────────────────
@@ -17,6 +17,7 @@ ce-form-hire-approved-title = Одобрено: { $form }
 ce-form-hire-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
@@ -28,6 +29,7 @@ ce-form-hire-rejected-title = Отказано: { $form }
 ce-form-hire-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}

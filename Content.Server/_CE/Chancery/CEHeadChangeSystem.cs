@@ -26,6 +26,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
     private static readonly LocId NotHead = "ce-chancery-reason-not-head";
     private static readonly LocId HeadChanged = "ce-chancery-reason-head-changed";
     private static readonly LocId SameResident = "ce-chancery-reason-same-resident";
+    private static readonly LocId IsGovernor = "ce-chancery-reason-is-governor";
     private static readonly LocId NotHeadJob = "ce-chancery-reason-not-head-job";
     private static readonly LocId NotVacant = "ce-chancery-reason-not-vacant";
     private static readonly LocId GovernorNotVacant = "ce-chancery-reason-governor-not-vacant";
@@ -75,6 +76,12 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         if (!TryGetResident(args, args.CandidateField, out var candidate, out var candidateMind, out var candidateJob))
             return;
 
+        if (candidateJob == CEGovernor.Job.Id)
+        {
+            args.Reject(IsGovernor);
+            return;
+        }
+
         if (!_jobChange.TryChangeJob(candidateMind, headJob!, out _))
         {
             args.Reject(ChangeFailed);
@@ -84,6 +91,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         args.AddRecipient(candidate);
         AddHeadsOfJob(args, candidateJob);
         AddHeads(args, work);
+        AddHeadMovedNews(args, candidate, candidateJob);
         args.AddNews("ce-news-head-appointed",
             ("name", GetName(candidate)),
             ("department", GetDepartmentName(work)));
@@ -135,6 +143,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
 
         args.AddRecipient(candidate);
         AddHeadsOfJob(args, candidateJob);
+        AddHeadMovedNews(args, candidate, candidateJob);
         args.AddNews("ce-news-governor-appointed", ("name", GetName(candidate)));
     }
 
@@ -213,6 +222,7 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         {
             args.AddRecipient(key);
             AddHeadsOfJob(args, successorJob);
+            AddHeadMovedNews(args, key, successorJob);
         }
 
         if (work != null)
@@ -244,6 +254,13 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
         if (found.Equals(head))
         {
             args.Reject(SameResident);
+            return false;
+        }
+
+        // The governor leaves the place only by the forms of the governor.
+        if (job == CEGovernor.Job.Id)
+        {
+            args.Reject(IsGovernor);
             return false;
         }
 
@@ -319,6 +336,19 @@ public sealed partial class CEHeadChangeSystem : EntitySystem
             ("name", GetName(oldHolder)),
             ("successor", successor is { } key ? GetName(key) : string.Empty),
             ("department", work != null ? GetDepartmentName(work) : string.Empty));
+    }
+
+    /// <summary>
+    /// A head who took another place has left their department without a head, the city hears of it.
+    /// </summary>
+    private void AddHeadMovedNews(CEFormEvent args, StationRecordKey resident, string? oldJob)
+    {
+        if (!CEWorkDepartmentPrototype.TryFindByJob(_proto, oldJob, out var oldWork) || oldWork.Head.Id != oldJob)
+            return;
+
+        args.AddNews("ce-news-head-moved",
+            ("name", GetName(resident)),
+            ("department", GetDepartmentName(oldWork)));
     }
 
     private string GetName(StationRecordKey key)

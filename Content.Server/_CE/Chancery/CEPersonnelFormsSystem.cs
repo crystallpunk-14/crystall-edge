@@ -26,6 +26,7 @@ public sealed partial class CEPersonnelFormsSystem : EntitySystem
     private static readonly LocId NoResident = "ce-chancery-reason-no-resident";
     private static readonly LocId NotHirable = "ce-chancery-reason-not-hirable";
     private static readonly LocId IsHead = "ce-chancery-reason-is-head";
+    private static readonly LocId IsGovernor = "ce-chancery-reason-is-governor";
     private static readonly LocId NotInDepartment = "ce-chancery-reason-not-in-department";
     private static readonly LocId AlreadyHolds = "ce-chancery-reason-already-holds";
     private static readonly LocId ChangeFailed = "ce-chancery-reason-job-change-failed";
@@ -48,6 +49,13 @@ public sealed partial class CEPersonnelFormsSystem : EntitySystem
         if (IsHeadJob(oldJob))
         {
             args.Reject(IsHead);
+            return;
+        }
+
+        // The governor leaves the place only by the forms of the governor.
+        if (oldJob == CEGovernor.Job.Id)
+        {
+            args.Reject(IsGovernor);
             return;
         }
 

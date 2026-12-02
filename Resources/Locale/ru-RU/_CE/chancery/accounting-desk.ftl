@@ -6,7 +6,4 @@ ce-accounting-desk-none = —
 ce-accounting-desk-send = Отправить запрос в империю
 ce-accounting-desk-empty = Слот пуст. Вложите в него чистый лист бумаги.
 ce-accounting-desk-signed = Форма заверена подписью. Настройки закрыты, изменить их нельзя.
-ce-accounting-desk-cert-title = Требуемые подписи
 ce-accounting-desk-cert-hint = Достаньте лист из стола, подпишите его пером и вложите обратно.
-ce-accounting-desk-cert-ok = Собрано достаточное количество подписей.
-ce-accounting-desk-cert-fail = Собрано недостаточно подписей: запрос будет отклонён.

@@ -1,4 +1,4 @@
-ce-form-overthrow-name = Свержение главы
+ce-form-overthrow-name = Отстранение главы отдела
 ce-form-overthrow-description = Снимает главу отдела. Прежний глава становится безработным. Можно назвать преемника, иначе место останется пустым.
 ce-form-overthrow-requirements-governor = Если в городе есть губернатор: личная подпись губернатора, других путей нет.
 ce-form-overthrow-requirements-staff = Если губернатора нет: две трети сотрудников отдела, глава в счёт не входит, названный преемник из отдела входит в счёт. Либо больше половины жителей города.
@@ -17,6 +17,7 @@ ce-form-overthrow-approved-title = Одобрено: { $form }
 ce-form-overthrow-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
@@ -28,6 +29,7 @@ ce-form-overthrow-rejected-title = Отказано: { $form }
 ce-form-overthrow-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}
@@ -55,6 +57,7 @@ ce-form-appoint-approved-title = Одобрено: { $form }
 ce-form-appoint-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
@@ -66,6 +69,7 @@ ce-form-appoint-rejected-title = Отказано: { $form }
 ce-form-appoint-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}
@@ -91,6 +95,7 @@ ce-form-transfer-approved-title = Одобрено: { $form }
 ce-form-transfer-approved-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=green]ОДОБРЕНО[/color]"}
@@ -102,6 +107,7 @@ ce-form-transfer-rejected-title = Отказано: { $form }
 ce-form-transfer-rejected-text =
     {"[head=2]УВЕДОМЛЕНИЕ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Предмет запроса:[/bold] "}{ $form }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     {"[bold]Решение:[/bold] [color=red]ОТКАЗАНО[/color]"}

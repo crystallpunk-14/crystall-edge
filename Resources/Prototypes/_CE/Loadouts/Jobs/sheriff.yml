@@ -13,6 +13,20 @@
   equipment:
     cloak: CEClothingCloakSheriff
 
+## Officer
+
+- type: loadoutGroup
+  id: CEOfficerCloak
+  name: ce-loadout-cloak
+  minLimit: 0
+  loadouts:
+  - CEClothingCloakRaincoatSheriff
+
+- type: loadout
+  id: CEClothingCloakRaincoatSheriff
+  equipment:
+    cloak: CEClothingCloakRaincoatSheriff
+
 #MARK: Head
 
 ## Sheriff

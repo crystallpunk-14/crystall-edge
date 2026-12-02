@@ -946,7 +946,7 @@
   resultCount: 1
 
 - type: workbenchRecipe
-  id: AlchemyTuner
+  id: SolutionNormalizer
   parent: BaseAssemblyShopRecipe
   category: Tools
   craftTime: 2.0
@@ -960,7 +960,7 @@
   - !type:StackResource
     stack: CEGlass
     count: 5
-  result: CEAlchemyTuner
+  result: CESolutionNormalizer
   resultCount: 1
 
 - type: workbenchRecipe

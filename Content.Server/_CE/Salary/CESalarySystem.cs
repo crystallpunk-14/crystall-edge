@@ -1,5 +1,6 @@
 using Content.Server._CE.CrewManifest;
 using Content.Server._CE.Currency;
+using Content.Server._CE.DayCycle;
 using Content.Server._CE.Jobs;
 using Content.Server._CE.Mail;
 using Content.Shared._CE.Chancery;
@@ -8,7 +9,6 @@ using Content.Shared._CE.Salary;
 using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
 using Content.Shared.StationRecords.Systems;
-using Content.Shared.Storage.EntitySystems;
 using Robust.Server.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -18,22 +18,20 @@ namespace Content.Server._CE.Salary;
 /// <summary>
 /// The budgets of the working departments and the salaries paid out of them. Every dawn, after the chancery has handled
 /// its queue, each person of a department gets their assigned salary and an equal share of what is left of the budget.
-/// The money comes by mail, in a wallet.
+/// The money comes by mail, as coins.
 /// </summary>
 public sealed partial class CESalarySystem : EntitySystem
 {
     [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private CECurrencySystem _currency = default!;
+    [Dependency] private CEDayCounterSystem _dayCounter = default!;
     [Dependency] private CEMailSystem _mail = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private StationRecordsSystem _records = default!;
 
     [Dependency] private EntityQuery<CESalaryComponent> _salaryQuery = default!;
     [Dependency] private EntityQuery<CECityFundingComponent> _fundingQuery = default!;
-
-    private static readonly EntProtoId WalletPrototype = "CEWallet";
 
     /// <summary>
     /// One person of a working department: the head or the staff, whoever has a character the mail can reach.
@@ -323,7 +321,7 @@ public sealed partial class CESalarySystem : EntitySystem
             if (total <= 0)
                 continue;
 
-            SendSalary(member.Key, total, assigned, memberShare, departmentName);
+            SendSalary(member.Key, member.Name, total, assigned, memberShare, departmentName);
         }
 
         foreach (var member in members)
@@ -333,6 +331,7 @@ public sealed partial class CESalarySystem : EntitySystem
 
             _mail.TrySendLetter(member.Key,
                 Loc.GetString("ce-salary-head-text",
+                    ("date", _dayCounter.GetDateText()),
                     ("department", departmentName),
                     ("budget", Pretty(GetBudget(station, work))),
                     ("share", Pretty(share)),
@@ -360,17 +359,22 @@ public sealed partial class CESalarySystem : EntitySystem
 
             SendCoins(key,
                 funding.Governor,
-                Loc.GetString("ce-salary-governor-text", ("amount", Pretty(funding.Governor))),
+                Loc.GetString("ce-salary-governor-text",
+                    ("date", _dayCounter.GetDateText()),
+                    ("name", record.Name),
+                    ("amount", Pretty(funding.Governor))),
                 Loc.GetString("ce-salary-governor-title"));
             return;
         }
     }
 
-    private void SendSalary(StationRecordKey recipient, int total, int assigned, int share, string department)
+    private void SendSalary(StationRecordKey recipient, string name, int total, int assigned, int share, string department)
     {
         SendCoins(recipient,
             total,
             Loc.GetString("ce-salary-letter-text",
+                ("date", _dayCounter.GetDateText()),
+                ("name", name),
                 ("department", department),
                 ("amount", Pretty(total)),
                 ("assigned", Pretty(assigned)),
@@ -380,19 +384,13 @@ public sealed partial class CESalarySystem : EntitySystem
 
     private void SendCoins(StationRecordKey recipient, int total, string text, string title)
     {
-        var coords = _mail.GetStorageCoordinates();
-        var wallet = Spawn(WalletPrototype, coords);
-        foreach (var coin in _currency.GenerateMoney(total, coords))
-        {
-            // A wallet that cannot hold the coins is a mistake of the prototype, the coin then goes by itself.
-            if (!_storage.Insert(wallet, coin, out _, playSound: false))
-                _mail.TrySendParcel(recipient, coin);
-        }
-
         _mail.TrySendLetter(recipient, text, title);
 
-        if (!_mail.TrySendParcel(recipient, wallet))
-            QueueDel(wallet);
+        foreach (var coin in _currency.GenerateMoney(total, _mail.GetStorageCoordinates()))
+        {
+            if (!_mail.TrySendParcel(recipient, coin))
+                QueueDel(coin);
+        }
     }
 
     /// <summary>

@@ -25,6 +25,14 @@
     state: sheriff
   jobName: ce-job-name-sheriff
 
+- type: jobIcon
+  parent: CEJobIcon
+  id: CEJobIconOfficer
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/sheriff.rsi
+    state: officer
+  jobName: ce-job-name-officer
+
 # Guild
 
 - type: jobIcon

@@ -7,6 +7,7 @@ ce-chancery-not-by-form-title = Отказ: запрос не принят к р
 ce-chancery-not-by-form-text =
     {"[head=2]ОТКАЗ[/head]"}
     ────────────────────────────
+    {"[bold]Дата:[/bold] "}{ $date }
     {"[bold]Заявитель:[/bold] "}{ $requester }
     ────────────────────────────
     Запрос составлен не по установленной форме и к рассмотрению не принят.
@@ -20,6 +21,7 @@ ce-chancery-reason-bad-sum = указана недопустимая сумма
 ce-chancery-reason-no-resident = указанный житель не найден или недоступен для выплаты
 ce-chancery-reason-not-hirable = профессия не относится к рабочему отделу или является местом его главы
 ce-chancery-reason-is-head = главу отдела меняют формами смены главы
+ce-chancery-reason-is-governor = губернатора меняют только формами губернатора
 ce-chancery-reason-not-in-department = житель не состоит в отделе
 ce-chancery-reason-already-holds = житель уже занимает эту профессию
 ce-chancery-reason-job-change-failed = профессию жителя сейчас изменить нельзя

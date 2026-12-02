@@ -32,13 +32,12 @@ namespace Content.Client._CE.Guidebook.Controls;
 [UsedImplicitly, GenerateTypedNameReferences]
 public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag, ISearchableControl
 {
-    /// <summary>
-    /// Tuning step of the devices.
-    /// </summary>
-    private const float TuneStep = 0.05f;
-
     private const string MixtureReagent = "CEAlchemyMixture";
     private static readonly FixedPoint2 BaseAmount = FixedPoint2.New(1);
+
+    private const float MinStepAmount = 0.1f;
+    private const float MaxStepAmount = 10f;
+    private const float NewStepAmount = 5f;
 
     private static readonly Color UsefulColor = CEAlchemyZonePrototype.UsefulColor;
     private static readonly Color DangerousColor = CEAlchemyZonePrototype.DangerousColor;
@@ -54,13 +53,10 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
     private readonly ISawmill _sawmill;
 
     private readonly List<(ProtoId<ReagentPrototype> Reagent, FixedPoint2 Amount)> _steps = new();
-    private readonly Dictionary<ProtoId<ReagentPrototype>, Button> _paletteButtons = new();
-    private ProtoId<ReagentPrototype>? _selected;
-    private float _amount = 5f;
+    private ProtoId<ReagentPrototype>? _hovered;
     private float _dose;
     private bool _doseFollowsMax = true;
     private bool _updatingDose;
-    private float _tune;
 
     public CEGuideAlchemySandbox()
     {
@@ -73,22 +69,7 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
 
         BuildPalette();
 
-        Map.OnDotClicked += reagent =>
-        {
-            var id = new ProtoId<ReagentPrototype>(reagent);
-            if (!_paletteButtons.TryGetValue(id, out var button))
-                return;
-
-            Select(id);
-        };
-
-        AmountSlider.OnValueChanged += _ =>
-        {
-            _amount = MathF.Round(AmountSlider.Value * 10f) / 10f;
-            AmountLabel.Text = FormatAmount(_amount);
-            UpdatePreview();
-        };
-        AmountLabel.Text = FormatAmount(_amount);
+        Map.OnDotClicked += reagent => AddStep(new ProtoId<ReagentPrototype>(reagent));
         DoseSlider.OnValueChanged += _ =>
         {
             if (_updatingDose)
@@ -98,18 +79,12 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
             _doseFollowsMax = DoseSlider.Value >= DoseSlider.MaxValue - 0.05f;
             Rebuild();
         };
-        AddButton.Disabled = _selected == null;
-        AddButton.OnPressed += _ =>
+        ClearButton.OnPressed += _ =>
         {
-            if (_selected is { } selected)
-                AddStep(selected);
-        };
-        CopyButton.OnPressed += _ => _clipboard.SetText(BuildRecipeText());
-        TuneSlider.OnValueChanged += _ =>
-        {
-            _tune = MathF.Round(TuneSlider.Value / TuneStep) * TuneStep;
+            _steps.Clear();
             Rebuild();
         };
+        CopyButton.OnPressed += _ => _clipboard.SetText(BuildRecipeText());
 
         Rebuild();
     }
@@ -133,12 +108,11 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
     private void BuildPalette()
     {
         Palette.RemoveAllChildren();
-        _paletteButtons.Clear();
 
         var reagents = new List<ReagentPrototype>();
         foreach (var reagent in _prototype.EnumeratePrototypes<ReagentPrototype>())
         {
-            if (reagent.AlchemyEffects.Count > 0 && reagent.ID != MixtureReagent)
+            if ((reagent.AlchemyEffects.Count > 0 || reagent.AlchemyPower > 0) && reagent.ID != MixtureReagent)
                 reagents.Add(reagent);
         }
 
@@ -161,53 +135,84 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
 
         foreach (var reagent in reagents)
         {
-            var id = new ProtoId<ReagentPrototype>(reagent.ID);
-            var isCarrier = HasCarrier(reagent);
-
-            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
-            row.AddChild(MakeSwatch(reagent.SubstanceColor));
-
-            var button = new Button
-            {
-                Text = reagent.LocalizedName,
-                HorizontalExpand = true,
-                ToolTip = reagent.LocalizedDescription,
-                ClipText = true,
-                ToggleMode = true,
-            };
-            button.OnPressed += _ => Select(id);
-            _paletteButtons[id] = button;
-            row.AddChild(button);
-
-            if (_selected == null)
-                Select(id);
-
-            var kind = new Label
-            {
-                Text = Loc.GetString(isCarrier ? "ce-guidebook-alchemy-kind-ingredient" : "ce-guidebook-alchemy-kind-modifier"),
-                FontColorOverride = isCarrier ? UsefulColor : ModifierColor,
-                MinWidth = 90,
-                Align = Label.AlignMode.Right,
-                VerticalAlignment = VAlignment.Center,
-            };
-            row.AddChild(kind);
-
-            Palette.AddChild(row);
+            Palette.AddChild(MakePaletteRow(reagent));
         }
     }
 
-    private void Select(ProtoId<ReagentPrototype> id)
+    /// <summary>
+    /// A reagent button with its color as a stripe along the flat left side. A click adds a step,
+    /// hovering shows on the map where that step would move the marker.
+    /// </summary>
+    private Control MakePaletteRow(ReagentPrototype reagent)
     {
-        _selected = id;
+        var id = new ProtoId<ReagentPrototype>(reagent.ID);
+        var isCarrier = HasCarrier(reagent);
 
-        // Only the selected button looks pressed
-        foreach (var (reagent, button) in _paletteButtons)
+        var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
+        row.AddChild(new PanelContainer
         {
-            button.Pressed = reagent == id;
+            SetWidth = 7,
+            VerticalExpand = true,
+            Margin = new Thickness(0, 1, 0, 0),
+            PanelOverride = new StyleBoxFlat { BackgroundColor = reagent.SubstanceColor },
+        });
+
+        var button = new Button
+        {
+            Text = reagent.LocalizedName,
+            HorizontalExpand = true,
+            ToolTip = GetAlchemyDescription(reagent),
+            ClipText = true,
+            Margin = new Thickness(-1, 0, 0, 0),
+        };
+        button.AddStyleClass("OpenLeft");
+        button.Label.Align = Label.AlignMode.Left;
+        button.OnPressed += _ => AddStep(id);
+        button.OnMouseEntered += _ =>
+        {
+            _hovered = id;
+            UpdatePreview();
+        };
+        button.OnMouseExited += _ =>
+        {
+            if (_hovered != id)
+                return;
+
+            _hovered = null;
+            UpdatePreview();
+        };
+        row.AddChild(button);
+
+        row.AddChild(new Label
+        {
+            Text = Loc.GetString(isCarrier ? "ce-guidebook-alchemy-kind-ingredient" : "ce-guidebook-alchemy-kind-modifier"),
+            FontColorOverride = isCarrier ? UsefulColor : ModifierColor,
+            MinWidth = 90,
+            Align = Label.AlignMode.Right,
+            VerticalAlignment = VAlignment.Center,
+        });
+
+        return row;
+    }
+
+    /// <summary>
+    /// What the reagent does in alchemy: its power and every alchemy effect, one per line.
+    /// </summary>
+    private static string GetAlchemyDescription(ReagentPrototype reagent)
+    {
+        var lines = new List<string>();
+        foreach (var effect in reagent.AlchemyEffects)
+        {
+            lines.Add(effect.GuidebookText());
         }
 
-        AddButton.Disabled = false;
-        UpdatePreview();
+        if (reagent.AlchemyPower > 0)
+        {
+            lines.Add(Loc.GetString("ce-alchemy-effect-power",
+                ("power", reagent.AlchemyPower.ToString("0.##", CultureInfo.InvariantCulture))));
+        }
+
+        return string.Join("\n", lines);
     }
 
     private static bool HasCarrier(ReagentPrototype reagent)
@@ -243,13 +248,13 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         if (_steps.Count + 1 >= CEAlchemyData.MaxSteps)
             return;
 
-        _steps.Add((reagent, FixedPoint2.New(_amount)));
+        _steps.Add((reagent, FixedPoint2.New(NewStepAmount)));
         Rebuild();
     }
 
     private CEAlchemyData BuildData()
     {
-        var data = new CEAlchemyData { Tune = FixedPoint2.New(_tune) };
+        var data = new CEAlchemyData();
 
         // The recipe always starts from the blank alchemy mixture: without it nothing can be brewed in the game
         data.Steps.Add(new CEAlchemyMixStep { Reagent = MixtureReagent, Amount = BaseAmount });
@@ -263,6 +268,15 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
 
     private void Rebuild()
     {
+        RefreshSteps();
+        Recalculate();
+    }
+
+    /// <summary>
+    /// Updates everything derived from the recipe, but keeps the step rows: a slider being dragged must survive.
+    /// </summary>
+    private void Recalculate()
+    {
         var data = BuildData();
         var trail = new List<Vector2>();
         var state = _alchemy.Replay(data, trail);
@@ -270,28 +284,27 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
 
         UpdateDoseSlider(data);
         RefreshMap(trail, state);
-        RefreshSteps();
         RefreshHits(hits, state, data);
-        RefreshTune(data);
 
         UpdatePreview();
 
+        ClearButton.Disabled = _steps.Count == 0;
         CopyButton.Disabled = _steps.Count == 0;
     }
 
     /// <summary>
-    /// Replays the recipe with the selected pour appended and shows the marker move it would cause.
+    /// Replays the recipe with the hovered pour appended and shows the marker move it would cause.
     /// </summary>
     private void UpdatePreview()
     {
-        if (_selected is not { } selected || _steps.Count + 1 >= CEAlchemyData.MaxSteps)
+        if (_hovered is not { } hovered || _steps.Count + 1 >= CEAlchemyData.MaxSteps)
         {
             Map.SetPreview(null);
             return;
         }
 
         var data = BuildData();
-        data.Steps.Add(new CEAlchemyMixStep { Reagent = selected, Amount = FixedPoint2.New(_amount) });
+        data.Steps.Add(new CEAlchemyMixStep { Reagent = hovered, Amount = FixedPoint2.New(NewStepAmount) });
 
         var trail = new List<Vector2>();
         _alchemy.Replay(data, trail);
@@ -396,10 +409,12 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
             row.AddChild(MakeSwatch(reagent.SubstanceColor));
             row.AddChild(new Label
             {
-                Text = $"{reagent.LocalizedName} × {FormatAmount(amount.Float())}",
+                Text = reagent.LocalizedName,
                 HorizontalExpand = true,
                 ClipText = true,
             });
+
+            AddAmountEditor(row, index, amount.Float());
 
             var remove = new Button { Text = "✕", MinWidth = 26 };
             remove.OnPressed += _ =>
@@ -411,6 +426,46 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
 
             StepsBox.AddChild(row);
         }
+    }
+
+    /// <summary>
+    /// Slider and value of an already added step.
+    /// </summary>
+    private void AddAmountEditor(BoxContainer row, int index, float amount)
+    {
+        var slider = new Slider
+        {
+            MinWidth = 100,
+            VerticalAlignment = VAlignment.Center,
+            MinValue = MinStepAmount,
+            MaxValue = MaxStepAmount,
+        };
+        slider.Value = amount;
+
+        var label = new Label
+        {
+            Text = FormatAmount(amount),
+            MinWidth = 32,
+            Align = Label.AlignMode.Right,
+            Margin = new Thickness(4, 0, 6, 0),
+        };
+
+        // Subscribed after the initial value is set, so building the row does not edit the recipe
+        slider.OnValueChanged += _ =>
+        {
+            var value = MathF.Round(slider.Value * 10f) / 10f;
+            var step = _steps[index];
+            var newAmount = FixedPoint2.New(value);
+            if (step.Amount == newAmount)
+                return;
+
+            _steps[index] = (step.Reagent, newAmount);
+            label.Text = FormatAmount(value);
+            Recalculate();
+        };
+
+        row.AddChild(slider);
+        row.AddChild(label);
     }
 
     private void RefreshHits(List<CEAlchemyHit> hits, CEAlchemyState state, CEAlchemyData data)
@@ -428,7 +483,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         {
             HitsBox.AddChild(MakeHitCard(hit, GetDuration(data)));
         }
-
     }
 
     /// <summary>
@@ -498,14 +552,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         return card;
     }
 
-    private void RefreshTune(CEAlchemyData data)
-    {
-        var sign = _tune > 0 ? "+" : string.Empty;
-        TuneLabel.SetMarkup(Loc.GetString("ce-guidebook-alchemy-tune-value",
-            ("tune", sign + _tune.ToString("0.00", CultureInfo.InvariantCulture)),
-            ("multiplier", data.Multiplier.ToString("0.00", CultureInfo.InvariantCulture))));
-    }
-
     private string BuildRecipeText()
     {
         // The base is the pinned first line of the recipe
@@ -540,13 +586,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
                 ("index", i + 1),
                 ("reagent", reagent.LocalizedName),
                 ("amount", FormatAmount(scaled))));
-        }
-
-        if (MathF.Abs(_tune) > 0.001f)
-        {
-            var sign = _tune > 0 ? "+" : string.Empty;
-            builder.AppendLine(Loc.GetString("ce-guidebook-alchemy-copy-tune",
-                ("tune", sign + _tune.ToString("0.00", CultureInfo.InvariantCulture))));
         }
 
         var data = BuildData();
