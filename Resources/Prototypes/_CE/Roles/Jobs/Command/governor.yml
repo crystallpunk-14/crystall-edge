@@ -1,0 +1,60 @@
+- type: job
+  id: CEGovernor
+  setPreference: true
+  name: ce-job-name-governor
+  description: ce-job-desc-governor
+  playTimeTracker: CEJobGovernor
+  startingGear: CEGovernorGear
+  icon: CEJobIconGovernor
+  supervisors: ce-job-supervisors-empire
+  requireAdminNotify: true
+  joinNotifyCrew: true
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 1h
+    - !type:CEAchievementRequirement
+      achievement: RoundsFinishedAlive3
+
+- type: startingGear
+  id: CEGovernorGear
+  equipment:
+    pocket1: CEWalletFilledGovernor
+
+- type: entity
+  id: CEWalletFilledGovernor
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #200cp total
+    - id: CECoinGold1
+    - id: CECoinSilver5
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10
+
+- type: entity
+  id: CEBedsideTableFilledGovernor
+  parent: CEBedsideTableWooden
+  suffix: Filled, Governor
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:GroupSelector
+        rolls: !type:RangeNumberSelector
+          range: 2, 3
+        children:
+        - id: CEClothingCloakGovernor
+        - id: CEClothingCloakJacketWhite
+        - id: CEClothingHeadCapGovernor
+        - id: CEClothingHeadFedoraGovernor
+        - id: CEClothingHeadPlumedHatGovernor
+        - id: CEClothingHeadBeretGovernor
+        - id: CEClothingHeadWideHatGovernor
+        - id: CEClothingShirtExpensive
+        - id: CEClothingShirtJacketWhite
+        - id: CEClothingShirtDressPurity
+        - id: CEClothingPantsExpensive
+        - id: CEClothingGlovesWhite

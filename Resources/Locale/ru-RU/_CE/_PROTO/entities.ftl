@@ -769,6 +769,9 @@ ent-CESpawnPointSheriff = шериф
 ent-CESpawnPointGuildmaster = гильдмастер
     .desc = { "" }
 
+ent-CESpawnPointGovernor = губернатор
+    .desc = { "" }
+
 ent-CESpawnPointAdventurer = авантюрист
     .desc = { "" }
 
@@ -4993,8 +4996,47 @@ ent-CEClothingCloakCapeFur2 = меховой плащ, вариант
 ent-CEClothingCloakBlue = синий плащ
     .desc = Простой синий плащ для повседневных путешествий и защиты.
 
-ent-CEClothingCloakCommandant = плащ коменданта
-    .desc = Величественный плащ, носимый высокопоставленными офицерами и комендантами.
+ent-CEClothingCloakGovernor = плащ губернатора
+    .desc = Величественный белый плащ с золотой отделкой, который носит губернатор.
+
+ent-CEClothingCloakJacketWhite = белый камзол
+    .desc = Длинный белый камзол с золотыми пуговицами.
+
+ent-CEClothingHeadCapGovernor = фуражка губернатора
+    .desc = Белая фуражка с золотой кокардой, которую носит губернатор.
+
+ent-CEClothingHeadFedoraGovernor = федора губернатора
+    .desc = Белая федора с золотой отделкой, которую носит губернатор.
+
+ent-CEClothingHeadPlumedHatGovernor = шляпа губернатора с пером
+    .desc = Высокая белая шляпа с золотой лентой и пером.
+
+ent-CEClothingHeadBowlerHatWhite = белый котелок
+    .desc = Безупречно белый котелок.
+
+ent-CEClothingHeadBeretGovernor = берет губернатора
+    .desc = Белый берет с золотой отделкой, который носит губернатор.
+
+ent-CEClothingHeadWideHatGovernor = широкая шляпа губернатора
+    .desc = Белая широкополая шляпа с пером, которую носит губернатор.
+
+ent-CEClothingShirtExpensive = дорогая рубаха
+    .desc = Белая рубаха с золотой вышивкой. Стоит больше, чем многие зарабатывают за неделю.
+
+ent-CEClothingShirtJacketWhite = белоснежный жакет
+    .desc = Белоснежный жакет с золотыми деталями.
+
+ent-CEClothingShirtDressPurity = платье-мантия чистоты
+    .desc = Длинное белое платье-мантия с золотой отделкой.
+
+ent-CEClothingPantsExpensive = дорогие штаны
+    .desc = Белые штаны с золотыми лампасами.
+
+ent-CEClothingShoesGilded = позолоченные ботинки
+    .desc = Ботинки с позолоченными шнурками и отделкой.
+
+ent-CEClothingGlovesWhite = белые перчатки
+    .desc = Чистые белые перчатки. Лучше ничего в них не трогать.
 
 ent-CEClothingCloakSheriff = плащ шерифа
     .desc = Престижный плащ, который носит шериф, — знак его власти.
