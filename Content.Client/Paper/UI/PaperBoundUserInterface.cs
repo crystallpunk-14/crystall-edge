@@ -1,3 +1,4 @@
+using Content.Shared._CE.Paper;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -32,13 +33,29 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
         {
             _window.InitVisuals(Owner, visuals);
         }
+
+        RefreshSignatures(); // CrystallEdge: personal signatures
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
         _window?.Populate((PaperBoundUserInterfaceState) state);
+        RefreshSignatures(); // CrystallEdge: personal signatures
     }
+
+    // CrystallEdge: personal signatures
+    public void RefreshSignatures()
+    {
+        if (_window == null)
+            return;
+
+        _window.SignatureDisplay.SetSignatures(
+            EntMan.TryGetComponent<CEPaperSignaturesComponent>(Owner, out var signatures)
+                ? signatures.Signatures
+                : new List<CEPaperSignature>());
+    }
+    // CrystallEdge end
 
     private void InputOnTextEntered(string text)
     {

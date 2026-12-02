@@ -1,0 +1,65 @@
+- type: entity
+  parent: CEClothingHeadBaseButcherable
+  id: CEClothingHeadCapGovernor
+  name: governor's cap
+  description: A white cap with a gold badge, worn by the governor.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Governor/cap.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Governor/cap.rsi
+
+- type: entity
+  parent: CEClothingHeadBaseButcherable
+  id: CEClothingHeadFedoraGovernor
+  name: governor's fedora
+  description: A white fedora with gold trim, worn by the governor.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Governor/fedora.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Governor/fedora.rsi
+
+- type: entity
+  parent: CEClothingHeadBaseButcherable
+  id: CEClothingHeadPlumedHatGovernor
+  name: governor's plumed hat
+  description: A tall white hat with a gold band and a feather.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Governor/plumed_hat.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Governor/plumed_hat.rsi
+
+- type: entity
+  parent: CEClothingHeadBaseButcherable
+  id: CEClothingHeadBowlerHatWhite
+  name: white bowler hat
+  description: A spotless white bowler hat.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Governor/bowler_white.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Governor/bowler_white.rsi
+
+- type: entity
+  parent: CEClothingHeadBaseButcherable
+  id: CEClothingHeadBeretGovernor
+  name: governor's beret
+  description: A white beret with gold trim, worn by the governor.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Governor/beret.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Governor/beret.rsi
+
+- type: entity
+  parent: CEClothingHeadBaseButcherable
+  id: CEClothingHeadWideHatGovernor
+  name: governor's wide hat
+  description: A wide-brimmed white hat with a feather, worn by the governor.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Governor/wide_hat.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Governor/wide_hat.rsi

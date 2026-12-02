@@ -35,7 +35,6 @@ public sealed partial class CECharacterSystem : EntitySystem
             return;
 
         var character = EnsureComp<CECharacterComponent>(mindId);
-        character.Job = ev.JobId;
         SetBody((mindId, character), ev.Mob);
     }
 

@@ -5,6 +5,16 @@
   locationPreference: Right
   isShaded: true
 
+# Governor
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: CEJobIconGovernor
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/governor.rsi
+    state: governor
+  jobName: ce-job-name-governor
+
 # Sheriff
 
 - type: jobIcon

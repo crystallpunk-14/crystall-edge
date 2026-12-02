@@ -1,3 +1,8 @@
+# Governor
+
+ce-job-name-governor = Governor
+ce-job-desc-governor = Stands above the heads of departments: appoints and removes them and distributes the city funding between departments. Has no department or subordinates of their own.
+
 # Sheriff
 
 ce-job-name-sheriff = Sheriff

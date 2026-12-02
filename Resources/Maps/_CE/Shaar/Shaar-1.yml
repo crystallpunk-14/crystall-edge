@@ -2886,7 +2886,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -29.5,-13.5
-- proto: CEClothingCloakCommandant
+- proto: CEClothingCloakGovernor
   entities:
   - uid: 2806
     components:

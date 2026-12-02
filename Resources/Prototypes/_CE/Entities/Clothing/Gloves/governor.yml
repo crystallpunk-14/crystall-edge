@@ -1,0 +1,10 @@
+- type: entity
+  parent: CEClothingGlovesBase
+  id: CEClothingGlovesWhite
+  name: white gloves
+  description: Clean white gloves. Better not touch anything in them.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Gloves/Governor/white.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Gloves/Governor/white.rsi

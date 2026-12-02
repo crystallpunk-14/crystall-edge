@@ -48,6 +48,7 @@
     Psychologist: 0
     Reporter: 0
     # CrystallEdge
+    CEGovernor: 4
     CEBrigadier: 3
     CESheriff: 3
     CETavernmaster: 2

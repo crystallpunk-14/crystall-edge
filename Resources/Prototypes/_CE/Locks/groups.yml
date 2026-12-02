@@ -17,3 +17,6 @@
 
 - type: lockGroup
   id: Hospital
+
+- type: lockGroup
+  id: Council

@@ -1,3 +1,5 @@
+using Robust.Shared.Audio;
+
 namespace Content.Shared._CE.Pen;
 
 /// <summary>
@@ -14,4 +16,10 @@ public sealed partial class CEPenComponent : Component
     /// server derive it independently from the same predicted interaction.
     /// </summary>
     public EntityUid? PendingTarget;
+
+    /// <summary>
+    /// Played when the pen signs a paper.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier SignSound = new SoundCollectionSpecifier("PaperScribbles", AudioParams.Default.WithVariation(0.1f));
 }

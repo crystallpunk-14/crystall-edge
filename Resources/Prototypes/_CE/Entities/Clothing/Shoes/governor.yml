@@ -1,0 +1,10 @@
+- type: entity
+  parent: CEClothingShoesBase
+  id: CEClothingShoesGilded
+  name: gilded boots
+  description: Boots with gilded laces and trim.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shoes/Governor/gilded.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shoes/Governor/gilded.rsi

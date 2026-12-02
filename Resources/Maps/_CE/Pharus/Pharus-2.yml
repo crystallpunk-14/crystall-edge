@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 11/29/2026 20:16:56
-  entityCount: 1675
+  time: 12/02/2026 13:06:23
+  entityCount: 1728
 maps:
 - 1
 grids:
@@ -52,7 +52,7 @@ entities:
       chunks:
         2,-2:
           ind: 2,-2
-          tiles: AgAAAAADAAcAAAAACAAHAAAAAAQABwAAAAAGAAcAAAAAAgACAAAAAAQAAQAAAAADAAEAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAADAATAAAAAAEAAgAAAAACAAIAAAAAAwACAAAAAAMAAgAAAAACAAIAAAAAAQABAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAAAAFAAAAAABAAIAAAAAAQAEAAAAAAMABAAAAAACAAQAAAAAAgACAAAAAAUAAQAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAEABQAAAAAAAACAAAAAAcABAAAAAADAAQAAAAAAwAEAAAAAAMAAgAAAAADAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAwAIAAAAAAMAAgAAAAADAAQAAAAAAgAEAAAAAAAABAAAAAABAAIAAAAABAABAAAAAA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAYAAgAAAAABAAIAAAAABQACAAAAAAcAAgAAAAACAAIAAAAABgACAAAAAAYAAQAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAADAAIAAAAAAgAGAAAAAAQAAwAAAAAEAAMAAAAACAAGAAAAAAAAAQAAAAAFAAEAAAAACgABAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAAQACAAAAAAcABgAAAAABAAMAAAAAAAADAAAAAAYAAQAAAAAKAAEAAAAAAwAGAAAAAAEABgAAAAABAAEAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAEAAgAAAAAAAAYAAAAAAAADAAAAAAMAAwAAAAAFAAEAAAAABgABAAAAAAQAAQAAAAAKAAYAAAAAAwAGAAAAAAAABgAAAAAEAAEAAAAAAQABAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAEAAIAAAAAAAABAAAAAAEAAwAAAAACAAMAAAAABQABAAAAAAIAAQAAAAALAAEAAAAAAgABAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAABwADAAAAAAQAAwAAAAADAAMAAAAAAgADAAAAAAAABgAAAAABAAEAAAAACwABAAAAAAoAAQAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAIAAwAAAAACAAMAAAAABgADAAAAAAIAAwAAAAACAAYAAAAAAQABAAAAAAEAAQAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAIAAMAAAAAAQADAAAAAAgADAAAAAAJAAwAAAAACQABAAAAAAsAAQAAAAACAAEAAAAADQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAgADAAAAAAEAAwAAAAAGAAwAAAAAAAABAAAAAAAAAQAAAAAJAAEAAAAACwABAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAABgAAAAAAAAYAAAAABAABAAAAAAIAAQAAAAAJAAEAAAAADQABAAAAAAcAAQAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAACAAEAAAAABQABAAAAAAQAAQAAAAAMAAEAAAAABQABAAAAAAcAAQAAAAANAAEAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          tiles: AgAAAAADAAcAAAAACAAHAAAAAAQABwAAAAAGAAcAAAAAAgACAAAAAAQAAQAAAAADAAEAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAADAATAAAAAAEAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAABAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAAQAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAABAAAAAA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAAQAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAAAEAAAAACgABAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAAGAAAAAAEABgAAAAABAAEAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAAQAAAAAKAAYAAAAAAwAGAAAAAAAABgAAAAAEAAEAAAAAAQABAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAACAAMAAAAABQADAAAAAAAAAQAAAAALAAEAAAAAAgABAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAABwADAAAAAAQAAwAAAAADAAMAAAAAAgADAAAAAAAABgAAAAABAAEAAAAACwABAAAAAAoAAQAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAIAAwAAAAACAAMAAAAABgADAAAAAAIAAwAAAAACAAYAAAAAAQABAAAAAAEAAQAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAIAAMAAAAAAQADAAAAAAgADAAAAAAJAAwAAAAACQABAAAAAAsAAQAAAAACAAEAAAAADQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAgADAAAAAAEAAwAAAAAGAAwAAAAAAAABAAAAAAAAAQAAAAAJAAEAAAAACwABAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAABgAAAAAAAAYAAAAABAABAAAAAAIAAQAAAAAJAAEAAAAADQABAAAAAAcAAQAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAACAAEAAAAABQABAAAAAAQAAQAAAAAMAAEAAAAABQABAAAAAAcAAQAAAAANAAEAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
         -1,-2:
           ind: -1,-2
@@ -72,7 +72,7 @@ entities:
           version: 7
         1,-2:
           ind: 1,-2
-          tiles: AQAAAAAEAAEAAAAABQACAAAAAAAAAQAAAAABAAMAAAAAAAADAAAAAAQAAwAAAAAIAAMAAAAABwADAAAAAAMAAwAAAAAGAAMAAAAAAwACAAAAAAAAAQAAAAAHAAIAAAAAAgAHAAAAAAMAAgAAAAAAAAUAAAAAAAABAAAAAAoAAgAAAAAAAAEAAAAABQADAAAAAAYAAwAAAAABAAMAAAAAAQADAAAAAAIAAwAAAAACAAMAAAAAAgADAAAAAAAAAgAAAAABAAEAAAAABgAIAAAAAAMACAAAAAABABQAAAAAAgAFAAAAAAEAAQAAAAAGAAIAAAAAAwACAAAAAAIABwAAAAAFAAMAAAAAAwADAAAAAAUAAgAAAAADAAIAAAAABgAHAAAAAAgABwAAAAAHAAcAAAAAAwAUAAAAAAUACAAAAAAFAAgAAAAAAgAIAAAAAAEAAQAAAAADAAYAAAAABAABAAAAAA0ACAAAAAADAAgAAAAAAwADAAAAAAMAAwAAAAAIAAgAAAAABAAIAAAAAAQACAAAAAAEAAgAAAAABQAIAAAAAAQAEwAAAAACABQAAAAAAwAUAAAAAAUACAAAAAAFAAEAAAAAAwABAAAAAAUACAAAAAAAAAgAAAAAAgAIAAAAAAUAAwAAAAACAAMAAAAABQACAAAAAAgAAgAAAAADAAIAAAAABQACAAAAAAMAAgAAAAABAAIAAAAAAwACAAAAAAYAAgAAAAADABMAAAAAAgAGAAAAAAIABgAAAAACAAEAAAAADAAIAAAAAAAAAQAAAAAAAAMAAAAAAQADAAAAAAcAAgAAAAADAAIAAAAABwACAAAAAAYAAgAAAAABAAIAAAAABAAJAAAAAAAACQAAAAADAAIAAAAABgACAAAAAAYABQAAAAACAAEAAAAAAwABAAAAAAkAAQAAAAADAAMAAAAACAADAAAAAAQAAwAAAAACAAYAAAAAAwACAAAAAAYAAgAAAAAEAAIAAAAABQACAAAAAAIACQAAAAABAAkAAAAAAAACAAAAAAUABQAAAAADAAUAAAAAAgACAAAAAAQAAgAAAAABAAIAAAAAAAADAAAAAAQAAwAAAAABAAMAAAAAAgAGAAAAAAMAAgAAAAAIAAIAAAAABwACAAAAAAMAAgAAAAADAAkAAAAAAgAJAAAAAAEAAgAAAAAHAAUAAAAAAwAGAAAAAAEAAgAAAAABAAMAAAAAAAACAAAAAAIAAwAAAAAAAAMAAAAAAAADAAAAAAUAAgAAAAABAAIAAAAAAQACAAAAAAUAAgAAAAADAAIAAAAAAwAJAAAAAAMAAgAAAAAEAAIAAAAAAQAFAAAAAAAAAgAAAAAGAAIAAAAABQADAAAAAAIAAgAAAAADAAMAAAAACAADAAAAAAUAAwAAAAAHAAIAAAAAAgACAAAAAAcAAgAAAAAGAAIAAAAAAwACAAAAAAAABgAAAAAAAAYAAAAAAwACAAAAAAYAAgAAAAAEAAMAAAAABgADAAAAAAMAAwAAAAAGAAIAAAAABQADAAAAAAEAAwAAAAAAAAMAAAAAAQADAAAAAAEAAwAAAAACAAMAAAAAAgADAAAAAAYAAwAAAAACAAMAAAAABwADAAAAAAgAAwAAAAAAAAMAAAAAAAACAAAAAAAAAgAAAAACAAIAAAAABAACAAAAAAEABQAAAAADAAMAAAAABQADAAAAAAUAAwAAAAAEAAMAAAAAAQADAAAAAAgAAwAAAAABAAMAAAAAAAADAAAAAAMAAwAAAAAAAAMAAAAABAADAAAAAAMAAQAAAAAIAAIAAAAACAACAAAAAAYAAgAAAAAAAAIAAAAACAACAAAAAAUAAgAAAAAEAAIAAAAAAAACAAAAAAEAAgAAAAAFAAIAAAAABAACAAAAAAEAAgAAAAAIAAIAAAAACAACAAAAAAEAAQAAAAANAAIAAAAACAACAAAAAAAAAgAAAAAIAAIAAAAABwACAAAAAAUAAgAAAAAFAAIAAAAAAgACAAAAAAMACgAAAAADAAoAAAAAAwAKAAAAAAEABgAAAAAEAAoAAAAAAAALAAAAAAMACwAAAAADAAYAAAAAAwACAAAAAAEAAgAAAAADAAIAAAAABwAFAAAAAAAABQAAAAADAAUAAAAAAgACAAAAAAEAAgAAAAAEAAoAAAAAAwAKAAAAAAAACgAAAAABAAoAAAAAAQAKAAAAAAMACwAAAAADAAsAAAAAAQAGAAAAAAAAAgAAAAAGAAIAAAAAAAACAAAAAAUABQAAAAAAAAUAAAAAAQAFAAAAAAAAAgAAAAAIAAIAAAAAAgAKAAAAAAEACgAAAAACAAoAAAAAAQABAAAAAAAACgAAAAADAAsAAAAAAwALAAAAAAAAAQAAAAAMAA==
+          tiles: AQAAAAAEAAEAAAAABQACAAAAAAAAAQAAAAABAAMAAAAAAAADAAAAAAQAAwAAAAAIAAMAAAAABwADAAAAAAMAAwAAAAAGAAMAAAAAAwACAAAAAAAAAQAAAAAHAAIAAAAAAgAHAAAAAAMAAgAAAAAAAAUAAAAAAAABAAAAAAoAAgAAAAAAAAEAAAAABQADAAAAAAYAAwAAAAABAAMAAAAAAQADAAAAAAIAAwAAAAACAAMAAAAAAgADAAAAAAAAAgAAAAABAAEAAAAABgAIAAAAAAMACAAAAAABABQAAAAAAgAFAAAAAAEAAQAAAAAGAAIAAAAAAwACAAAAAAIABwAAAAAFAAMAAAAAAwADAAAAAAUAAgAAAAADAAIAAAAABgAHAAAAAAgABwAAAAAHAAcAAAAAAwARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAAQAAAAADAAYAAAAABAABAAAAAA0ACAAAAAADAAgAAAAAAwADAAAAAAMAAwAAAAAIAAgAAAAABAAIAAAAAAQACAAAAAAEAAgAAAAABQAIAAAAAAQAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAAAEAAAAAAwABAAAAAAUACAAAAAAAAAgAAAAAAgAIAAAAAAUAAwAAAAACAAMAAAAABQACAAAAAAgAAgAAAAADAAIAAAAABQACAAAAAAMAAgAAAAABABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAAGAAAAAAIABgAAAAACAAEAAAAADAAIAAAAAAAAAQAAAAAAAAMAAAAAAQADAAAAAAcAAgAAAAADAAIAAAAABwACAAAAAAYAAgAAAAABAAIAAAAABAARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAABQAAAAACAAEAAAAAAwABAAAAAAkAAQAAAAADAAMAAAAACAADAAAAAAQAAwAAAAACAAYAAAAAAwACAAAAAAYAAgAAAAAEAAIAAAAABQACAAAAAAIAEQAAAAAAABEAAAAAAAARAAAAAAAAEQAAAAAAAAUAAAAAAgACAAAAAAQAAgAAAAABAAIAAAAAAAADAAAAAAQAAwAAAAABAAMAAAAAAgAGAAAAAAMAAgAAAAAIAAIAAAAABwACAAAAAAMAAgAAAAADABEAAAAAAAARAAAAAAAAEQAAAAAAABEAAAAAAAAGAAAAAAEAAgAAAAABAAMAAAAAAAACAAAAAAIAAwAAAAAAAAMAAAAAAAADAAAAAAUAAgAAAAABAAIAAAAAAQACAAAAAAUAAgAAAAADAAIAAAAAAwARAAAAAAAAEQAAAAAAABEAAAAAAAARAAAAAAAAAgAAAAAGAAIAAAAABQADAAAAAAIAAgAAAAADAAMAAAAACAADAAAAAAUAAwAAAAAHAAIAAAAAAgACAAAAAAcAAgAAAAAGAAIAAAAAAwACAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAABgADAAAAAAMAAwAAAAAGAAIAAAAABQADAAAAAAEAAwAAAAAAAAMAAAAAAQADAAAAAAEAAwAAAAACAAMAAAAAAgADAAAAAAYAAwAAAAACAAMAAAAABwADAAAAAAgAAwAAAAAAAAMAAAAAAAACAAAAAAAAAgAAAAACAAIAAAAABAACAAAAAAEABQAAAAADAAMAAAAABQADAAAAAAUAAwAAAAAEAAMAAAAAAQADAAAAAAgAAwAAAAABAAMAAAAAAAADAAAAAAMAAwAAAAAAAAMAAAAABAADAAAAAAMAAQAAAAAIAAIAAAAACAACAAAAAAYAAgAAAAAAAAIAAAAACAACAAAAAAUAAgAAAAAEAAIAAAAAAAACAAAAAAEAAgAAAAAFAAIAAAAABAACAAAAAAEAAgAAAAAIAAIAAAAACAACAAAAAAEAAQAAAAANAAIAAAAACAACAAAAAAAAAgAAAAAIAAIAAAAABwACAAAAAAUAAgAAAAAFAAIAAAAAAgACAAAAAAMACgAAAAADAAoAAAAAAwAKAAAAAAEABgAAAAAEAAoAAAAAAAALAAAAAAMACwAAAAADAAYAAAAAAwACAAAAAAEAAgAAAAADAAIAAAAABwAFAAAAAAAABQAAAAADAAUAAAAAAgACAAAAAAEAAgAAAAAEAAoAAAAAAwAKAAAAAAAACgAAAAABAAoAAAAAAQAKAAAAAAMACwAAAAADAAsAAAAAAQAGAAAAAAAAAgAAAAAGAAIAAAAAAAACAAAAAAUABQAAAAAAAAUAAAAAAQAFAAAAAAAAAgAAAAAIAAIAAAAAAgAKAAAAAAEACgAAAAACAAoAAAAAAQABAAAAAAAACgAAAAADAAsAAAAAAwALAAAAAAAAAQAAAAAMAA==
           version: 7
         1,-1:
           ind: 1,-1
@@ -205,6 +205,15 @@ entities:
     - type: ExplosionAirtightGrid
     - type: RadiationGridResistance
     - type: LightTree
+- proto: CEAccountingDesk
+  entities:
+  - uid: 331
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-27.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEAlchemyInjector
   entities:
   - uid: 1530
@@ -237,6 +246,19 @@ entities:
       pos: 12.5,-34.5
     - type: CEZPhysics
       currentZLevel: -2
+- proto: CEArmchairDarkPillowGreen
+  entities:
+  - uid: 274
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 30.5,-27.5
+  - uid: 332
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-24.5
 - proto: CEArmchairDarkPillowRed
   entities:
   - uid: 1362
@@ -245,14 +267,30 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 34.5,-36.5
-- proto: CEArmchairLightPillowYellow
+- proto: CEArmchairLightPillowRed
   entities:
-  - uid: 312
+  - uid: 335
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
-      pos: 35.5,-27.5
+      pos: 29.5,-25.5
+- proto: CEArmchairMetallic
+  entities:
+  - uid: 228
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 31.5,-27.5
+- proto: CEArmchairMetallicPillowBlue
+  entities:
+  - uid: 339
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 32.5,-25.5
 - proto: CEArmchairMetallicPillowGreen
   entities:
   - uid: 1526
@@ -266,6 +304,21 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 11.5,-36.5
+- proto: CEArmchairMetallicPillowOrange
+  entities:
+  - uid: 310
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-24.5
+- proto: CEArmchairMetallicPillowYellow
+  entities:
+  - uid: 850
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 29.5,-26.5
 - proto: CEAssemblyShop
   entities:
   - uid: 5
@@ -427,30 +480,21 @@ entities:
     - type: CEZPhysics
       currentZLevel: -2
     - type: Conveyed
-- proto: CEBedsideTableWooden
+- proto: CEBedsideTableFilledGovernor
   entities:
-  - uid: 308
+  - uid: 200
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 32.5,-25.5
+      pos: 36.5,-27.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 309
+  - uid: 222
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
-      pos: 37.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 314
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 28.5,-26.5
+      pos: 36.5,-29.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEBell
@@ -469,18 +513,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 27.5,-28.5
-  - uid: 859
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 33.5,-29.5
-  - uid: 860
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 33.5,-30.5
   - uid: 1200
     components:
     - type: Transform
@@ -2060,16 +2092,6 @@ entities:
       pos: 8.533241,-35.919903
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEBookshelfWooden
-  entities:
-  - uid: 310
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 35.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEBrassBar10
   entities:
   - uid: 3091
@@ -2210,6 +2232,211 @@ entities:
       pos: 36.5,-36.5
     - type: CEZPhysics
       currentZLevel: -2
+- proto: CECarpetOchreTonal
+  entities:
+  - uid: 247
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-27.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 251
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 257
+    components:
+    - type: Transform
+      parent: 1
+      pos: 32.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 259
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-27.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 262
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-27.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 264
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 297
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 300
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 303
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 368
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 849
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 854
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 856
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-27.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 859
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1074
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1485
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1488
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-27.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1490
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1505
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1591
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1592
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1593
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1594
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1595
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1596
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1597
+    components:
+    - type: Transform
+      parent: 1
+      pos: 32.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1598
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1599
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1639
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CECarpetPurple
   entities:
   - uid: 1375
@@ -2346,36 +2573,6 @@ entities:
       pos: -2.5,-32.5
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CECarpetTasselAzureTonal
-  entities:
-  - uid: 277
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.5,-28.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 283
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 284
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-28.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 285
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CECarpetTasselTealGold
   entities:
   - uid: 2
@@ -2495,6 +2692,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 32.5,-33.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1487
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-24.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CECloth10
@@ -2637,60 +2841,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.05482304,-28.325907
-- proto: CECurtainsGreen
-  entities:
-  - uid: 853
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 28.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 854
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 29.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CECurtainsPurpleGoldenline2
-  entities:
-  - uid: 855
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 31.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 856
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 32.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CECurtainsRedFlower
-  entities:
-  - uid: 857
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 35.5,-28.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 858
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 35.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CECurtainsWhite
   entities:
   - uid: 1293
@@ -2728,6 +2878,53 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 21.5,-36.5
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CECurtainsWhiteGoldenline
+  entities:
+  - uid: 266
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 30.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 312
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 314
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 32.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 334
+    components:
+    - type: Transform
+      parent: 1
+      pos: 32.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 337
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 344
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 31.5,-28.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEDistributionUnitBasic
@@ -2895,16 +3092,16 @@ entities:
       pos: 22.5,-14.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 1504
+- proto: CEFenceGateBigIron
+  entities:
+  - uid: 347
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
-      pos: 39.5,-24.5
+      pos: 38.5,-22.5
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEFenceGateBigIron
-  entities:
   - uid: 1112
     components:
     - type: Transform
@@ -2912,12 +3109,27 @@ entities:
       pos: 12.5,-38.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 1505
+- proto: CEFenceIron
+  entities:
+  - uid: 338
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 39.5,-23.5
+      pos: 12.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1610
+    components:
+    - type: Transform
+      parent: 1
+      pos: 13.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1611
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,-23.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEFenceWindowIron
@@ -2977,20 +3189,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 40.5,-24.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 280
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-22.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 281
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-23.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 326
@@ -3158,6 +3356,15 @@ entities:
       pos: 11.699765,-35.489323
     - type: CEZPhysics
       currentZLevel: -2
+- proto: CEFoodAppleSlice
+  entities:
+  - uid: 857
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.498173,-26.23664
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEFoodMeatFlemHead
   entities:
   - uid: 1206
@@ -3226,6 +3433,15 @@ entities:
     - type: Transform
       parent: 1
       pos: 15.926026,-8.8021345
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CEGoldChest
+  entities:
+  - uid: 1607
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-29.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEGuidebookAlchemy
@@ -3307,6 +3523,24 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.5771534,-20.406948
+- proto: CEIronDoorCouncilHall
+  entities:
+  - uid: 296
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CEIronDoorCouncilHallMirrored
+  entities:
+  - uid: 234
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEIronDoorEngineeringStaff
   entities:
   - uid: 816
@@ -3314,6 +3548,24 @@ entities:
     - type: Transform
       parent: 1
       pos: 22.5,-19.5
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CEIronDoorGovernorRoom
+  entities:
+  - uid: 309
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CEIronDoorGovernorRoomMirrored
+  entities:
+  - uid: 1432
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-30.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEIronDoorGuildStorage
@@ -3516,6 +3768,13 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -3.5,-17.5
+  - uid: 299
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
   - uid: 565
     components:
     - type: Transform
@@ -3528,13 +3787,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1442
-    components:
-    - type: Transform
-      parent: 1
-      pos: 33.5,-27.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 1588
@@ -3604,6 +3856,22 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.0721971,-18.398237
+- proto: CEMailbox
+  entities:
+  - uid: 1602
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-31.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1606
+    components:
+    - type: Transform
+      parent: 1
+      pos: 32.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEMannequinHumanMale
   entities:
   - uid: 3123
@@ -3758,6 +4026,13 @@ entities:
       pos: 34.5,-33.5
     - type: CEZPhysics
       currentZLevel: -2
+  - uid: 1605
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEMediumBrassPipe30
   entities:
   - uid: 137
@@ -3875,21 +4150,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 9.5,-32.5
-  - uid: 1432
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-23.5
-  - uid: 1433
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-22.5
-  - uid: 1434
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.5,-22.5
   - uid: 1437
     components:
     - type: Transform
@@ -3900,26 +4160,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 34.5,-21.5
-  - uid: 1443
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-25.5
-  - uid: 1444
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-24.5
   - uid: 1446
     components:
     - type: Transform
       parent: 1
       pos: 38.5,-24.5
-  - uid: 1467
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-25.5
   - uid: 1468
     components:
     - type: Transform
@@ -3965,11 +4210,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 28.5,-20.5
-  - uid: 1481
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-22.5
   - uid: 1482
     components:
     - type: Transform
@@ -3980,41 +4220,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 29.5,-21.5
-  - uid: 1484
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-22.5
-  - uid: 1485
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-23.5
   - uid: 1486
     components:
     - type: Transform
       parent: 1
       pos: 27.5,-22.5
-  - uid: 1487
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-24.5
-  - uid: 1488
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-26.5
-  - uid: 1489
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-25.5
-  - uid: 1490
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-26.5
   - uid: 1491
     components:
     - type: Transform
@@ -4046,6 +4256,48 @@ entities:
       currentZLevel: -2
 - proto: CEPaper
   entities:
+  - uid: 213
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.574589,-28.21565
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 229
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.698326,-28.249384
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 255
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.405853,-28.204407
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 272
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.878311,-28.418049
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 273
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.799568,-28.283117
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1248
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.878311,-28.350584
+    - type: CEZPhysics
+      currentZLevel: -2
   - uid: 1544
     components:
     - type: Transform
@@ -4097,8 +4349,80 @@ entities:
       pos: 17.34901,-35.27498
     - type: CEZPhysics
       currentZLevel: -2
+- proto: CEPaperFolderRed
+  entities:
+  - uid: 256
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.340687,-28.31685
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 265
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.273191,-28.350584
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1070
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.621912,-28.283117
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEPenFeather
   entities:
+  - uid: 267
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.238281,-28.193163
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 345
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.373268,-28.294361
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 356
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.721989,-28.485516
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 357
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.47451,-28.361828
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 853
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.71074,-28.463028
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 858
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.384518,-26.225395
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1243
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.52067,-25.472023
+    - type: CEZPhysics
+      currentZLevel: -2
   - uid: 1547
     components:
     - type: Transform
@@ -4374,69 +4698,6 @@ entities:
       pos: 36.5,-21.5
     - type: Fixtures
       fixtures: {}
-  - uid: 331
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-22.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 332
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-23.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 333
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-24.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 334
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-25.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 335
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-26.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 336
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-27.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 337
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-27.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 338
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.5,-24.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 339
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-24.5
-    - type: Fixtures
-      fixtures: {}
   - uid: 340
     components:
     - type: Transform
@@ -4463,34 +4724,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 32.5,-21.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 344
-    components:
-    - type: Transform
-      parent: 1
-      pos: 32.5,-22.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 345
-    components:
-    - type: Transform
-      parent: 1
-      pos: 32.5,-23.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 346
-    components:
-    - type: Transform
-      parent: 1
-      pos: 32.5,-24.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 347
-    components:
-    - type: Transform
-      parent: 1
-      pos: 31.5,-24.5
     - type: Fixtures
       fixtures: {}
   - uid: 350
@@ -4526,41 +4759,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 27.5,-21.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 355
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-22.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 356
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-23.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 357
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-24.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 358
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-25.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 359
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-25.5
     - type: Fixtures
       fixtures: {}
   - uid: 360
@@ -5557,6 +5755,209 @@ entities:
       pos: 21.5,-39.5
     - type: Fixtures
       fixtures: {}
+  - uid: 1600
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-22.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1613
+    components:
+    - type: Transform
+      parent: 1
+      pos: 27.5,-20.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1614
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1615
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1616
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1617
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1618
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1619
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-24.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1620
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-26.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1621
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-27.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1622
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-28.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1623
+    components:
+    - type: Transform
+      parent: 1
+      pos: 32.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1624
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1625
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1626
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1627
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-24.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1628
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-28.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1629
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-27.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1630
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-26.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1631
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-26.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1632
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-27.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1633
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-28.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1634
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-29.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1635
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-29.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1636
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-29.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1637
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-28.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1638
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-27.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1640
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-23.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1641
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-24.5
+    - type: Fixtures
+      fixtures: {}
   - uid: 9398
     components:
     - type: Transform
@@ -5686,11 +6087,11 @@ entities:
       currentZLevel: -2
 - proto: CEPottedPlant2
   entities:
-  - uid: 307
+  - uid: 230
     components:
     - type: Transform
       parent: 1
-      pos: 29.5,-22.5
+      pos: 29.5,-24.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 1078
@@ -5734,6 +6135,22 @@ entities:
       pos: 19.5,-10.5
     - type: CEZPhysics
       currentZLevel: -2
+- proto: CEResidentRegistry
+  entities:
+  - uid: 1603
+    components:
+    - type: Transform
+      parent: 1
+      pos: 27.5,-20.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1604
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CERestorationRitualBookPostament
   entities:
   - uid: 147
@@ -5775,6 +6192,24 @@ entities:
     - type: Transform
       parent: 1
       pos: 25.5,-25.5
+- proto: CERubberStampApproved
+  entities:
+  - uid: 855
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.149452,-26.15793
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CERubberStampDenied
+  entities:
+  - uid: 1489
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.82323,-25.933043
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEShadowRift
   entities:
   - uid: 1232
@@ -5845,20 +6280,6 @@ entities:
       pos: 35.5,-18.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 849
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 850
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 985
     components:
     - type: Transform
@@ -5894,13 +6315,6 @@ entities:
       pos: 28.5,-31.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 1441
-    components:
-    - type: Transform
-      parent: 1
-      pos: 31.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 1445
     components:
     - type: Transform
@@ -5914,6 +6328,21 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 23.5,-36.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1601
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 33.5,-30.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1612
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-25.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CESpawnPointAdventurer
@@ -5945,6 +6374,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 11.5,-36.5
+- proto: CESpawnPointGovernor
+  entities:
+  - uid: 1609
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-27.5
 - proto: CESpawnPointTechnician
   entities:
   - uid: 1169
@@ -5959,21 +6395,6 @@ entities:
       pos: -2.5,-21.5
 - proto: CESpawnPointTownfolk
   entities:
-  - uid: 1243
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-28.5
-  - uid: 1248
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-25.5
-  - uid: 1249
-    components:
-    - type: Transform
-      parent: 1
-      pos: 31.5,-23.5
   - uid: 1250
     components:
     - type: Transform
@@ -6076,54 +6497,12 @@ entities:
       pos: 18.5,-24.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 217
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 239
-    components:
-    - type: Transform
-      parent: 1
-      pos: 32.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 242
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-28.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 244
-    components:
-    - type: Transform
-      parent: 1
-      pos: 31.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 245
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 252
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 19.5,-23.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 266
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-27.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 401
@@ -6310,6 +6689,55 @@ entities:
       currentZLevel: -2
 - proto: CETableWoodenMetallicCounter
   entities:
+  - uid: 231
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 237
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 268
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 308
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 333
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 336
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 367
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
   - uid: 869
     components:
     - type: Transform
@@ -6404,58 +6832,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 13.5,-39.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEThinWindowDoorIron
-  entities:
-  - uid: 292
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 34.5,-28.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 294
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 29.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 295
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 31.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEThinWindowIron
-  entities:
-  - uid: 291
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 34.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 296
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 28.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 297
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 32.5,-26.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEThirdArm
@@ -7017,6 +7393,57 @@ entities:
       pos: 11.351784,-35.500618
     - type: CEZPhysics
       currentZLevel: -2
+- proto: CEWallBrass
+  entities:
+  - uid: 275
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 283
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 304
+    components:
+    - type: Transform
+      parent: 1
+      pos: 38.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 305
+    components:
+    - type: Transform
+      parent: 1
+      pos: 38.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 307
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1249
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-30.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1504
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEWallCrystalCore
   entities:
   - uid: 3
@@ -7150,12 +7577,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 8.5,-35.5
-  - uid: 259
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 34.5,-24.5
   - uid: 261
     components:
     - type: Transform
@@ -7264,23 +7685,29 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -0.5,-21.5
-  - uid: 222
+  - uid: 238
     components:
     - type: Transform
       parent: 1
-      pos: 37.5,-27.5
-  - uid: 234
+      rot: 3.141592653589793 rad
+      pos: 36.5,-29.5
+  - uid: 239
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-24.5
+  - uid: 245
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
-      pos: 29.5,-25.5
-  - uid: 246
+      pos: 37.5,-28.5
+  - uid: 346
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 31.5,-24.5
+      rot: 3.141592653589793 rad
+      pos: 29.5,-28.5
   - uid: 418
     components:
     - type: Transform
@@ -7398,6 +7825,17 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 37.5,-37.5
+  - uid: 1442
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-24.5
+  - uid: 1443
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 33.5,-28.5
 - proto: CEWallMarbleBrick
   entities:
   - uid: 43
@@ -7405,6 +7843,125 @@ entities:
     - type: Transform
       parent: 1
       pos: 20.5,-41.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 184
+    components:
+    - type: Transform
+      parent: 1
+      pos: 38.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 212
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 216
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 217
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-27.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 233
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 236
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 241
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-27.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 246
+    components:
+    - type: Transform
+      parent: 1
+      pos: 38.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 269
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 270
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-24.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 271
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 277
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 280
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 291
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 292
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 294
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 295
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-23.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 812
@@ -7685,6 +8242,34 @@ entities:
     - type: Transform
       parent: 1
       pos: 11.5,-39.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1433
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-30.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1434
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-30.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1441
+    components:
+    - type: Transform
+      parent: 1
+      pos: 38.5,-30.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1484
+    components:
+    - type: Transform
+      parent: 1
+      pos: 38.5,-27.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 1558
@@ -8030,16 +8615,6 @@ entities:
       pos: 40.5,-21.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 247
-    components:
-    - type: Transform
-      parent: 1
-      pos: 38.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: StripesAshTeal
   - uid: 249
     components:
     - type: Transform
@@ -8054,32 +8629,11 @@ entities:
       pos: 39.5,-21.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 251
-    components:
-    - type: Transform
-      parent: 1
-      pos: 39.5,-22.5
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 254
     components:
     - type: Transform
       parent: 1
       pos: 39.5,-20.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 255
-    components:
-    - type: Transform
-      parent: 1
-      pos: 39.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 256
-    components:
-    - type: Transform
-      parent: 1
-      pos: 39.5,-26.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 324
@@ -8547,16 +9101,6 @@ entities:
       pos: 9.5,-24.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 184
-    components:
-    - type: Transform
-      parent: 1
-      pos: 33.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: PlainEmeraldWood
   - uid: 185
     components:
     - type: Transform
@@ -8585,36 +9129,11 @@ entities:
       pos: 22.5,-11.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 200
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-24.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: PlainChocolateTonal
-        East: PlainEmeraldWood
   - uid: 208
     components:
     - type: Transform
       parent: 1
       pos: 23.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 212
-    components:
-    - type: Transform
-      parent: 1
-      pos: 38.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 213
-    components:
-    - type: Transform
-      parent: 1
-      pos: 38.5,-26.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 215
@@ -8624,17 +9143,6 @@ entities:
       pos: 23.5,-25.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 216
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: PlainChocolateTonal
-        East: PlainEmeraldWood
   - uid: 219
     components:
     - type: Transform
@@ -8674,95 +9182,6 @@ entities:
       pos: 23.5,-26.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 228
-    components:
-    - type: Transform
-      parent: 1
-      pos: 33.5,-22.5
-    - type: CEWallpaperHolder
-      layers:
-        East: Moss
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 229
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-23.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        South: PlainChocolateTonal
-  - uid: 230
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 231
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: PlainChocolateTonal
-        East: PlainEmeraldWood
-  - uid: 232
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-22.5
-    - type: CEWallpaperHolder
-      layers:
-        North: Moss
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 233
-    components:
-    - type: Transform
-      parent: 1
-      pos: 31.5,-22.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        South: PlainEmeraldWood
-  - uid: 236
-    components:
-    - type: Transform
-      parent: 1
-      pos: 33.5,-23.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: PlainEmeraldWood
-        East: Moss
-  - uid: 237
-    components:
-    - type: Transform
-      parent: 1
-      pos: 33.5,-24.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: PlainEmeraldWood
-  - uid: 238
-    components:
-    - type: Transform
-      parent: 1
-      pos: 33.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: PlainEmeraldWood
   - uid: 240
     components:
     - type: Transform
@@ -8770,16 +9189,6 @@ entities:
       pos: 24.5,-23.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 241
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-23.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        East: PlainEmeraldWood
   - uid: 243
     components:
     - type: Transform
@@ -8794,23 +9203,6 @@ entities:
       pos: 31.5,-19.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 257
-    components:
-    - type: Transform
-      parent: 1
-      pos: 39.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 262
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        South: StripesAshTeal
   - uid: 263
     components:
     - type: Transform
@@ -8818,97 +9210,6 @@ entities:
       pos: 26.5,-23.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 264
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        South: StripesAshTeal
-  - uid: 265
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-26.5
-    - type: CEWallpaperHolder
-      layers:
-        North: Moss
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 268
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        East: StripesAshTeal
-  - uid: 269
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-30.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 270
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.5,-30.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        North: StripesAshTeal
-  - uid: 271
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-30.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 272
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-30.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        North: StripesAshTeal
-  - uid: 273
-    components:
-    - type: Transform
-      parent: 1
-      pos: 38.5,-30.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 274
-    components:
-    - type: Transform
-      parent: 1
-      pos: 38.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: StripesAshTeal
-  - uid: 275
-    components:
-    - type: Transform
-      parent: 1
-      pos: 38.5,-28.5
-    - type: CEZPhysics
-      currentZLevel: -2
-    - type: CEWallpaperHolder
-      layers:
-        West: StripesAshTeal
   - uid: 278
     components:
     - type: Transform
@@ -9028,7 +9329,28 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: 39.5,-28.5
+      pos: 39.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 355
+    components:
+    - type: Transform
+      parent: 1
+      pos: 39.5,-26.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 358
+    components:
+    - type: Transform
+      parent: 1
+      pos: 38.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 359
+    components:
+    - type: Transform
+      parent: 1
+      pos: 38.5,-26.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 362
@@ -9064,20 +9386,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 17.5,-25.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 367
-    components:
-    - type: Transform
-      parent: 1
-      pos: 39.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 368
-    components:
-    - type: Transform
-      parent: 1
-      pos: 39.5,-30.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 369
@@ -9499,6 +9807,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 860
+    components:
+    - type: Transform
+      parent: 1
+      pos: 39.5,-27.5
     - type: CEZPhysics
       currentZLevel: -2
   - uid: 892
@@ -10600,6 +10915,27 @@ entities:
       pos: 38.5,-36.5
     - type: CEZPhysics
       currentZLevel: -2
+  - uid: 1444
+    components:
+    - type: Transform
+      parent: 1
+      pos: 39.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1467
+    components:
+    - type: Transform
+      parent: 1
+      pos: 39.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1481
+    components:
+    - type: Transform
+      parent: 1
+      pos: 39.5,-30.5
+    - type: CEZPhysics
+      currentZLevel: -2
   - uid: 3027
     components:
     - type: Transform
@@ -11289,6 +11625,48 @@ entities:
       currentZLevel: -2
 - proto: CEWindowStone
   entities:
+  - uid: 232
+    components:
+    - type: Transform
+      parent: 1
+      pos: 32.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 242
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 244
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 281
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 284
+    components:
+    - type: Transform
+      parent: 1
+      pos: 32.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 285
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-29.5
+    - type: CEZPhysics
+      currentZLevel: -2
   - uid: 1344
     components:
     - type: Transform
@@ -11340,29 +11718,6 @@ entities:
       pos: 22.5,-35.5
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEWoodenBed
-  entities:
-  - uid: 303
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-24.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 304
-    components:
-    - type: Transform
-      parent: 1
-      pos: 31.5,-23.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 305
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,-27.5
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEWoodenBedLight
   entities:
   - uid: 1539
@@ -11372,29 +11727,16 @@ entities:
       pos: 13.5,-38.5
     - type: CEZPhysics
       currentZLevel: -2
+  - uid: 1608
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 37.5,-28.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEWoodenDoor
   entities:
-  - uid: 267
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,-26.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 299
-    components:
-    - type: Transform
-      parent: 1
-      pos: 32.5,-22.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 300
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-23.5
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 432
     components:
     - type: Transform

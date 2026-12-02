@@ -45,8 +45,9 @@
         children:
         - id: CERubberStampApproved
         - id: CERubberStampDenied
-        - id: CERubberStampHospital
         - id: CEGuidebookAlchemy
+        - id: CEKeyRingHospital # spare keys for hired staff
+        - id: CEKeyRingHospital
 
 - type: entity
   id: CEBedsideTableFilledHospitalWarden
@@ -87,3 +88,4 @@
     - id: CEKeyHospitalHall
     - id: CEKeyHospitalStaff
     - id: CEKeyHospitalWarden
+    - id: CEKeyCouncilHall

@@ -769,6 +769,9 @@ ent-CESpawnPointSheriff = шериф
 ent-CESpawnPointGuildmaster = гильдмастер
     .desc = { "" }
 
+ent-CESpawnPointGovernor = губернатор
+    .desc = { "" }
+
 ent-CESpawnPointAdventurer = авантюрист
     .desc = { "" }
 
@@ -832,9 +835,6 @@ ent-CEPaperFolderPurple = { ent-CEPaperFolderBase }
 ent-CEPaper = бумага
     .desc = Лист белой бумаги
 
-ent-CEPassport = паспорт
-    .desc = Документ, удостоверяющий личность.
-
 ent-CEPenFeather = перьевая ручка
     .desc = Острый обрезанный перо птицы, адаптированный в качестве письменного инструмента.
 
@@ -849,18 +849,6 @@ ent-CERubberStampDenied = печать «ОТКАЗАНО»
 
 ent-CERubberStampBank = печать банка
     .desc = Резиновая печать с оттиском имперского банка.
-
-ent-CERubberStampGuildmaster = печать гильдмастера
-    .desc = Резиновая печать с оттиском гильдмастера гильдии авантюристов.
-
-ent-CERubberStampAcademy = печать ректора академии
-    .desc = Резиновая печать с оттиском ректора академии.
-
-ent-CERubberStampEngineering = печать бригадира
-    .desc = Резиновая печать с оттиском бригадира.
-
-ent-CERubberStampHospital = печать смотрителя госпиталя
-    .desc = Резиновая печать с оттиском смотрителя госпиталя.
 
 ent-CEBookBase = книга
     .desc = Книга в твёрдом переплёте.
@@ -2697,6 +2685,14 @@ ent-CEKeySheriffStaff = { ent-CEKeySheriffBase }
     .desc = { ent-CEKeySheriffBase.desc }
     .suffix = Персонал шерифа
 
+ent-CEKeyCouncilHall = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Здание совета
+
+ent-CEKeyGovernorRoom = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Кабинет губернатора
+
 ent-CEKeyTavernHall = { ent-CEKeyIronBlank }
     .desc = { ent-CEKeyIronBlank.desc }
     .suffix = Зал таверны
@@ -2997,6 +2993,22 @@ ent-CEIronDoorSheriffStaff = { ent-CEIronDoor }
 ent-CEIronDoorSheriffStaffMirrored = { ent-CEIronDoorMirrored }
     .desc = { ent-CEIronDoorMirrored.desc }
     .suffix = Персонал шерифа, Отзеркалено
+
+ent-CEIronDoorCouncilHall = { ent-CEIronDoorWindowed }
+    .desc = { ent-CEIronDoorWindowed.desc }
+    .suffix = Здание совета
+
+ent-CEIronDoorCouncilHallMirrored = { ent-CEIronDoorWindowedMirrored }
+    .desc = { ent-CEIronDoorWindowedMirrored.desc }
+    .suffix = Здание совета, Отзеркалено
+
+ent-CEIronDoorGovernorRoom = { ent-CEIronDoor }
+    .desc = { ent-CEIronDoor.desc }
+    .suffix = Кабинет губернатора
+
+ent-CEIronDoorGovernorRoomMirrored = { ent-CEIronDoorMirrored }
+    .desc = { ent-CEIronDoorMirrored.desc }
+    .suffix = Кабинет губернатора, Отзеркалено
 
 ent-CEWoodenDoorTavernHall = { ent-CEWoodenDoorWindowed }
     .desc = { ent-CEWoodenDoorWindowed.desc }
@@ -4299,6 +4311,10 @@ ent-CEWalletFilledGuildmaster = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
+ent-CEWalletFilledGovernor = { ent-CEWallet }
+    .desc = { ent-CEWallet.desc }
+    .suffix = Пусто
+
 ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
     .desc = { ent-CEGoldChest.desc }
     .suffix = Filled, Guildmaster
@@ -4306,6 +4322,10 @@ ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
 ent-CEBedsideTableFilledGuildmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Guildmaster
+
+ent-CEBedsideTableFilledGovernor = { ent-CEBedsideTableWooden }
+    .desc = { ent-CEBedsideTableWooden.desc }
+    .suffix = Filled, Governor
 
 ent-CEKeyRingGuildmaster = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
@@ -4316,6 +4336,10 @@ ent-CEWalletFilledSheriff = { ent-CEWallet }
     .suffix = Пусто
 
 ent-CEKeyRingSheriff = { ent-CEBaseKeyRing }
+    .desc = { ent-CEBaseKeyRing.desc }
+    .suffix = Пусто
+
+ent-CEKeyRingGovernor = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -4457,8 +4481,6 @@ ent-CEActionToggleDarkSideWalk = Шаг на тёмную сторону
 ent-CEStatusEffectDarkSide = на тёмной стороне
     .desc = Вы находитесь вне материального мира. Увидеть вас могут лишь те, кто воспринимает магию.
 
-ent-CEActionImperialSalary200 = Жалование Империи
-    .desc = Империя платит своим слугам 2 золотых на каждом рассвете. Заберите накопившееся жалование.
 
 ent-CEActionToggleMagicVision = Магическое зрение
     .desc = Вы сосредотачиваетесь на магических потоках и видите скрытый мир магии.
@@ -5008,8 +5030,47 @@ ent-CEClothingCloakCapeFur2 = меховой плащ, вариант
 ent-CEClothingCloakBlue = синий плащ
     .desc = Простой синий плащ для повседневных путешествий и защиты.
 
-ent-CEClothingCloakCommandant = плащ коменданта
-    .desc = Величественный плащ, носимый высокопоставленными офицерами и комендантами.
+ent-CEClothingCloakGovernor = плащ губернатора
+    .desc = Величественный белый плащ с золотой отделкой, который носит губернатор.
+
+ent-CEClothingCloakJacketWhite = белый камзол
+    .desc = Длинный белый камзол с золотыми пуговицами.
+
+ent-CEClothingHeadCapGovernor = фуражка губернатора
+    .desc = Белая фуражка с золотой кокардой, которую носит губернатор.
+
+ent-CEClothingHeadFedoraGovernor = федора губернатора
+    .desc = Белая федора с золотой отделкой, которую носит губернатор.
+
+ent-CEClothingHeadPlumedHatGovernor = шляпа губернатора с пером
+    .desc = Высокая белая шляпа с золотой лентой и пером.
+
+ent-CEClothingHeadBowlerHatWhite = белый котелок
+    .desc = Безупречно белый котелок.
+
+ent-CEClothingHeadBeretGovernor = берет губернатора
+    .desc = Белый берет с золотой отделкой, который носит губернатор.
+
+ent-CEClothingHeadWideHatGovernor = широкая шляпа губернатора
+    .desc = Белая широкополая шляпа с пером, которую носит губернатор.
+
+ent-CEClothingShirtExpensive = дорогая рубаха
+    .desc = Белая рубаха с золотой вышивкой. Стоит больше, чем многие зарабатывают за неделю.
+
+ent-CEClothingShirtJacketWhite = белоснежный жакет
+    .desc = Белоснежный жакет с золотыми деталями.
+
+ent-CEClothingShirtDressPurity = платье-мантия чистоты
+    .desc = Длинное белое платье-мантия с золотой отделкой.
+
+ent-CEClothingPantsExpensive = дорогие штаны
+    .desc = Белые штаны с золотыми лампасами.
+
+ent-CEClothingShoesGilded = позолоченные ботинки
+    .desc = Ботинки с позолоченными шнурками и отделкой.
+
+ent-CEClothingGlovesWhite = белые перчатки
+    .desc = Чистые белые перчатки. Лучше ничего в них не трогать.
 
 ent-CEClothingCloakSheriff = плащ шерифа
     .desc = Престижный плащ, который носит шериф, — знак его власти.

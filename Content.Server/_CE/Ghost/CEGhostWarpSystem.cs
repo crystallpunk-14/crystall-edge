@@ -91,11 +91,13 @@ public sealed partial class CEGhostWarpSystem : EntitySystem
             if (canSeeMeta)
                 _secretRoleInfo.TryGetMindSecretRole((mindId, mind), out secretRole, out originalSecretRole);
 
+            _jobs.MindTryGetJobId(mindId, out var characterJob);
+
             var target = GetWarpTarget(status, body, mind);
             yield return new CEGhostWarp(target is { } t ? GetNetEntity(t) : NetEntity.Invalid,
                 name,
                 false,
-                character.Job,
+                characterJob,
                 secretRole,
                 originalSecretRole,
                 status);

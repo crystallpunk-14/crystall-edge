@@ -264,6 +264,40 @@
   - type: StaticPrice
     price: 120
 
+- type: entity
+  id: CEMachineCoreResidentRegistry
+  parent: CEBaseMachineCore
+  suffix: resident registry
+  components:
+  - type: Sprite
+    state: power
+  - type: CEPlaceable
+    prototype: CEResidentRegistry
+  - type: StaticPrice
+    price: 120
+
+- type: entity
+  id: CEMachineCoreMailbox
+  parent: CEBaseMachineCore
+  suffix: mailbox
+  components:
+  - type: CEPlaceable
+    prototype: CEMailbox
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  id: CEMachineCoreAccountingDesk
+  parent: CEBaseMachineCore
+  suffix: accounting desk
+  components:
+  - type: Sprite
+    state: power
+  - type: CEPlaceable
+    prototype: CEAccountingDesk
+  - type: StaticPrice
+    price: 45
+
 # Guild
 
 - type: entity

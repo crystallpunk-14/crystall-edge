@@ -7,6 +7,7 @@
   editorHidden: false
   primary: false
   roles:
+  - CEGovernor
   - CESheriff
   - CETavernmaster
   - CEBrigadier

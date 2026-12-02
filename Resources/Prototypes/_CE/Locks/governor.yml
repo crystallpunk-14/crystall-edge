@@ -1,0 +1,13 @@
+# Governor
+
+- type: lockType
+  id: CouncilHall
+  group: Council
+  complexity: 3
+  name: ce-lock-shape-council-hall
+
+- type: lockType
+  id: GovernorRoom
+  group: Council
+  complexity: 5
+  name: ce-lock-shape-governor-room

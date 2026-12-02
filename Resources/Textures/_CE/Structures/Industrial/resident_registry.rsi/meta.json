@@ -1,0 +1,34 @@
+{
+    "version": 1,
+    "size": {
+        "x": 32,
+        "y": 46
+    },
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Created by TheShuEd (github), bust state made for CrystallEdge",
+    "states": [
+        {
+            "name": "base"
+        },
+        {
+            "name": "holo",
+            "delays": [
+                [
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15
+                ]
+            ]
+        },
+        {
+            "name": "bust",
+            "delays": [
+                [
+                    0.45,
+                    0.75
+                ]
+            ]
+        }
+    ]
+}

@@ -19,7 +19,7 @@ public sealed partial class CERoundsFinishedAliveStatisticSystem : EntitySystem
     {
         var counted = new HashSet<NetUserId>();
         var query = EntityQueryEnumerator<CECharacterComponent, MindComponent>();
-        while (query.MoveNext(out var character, out var mind))
+        while (query.MoveNext(out var mindId, out var character, out var mind))
         {
             if (mind.OriginalOwnerUserId is not { } player ||
                 _character.GetBodyState(character.Body) is not (CEBodyState.Alive or CEBodyState.Critical))
@@ -32,7 +32,7 @@ public sealed partial class CERoundsFinishedAliveStatisticSystem : EntitySystem
 
             _statistic.AddStatistic(player, CEStatistics.RoundsFinishedAlive);
 
-            if (character.Job is not { } job)
+            if (!_job.MindTryGetJobId(mindId, out var jobId) || jobId is not { } job)
                 continue;
 
             _statistic.AddStatistic(player, CEStatistics.RoundsFinishedAliveJob, job);

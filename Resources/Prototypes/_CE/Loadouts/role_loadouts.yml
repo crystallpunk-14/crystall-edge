@@ -1,3 +1,18 @@
+# Governor
+
+- type: roleLoadout
+  id: JobCEGovernor
+  groups:
+  - CEGeneralBag
+  - CEGovernorHead
+  - CEGeneralEyes
+  - CEGovernorCloak
+  - CEGovernorGloves
+  - CEGovernorShirt
+  - CEGovernorPants
+  - CEGovernorShoes
+  - CEGeneralInstruments
+
 # Tavern
 
 - type: roleLoadout

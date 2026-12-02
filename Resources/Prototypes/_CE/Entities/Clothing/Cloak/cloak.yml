@@ -13,18 +13,6 @@
 - type: entity
   parent:
   - CEClothingCloakBase
-  id: CEClothingCloakCommandant
-  name: commandant's cloak
-  description: A stately cloak worn by high-ranking officers and commandants.
-  components:
-  - type: Sprite
-    sprite: _CE/Clothing/Cloak/Generic/Cloak/commandant.rsi
-  - type: Clothing
-    sprite: _CE/Clothing/Cloak/Generic/Cloak/commandant.rsi
-
-- type: entity
-  parent:
-  - CEClothingCloakBase
   id: CEClothingCloakSheriff
   name: sheriff's cloak
   description: A prestigious cloak worn by the sheriff, denoting authority.

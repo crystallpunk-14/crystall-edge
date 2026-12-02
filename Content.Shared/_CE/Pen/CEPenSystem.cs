@@ -63,6 +63,10 @@ public sealed partial class CEPenSystem : EntitySystem
             case CEPenActionKind.Write:
                 _paper.TryWrite(target, args.Actor, ent.Owner);
                 break;
+            case CEPenActionKind.Sign:
+                var signEv = new CEPaperSignEvent(args.Actor, ent.Owner);
+                RaiseLocalEvent(target, ref signEv);
+                break;
         }
     }
 }

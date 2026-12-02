@@ -17,6 +17,11 @@
 - type: playTimeTracker
   id: CEJobFarmer
 
+# Command
+
+- type: playTimeTracker
+  id: CEJobGovernor
+
 # Guild
 
 - type: playTimeTracker

@@ -1,32 +1,21 @@
-using Content.Shared.Actions;
-using Robust.Shared.Audio;
-using Robust.Shared.GameStates;
+using Content.Shared._CE.Chancery;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._CE.Salary;
 
 /// <summary>
-/// Salary that accrues on this action every dawn and is paid out to the performer when the action is used.
+/// The salary assigned to a character, on its mind. It only means something in the department it was assigned in:
+/// a change of the job clears it. What is not assigned is shared out equally at dawn.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent]
 public sealed partial class CESalaryComponent : Component
 {
-    /// <summary>
-    /// Amount of currency added to <see cref="Unpaid"/> at every dawn.
-    /// </summary>
     [DataField]
-    public int Salary = 100;
+    public ProtoId<CEWorkDepartmentPrototype>? Department;
 
     /// <summary>
-    /// Accumulated salary that hasn't been withdrawn yet.
+    /// Coins paid at every dawn, in the smallest coins.
     /// </summary>
-    [DataField, AutoNetworkedField]
-    public int Unpaid;
-
     [DataField]
-    public SoundSpecifier PaySound = new SoundPathSpecifier("/Audio/_CE/Effects/cash.ogg")
-    {
-        Params = AudioParams.Default.WithVariation(0.1f),
-    };
+    public int Amount;
 }
-
-public sealed partial class CESalaryActionEvent : InstantActionEvent;
