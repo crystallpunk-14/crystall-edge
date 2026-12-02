@@ -2,10 +2,10 @@
   parent:
   - CEBaseMachinePowered
   - BaseMachine
-  id: CEAlchemyTuner
+  id: CESolutionNormalizer
   categories: [ ForkFiltered ]
-  name: alchemy tuner
-  description: A powered device that slowly tunes the alchemical mixture poured into it. Its mode is switched through the context menu, to concentrate the effect or to stretch it in time.
+  name: solution normalizer
+  description: An alchemical device that destroys the reagent that is least present in a solution poured into it, gradually normalizing mixtures down to their dominant reagents. Requires power to operate.
   components:
   - type: StaticPrice
     price: 65
@@ -48,28 +48,28 @@
         mask:
         - TabletopMachineMask
   - type: Solution
-    id: tuner
+    id: normalizer
     solution:
       maxVol: 50
   - type: DrainableSolution
-    solution: tuner
+    solution: normalizer
   - type: ExaminableSolution
-    solution: tuner
+    solution: normalizer
   - type: MixableSolution
-    solution: tuner
+    solution: normalizer
   - type: RefillableSolution
-    solution: tuner
+    solution: normalizer
   - type: DrawableSolution
-    solution: tuner
+    solution: normalizer
   - type: DumpableSolution
-    solution: tuner
-  - type: DoAfter
-  - type: CEAlchemyTuner
-    solutionName: tuner
+    solution: normalizer
+  - type: CESolutionNormalizer
+    solutionName: normalizer
   - type: Appearance
   - type: SolutionContainerVisuals
     maxFillLevels: 5
     fillBaseName: liq-
+  - type: AmbientOnPowered
   - type: AmbientSound
     enabled: false
     range: 6

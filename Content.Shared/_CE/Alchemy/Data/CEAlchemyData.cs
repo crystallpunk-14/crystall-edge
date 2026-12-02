@@ -7,8 +7,8 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._CE.Alchemy.Data;
 
 /// <summary>
-/// State of the <c>CEAlchemyMixture</c> reagent: the recipe and the tuning applied by devices.
-/// Marker position, density and zone crossings are not stored, they are derived by replaying the recipe.
+/// State of the <c>CEAlchemyMixture</c> reagent: the recipe.
+/// Marker position, density, tuning and zone crossings are not stored, they are derived by replaying the recipe.
 /// </summary>
 [ImplicitDataDefinitionForInheritors, Serializable, NetSerializable]
 public sealed partial class CEAlchemyData : ReagentData
@@ -20,18 +20,6 @@ public sealed partial class CEAlchemyData : ReagentData
 
     [DataField]
     public List<CEAlchemyStep> Steps = new();
-
-    /// <summary>
-    /// Tuning from -1 (aged: weaker and longer) to +1 (distilled: stronger and shorter).
-    /// </summary>
-    [DataField]
-    public FixedPoint2 Tune;
-
-    /// <summary>
-    /// Strength multiplier of the tuning, 2^(3 * Tune). Aged solutions are weaker and last longer,
-    /// distilled ones are stronger and shorter: strength times duration stays constant.
-    /// </summary>
-    public float Multiplier => MathF.Pow(2f, 3f * Tune.Float());
 
     /// <summary>
     /// Sum of all poured amounts: the volume of the recipe in recipe units.
@@ -67,7 +55,8 @@ public sealed partial class CEAlchemyData : ReagentData
         Steps.Add(new CEAlchemyMixStep { Reagent = reagent, Amount = amount });
     }
 
-    public override float MetabolismRateMultiplier => Multiplier;
+    public override float MetabolismRateMultiplier =>
+        IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<CEAlchemySystem>().GetMultiplier(this);
 
     /// <summary>
     /// Color of the mixture: the colors of its active zones blended by their strength.
@@ -101,16 +90,12 @@ public sealed partial class CEAlchemyData : ReagentData
             steps.Add(step.Clone());
         }
 
-        return new CEAlchemyData
-        {
-            Steps = steps,
-            Tune = Tune,
-        };
+        return new CEAlchemyData { Steps = steps };
     }
 
     public override bool Equals(ReagentData? other)
     {
-        if (other is not CEAlchemyData data || data.Tune != Tune || data.Steps.Count != Steps.Count)
+        if (other is not CEAlchemyData data || data.Steps.Count != Steps.Count)
             return false;
 
         for (var i = 0; i < Steps.Count; i++)
@@ -125,7 +110,6 @@ public sealed partial class CEAlchemyData : ReagentData
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        hash.Add(Tune);
         foreach (var step in Steps)
         {
             hash.Add(step);

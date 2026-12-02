@@ -58,13 +58,6 @@
                     <Control HorizontalExpand="True"/>
                     <Button Name="CopyButton" Text="{Loc 'ce-guidebook-alchemy-copy'}"/>
                 </BoxContainer>
-
-                <!-- Tuning -->
-                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                    <Label Text="{Loc 'ce-guidebook-alchemy-tune'}" FontColorOverride="#8e9a9a"/>
-                    <Slider Name="TuneSlider" HorizontalExpand="True" MinValue="-1" MaxValue="1" Value="0"/>
-                </BoxContainer>
-                <RichTextLabel Name="TuneLabel"/>
             </BoxContainer>
         </BoxContainer>
 

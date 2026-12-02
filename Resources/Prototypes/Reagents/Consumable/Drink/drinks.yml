@@ -356,6 +356,9 @@
   flavor: water
   color: "#75b1f0"
   recognizable: true
+  alchemyEffects: # CrystallEdge: water makes alchemy mixtures weaker and longer
+  - !type:Tune
+    perShare: -1
   boilingPoint: 100.0
   meltingPoint: 0.0
   friction: 0.4

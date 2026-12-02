@@ -191,6 +191,34 @@ public sealed partial class CEAlchemySystem : EntitySystem
     }
 
     /// <summary>
+    /// Strength and metabolism rate multiplier of the recipe, see <see cref="CEAlchemyState.Multiplier"/>.
+    /// Cheaper than a full <see cref="Replay"/>: the marker and the zones are not needed.
+    /// </summary>
+    public float GetMultiplier(CEAlchemyData data)
+    {
+        var state = new CEAlchemyState();
+        foreach (var step in data.Steps)
+        {
+            if (step is not CEAlchemyMixStep mix)
+                continue;
+
+            var amount = mix.Amount.Float();
+            state.Volume += amount;
+
+            if (!_proto.Resolve(mix.Reagent, out var reagent))
+                continue;
+
+            foreach (var effect in reagent.AlchemyEffects)
+            {
+                if (effect is Tune)
+                    effect.Apply(ref state, new CEAlchemyApplyArgs(mix.Reagent, amount, this));
+            }
+        }
+
+        return state.Multiplier;
+    }
+
+    /// <summary>
     /// Finds which zones the recipe works through and how strongly, strongest first.
     /// The strength is the share given by how close the marker path came to the zone center
     /// (see <see cref="GetProximityShare"/>), multiplied by the power density and the tuning.
@@ -204,7 +232,7 @@ public sealed partial class CEAlchemySystem : EntitySystem
             return hits;
 
         var density = state.Power / state.Volume;
-        var multiplier = data.Multiplier;
+        var multiplier = state.Multiplier;
 
         foreach (var zone in _proto.EnumeratePrototypes<CEAlchemyZonePrototype>())
         {

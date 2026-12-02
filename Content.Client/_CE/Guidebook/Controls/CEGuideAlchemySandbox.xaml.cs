@@ -32,11 +32,6 @@ namespace Content.Client._CE.Guidebook.Controls;
 [UsedImplicitly, GenerateTypedNameReferences]
 public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag, ISearchableControl
 {
-    /// <summary>
-    /// Tuning step of the devices.
-    /// </summary>
-    private const float TuneStep = 0.05f;
-
     private const string MixtureReagent = "CEAlchemyMixture";
     private static readonly FixedPoint2 BaseAmount = FixedPoint2.New(1);
 
@@ -60,7 +55,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
     private float _dose;
     private bool _doseFollowsMax = true;
     private bool _updatingDose;
-    private float _tune;
 
     public CEGuideAlchemySandbox()
     {
@@ -105,11 +99,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
                 AddStep(selected);
         };
         CopyButton.OnPressed += _ => _clipboard.SetText(BuildRecipeText());
-        TuneSlider.OnValueChanged += _ =>
-        {
-            _tune = MathF.Round(TuneSlider.Value / TuneStep) * TuneStep;
-            Rebuild();
-        };
 
         Rebuild();
     }
@@ -249,7 +238,7 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
 
     private CEAlchemyData BuildData()
     {
-        var data = new CEAlchemyData { Tune = FixedPoint2.New(_tune) };
+        var data = new CEAlchemyData();
 
         // The recipe always starts from the blank alchemy mixture: without it nothing can be brewed in the game
         data.Steps.Add(new CEAlchemyMixStep { Reagent = MixtureReagent, Amount = BaseAmount });
@@ -272,7 +261,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         RefreshMap(trail, state);
         RefreshSteps();
         RefreshHits(hits, state, data);
-        RefreshTune(data);
 
         UpdatePreview();
 
@@ -428,7 +416,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         {
             HitsBox.AddChild(MakeHitCard(hit, GetDuration(data)));
         }
-
     }
 
     /// <summary>
@@ -498,14 +485,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         return card;
     }
 
-    private void RefreshTune(CEAlchemyData data)
-    {
-        var sign = _tune > 0 ? "+" : string.Empty;
-        TuneLabel.SetMarkup(Loc.GetString("ce-guidebook-alchemy-tune-value",
-            ("tune", sign + _tune.ToString("0.00", CultureInfo.InvariantCulture)),
-            ("multiplier", data.Multiplier.ToString("0.00", CultureInfo.InvariantCulture))));
-    }
-
     private string BuildRecipeText()
     {
         // The base is the pinned first line of the recipe
@@ -540,13 +519,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
                 ("index", i + 1),
                 ("reagent", reagent.LocalizedName),
                 ("amount", FormatAmount(scaled))));
-        }
-
-        if (MathF.Abs(_tune) > 0.001f)
-        {
-            var sign = _tune > 0 ? "+" : string.Empty;
-            builder.AppendLine(Loc.GetString("ce-guidebook-alchemy-copy-tune",
-                ("tune", sign + _tune.ToString("0.00", CultureInfo.InvariantCulture))));
         }
 
         var data = BuildData();
