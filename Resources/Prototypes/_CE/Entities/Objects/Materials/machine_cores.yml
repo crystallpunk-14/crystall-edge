@@ -284,7 +284,7 @@
   - type: CEPlaceable
     prototype: CEMailbox
   - type: StaticPrice
-    price: 50
+    price: 40
 
 - type: entity
   id: CEMachineCoreAccountingDesk
@@ -296,7 +296,7 @@
   - type: CEPlaceable
     prototype: CEAccountingDesk
   - type: StaticPrice
-    price: 80
+    price: 45
 
 # Guild
 
