@@ -1,10 +1,14 @@
 - type: zMap
   id: Limbo
   maps:
-  - /Maps/_CE/Limbo/Limbo-1.yml
   - /Maps/_CE/Limbo/Limbo0.yml
   - /Maps/_CE/Limbo/Limbo1.yml
+  - /Maps/_CE/Limbo/Limbo2.yml
+  - /Maps/_CE/Limbo/Limbo3.yml
   components:
+  - type: CELimboMap
+  - type: CEPermanentWeather
+    weather: CEWeatherLimboPebbles
   - type: Parallax
     parallax: CEDarkness
   - type: MapLight

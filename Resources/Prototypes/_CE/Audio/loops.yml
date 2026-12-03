@@ -6,11 +6,11 @@
     collection: CELoopWinds
   conditions:
     - !type:CEWeatherAffectCondition
-    - !type:NearbyTilesPercentCondition # Disable limbo winds (hacky)
+    - !type:CEMapWhitelistCondition
       inverted: true
-      percent: 0.05
-      tiles:
-      - CEFloorShadowMatter
+      whitelist:
+        components:
+        - CELimboMap
 
 - type: ambientLoop
   id: Water
@@ -79,11 +79,10 @@
       volume: -10
     collection: CELoopLimbo
   conditions:
-    - !type:NearbyTilesPercentCondition # Shadow matter only exists in limbo
-      percent: 0.05
-      tiles:
-      - CEFloorShadowMatter
-      range: 10
+    - !type:CEMapWhitelistCondition
+      whitelist:
+        components:
+        - CELimboMap
 
 # Sound collections
 - type: soundCollection
