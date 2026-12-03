@@ -72,6 +72,7 @@
           range: 2, 3
         children:
         - id: CEClothingHeadBeretDoctor
+        - id: CEClothingHeadCapOrderly
         - id: CEClothingCloakRaincoatAlchemist
         - id: CEClothingCloakMantleAlchemist
         - id: CEClothingShirtDressWhiteTeal

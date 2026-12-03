@@ -178,17 +178,12 @@
   name: ce-loadout-head
   loadouts:
   - CEClothingHeadBeretDoctor
+  - CEClothingHeadCapOrderly
 
 - type: loadout
   id: CEClothingHeadBeretDoctor
   equipment:
     head: CEClothingHeadBeretDoctor
-
-- type: loadoutGroup
-  id: CEHospitalOrderlyHead
-  name: ce-loadout-head
-  loadouts:
-  - CEClothingHeadCapOrderly
 
 - type: loadout
   id: CEClothingHeadCapOrderly

@@ -46,10 +46,7 @@ ce-job-name-hospital-warden = Hospital Warden
 ce-job-desc-hospital-warden = Run the Hospital, keep its treasury and lead the healers in their service to the city.
 
 ce-job-name-doctor = Doctor
-ce-job-desc-doctor = Diagnose and cure diseases, brew healing potions and bring the dead back to life.
-
-ce-job-name-orderly = Orderly
-ce-job-desc-orderly = Rush to the wounded, search for the fallen and carry their bodies back to the Hospital.
+ce-job-desc-doctor = Find the wounded and fallen, bring them to the Hospital, treat diseases, brew potions and bring the dead back to life.
 
 # Citizens
 
