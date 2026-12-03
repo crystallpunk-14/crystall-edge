@@ -10,6 +10,12 @@
 
 # CrystallEdge migration zone
 
+# 2026-12-03
+CESpawnPointOrderly: CESpawnPointDoctor
+CEChestFilledOrderly: CEChestFilledDoctor
+CEBedsideTableFilledOrderly: CEBedsideTableFilledDoctor
+CEWalletFilledOrderly: CEWalletFilledDoctor
+
 # 2026-12-01
 CEPassport: null
 

@@ -121,14 +121,6 @@
     state: doctor
   jobName: ce-job-name-doctor
 
-- type: jobIcon
-  parent: CEJobIcon
-  id: CEJobIconOrderly
-  icon:
-    sprite: /Textures/_CE/Interface/Icons/Jobs/hospital.rsi
-    state: orderly
-  jobName: ce-job-name-orderly
-
 # Citizens
 
 - type: jobIcon

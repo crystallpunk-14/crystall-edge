@@ -151,19 +151,6 @@
   - CEHospitalShoes
   - CEGeneralInstruments
 
-- type: roleLoadout
-  id: JobCEOrderly
-  groups:
-  - CEGeneralBag
-  - CEHospitalOrderlyHead
-  - CEHospitalCloak
-  - CEHospitalEyes
-  - CEHospitalGloves
-  - CEHospitalShirt
-  - CEHospitalPants
-  - CEHospitalShoes
-  - CEGeneralInstruments
-
 # Citizens
 
 - type: roleLoadout

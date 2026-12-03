@@ -36,7 +36,8 @@
     skills:
     - TimeSense
     - MagicVision
-
+    - MedicalVision
+    - ManaVision
 
 # shared parent between aghosts, replay spectators and normal observers
 - type: entity
