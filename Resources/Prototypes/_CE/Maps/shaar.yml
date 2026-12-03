@@ -13,7 +13,7 @@
         - type: StationJobs
           availableJobs:
             #Command
-            CEGovernor: [ 1, 1 ]
+            #CEGovernor: [ 1, 1 ]
             #Engineering
             CEBrigadier: [ 1, 1 ]
             CETechnician: [ 3, 4 ]

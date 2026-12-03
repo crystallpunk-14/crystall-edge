@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/02/2026 13:06:23
-  entityCount: 1728
+  time: 12/03/2026 19:45:30
+  entityCount: 1734
 maps:
 - 1
 grids:
@@ -235,15 +235,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 16.681496,-40.476673
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEAlchemyTuner
-  entities:
-  - uid: 1517
-    components:
-    - type: Transform
-      parent: 1
-      pos: 12.5,-34.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEArmchairDarkPillowGreen
@@ -3872,6 +3863,13 @@ entities:
       pos: 32.5,-28.5
     - type: CEZPhysics
       currentZLevel: -2
+  - uid: 1647
+    components:
+    - type: Transform
+      parent: 1
+      pos: 15.5,-39.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEMannequinHumanMale
   entities:
   - uid: 3123
@@ -5958,6 +5956,27 @@ entities:
       pos: 36.5,-24.5
     - type: Fixtures
       fixtures: {}
+  - uid: 1644
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-22.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1645
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-22.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1646
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-24.5
+    - type: Fixtures
+      fixtures: {}
   - uid: 9398
     components:
     - type: Transform
@@ -6343,6 +6362,15 @@ entities:
     - type: Transform
       parent: 1
       pos: 37.5,-25.5
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CESolutionNormalizer
+  entities:
+  - uid: 1517
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.5,-34.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CESpawnPointAdventurer
@@ -7577,12 +7605,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 8.5,-35.5
-  - uid: 261
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 33.5,-21.5
   - uid: 286
     components:
     - type: Transform
@@ -7671,6 +7693,18 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 11.5,-35.5
+  - uid: 1642
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 34.5,-22.5
+  - uid: 1643
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 37.5,-22.5
 - proto: CEWallLightOrange
   entities:
   - uid: 188
@@ -7702,6 +7736,12 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 37.5,-28.5
+  - uid: 261
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 37.5,-24.5
   - uid: 346
     components:
     - type: Transform
