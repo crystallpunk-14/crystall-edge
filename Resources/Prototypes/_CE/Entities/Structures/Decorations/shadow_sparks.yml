@@ -1,0 +1,31 @@
+- type: entity
+  id: CEShadowSparks
+  name: shadow sparks
+  description: Violet sparks flickering in cracks of reality.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _CE/Effects/shadow_sparks.rsi
+    layers:
+    - state: basalt1
+      map: [ "random" ]
+      shader: unshaded
+    drawdepth: LowFloors
+  - type: RandomSprite
+    available:
+    - random:
+        basalt1: ""
+        basalt2: ""
+        basalt3: ""
+        basalt4: ""
+        basalt5: ""
+  - type: SyncSprite
+  - type: RequiresTile
+  - type: Transform
+    anchored: true
+  - type: Tag
+    tags:
+    - HideContextMenu

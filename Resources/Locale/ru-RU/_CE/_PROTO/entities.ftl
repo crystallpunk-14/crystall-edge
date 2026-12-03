@@ -5693,3 +5693,5 @@ ent-CEPlantWheat = пшеница
 ent-CEVehicleHoverboard = ховерборд
     .desc = Парящее личное транспортное средство.
 
+ent-CEShadowSparks = теневые искры
+    .desc = Фиолетовые искры, мерцающие в трещинах реальности.

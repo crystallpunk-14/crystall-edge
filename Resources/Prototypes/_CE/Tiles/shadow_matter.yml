@@ -1,0 +1,20 @@
+- type: tile
+  id: CEFloorShadowMatter
+  editorHidden: false
+  name: ce-tiles-shadow-matter
+  sprite: /Textures/_CE/Tiles/ShadowMatter/chromite.png
+  edgeSpritePriority: 5
+  edgeSprites:
+    SouthEast: /Textures/_CE/Tiles/ShadowMatter/single_edge_SE.png
+    NorthEast: /Textures/_CE/Tiles/ShadowMatter/single_edge_NE.png
+    NorthWest: /Textures/_CE/Tiles/ShadowMatter/single_edge_NW.png
+    SouthWest: /Textures/_CE/Tiles/ShadowMatter/single_edge_SW.png
+    South: /Textures/_CE/Tiles/ShadowMatter/double_edge_S.png
+    East: /Textures/_CE/Tiles/ShadowMatter/double_edge_E.png
+    North: /Textures/_CE/Tiles/ShadowMatter/double_edge_N.png
+    West: /Textures/_CE/Tiles/ShadowMatter/double_edge_W.png
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
