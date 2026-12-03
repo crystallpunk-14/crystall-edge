@@ -2060,3 +2060,20 @@
   id: 1169
   time: '2026-12-02T23:21:35.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/619
+- author: TheShuEd
+  changes:
+  - message: Added a trade item for purchasing 5 injectors.
+    type: Add
+  - message: Alchemy Goggles have been added to the doctors' starter chest.
+    type: Add
+  - message: You can inspect a plant to see how much water it has left.
+    type: Add
+  - message: A cookbook has been added to the cook's chest.
+    type: Add
+  - message: The orderly role has been removed and merged into the doctor role.
+    type: Remove
+  - message: Bags of herbs are no longer sold in the store.
+    type: Remove
+  id: 1170
+  time: '2026-12-03T15:58:36.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/620
