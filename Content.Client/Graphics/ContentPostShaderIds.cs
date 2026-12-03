@@ -11,6 +11,7 @@ public static class ContentPostShaderIds
     // CrystallEdge zone
     public const string CEMurkDissolving = "ce-murk-dissolving";
     public const string CEMurkShadow = "ce-murk-shadow";
+    public const string CEWaterline = "ce-waterline";
     // CrystallEdge end
 
     public static readonly string[] BeforeOutlines =
@@ -27,6 +28,7 @@ public static class ContentPostShaderIds
         Holopad,
         // CrystallEdge zone
         CEMurkDissolving,
+        CEWaterline,
         // CrystallEdge end
     };
 }

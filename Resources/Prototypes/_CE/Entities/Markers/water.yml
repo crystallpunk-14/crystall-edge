@@ -1,0 +1,77 @@
+# Spawn menu brushes for simulated water. Placing one turns its tile into an endless water source and the brush
+# deletes itself; the water is kept in the grid's water data (see CEWaterSystem).
+
+- type: entity
+  id: CEWaterSourceBase
+  abstract: true
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    sprite: Tiles/TileEntities/liquid-water.rsi
+    state: full
+  - type: CEWaterSourcePlacer
+
+- type: entity
+  parent: CEWaterSourceBase
+  id: CEWaterSourceOcean
+  name: ocean
+  description: Endless deep water. Never runs dry and never floods higher than its own level.
+  suffix: Endless water source, depth 7
+  components:
+  - type: CEWaterSourcePlacer
+    depth: 7
+
+- type: entity
+  parent: CEWaterSourceBase
+  id: CEWaterSourceShallows
+  name: shallows
+  description: Endless shallow water you can wade through. Never runs dry and never floods higher than its own level.
+  suffix: Endless water source, depth 3
+  components:
+  - type: Sprite
+    color: "#b4dcff"
+  - type: CEWaterSourcePlacer
+    depth: 3
+
+# Rivers: endless like the ocean, always look like a lake, and always flow the way the arrow points.
+# Turn the brush in the spawn menu (middle mouse button) to point the river.
+- type: entity
+  parent: CEWaterSourceBase
+  id: CEWaterSourceRiver
+  name: river
+  description: Endless deep water that always flows the way the arrow points, carrying along whatever is in it.
+  suffix: Endless river, depth 7
+  components:
+  - type: Sprite
+    noRot: false
+    layers:
+    - sprite: Tiles/TileEntities/liquid-water.rsi
+      state: full
+      color: "#8fe0c8"
+    - sprite: _CE/Markers/water.rsi
+      state: river_arrow
+  - type: CEWaterSourcePlacer
+    depth: 7
+    riverSpeed: 1.5
+
+- type: entity
+  parent: CEWaterSourceRiver
+  id: CEWaterSourceRiverShallow
+  name: shallow river
+  description: Endless shallow water you can wade through. Always flows the way the arrow points.
+  suffix: Endless river, depth 3
+  components:
+  - type: Sprite
+    noRot: false
+    layers:
+    - sprite: Tiles/TileEntities/liquid-water.rsi
+      state: full
+      color: "#c8f0e0"
+    - sprite: _CE/Markers/water.rsi
+      state: river_arrow
+  - type: CEWaterSourcePlacer
+    depth: 3
+    riverSpeed: 1.2

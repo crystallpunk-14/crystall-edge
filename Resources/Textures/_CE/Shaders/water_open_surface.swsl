@@ -1,0 +1,352 @@
+// Surface of a body of water filled to the top, drawn on the level above it by CEWaterOverlay.
+// Each quad is drawn with the 1x1 white texture and its UV carries the tile's data:
+//   UV.x - 0: a lake's surface tile, 1: the sea's surface tile,
+//          2: a lake's shore tile (dry land next to the surface), 3: the sea's shore tile;
+//   UV.y - bit mask of neighbours (1 east, 2 west, 4 north, 8 south, 16 north-east, 32 north-west, 64 south-east,
+//          128 south-west): on a surface tile the ones that are land, on a shore tile the ones that are water;
+//   UV2  - current of the water under the surface, tiles per second. Each corner carries the average current of the
+//          tiles around it, so the current blends smoothly from tile to tile and bends with a river without seams.
+// The surface is see-through: what lies below (SCREEN_TEXTURE, already lit) shows through it, bent by the waves and
+// darkened and tinted by the water it is seen through. Shore tiles only get the foam washing up on them.
+//
+// Rendered like a real water surface seen from straight above, after the common approach of procedural ocean
+// shaders (e.g. TDM's "Seascape"; none of its code is used here):
+//   - a height field summed from several octaves of sharp-crested waves, all rolling roughly the same way, with their
+//     coordinates bent by noise so no crest is straight; longer waves travel faster, like on deep water;
+//   - normals from the height field's slope, lit with sky reflection by Fresnel, sun glints, light scattered through
+//     thin crests and the dark of the deep in the troughs;
+//   - foam only on the highest, steepest crests, broken up into patches, and along the shore, where it builds up as
+//     waves arrive and drains away, never in step along the whole coast.
+// A lake uses the same model, nearly flat and greener. Flowing water (a river) carries its waves along with the
+// current and shows streaks drawn out along it.
+// The game's lights are applied by hand to the water's own colour only, and the engine's lighting is turned off at the
+// end (lightSample), so what shows through isn't lit twice.
+
+uniform sampler2D SCREEN_TEXTURE;
+
+// Grid-local position of the screen's bottom-left corner, and the grid-local offsets across the whole screen.
+uniform highp vec2 worldOrigin;
+uniform highp vec2 worldAxisX;
+uniform highp vec2 worldAxisY;
+
+// Rings from swimmers; same layout and budget as in water_surface.swsl.
+uniform lowp int rippleCount;
+uniform highp vec2[16] ripplePosition;
+uniform highp float[16] rippleAge;
+uniform highp float[16] rippleStrength;
+
+// Direction the waves roll in, in grid space.
+const highp vec2 waveDirection = vec2(0.6, 0.8);
+
+const highp float rippleSpeed = 0.9;
+const highp float rippleWidth = 0.1;
+const highp float rippleLife = 1.6;
+
+// Step for the height field's slope, in tiles.
+const highp float slopeStep = 0.04;
+
+const highp vec3 seaDeep = vec3(0.0, 0.06, 0.13);
+const highp vec3 seaScatter = vec3(0.1, 0.42, 0.45);
+const highp vec3 lakeDeep = vec3(0.02, 0.1, 0.1);
+const highp vec3 lakeScatter = vec3(0.15, 0.4, 0.3);
+const highp vec3 skyZenith = vec3(0.32, 0.5, 0.72);
+const highp vec3 skyHorizon = vec3(0.72, 0.82, 0.9);
+const highp vec3 foamColor = vec3(0.9, 0.95, 0.97);
+
+// What is left of the light from below after passing through the water, by colour: deep water swallows red first.
+const highp vec3 seaAbsorption = vec3(0.12, 0.3, 0.38);
+const highp vec3 lakeAbsorption = vec3(0.35, 0.55, 0.5);
+const highp vec3 wetSandTint = vec3(0.55, 0.55, 0.6);
+
+// Direction to the sun and to the viewer (straight above), in grid space with +z up out of the water.
+const highp vec3 sunDirection = vec3(-0.35, 0.55, 0.76);
+const highp vec3 viewDirection = vec3(0.0, 0.0, 1.0);
+
+highp float waterHash(highp vec2 p)
+{
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+highp float waterNoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+
+    highp float a = waterHash(i);
+    highp float b = waterHash(i + vec2(1.0, 0.0));
+    highp float c = waterHash(i + vec2(0.0, 1.0));
+    highp float d = waterHash(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+highp vec2 waveRotate(highp vec2 p, highp float angle)
+{
+    highp float s = sin(angle);
+    highp float c = cos(angle);
+    return vec2(c * p.x - s * p.y, s * p.x + c * p.y);
+}
+
+// One octave of waves travelling along +x: sharp crests and wide, round troughs. The coordinates are bent by noise,
+// so the crests wander, and the crest height changes along each crest.
+highp float waveOctave(highp vec2 p, highp float sharpness)
+{
+    p += (vec2(waterNoise(p * 0.45), waterNoise(p * 0.45 + 23.1)) - 0.5) * 1.8;
+
+    highp float crest = 1.0 - abs(sin(p.x * 0.5));
+    highp float alongCrest = 0.55 + 0.45 * waterNoise(vec2(p.y * 0.35, p.x * 0.05));
+    return pow(crest, sharpness) * alongCrest;
+}
+
+// Height of the water, 0..1. calm scales the waves down for lakes.
+highp float waveHeight(highp vec2 world, highp float t, highp float calm)
+{
+    highp vec2 dir = normalize(waveDirection);
+    highp vec2 q = vec2(dot(world, dir), dot(world, vec2(-dir.y, dir.x)));
+
+    highp float height = 0.0;
+    highp float total = 0.0;
+
+    // Octaves: frequency (crests per tile, times pi), amplitude, how far off the main direction, sharpness.
+    // Speed goes with the square root of frequency: on deep water long waves outrun short ones.
+    highp float freq = mix(1.1, 3.2, calm);
+    highp float amp = 1.0;
+    highp float sharpness = mix(3.0, 1.5, calm);
+    for (lowp int i = 0; i < 4; ++i)
+    {
+        highp float fi = float(i);
+        highp float angle = sin(fi * 2.4) * 0.45;
+        highp vec2 uv = waveRotate(q, angle) * freq;
+        uv.x -= t * sqrt(freq) * 1.1;
+        uv.y += fi * 17.3;
+
+        height += waveOctave(uv, sharpness) * amp;
+        total += amp;
+
+        freq *= 1.85;
+        amp *= 0.45;
+        sharpness = mix(sharpness, 1.0, 0.35);
+    }
+
+    return height / total;
+}
+
+// Streaks laid along a fixed axis (radians): thin and long, broken up by noise.
+highp float axisStreaks(highp vec2 p, highp float axis)
+{
+    highp vec2 dir = vec2(cos(axis), sin(axis));
+    highp vec2 q = vec2(dot(p, dir), dot(p, vec2(-dir.y, dir.x)));
+    highp float n = waterNoise(vec2(q.x * 1.3, q.y * 6.5)) * 0.65
+        + waterNoise(vec2(q.x * 2.7, q.y * 12.0) + 5.0) * 0.35;
+    return smoothstep(0.6, 0.85, n);
+}
+
+// Streaks drawn out along the current, as on a river. They lie along fixed axes 45 degrees apart, blended by how
+// close the current runs to each: turning the pattern itself with the current would swing it around the far-away
+// grid origin, so wherever a river bends or two rivers meet it would tear into chevrons.
+highp float flowStreaks(highp vec2 p, highp vec2 dir)
+{
+    highp float slice = 0.78539816;
+    highp float angle = dot(dir, dir) > 0.000001 ? atan(dir.y, dir.x) : 0.0;
+    // A streak looks the same either way along it: half a turn covers every axis.
+    highp float slot = mod(angle, 3.14159265) / slice;
+    highp float first = floor(slot);
+    return mix(axisStreaks(p, first * slice), axisStreaks(p, (first + 1.0) * slice), slot - first);
+}
+
+// 1.0 if the given bit of a side mask is set. GLES2 has no bitwise operators.
+highp float sideBit(highp float mask, highp float bitValue)
+{
+    return mod(floor(mask / bitValue), 2.0);
+}
+
+// Distance within the tile to the nearest side or corner set in the mask, 1 if none is.
+highp float distanceToSides(highp float mask, highp vec2 local)
+{
+    highp float d = 1.0;
+    d = mix(d, min(d, 1.0 - local.x), sideBit(mask, 1.0));
+    d = mix(d, min(d, local.x), sideBit(mask, 2.0));
+    d = mix(d, min(d, 1.0 - local.y), sideBit(mask, 4.0));
+    d = mix(d, min(d, local.y), sideBit(mask, 8.0));
+    // Corners: a neighbour touching only diagonally rounds the band around that corner of the tile.
+    d = mix(d, min(d, length(vec2(1.0 - local.x, 1.0 - local.y))), sideBit(mask, 16.0));
+    d = mix(d, min(d, length(vec2(local.x, 1.0 - local.y))), sideBit(mask, 32.0));
+    d = mix(d, min(d, length(vec2(1.0 - local.x, local.y))), sideBit(mask, 64.0));
+    d = mix(d, min(d, length(local)), sideBit(mask, 128.0));
+    return d;
+}
+
+// How far the current wave has come, 0..1: shared by the water and the land next to it, so the foam is one sheet
+// across the edge. Waves arrive at different moments along different stretches of the coast.
+highp float waveArrival(highp vec2 world, highp float t)
+{
+    return fract(t * 0.14 + waterNoise(world * 0.35) * 0.8);
+}
+
+highp float shoreLaceAt(highp vec2 world, highp float t)
+{
+    return waterNoise(world * 6.0 + vec2(t * 0.3, -t * 0.25));
+}
+
+void fragment()
+{
+    highp vec2 screenUv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 world = worldOrigin + screenUv.x * worldAxisX + screenUv.y * worldAxisY;
+
+    // Rounded: the values went through float maths on their way here, and 3.9999 must still read as 4.
+    highp float kind = floor(UV.x + 0.5);
+    highp vec2 flow = UV2;
+    highp float flowSpeed = length(flow);
+    highp float sides = floor(UV.y + 0.5);
+    highp float sea = mod(kind, 2.0);
+    highp float calm = 1.0 - sea;
+    highp float t = TIME;
+    highp vec3 lit = lightSample;
+    highp vec2 local = fract(world);
+
+    // No early return here: the engine writes the final colour after this code, in the same main().
+    if (kind > 1.5)
+    {
+        // Land next to the water: each wave runs up it fast, a third of a tile or so on the sea, and slides back
+        // slowly, leaving the sand wet for a while.
+        highp float fromWater = distanceToSides(sides, local);
+        fromWater += (waterNoise(world * 2.5 + vec2(t * 0.1, 0.0)) - 0.5) * 0.12;
+        highp float arrival = waveArrival(world, t);
+        highp float runUp = smoothstep(0.0, 0.2, arrival) * (1.0 - smoothstep(0.2, 1.0, arrival));
+        highp float reach = mix(0.12, 0.42, sea) * runUp;
+        highp float lace = shoreLaceAt(world, t);
+
+        highp float front = 1.0 - smoothstep(reach * 0.6, reach + 0.02, fromWater);
+        highp float landFoam = front * mix(0.5, 0.4 + 0.6 * lace, sea) * mix(0.6, 1.0, sea);
+        highp float wet = (1.0 - smoothstep(0.0, mix(0.12, 0.42, sea), fromWater)) * (1.0 - arrival) * 0.35;
+
+        highp vec3 foam = foamColor * lit;
+        highp vec3 shoreColor = mix(wetSandTint * lit * 0.4, foam, landFoam / max(landFoam + wet, 0.001));
+        COLOR = vec4(shoreColor, clamp(landFoam + wet, 0.0, 0.9));
+    }
+    else
+    {
+
+    // How tall the waves stand, in tiles: the slope of this decides how much the surface tilts.
+    // Running water is choppier than a still lake.
+    highp float waveScale = mix(0.32, 0.05, calm) + 0.025 * min(flowSpeed, 2.0);
+
+    // Flowing water carries its waves along: two copies drift with the current and take turns, each fading out
+    // before it has been carried too far (the usual flow map technique).
+    highp float flowPeriod = 2.0;
+    highp float phaseA = fract(t / flowPeriod);
+    highp float phaseB = fract(t / flowPeriod + 0.5);
+    highp float weightA = 1.0 - abs(2.0 * phaseA - 1.0);
+    highp vec2 drift = world - flow * phaseA * flowPeriod;
+    highp vec2 driftB = world - flow * phaseB * flowPeriod + vec2(3.7, 1.3);
+
+    highp float h0 = 0.0;
+    highp float hx = 0.0;
+    highp float hy = 0.0;
+    if (flowSpeed > 0.01)
+    {
+        highp vec2 stepX = vec2(slopeStep, 0.0);
+        highp vec2 stepY = vec2(0.0, slopeStep);
+        h0 = mix(waveHeight(driftB, t, calm), waveHeight(drift, t, calm), weightA);
+        hx = mix(waveHeight(driftB + stepX, t, calm), waveHeight(drift + stepX, t, calm), weightA);
+        hy = mix(waveHeight(driftB + stepY, t, calm), waveHeight(drift + stepY, t, calm), weightA);
+    }
+    else
+    {
+        h0 = waveHeight(world, t, calm);
+        hx = waveHeight(world + vec2(slopeStep, 0.0), t, calm);
+        hy = waveHeight(world + vec2(0.0, slopeStep), t, calm);
+    }
+
+    h0 *= waveScale;
+    hx *= waveScale;
+    hy *= waveScale;
+    highp vec2 slope = vec2(hx - h0, hy - h0) / slopeStep;
+    highp vec3 surfaceNormal = normalize(vec3(-slope, 1.0));
+    highp float crestHeight = clamp(h0 / waveScale, 0.0, 1.0);
+
+    // Rings from swimmers: a small bend in what shows through and a soft gleam, as on shallow water.
+    highp float rippleLight = 0.0;
+    highp vec2 rippleShift = vec2(0.0);
+    for (lowp int i = 0; i < rippleCount; ++i)
+    {
+        highp vec2 fromRipple = world - ripplePosition[i];
+        highp float dist = length(fromRipple);
+        highp float radius = 0.1 + rippleAge[i] * rippleSpeed;
+        highp float x = (dist - radius) / rippleWidth;
+        highp float fade = 1.0 - clamp(rippleAge[i] / rippleLife, 0.0, 1.0);
+        highp float ring = exp(-x * x * 0.5) * fade * fade * rippleStrength[i];
+        highp float wave = sin(x * 2.2);
+        rippleShift += fromRipple / max(dist, 0.001) * wave * ring * 0.7;
+        rippleLight += max(wave, 0.0) * ring;
+    }
+
+    // Distance to the shore within a shore tile (1 away from it).
+    highp float edge = distanceToSides(sides, local);
+    edge += (waterNoise(world * 2.5 + vec2(t * 0.1, 0.0)) - 0.5) * 0.18;
+    highp float shallows = 1.0 - smoothstep(0.0, 0.7, edge);
+
+    // What lies below, bent by the waves and rings.
+    highp vec2 refractUv = screenUv + (slope * 6.0 + rippleShift * 5.0) * SCREEN_PIXEL_SIZE;
+    highp vec3 below = zTextureSpec(SCREEN_TEXTURE, refractUv).rgb;
+
+    // The light from the bottom fades on its way up through the water, more out at sea than in the shallows: the
+    // bottom doesn't look as bright as the surface.
+    highp vec3 absorption = mix(seaAbsorption, lakeAbsorption, calm);
+    below *= mix(absorption, vec3(1.0), shallows * 0.6);
+
+    // Reflection of the sky: weak looking straight down at flat water, strong on steep wave faces.
+    highp float facing = clamp(dot(surfaceNormal, viewDirection), 0.0, 1.0);
+    highp float fresnel = 0.02 + 0.98 * pow(1.0 - facing, 5.0);
+    fresnel = clamp(fresnel * 3.0, 0.0, 0.85);
+    highp vec3 reflected = reflect(-viewDirection, surfaceNormal);
+    highp vec3 sky = mix(skyHorizon, skyZenith, clamp(reflected.z, 0.0, 1.0));
+
+    // Light inside the water: dark in the troughs, glowing where it passes through thin crests.
+    highp vec3 deep = mix(seaDeep, lakeDeep, calm);
+    highp vec3 scatter = mix(seaScatter, lakeScatter, calm);
+    highp vec3 sun = normalize(sunDirection);
+    highp float diffuse = max(dot(surfaceNormal, sun), 0.0);
+    highp vec3 body = deep + scatter * (0.18 * diffuse + 0.32 * pow(crestHeight, 2.0));
+    body = mix(body, scatter * 1.3 + vec3(0.05), shallows * 0.35);
+
+    // The water's own colour over what shows through: clearer in the shallows and on a lake, denser out at sea.
+    highp float opacity = mix(0.5, 0.78, sea) * (1.0 - shallows * 0.4);
+    highp vec3 waterColor = mix(body, sky, fresnel) * lit;
+    highp vec3 col = mix(below, waterColor, max(opacity, fresnel));
+
+    // Sun glints: a sharp sparkle and a soft sheen.
+    highp vec3 halfway = normalize(sun + viewDirection);
+    highp float glint = max(dot(surfaceNormal, halfway), 0.0);
+    col += vec3(1.0, 0.97, 0.9) * (pow(glint, 180.0) * 1.4 + pow(glint, 16.0) * 0.06) * lit;
+    col += rippleLight * 0.2 * lit;
+
+    // Streaks on running water, clearer the faster it flows.
+    highp vec2 flowDir = flow / max(flowSpeed, 0.001);
+    highp float streak = mix(flowStreaks(driftB, flowDir), flowStreaks(drift, flowDir), weightA);
+    col += streak * min(flowSpeed / 1.5, 1.0) * 0.14 * step(0.01, flowSpeed) * lit;
+
+    highp vec3 foamLit = foamColor * (0.85 + 0.15 * diffuse) * lit;
+
+    // Whitecaps: only on the highest crests, torn into patches that drift and change.
+    highp vec2 foamUv = world * 3.0 + vec2(t * 0.15, -t * 0.1);
+    highp float lace = waterNoise(foamUv) * 0.6 + waterNoise(foamUv * 2.3 + 7.0) * 0.4;
+    highp float whitecap = smoothstep(0.66, 0.9, crestHeight + (lace - 0.5) * 0.25) * smoothstep(0.35, 0.65, lace);
+    col = mix(col, foamLit, whitecap * 0.85 * sea);
+
+    // Shore foam: on the sea it surges up as each wave arrives and drains back, carrying on up the land next to the
+    // water (see the shore tiles above); on a lake it is a thin, still line.
+    highp float arrival = waveArrival(world, t);
+    highp float surge = smoothstep(0.0, 0.12, arrival) * (1.0 - arrival);
+    highp float reach = mix(0.08, 0.12 + 0.45 * surge, sea);
+    highp float shoreFoam = (1.0 - smoothstep(reach * 0.4, reach, edge)) * mix(0.5, 0.45 + 0.55 * shoreLaceAt(world, t), sea);
+    col = mix(col, foamLit, clamp(shoreFoam, 0.0, 1.0) * 0.85);
+
+    COLOR = vec4(col, 1.0);
+    }
+
+    lightSample = vec3(1.0);
+}

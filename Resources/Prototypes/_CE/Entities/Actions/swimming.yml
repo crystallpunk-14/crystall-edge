@@ -1,0 +1,31 @@
+- type: entity
+  id: CEActionSwimUp
+  name: Swim up
+  description: Swim one Z-Level up the water column
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 1.5
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    layers:
+    - state: up
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CESwimActionUp
+
+- type: entity
+  id: CEActionSwimDown
+  name: Dive
+  description: Dive one Z-Level down the water column
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 1.5
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    layers:
+    - state: down
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CESwimActionDown

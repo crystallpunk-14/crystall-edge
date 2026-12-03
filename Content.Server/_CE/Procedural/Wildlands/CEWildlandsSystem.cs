@@ -54,6 +54,8 @@ public sealed partial class CEWildlandsSystem : EntitySystem
         if (seed == 0)
             seed = _random.Next();
 
+        ent.Comp.Seed = seed;
+
         var stopwatch = Stopwatch.StartNew();
 
         var city = GetCityTiles(levels);

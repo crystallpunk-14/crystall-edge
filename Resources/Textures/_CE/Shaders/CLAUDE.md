@@ -15,7 +15,8 @@ uses `highp` almost everywhere and `lowp` for loop counters / small enums.
 
 Don't name variables/functions after GLSL ES 3.0 reserved words (section 3.8 of the spec).
 Desktop drivers often tolerate it; other drivers won't. Check before naming something generic
-like `sample`, `texture`, `input`, `output`, `filter`, etc.
+like `sample`, `texture`, `input`, `output`, `filter`, `packed`, etc. (`packed` as a parameter name has already
+broken a shader here: the driver read it as a layout keyword and failed with "does not allow precision in this context".)
 
 ## `#include`
 

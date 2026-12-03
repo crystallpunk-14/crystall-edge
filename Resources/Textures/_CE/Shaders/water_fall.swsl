@@ -1,0 +1,263 @@
+// Waterfalls on the level the water falls into, quads built by CEWaterfallMesh: the sheet and the spray are drawn by
+// CEWaterfallOverlay over walls and mobs, the foam around the foot by CEWaterOverlay on the water under entities.
+// Every quad is drawn with the 1x1 white texture; UV is a position on the quad and UV2 carries the fall's data:
+//   UV2.x - kind * 16 + strength level (1..15, CEWaterChunk.FallLevels);
+//   UV2.y - neighbours + 16 * walls + 256 * base code + 4096 * seed + 65536 * side, where
+//           neighbours: other falls next to this one against the same side, as the camera sees them (1 left, 2 right,
+//                       4 front, 8 back),
+//           walls: walls next to it, the same bits,
+//           base code: 0 if the water falls on through the tile, otherwise 1 + the water depth (0..7) it lands in,
+//           seed: 0..15, varies the pattern from fall to fall,
+//           side: the side of the tile the sheet stands against, as the camera sees it: 0 back, 1 right, 2 front,
+//                 3 left. It is fixed in the world, so it changes as the camera turns.
+// Kinds and what UV is on them:
+//   0 column - the thin sheet of falling water (sheetThickness thick) against its side of the tile, seen like a wall
+//              block: its face towards the camera from the water it lands in up to the ceiling (levelHeight), then its
+//              top. Against the back or the front it is a wide sheet, against a side an edge-on strip. UV.x runs
+//              across the screen and goes on from tile to tile (its fraction is the place in the tile), UV.y is the
+//              height on the screen above the foot of the face on the floor: below levelHeight it is the face, above
+//              it the top;
+//   2 splash - foam and rings on the water around the foot. UV is the offset from the tile centre, -1..1;
+//   3 spray  - drops and mist thrown up off the foot. UV is the place on the screen from the front left corner of the
+//              tile on the water surface (-0.4..1.4, -0.4..1.7): on the water a place on the floor of the tile, 0..1.
+// Drawn with alpha blending over what is already there. Lighting is applied by hand and the engine's is turned off
+// (lightSample), like the other water shaders.
+
+const highp float levelHeight = 0.7;
+const highp float maxDepth = 7.0;
+const highp float fallLevels = 15.0;
+// Half the width of the sheet of the thinnest and of the heaviest fall, in tiles: nearly the whole tile.
+const highp float thinHalfWidth = 0.42;
+const highp float fullHalfWidth = 0.5;
+// How thick the sheet is, in tiles (CEWaterfallMesh.SheetThickness).
+const highp float sheetThickness = 0.2;
+
+highp float fallHash(highp vec2 p)
+{
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+highp float fallNoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+
+    highp float a = fallHash(i);
+    highp float b = fallHash(i + vec2(1.0, 0.0));
+    highp float c = fallHash(i + vec2(0.0, 1.0));
+    highp float d = fallHash(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+// 1.0 if the given bit of the mask is set. GLES2 has no bitwise operators.
+highp float maskBit(highp float mask, highp float bitValue)
+{
+    return mod(floor(mask / bitValue), 2.0);
+}
+
+// How much of a place across the tile (0..1) the falling water covers: the middle 2 * halfWidth, reaching the edge of
+// the tile where another fall continues it (lowOpen, highOpen). The edges are soft and wobble with `wobble`.
+highp float coverAcross(highp float x, highp float halfWidth, highp float lowOpen, highp float highOpen, highp float wobble)
+{
+    highp float low = mix(smoothstep(0.0, 0.05, x - (0.5 - halfWidth) + wobble), 1.0, lowOpen);
+    highp float high = mix(smoothstep(0.0, 0.05, (0.5 + halfWidth) - x + wobble), 1.0, highOpen);
+    return low * high;
+}
+
+void fragment()
+{
+    highp float first = floor(UV2.x + 0.5);
+    highp float kind = floor(first / 16.0);
+    highp float strength = (first - kind * 16.0) / fallLevels;
+
+    highp float data = floor(UV2.y + 0.5);
+    highp float neighbours = mod(data, 16.0);
+    highp float walls = mod(floor(data / 16.0), 16.0);
+    highp float baseCode = mod(floor(data / 256.0), 16.0);
+    highp float seed = mod(floor(data / 4096.0), 16.0);
+    highp float side = floor(data / 65536.0);
+    highp float lands = step(0.5, baseCode);
+    highp float baseHeight = max(baseCode - 1.0, 0.0) / maxDepth * levelHeight;
+
+    // Which side the sheet stands at, as the camera sees it.
+    highp float atBack = 1.0 - step(0.5, side);
+    highp float atFront = step(1.5, side) * (1.0 - step(2.5, side));
+    highp float atLeft = step(2.5, side);
+    // 1 for a sheet seen face on (back or front), 0 for one seen edge on (a side).
+    highp float faceOn = atBack + atFront;
+
+    highp float openLeft = maskBit(neighbours, 1.0);
+    highp float openRight = maskBit(neighbours, 2.0);
+    highp float openFront = maskBit(neighbours, 4.0);
+    highp float openBack = maskBit(neighbours, 8.0);
+
+    highp float halfWidth = mix(thinHalfWidth, fullHalfWidth, strength);
+    highp float t = TIME;
+    highp vec3 lit = lightSample;
+
+    highp vec3 deep = vec3(0.2, 0.46, 0.66);
+    highp vec3 pale = vec3(0.74, 0.89, 0.98);
+    highp vec3 foamColor = vec3(0.94, 0.98, 1.0);
+
+    highp vec3 col = foamColor;
+    highp float alpha = 0.0;
+
+    if (kind < 0.5)
+    {
+        // Sheet: threads of water streaming down, faster for a heavy fall, white where the water goes over the
+        // edge above and where it hits the water below.
+        highp float along = UV.x;
+        highp float rise = UV.y;
+        highp float x = fract(along);
+        highp float fallSpeed = 1.5 + strength * 1.5;
+        // The pattern is laid out in the water's own frame: as time goes on, the same pattern sits lower.
+        highp float y = rise + t * fallSpeed;
+
+        highp float wobble = (fallNoise(vec2(along * 3.0 + seed, y * 3.0)) - 0.5) * 0.1;
+        highp float sheetCover = coverAcross(x, halfWidth, openLeft, openRight, wobble);
+        // Seen edge on, the sheet is a strip sheetThickness wide at the left or the right of the tile.
+        highp float stripLow = mix(1.0 - sheetThickness, 0.0, atLeft);
+        highp float stripCover = smoothstep(0.0, 0.03, x - stripLow + wobble * 0.3)
+            * smoothstep(0.0, 0.03, stripLow + sheetThickness - x + wobble * 0.3);
+        highp float cover = mix(stripCover, sheetCover, faceOn);
+
+        highp float threads = fallNoise(vec2(along * 9.0 + seed * 3.1, y * 1.3)) * 0.6
+            + fallNoise(vec2(along * 21.0 - seed, y * 2.4 + 7.0)) * 0.4;
+        highp float streak = smoothstep(0.4, 0.8, threads);
+        // A thin fall breaks up into ropes with gaps between them.
+        highp float gaps = mix(smoothstep(0.2, 0.4, threads), 1.0, min(strength * 1.6, 1.0));
+
+        // The lip where the water comes over the edge of the hole, at ceiling height.
+        highp float lipX = (rise - levelHeight) / 0.06;
+        highp float lip = exp(-lipX * lipX) * (0.6 + 0.4 * fallNoise(vec2(along * 10.0 + t * 0.6, seed)));
+
+        // Seen from above, the top of the sheet is the water pouring over the edge: lighter, churning.
+        highp float top = step(levelHeight, rise);
+        highp float topChurn = fallNoise(vec2(along * 7.0 - t * 0.8, rise * 7.0 + t * 2.6) + seed);
+
+        highp float aboveFoot = rise - baseHeight;
+        highp float churn = lands * (1.0 - smoothstep(0.0, 0.1 + 0.15 * strength, aboveFoot));
+        churn *= 0.65 + 0.35 * fallNoise(vec2(along * 8.0, t * 6.0 + seed));
+
+        highp vec3 body = mix(deep, pale, 0.4 + streak * 0.55);
+        body = mix(body, mix(pale, foamColor, topChurn), top * 0.7);
+        col = mix(body, foamColor, clamp(churn + lip, 0.0, 1.0));
+        alpha = cover * gaps * (0.72 + 0.18 * streak + 0.1 * strength);
+        alpha = max(alpha, cover * clamp(churn + lip, 0.0, 1.0));
+    }
+    else if (kind < 2.5)
+    {
+        // Splash: a churning ring of foam where the water lands, and rings running out over the water.
+        highp vec2 p = UV;
+
+        // The foot of the sheet, a strip along its side of the tile, longer where other falls continue it.
+        highp vec2 low;
+        highp vec2 high;
+        if (faceOn > 0.5)
+        {
+            low = vec2(mix(-halfWidth, -1.0, openLeft), mix(0.5 - sheetThickness, -0.5, atFront));
+            high = vec2(mix(halfWidth, 1.0, openRight), mix(0.5, -0.5 + sheetThickness, atFront));
+        }
+        else
+        {
+            low = vec2(mix(0.5 - sheetThickness, -0.5, atLeft), mix(-0.5, -1.0, openFront));
+            high = vec2(mix(0.5, -0.5 + sheetThickness, atLeft), mix(0.5, 1.0, openBack));
+        }
+
+        highp vec2 outside = max(low - p, p - high);
+        highp float dist = length(max(outside, vec2(0.0)));
+
+        highp float reach = 0.12 + 0.3 * strength;
+        highp float churn = fallNoise(p * 7.0 + vec2(t * 1.3, -t * 1.7) + seed)
+            * 0.6 + fallNoise(p * 15.0 - vec2(t * 2.1, t * 0.9)) * 0.4;
+        highp float foam = (1.0 - smoothstep(0.0, reach + churn * 0.12, dist)) * (0.55 + 0.45 * churn);
+
+        highp float rings = 0.0;
+        for (lowp int i = 0; i < 3; ++i)
+        {
+            highp float phase = fract(t * 0.8 + float(i) / 3.0 + seed * 0.07);
+            highp float radius = reach * 0.5 + phase * (0.25 + 0.3 * strength);
+            highp float ringX = (dist - radius) / 0.035;
+            rings += exp(-ringX * ringX) * (1.0 - phase) * (1.0 - phase);
+        }
+
+        // Fades out before the edge of the quad, which reaches half a tile past the fall's tile.
+        highp float edgeFade = 1.0 - smoothstep(0.7, 1.0, max(abs(p.x), abs(p.y)));
+        col = foamColor;
+        alpha = (foam * 0.9 + rings * 0.4) * mix(0.6, 1.0, strength) * edgeFade * lands;
+    }
+    else
+    {
+        // Spray: drops thrown up off the foot and out away from the side the sheet stands at, falling back, and
+        // a mist hanging over the foot.
+        highp vec2 p = UV;
+
+        // The foot on the floor of the tile (0..1), the way along the sheet and the way out from its side.
+        highp vec2 footLow;
+        highp vec2 footHigh;
+        highp vec2 alongSheet;
+        highp vec2 outward;
+        if (faceOn > 0.5)
+        {
+            footLow = vec2(0.5 - halfWidth, mix(1.0 - sheetThickness, 0.0, atFront));
+            footHigh = vec2(0.5 + halfWidth, mix(1.0, sheetThickness, atFront));
+            alongSheet = vec2(1.0, 0.0);
+            outward = vec2(0.0, mix(-1.0, 1.0, atFront));
+        }
+        else
+        {
+            footLow = vec2(mix(1.0 - sheetThickness, 0.0, atLeft), 0.0);
+            footHigh = vec2(mix(1.0, sheetThickness, atLeft), 1.0);
+            alongSheet = vec2(0.0, 1.0);
+            outward = vec2(mix(-1.0, 1.0, atLeft), 0.0);
+        }
+
+        highp vec2 offFoot = max(max(footLow - p, p - (footHigh + vec2(0.0, 0.12))), vec2(0.0));
+        highp float mistNoise = fallNoise(vec2(p.x * 5.0 + seed, p.y * 5.0 - t * 0.9))
+            * 0.6 + fallNoise(vec2(p.x * 11.0 - t * 0.5, p.y * 9.0 - t * 1.6)) * 0.4;
+        highp float mist = exp(-dot(offFoot, offFoot) / 0.02) * mistNoise;
+
+        highp float drops = 0.0;
+        // Heavier falls throw more drops; GLES2 wants a constant loop count, so the rest are hidden.
+        highp float dropCount = 3.0 + strength * 9.0;
+        for (lowp int i = 0; i < 12; ++i)
+        {
+            highp float fi = float(i);
+            highp float period = 0.65 + fallHash(vec2(fi, seed)) * 0.4;
+            highp float phase = t / period + fallHash(vec2(fi + 7.0, seed + 3.0));
+            highp float cycle = floor(phase);
+            highp float age = fract(phase) * period;
+
+            highp float r1 = fallHash(vec2(fi * 1.7 + seed, cycle));
+            highp float r2 = fallHash(vec2(cycle * 0.37, fi + seed * 3.0));
+            highp float r3 = fallHash(vec2(cycle + fi, seed * 5.0 + 1.0));
+            highp float r4 = fallHash(vec2(cycle * 1.3 + seed, fi * 2.9 + 4.0));
+            highp float r5 = fallHash(vec2(fi * 0.71 + cycle, seed * 1.9 + 8.0));
+
+            highp vec2 start = mix(footLow, footHigh, vec2(r1, r4));
+            highp vec2 drift = alongSheet * (r2 - 0.5) * 0.8 + outward * (0.25 + 0.5 * r5);
+            highp float height = (0.45 + r3 * 0.8 * (0.5 + strength)) * age - 2.6 * age * age;
+            // On the screen a drop shows as high as it flies above its place on the floor.
+            highp vec2 dropPos = start + drift * age + vec2(0.0, height);
+
+            highp float d = length(p - dropPos);
+            highp float drop = 1.0 - smoothstep(0.012, 0.028, d);
+            drops += drop * (1.0 - age / period) * step(fi, dropCount) * step(-0.12, height);
+        }
+
+        // Kept off the face of a wall beside the tile, and from under the top of a wall in front of it.
+        highp float clip = mix(1.0, step(0.0, p.x), maskBit(walls, 1.0))
+            * mix(1.0, step(p.x, 1.0), maskBit(walls, 2.0))
+            * mix(1.0, step(levelHeight - baseHeight, p.y), maskBit(walls, 4.0));
+
+        col = foamColor;
+        alpha = clamp(mist * 0.4 + drops * 0.9, 0.0, 1.0) * sqrt(strength) * lands * clip;
+    }
+
+    COLOR = vec4(col * lit, clamp(alpha, 0.0, 1.0));
+    lightSample = vec3(1.0);
+}

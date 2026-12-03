@@ -1,0 +1,14 @@
+# Ocean: endless simulated water around the city (and the island, if there is one). List it after the other modifiers, so nothing it seals the shore
+# with gets dug out or replaced afterwards.
+
+- type: entity
+  id: CEWildlandsModifierOcean
+  parent: CEBaseWildlandsModifier
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CEWildlandsModifier
+    effects:
+    - !type:Ocean
+      size: 340, 340 # around the city of Pharus
+      seabedDepth: -2 # the lowest level: tiles there never collapse
+      surfaceDepth: -1 # the sea's surface is level with the ground of level 0

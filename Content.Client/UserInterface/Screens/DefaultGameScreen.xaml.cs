@@ -8,6 +8,8 @@ namespace Content.Client.UserInterface.Screens;
 [GenerateTypedNameReferences]
 public sealed partial class DefaultGameScreen : InGameScreen
 {
+    private const float BreathBarGap = 4f; // CrystallEdge: space between the stamina and air bars
+
     public DefaultGameScreen()
     {
         RobustXamlLoader.Load(this);
@@ -45,6 +47,12 @@ public sealed partial class DefaultGameScreen : InGameScreen
         SetMarginLeft(StaminaBar, -StaminaBar.MinSize.X / 2f);
         SetMarginRight(StaminaBar, StaminaBar.MinSize.X / 2f);
 
+        // Air bar right over the stamina bar
+        var breathMargin = (int) (80 + StaminaBar.MinSize.Y + BreathBarGap);
+        SetAnchorAndMarginPreset(BreathBar, LayoutPreset.CenterBottom, margin: breathMargin);
+        SetMarginLeft(BreathBar, -BreathBar.MinSize.X / 2f);
+        SetMarginRight(BreathBar, BreathBar.MinSize.X / 2f);
+
         SetAnchorAndMarginPreset(RoundProgressBar, LayoutPreset.CenterTop, margin: 10);
         SetMarginLeft(RoundProgressBar, -RoundProgressBar.MinSize.X / 2f);
         SetMarginRight(RoundProgressBar, RoundProgressBar.MinSize.X / 2f);
@@ -72,7 +80,8 @@ public sealed partial class DefaultGameScreen : InGameScreen
         if (maxWidth > 0)
             Actions.ActionsContainer.MaxGridWidth = maxWidth;
 
-        var staminaTop = 80f + StaminaBar.MinSize.Y;
+        // The air bar only shows in water, but keeps its place so the action bar doesn't jump
+        var staminaTop = 80f + StaminaBar.MinSize.Y + BreathBarGap + BreathBar.MinSize.Y;
         var hotbarTop = 5f + Hotbar.Size.Y;
         var actionHeight = MathF.Max(Actions.MinSize.Y, 64f);
         var actionBottomOffset = MathF.Max(staminaTop, hotbarTop) + 8f - actionHeight / 2f;

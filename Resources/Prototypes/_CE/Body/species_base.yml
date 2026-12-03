@@ -229,6 +229,7 @@
   save: false
   abstract: true
   components:
+  - type: CEBreath
   - type: Satiation
     satiations:
       Hunger:
