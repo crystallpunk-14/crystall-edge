@@ -29,6 +29,8 @@
   - type: BatteryAmmoProvider
     proto: CEArbiterHitscan
     fireCost: 15
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
   - type: Battery
     maxCharge: 150
     startingCharge: 150
