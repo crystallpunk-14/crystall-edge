@@ -519,3 +519,12 @@
   - !type:CETradeSpawnReward
     proto: CESteelGobletGold
     count: 5
+
+- type: tradeOffer
+  id: BuySeedEnergyIvy
+  weight: 0.1
+  shop: Horticulture
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedEnergyIvy

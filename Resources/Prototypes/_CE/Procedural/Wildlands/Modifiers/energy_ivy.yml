@@ -1,0 +1,48 @@
+# Energy ivy: a few small glades of fully grown radiating bushes under the open sky.
+
+- type: entity
+  id: CEWildlandsModifierEnergyIvy
+  parent: CEBaseWildlandsModifier
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CEWildlandsModifier
+    points:
+    - id: ivyGlade
+      count:
+        min: 2
+        max: 3
+      minDistance: 30
+      area: !type:RingArea
+        minRadius: 40
+        maxRadius: 100
+    effects:
+    - !type:SpawnEntities
+      entity: CEPlantEnergyIvyGrown
+      count: # shared by all glades
+        min: 20
+        max: 27
+      mask:
+      - !type:RadiusMask
+        point: ivyGlade
+        radius: 4
+      - !type:RoofedMask
+        inverted: true # the ivy feeds on light
+      - !type:NoEntityMask
+      - !type:TileMask # same soils as CEPlantEnergyIvy, other tiles reject the plant
+        tiles:
+        - CEGrass
+        - CEGrassLight
+        - CEGrassTall
+        - CEGrassBlood
+        - CEGrassLightBlood
+        - CEGrassTallBlood
+        - CEGrassAutumn
+        - CEGrassAutumnLight
+        - CEGrassAutumnTall
+        - CEDirt
+        - CEDirtSeedbed
+        - CESnow
+        - CESnowDeep
+        - CESnowDeepDeep
+        - CEMycelium
+        - CEMyceliumLight

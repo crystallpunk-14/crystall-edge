@@ -138,6 +138,7 @@
     - id: CEWildlandsModifierOreSpidersCoal
     - id: CEWildlandsModifierOreSpidersGold
     - id: CEWildlandsModifierLumishrooms
+    - id: CEWildlandsModifierEnergyIvy
   # Flat floating islands: the autumn archipelago is flat with caves underneath; only the ice island has caves on the surface and hills above.
   layersByDepth:
   #MARK: 0 Surface

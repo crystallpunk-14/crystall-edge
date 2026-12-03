@@ -56,6 +56,12 @@ public sealed partial class CEPlantComponent : Component
 }
 
 /// <summary>
+/// Raised on the plant after its growth level is changed.
+/// </summary>
+[ByRefEvent]
+public readonly record struct CEPlantGrowthChangedEvent;
+
+/// <summary>
 /// Is called periodically on the plant. Use it to change resources and energy level of plant.
 /// </summary>
 public sealed class CEPlantUpdateEvent(Entity<CEPlantComponent> comp) : EntityEventArgs
