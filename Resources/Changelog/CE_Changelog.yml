@@ -2077,3 +2077,11 @@
   id: 1170
   time: '2026-12-03T15:58:36.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/620
+- author: TheShuEd
+  changes:
+  - message: Added energy ivy! A plant that produces energy crystals. When fully grown,
+      it disperses mana around itself.
+    type: Add
+  id: 1171
+  time: '2026-12-03T20:08:10.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/621
