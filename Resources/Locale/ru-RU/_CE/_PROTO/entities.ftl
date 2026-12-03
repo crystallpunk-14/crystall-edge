@@ -5693,3 +5693,13 @@ ent-CEPlantWheat = пшеница
 ent-CEVehicleHoverboard = ховерборд
     .desc = Парящее личное транспортное средство.
 
+ent-CEShadowSparks = теневые искры
+    .desc = Фиолетовые искры, мерцающие в трещинах реальности.
+
+ent-CELimboPortalObserver = разрыв за грань
+    .desc = Ведёт досматривать историю со стороны. Обратной дороги нет.
+
+ent-CELimboPortalLobby = разрыв в новую жизнь
+    .desc = Ведёт обратно, но уже кем-то другим.
+
+ent-CESpawnPointLimboSoul = точка появления душ лимба

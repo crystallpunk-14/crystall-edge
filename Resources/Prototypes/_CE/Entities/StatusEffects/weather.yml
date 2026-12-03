@@ -139,3 +139,13 @@
   - type: CEWeatherSphereStrikes
     minFrequency: 8s
     maxFrequency: 15s
+
+- type: entity
+  parent: WeatherBase
+  id: CEWeatherLimboPebbles
+  components:
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_CE/Effects/Weather/limbo_pebbles.rsi
+      state: base
+    scrolling: 0.2, 0.1

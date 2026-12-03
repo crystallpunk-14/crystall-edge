@@ -69,6 +69,10 @@ public abstract partial class CESharedZLevelsSystem
 
         UpdateCalls++;
 
+        // A body that never moved has no ground cache yet. Computed here, not on MapInit: z-networks are built after it.
+        if (zPhysicsComponent.CachedTile is null)
+            RequestCacheMovement((entity, zPhysicsComponent));
+
         var oldVelocity = zPhysicsComponent.Velocity;
         var oldHeight = zPhysicsComponent.LocalPosition;
 

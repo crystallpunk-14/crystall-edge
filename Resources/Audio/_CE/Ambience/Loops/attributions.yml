@@ -37,3 +37,8 @@
   license: "CC0-1.0"
   copyright: 'by unfa on Freesound.org'
   source: "https://freesound.org/people/unfa/sounds/154906/"
+
+- files: ["limbo.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: 'String + Pressure Mashup 2 by Lamp_ of Freesound.org. Converted to ogg.'
+  source: "https://freesound.org/people/Lamp_/sounds/743756/"

@@ -6,6 +6,11 @@
     collection: CELoopWinds
   conditions:
     - !type:CEWeatherAffectCondition
+    - !type:CEMapWhitelistCondition
+      inverted: true
+      whitelist:
+        components:
+        - CELimboMap
 
 - type: ambientLoop
   id: Water
@@ -67,6 +72,18 @@
         tags:
           - CEAmbientForest
 
+- type: ambientLoop
+  id: Limbo
+  sound:
+    params:
+      volume: -10
+    collection: CELoopLimbo
+  conditions:
+    - !type:CEMapWhitelistCondition
+      whitelist:
+        components:
+        - CELimboMap
+
 # Sound collections
 - type: soundCollection
   id: CELoopWinds
@@ -92,3 +109,8 @@
   id: CELoopForestDay
   files:
     - /Audio/_CE/Ambience/Loops/ambiforest_day.ogg
+
+- type: soundCollection
+  id: CELoopLimbo
+  files:
+    - /Audio/_CE/Ambience/Loops/limbo.ogg

@@ -78,3 +78,5 @@ ce-floor-tile-wrong-turf = Нельзя установить здесь.
 ce-floor-tile-wrong-tool = Здесь нужно: {$toolNames}
 ce-floor-tile-tool-separator = или
 ce-ceiling-tile-obstructed = Что-то над потолком мешает разборке.
+
+ce-tiles-shadow-matter = теневая материя
