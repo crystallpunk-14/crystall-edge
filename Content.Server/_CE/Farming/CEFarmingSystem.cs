@@ -35,6 +35,8 @@ public sealed partial class CEFarmingSystem : CESharedFarmingSystem
 
         if (plant.Comp.RandomGrowthLevel)
             AffectGrowth(plant, _random.NextFloat(0f, 1f));
+
+        UpdateGrownAppearance(plant); // plants mapped as already grown never change their growth
     }
 
     [SubscribeLocalEvent]

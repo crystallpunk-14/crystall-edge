@@ -10,3 +10,4 @@ ce-stack-sunflower-seeds = sunflower seeds
 ce-stack-corn-seeds = corn seeds
 ce-stack-carrot-seeds = carrot seeds
 ce-stack-silver-needle-seeds = silver needle seeds
+ce-stack-energy-ivy-seeds = energy ivy seeds

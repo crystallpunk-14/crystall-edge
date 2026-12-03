@@ -29,6 +29,8 @@
   - type: BatteryAmmoProvider
     proto: CEPeaceKeeperHitscan
     fireCost: 10
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
   - type: Battery
     maxCharge: 80
     startingCharge: 80

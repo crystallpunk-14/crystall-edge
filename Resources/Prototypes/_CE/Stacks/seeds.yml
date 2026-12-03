@@ -81,3 +81,10 @@
   spawn: CESeedSilverNeedle
   icon: { sprite: _CE/Objects/Consumable/Food/silver_needle.rsi, state: seeds }
   maxCount: 10
+
+- type: stack
+  id: CESeedEnergyIvy
+  name: ce-stack-energy-ivy-seeds
+  spawn: CESeedEnergyIvy
+  icon: { sprite: _CE/Objects/Consumable/Food/energy_ivy.rsi, state: seeds }
+  maxCount: 10

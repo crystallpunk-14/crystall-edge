@@ -72,6 +72,8 @@
   - type: CEControllableFlight
   - type: CEZFlyerBattery
     energyDraw: 2
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
   - type: Battery
     maxCharge: 150
     startingCharge: 150

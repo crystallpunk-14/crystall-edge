@@ -76,6 +76,8 @@
     - state: shard
       shader: unshaded
       map: ["random"]
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
   - type: Battery
     maxCharge: 50
     startingCharge: 50

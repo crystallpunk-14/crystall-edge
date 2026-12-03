@@ -91,6 +91,8 @@
     animations:
       Secondary:
       - anim: SheriffMaceChargedShot
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
   - type: Battery
     startingCharge: 100
     maxCharge: 100

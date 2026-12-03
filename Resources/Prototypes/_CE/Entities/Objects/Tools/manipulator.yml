@@ -28,6 +28,8 @@
     sprite: _CE/Objects/Tools/ThirdArm/third_arm.rsi
     size: Large
   - type: Appearance
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
   - type: Battery
     maxCharge: 100
     startingCharge: 100

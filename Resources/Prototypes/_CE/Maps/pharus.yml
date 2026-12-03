@@ -149,6 +149,7 @@
     - id: CEWildlandsModifierOreSpidersGold
     - id: CEWildlandsModifierLumishrooms
     - id: CEWildlandsModifierSilverNeedles
+    - id: CEWildlandsModifierEnergyIvy
   layersByDepth:
   #MARK: 2 Hills top
     2:

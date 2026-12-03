@@ -32,6 +32,8 @@
   abstract: true
   components:
     - type: StationRecords
+    - type: CEBudget # CrystallEdge: added by CESalarySystem to every station with records
+    - type: CECityFunding # CrystallEdge: added by CESalarySystem to every station with records
 
 - type: entity
   id: BaseStationMagnet
