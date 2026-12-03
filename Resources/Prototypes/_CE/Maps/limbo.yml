@@ -1,0 +1,24 @@
+- type: zMap
+  id: Limbo
+  maps:
+  - /Maps/_CE/Limbo/Limbo-1.yml
+  - /Maps/_CE/Limbo/Limbo0.yml
+  - /Maps/_CE/Limbo/Limbo1.yml
+  components:
+  - type: Parallax
+    parallax: CEDarkness
+  - type: MapLight
+    ambientLightColor: "#6a5a80"
+  - type: CEZLevelRoof
+  - type: SunShadow
+  - type: CECloudsOverlay
+    seed: 490
+    frequency: 0.2
+    octaves: 4
+    lacunarity: 2.0
+    gain: 0.5
+    windVelocity: -1, 0.3
+    evolutionSpeed: 0.1
+    coverage: 0.6
+    shadowStrength: 0.6
+    shadowColor: "#000000"

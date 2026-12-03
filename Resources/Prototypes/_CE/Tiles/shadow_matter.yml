@@ -2,7 +2,23 @@
   id: CEFloorShadowMatter
   editorHidden: false
   name: ce-tiles-shadow-matter
-  sprite: /Textures/_CE/Tiles/ShadowMatter/chromite.png
+  sprite: /Textures/_CE/Tiles/ShadowMatter/shadow_matter.png
+  variants: 14
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   edgeSpritePriority: 5
   edgeSprites:
     SouthEast: /Textures/_CE/Tiles/ShadowMatter/single_edge_SE.png
