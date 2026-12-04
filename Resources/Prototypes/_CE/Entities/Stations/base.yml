@@ -1,0 +1,63 @@
+
+
+- type: entity
+  id: CEBaseStationLimbo
+  abstract: true
+  components:
+  - type: CEStationLimbo
+    map: Limbo
+    soulRemoveComponents:
+    # No hands, no pulling, no clothes
+    - Inventory
+    - Stripping
+    - Strippable
+    - Puller
+    - Pullable
+    - Cuffable
+    - Ensnareable
+    - Buckle
+    - Climbing
+    # No fighting, no damage
+    - CombatMode
+    - CEWeapon
+    - CEWeaponStaminaCost
+    - MobStateActions
+    - MobThresholds
+    - MobState
+    - Destructible
+    - Damageable
+    - Injurable
+    - DamageOverlay
+    - DamageForceSay
+    - DamageOnHighSpeedImpact
+    - SlowOnDamage
+    - Stamina
+    - Deathgasp
+    - HealthExaminable
+    - Reactive
+    - Polymorphable
+    # No needs, no alerts, no skills and energy
+    - Bloodstream
+    - InjectableSolution
+    - Satiation
+    - Blindable
+    - Alerts
+    - CESkillStorage
+    - Battery
+    - RadiationReceiver
+    - CEEnergyRadiationRegeneration
+    - CEEnergyOverchargeDamage
+    - CEEnergyDeficitDamage
+    # Souls pass through each other and leave no traces
+    - MobCollision
+    - CEFootprintOwner
+    # The murk has no say here, only its looks stay
+    - CEMurkDissolving
+    - CEMurkDissolvingSlowdown
+    - CEMurkDissolvingAccent
+    - CEMurkDissolvingStatus
+    soulAddComponents:
+    - type: CEMurkDissolvingStatus
+      dissolved: 1
+      overlayEnabled: false
+      soundEnabled: false

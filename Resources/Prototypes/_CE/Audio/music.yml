@@ -6,6 +6,12 @@
     params:
       volume: -12
     collection: CEAmbienceMagic
+  conditions:
+    - !type:CEMapWhitelistCondition
+      inverted: true
+      whitelist:
+        components:
+        - CELimboMap
   #priority: 4
 
 # 3 Priority - Departments

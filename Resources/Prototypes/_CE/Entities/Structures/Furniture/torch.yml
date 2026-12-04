@@ -85,7 +85,7 @@
     energy: 2
     radius: 8
   - type: AmbientSound
-    enabled: true
+    enabled: false
     volume: -15
     range: 5
     sound:
