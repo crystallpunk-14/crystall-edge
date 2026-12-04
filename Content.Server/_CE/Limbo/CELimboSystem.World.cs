@@ -16,6 +16,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Popups;
 using Content.Shared.Preferences;
+using Robust.Shared.Audio;
 using Robust.Shared.Configuration;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
@@ -29,6 +30,8 @@ namespace Content.Server._CE.Limbo;
 // Limbo itself: its maps, the souls and the ways out.
 public sealed partial class CELimboSystem
 {
+    private static readonly SoundSpecifier DeathSound = new SoundPathSpecifier("/Audio/_CE/Announce/murked.ogg");
+
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -48,10 +51,13 @@ public sealed partial class CELimboSystem
     /// Takes the player out of their character for good and puts them into a soul in limbo. Without a loaded
     /// limbo or a character profile the player becomes an ordinary observer instead.
     /// </summary>
+    /// <param name="mind">The mind of the character being left.</param>
+    /// <param name="reason">What the player is told on arrival.</param>
+    /// <param name="body">Where to leave the observer, if the mind is already out of its body.</param>
     /// <returns>False if the mind has no player to take out.</returns>
-    public bool SendToLimbo(Entity<MindComponent> mind, CELimboReason reason)
+    public bool SendToLimbo(Entity<MindComponent> mind, CELimboReason reason, EntityUid? body = null)
     {
-        var body = mind.Comp.CurrentEntity;
+        body ??= mind.Comp.CurrentEntity;
         var profile = CompOrNull<CECharacterComponent>(mind)?.Profile;
 
         if (!TryDepart(mind, out var newMind))
@@ -64,14 +70,19 @@ public sealed partial class CELimboSystem
                 _ghost.SpawnGhost((soulMind.Owner, soulMind.Comp), body.Value);
             else
                 _ghost.SpawnGhost((soulMind.Owner, soulMind.Comp));
-
-            return true;
+        }
+        else
+        {
+            _mind.TransferTo(soulMind.Owner, soul, mind: soulMind.Comp);
         }
 
-        _mind.TransferTo(soulMind.Owner, soul, mind: soulMind.Comp);
-
         if (_player.TryGetSessionById(soulMind.Comp.UserId, out var session))
-            RaiseNetworkEvent(new CEScreenPopupShowEvent(Loc.GetString(GetReasonTitle(reason))), session);
+        {
+            var sound = reason == CELimboReason.LeftRound ? null : DeathSound;
+            RaiseNetworkEvent(
+                new CEScreenPopupShowEvent(Loc.GetString(GetReasonTitle(reason)), audioPath: sound),
+                session);
+        }
 
         return true;
     }

@@ -1,3 +1,4 @@
+using Content.Server._CE.Limbo;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
 using Content.Shared.Administration;
@@ -42,7 +43,7 @@ public sealed partial class ForceGhostCommand : LocalizedEntityCommands
         if (!_mind.TryGetMind(player, out var mindId, out var mind))
             (mindId, mind) = _mind.CreateMind(player.UserId);
 
-        if (!_ghost.OnGhostAttempt(mindId, false, true, true, mind))
+        if (!_ghost.OnGhostAttempt(mindId, false, true, true, mind, CEGhostReason.ForceGhost)) // CrystallEdge: straight to observers
             shell.WriteLine(Loc.GetString("cmd-forceghost-denied"));
     }
 

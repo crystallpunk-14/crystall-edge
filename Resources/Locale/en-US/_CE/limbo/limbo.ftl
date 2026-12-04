@@ -15,5 +15,8 @@ ce-limbo-confirm-lobby-title = New life
 ce-limbo-confirm-lobby-text = You will return to the lobby. You cannot join as this character again this round, and must not use what they knew.
 ce-limbo-lobby-wait = A new life will be available in { $time }
 
+ce-limbo-confirm-death-title = Move on
+ce-limbo-confirm-death-text = You will leave your body for limbo. There will be no way to revive you.
+
 ce-confirm-accept = Yes
 ce-confirm-deny = No

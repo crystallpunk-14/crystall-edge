@@ -3,7 +3,6 @@ using Content.Server._CE.Jobs;
 using Content.Server._CE.Limbo;
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
-using Content.Server.Ghost;
 using Content.Server.Mind;
 using Content.Server.Spawners.EntitySystems;
 using Content.Server.Station.Systems;
@@ -26,7 +25,7 @@ namespace Content.Server._CE.RoundPortal;
 /// <summary>
 /// Spawns late joiners at a <see cref="CERoundPortalComponent"/> and lets players leave the round through it:
 /// their job slot and secret role slot are freed, the body is stored alive on a paused map and the player
-/// stays a ghost for the rest of the round.
+/// goes to limbo.
 /// </summary>
 public sealed partial class CERoundPortalSystem : EntitySystem
 {
@@ -36,7 +35,6 @@ public sealed partial class CERoundPortalSystem : EntitySystem
     [Dependency] private CEJobChangeSystem _jobChange = default!;
     [Dependency] private CELimboSystem _limbo = default!;
     [Dependency] private GameTicker _gameTicker = default!;
-    [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -152,9 +150,8 @@ public sealed partial class CERoundPortalSystem : EntitySystem
         if (portal.Comp.DepartureEffect != null)
             Spawn(portal.Comp.DepartureEffect, coords);
 
-        // The ghost appears where the body stood, then the body is stored alive and frozen.
-        if (_limbo.TryDepart((mindId, mind), out var ghostMind))
-            _ghost.SpawnGhost((ghostMind.Value.Owner, ghostMind.Value.Comp), body);
+        // The player goes to limbo, then the body is stored alive and frozen.
+        _limbo.SendToLimbo((mindId, mind), CELimboReason.LeftRound);
 
         _transform.SetParent(body, EnsureStorageMap());
 
