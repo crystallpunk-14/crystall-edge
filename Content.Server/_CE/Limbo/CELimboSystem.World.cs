@@ -10,20 +10,16 @@ using Content.Shared._CE.Character;
 using Content.Shared._CE.Roundflow;
 using Content.Shared._CE.Speech;
 using Content.Shared.Actions;
-using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Interaction;
 using Content.Shared.Mind;
-using Content.Shared.Popups;
 using Content.Shared.Preferences;
 using Robust.Shared.Audio;
-using Robust.Shared.Configuration;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Robust.Shared.Timing;
 
 namespace Content.Server._CE.Limbo;
 
@@ -32,8 +28,6 @@ public sealed partial class CELimboSystem
 {
     private static readonly SoundSpecifier ArrivalSound = new SoundPathSpecifier("/Audio/_CE/Announce/murked.ogg");
 
-    [Dependency] private IConfigurationManager _config = default!;
-    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private CEZLevelsSystem _zLevels = default!;
@@ -44,7 +38,6 @@ public sealed partial class CELimboSystem
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private StationSpawningSystem _stationSpawning = default!;
 
     /// <summary>
@@ -179,7 +172,7 @@ public sealed partial class CELimboSystem
             _actions.RemoveAction(soul, action);
         }
 
-        EnsureComp<CELimboSoulComponent>(soul).EnteredAt = _timing.CurTime;
+        EnsureComp<CELimboSoulComponent>(soul);
         return true;
     }
 
@@ -188,27 +181,13 @@ public sealed partial class CELimboSystem
     private void OnPortalActivate(Entity<CELimboPortalComponent> ent, ref ActivateInWorldEvent args)
     {
         if (args.Handled ||
-            !TryComp<CELimboSoulComponent>(args.User, out var soul) ||
+            !HasComp<CELimboSoulComponent>(args.User) ||
             !TryComp<ActorComponent>(args.User, out var actor))
         {
             return;
         }
 
         args.Handled = true;
-
-        if (ent.Comp.Exit == CELimboExit.Lobby)
-        {
-            var delay = TimeSpan.FromSeconds(_config.GetCVar(CCVars.CELimboLobbyDelay));
-            var left = soul.EnteredAt + delay - _timing.CurTime;
-            if (left > TimeSpan.Zero)
-            {
-                var seconds = (int) Math.Ceiling(left.TotalSeconds);
-                var message = Loc.GetString("ce-limbo-lobby-wait",
-                    ("time", $"{seconds / 60}:{seconds % 60:00}"));
-                _popup.PopupEntity(message, ent, args.User, PopupType.Medium);
-                return;
-            }
-        }
 
         var user = args.User;
         var session = actor.PlayerSession;

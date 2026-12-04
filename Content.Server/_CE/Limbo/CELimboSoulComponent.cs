@@ -4,8 +4,4 @@ namespace Content.Server._CE.Limbo;
 /// A body of a player in limbo.
 /// </summary>
 [RegisterComponent, Access(typeof(CELimboSystem))]
-public sealed partial class CELimboSoulComponent : Component
-{
-    [DataField]
-    public TimeSpan EnteredAt;
-}
+public sealed partial class CELimboSoulComponent : Component;
