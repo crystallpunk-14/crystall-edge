@@ -3,14 +3,12 @@ using Content.Server._CE.Roles;
 using Content.Server.Roles.Jobs;
 using Content.Shared._CE.Character;
 using Content.Shared._CE.Ghost;
-using Content.Shared._CE.Roles;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Warps;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._CE.Ghost;
 
@@ -26,7 +24,6 @@ public sealed partial class CEGhostWarpSystem : EntitySystem
     [Dependency] private JobSystem _jobs = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private CESecretRoleInfoSystem _secretRoleInfo = default!;
-    [Dependency] private CEGhostMetaSystem _ghostMeta = default!;
     [Dependency] private CECharacterSystem _character = default!;
 
     [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
@@ -46,24 +43,8 @@ public sealed partial class CEGhostWarpSystem : EntitySystem
             return;
         }
 
-        SendWarps(entity, args.SenderSession);
-    }
-
-    /// <summary>
-    /// Refreshes an open warp menu when the ghost gains or loses access to meta information.
-    /// </summary>
-    [SubscribeLocalEvent]
-    private void OnMetaAccessChanged(ref CEGhostMetaAccessChangedEvent args)
-    {
-        if (_player.TryGetSessionByEntity(args.Ghost, out var session))
-            SendWarps(args.Ghost, session);
-    }
-
-    private void SendWarps(EntityUid ghost, ICommonSession session)
-    {
-        var canSeeMeta = _ghostMeta.CanSeeMeta(ghost);
-        var response = new CEGhostWarpsResponseEvent(GetPlayerWarps(canSeeMeta).Concat(GetLocationWarps()).ToList(), canSeeMeta);
-        RaiseNetworkEvent(response, session.Channel);
+        var response = new CEGhostWarpsResponseEvent(GetPlayerWarps().Concat(GetLocationWarps()).ToList());
+        RaiseNetworkEvent(response, args.SenderSession.Channel);
     }
 
     private IEnumerable<CEGhostWarp> GetLocationWarps()
@@ -76,7 +57,7 @@ public sealed partial class CEGhostWarpSystem : EntitySystem
         }
     }
 
-    private IEnumerable<CEGhostWarp> GetPlayerWarps(bool canSeeMeta)
+    private IEnumerable<CEGhostWarp> GetPlayerWarps()
     {
         // Every character that ever entered the round, whatever happened to it since.
         var characters = EntityQueryEnumerator<CECharacterComponent, MindComponent>();
@@ -86,10 +67,7 @@ public sealed partial class CEGhostWarpSystem : EntitySystem
             var body = character.Body is { } b && !TerminatingOrDeleted(b) ? b : (EntityUid?) null;
             var name = body is { } named ? Name(named) : mind.CharacterName ?? string.Empty;
 
-            ProtoId<CESecretRolePrototype>? secretRole = null;
-            ProtoId<CESecretRolePrototype>? originalSecretRole = null;
-            if (canSeeMeta)
-                _secretRoleInfo.TryGetMindSecretRole((mindId, mind), out secretRole, out originalSecretRole);
+            _secretRoleInfo.TryGetMindSecretRole((mindId, mind), out var secretRole, out var originalSecretRole);
 
             _jobs.MindTryGetJobId(mindId, out var characterJob);
 
@@ -117,10 +95,7 @@ public sealed partial class CEGhostWarpSystem : EntitySystem
             TryComp<MindContainerComponent>(attached, out var mindContainer);
             _jobs.MindTryGetJobId(mindContainer?.Mind, out var jobId);
 
-            ProtoId<CESecretRolePrototype>? secretRole = null;
-            ProtoId<CESecretRolePrototype>? originalSecretRole = null;
-            if (canSeeMeta)
-                _secretRoleInfo.TryGetSecretRole(attached, out secretRole, out originalSecretRole);
+            _secretRoleInfo.TryGetSecretRole(attached, out var secretRole, out var originalSecretRole);
 
             yield return new CEGhostWarp(GetNetEntity(attached), Name(attached), false, jobId, secretRole, originalSecretRole);
         }
