@@ -31,7 +31,8 @@ public sealed partial class CELimboSystem : EntitySystem
     public bool TryDepart(Entity<MindComponent> mind, [NotNullWhen(true)] out Entity<MindComponent>? newMind)
     {
         newMind = null;
-        if (mind.Comp.UserId is not { } userId)
+        // On server shutdown the player data is gone before the bodies are.
+        if (mind.Comp.UserId is not { } userId || !_player.TryGetPlayerData(userId, out _))
             return false;
 
         _secretRoles.ReleaseSecretRoleSlot(mind);
