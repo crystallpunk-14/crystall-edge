@@ -2085,3 +2085,13 @@
   id: 1171
   time: '2026-12-03T20:08:10.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/621
+- author: TheShuEd
+  changes:
+  - message: 'Added Limbo: a space after death that allows you to either become a
+      spectator or return to the lobby to rejoin the round'
+    type: Add
+  - message: You can no longer use the same character twice in a single round.
+    type: Tweak
+  id: 1172
+  time: '2026-12-04T22:18:32.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/624
