@@ -1,3 +1,5 @@
+using Content.Shared.Preferences;
+
 namespace Content.Shared._CE.Character;
 
 /// <summary>
@@ -13,6 +15,18 @@ public sealed partial class CECharacterComponent : Component
     /// </summary>
     [DataField]
     public EntityUid? Body;
+
+    /// <summary>
+    /// When the character entered the round. Tells apart the characters of one player.
+    /// </summary>
+    [DataField]
+    public TimeSpan JoinedAt;
+
+    /// <summary>
+    /// The profile as it was on joining: the player may edit theirs in the middle of the round.
+    /// </summary>
+    [DataField]
+    public HumanoidCharacterProfile? Profile;
 }
 
 /// <summary>

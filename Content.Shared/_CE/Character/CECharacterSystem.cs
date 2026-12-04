@@ -9,6 +9,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.SSDIndicator;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._CE.Character;
 
@@ -19,6 +20,7 @@ namespace Content.Shared._CE.Character;
 /// </summary>
 public sealed partial class CECharacterSystem : EntitySystem
 {
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedMindSystem _mind = default!;
 
     [Dependency] private EntityQuery<CECharacterComponent> _characterQuery = default!;
@@ -35,6 +37,8 @@ public sealed partial class CECharacterSystem : EntitySystem
             return;
 
         var character = EnsureComp<CECharacterComponent>(mindId);
+        character.JoinedAt = _timing.CurTime;
+        character.Profile = ev.Profile.Clone();
         SetBody((mindId, character), ev.Mob);
     }
 
@@ -91,11 +95,9 @@ public sealed partial class CECharacterSystem : EntitySystem
         RaiseBodyStateChanged(body);
     }
 
-    public bool HasLeftRound(NetUserId player)
-    {
-        return TryGetCharacter(player, out var character) && _leftQuery.HasComp(character.Value);
-    }
-
+    /// <summary>
+    /// The last character the player has joined the round with.
+    /// </summary>
     public bool TryGetCharacter(NetUserId player, [NotNullWhen(true)] out Entity<CECharacterComponent, MindComponent>? character)
     {
         // Fast path: the player still controls the character's mind.
@@ -105,19 +107,21 @@ public sealed partial class CECharacterSystem : EntitySystem
             return true;
         }
 
-        // A ghost role gives the player a new mind, so look the character up by its original owner.
+        // A ghost role or limbo gives the player a new mind, so look the character up by its original owner.
+        character = null;
         var query = EntityQueryEnumerator<CECharacterComponent, MindComponent>();
         while (query.MoveNext(out var uid, out var comp, out var mind))
         {
-            if (mind.OriginalOwnerUserId != player)
+            if (mind.OriginalOwnerUserId != player ||
+                character is { } latest && latest.Comp1.JoinedAt >= comp.JoinedAt)
+            {
                 continue;
+            }
 
             character = (uid, comp, mind);
-            return true;
         }
 
-        character = null;
-        return false;
+        return character != null;
     }
 
     public bool TryGetCharacterByBody(EntityUid body, [NotNullWhen(true)] out Entity<CECharacterComponent>? character)
