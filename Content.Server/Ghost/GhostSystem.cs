@@ -639,6 +639,8 @@ namespace Content.Server.Ghost
                 }
             }
 
+            canReturn = false; // CrystallEdge: ghosts see all meta information, so they never return to their body (aghost aside)
+
             if (playerEntity != null)
                 _adminLog.Add(LogType.Mind, $"{ToPrettyString(playerEntity.Value):player} ghosted{(!canReturn ? " (non-returnable)" : "")}");
 
