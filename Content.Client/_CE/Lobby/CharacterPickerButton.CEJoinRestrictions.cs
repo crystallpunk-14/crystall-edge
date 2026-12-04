@@ -24,6 +24,8 @@ public sealed partial class CharacterPickerButton
             Texture = icon,
             Stretch = TextureRect.StretchMode.Scale,
             SetSize = new Vector2(48, 48),
+            // The preview margins are lopsided, share them to center on the character.
+            Margin = preview.Margin,
             HorizontalAlignment = HAlignment.Center,
             VerticalAlignment = VAlignment.Center,
             MouseFilter = MouseFilterMode.Ignore,
