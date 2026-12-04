@@ -1,0 +1,40 @@
+- type: constructionGraph
+  id: CELiftCore
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: CELiftCore
+          steps:
+            - material: CEWood
+              amount: 10
+              doAfter: 0.25
+            - material: CENail
+              amount: 4
+            - material: CECloth
+              amount: 4
+
+    - node: CELiftCore
+      entity: CELiftCore
+
+# The lift is placed from the item, this graph only takes it back down, platform and all.
+- type: constructionGraph
+  id: CELift
+  start: start
+  graph:
+    - node: start
+
+    - node: CELift
+      entity: CELift
+      edges:
+        - to: start
+          conditions:
+            - !type:LiftPlatformHome
+          completed:
+            - !type:SpawnPrototype
+              prototype: CELiftCore
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Prying
+              doAfter: 3

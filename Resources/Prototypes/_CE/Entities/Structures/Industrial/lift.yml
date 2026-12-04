@@ -1,0 +1,127 @@
+- type: entity
+  id: CELiftPlatform
+  categories: [ ForkFiltered ]
+  name: lift platform
+  description: A wooden platform on ropes, hanging in a hole in the floor. Whatever stands on it rides between floors.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/lift.rsi
+    noRot: true
+    drawdepth: FloorObjects
+    layers:
+    - state: platform
+    - state: button
+  # Not static: Z-physics only moves bodies that aren't. No fixtures: it neither blocks nor gets pushed.
+  - type: Physics
+    bodyType: Kinematic
+  # Flying, it feels no gravity; when its lift breaks and it stops flying, it falls.
+  - type: CEZPhysics
+    fallable: false
+    # Above the floor: sorted with walls (drawn at Mobs) by position, under its riders (drawn at OverMobs in the air).
+    airDrawDepth: Mobs
+  # Rides between levels: flies to the level picked in its menu and stops just over that level's floor.
+  - type: CEZFlyer
+    rigid: true
+    flightSpeed: 0.5
+    braking: 2
+    hoverHeight: 0.01
+  # Whatever stands on it stands on its flat top and rides along.
+  - type: CEZLevelHighGround
+    moving: true
+    stick: true
+    heightCurve:
+    - 0
+  # The button on the platform opens the floor menu.
+  - type: ActivatableUI
+    key: enum.CELiftPlatformUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CELiftPlatformUiKey.Key:
+        type: CELiftPlatformBoundUserInterface
+  - type: CELiftPlatform
+    rideSound:
+      path: /Audio/_CE/Ambience/Loops/clock.ogg
+      params:
+        volume: -4
+    stopSound:
+      path: /Audio/Items/ratchet.ogg
+
+- type: entity
+  id: CELift
+  categories: [ ForkFiltered ]
+  name: lift
+  description: A winch at the edge of a hole in the floor. It raises and lowers the platform hanging in the hole.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _CE/Unused/Structures/Industrial/DimensionalLift/machine.rsi
+    state: base
+    drawdepth: Objects
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageModifierSet: CEWood
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEWoodenPlanks1:
+            min: 1
+            max: 2
+  - type: Construction
+    graph: CELift
+    node: CELift
+  - type: CELiftDevice
+
+- type: entity
+  id: CELiftCore
+  parent: BaseItem
+  categories: [ ForkFiltered ]
+  name: lift core
+  description: The heart of a lift, a winch with a platform on ropes. Set it up at the edge of a hole in the floor, facing the hole.
+  components:
+  - type: Item
+    size: Large
+  - type: Sprite
+    sprite: _CE/Unused/Structures/Industrial/DimensionalLift/machine.rsi
+    state: base
+  - type: Construction
+    graph: CELiftCore
+    node: CELiftCore
+  - type: CEPlaceable
+    prototype: CELift
+    delay: 3
+    conditions:
+    - !type:TileNotBlocked
+    - !type:NoAnchored
+    - !type:TileAhead

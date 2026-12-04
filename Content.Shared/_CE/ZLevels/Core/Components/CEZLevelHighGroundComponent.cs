@@ -37,4 +37,12 @@ public sealed partial class CEZLevelHighGroundComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Corner;
+
+    /// <summary>
+    /// Ground that rides its own Z-physics, like a lift platform. Unanchored, it is ground at its own height on its
+    /// tile, on its level and the levels next to it, for whatever is not far below it: what stands on it rises and
+    /// sinks with it.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool Moving;
 }

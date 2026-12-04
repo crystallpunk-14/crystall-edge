@@ -115,6 +115,10 @@ public abstract partial class CESharedZLevelsSystem
         entity.Comp.Sleeping = false;
         entity.Comp.SleepTimer = 0f;
 
+        // The ground is otherwise cached only once the body moves: one spawned over a hole would stand on air.
+        if (entity.Comp.CachedTile == null)
+            RequestCacheMovement((entity, entity.Comp));
+
         _activeBodies.Add(entity);
     }
 

@@ -57,6 +57,13 @@ public sealed partial class CEZPhysicsComponent : Component
     public int DrawDepthDefault;
 
     /// <summary>
+    /// The DrawDepth of the object while it is above the floor (<see cref="LocalPosition"/> > 0).
+    /// Null means <see cref="Content.Shared.DrawDepth.DrawDepth.OverMobs"/>.
+    /// </summary>
+    [DataField]
+    public Content.Shared.DrawDepth.DrawDepth? AirDrawDepth;
+
+    /// <summary>
     /// When the mapinit entity is created, its initial Sprite Offset value is written here in order to apply an offset based on the Z position relative to this value.
     /// </summary>
     [DataField]

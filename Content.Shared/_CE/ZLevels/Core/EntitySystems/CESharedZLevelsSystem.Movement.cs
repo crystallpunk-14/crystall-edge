@@ -88,7 +88,7 @@ public abstract partial class CESharedZLevelsSystem
     /// <summary>
     /// Computes the "ground height" relative to the entity's current Z-level.
     /// Returns values where 0 means ground on the same level, -1 means ground one level below,
-    /// and intermediate values are possible for high ground entities (stairs).
+    /// and intermediate values are possible for high ground entities (stairs) and moving ground (lift platforms).
     /// </summary>
     private float ComputeGroundHeightInternal(Entity<CEZPhysicsComponent?> target, out bool stickyGround, int maxFloors = 1)
     {
@@ -96,6 +96,24 @@ public abstract partial class CESharedZLevelsSystem
 
         if (!Resolve(target, ref target.Comp, false))
             return 0;
+
+        var ground = ComputeStaticGroundHeight((target, target.Comp), out stickyGround, maxFloors);
+
+        if (TryGetMovingGround((target, target.Comp), out var moving, out var movingSticky) && moving > ground)
+        {
+            stickyGround = movingSticky;
+            return moving;
+        }
+
+        return ground;
+    }
+
+    /// <summary>
+    /// Ground from floor tiles and anchored high ground (stairs, walls).
+    /// </summary>
+    private float ComputeStaticGroundHeight(Entity<CEZPhysicsComponent> target, out bool stickyGround, int maxFloors)
+    {
+        stickyGround = false;
 
         var xform = Transform(target);
         if (!_zMapQuery.TryComp(xform.MapUid, out var zMapComp))
@@ -126,49 +144,17 @@ public abstract partial class CESharedZLevelsSystem
             var query = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, gridTile);
             while (query.MoveNext(out var uid))
             {
-                if (!_zHighGroundQuery.TryComp(uid, out var heightComp))
-                    continue;
-
-                var dir = Transform(uid.Value).LocalRotation.GetCardinalDir();
-
-                var gridLocal = _map.WorldToLocal(gridUid, grid, worldPos);
-                var local = new Vector2((gridLocal.X % 1 + 1) % 1, (gridLocal.Y % 1 + 1) % 1);
-
-                var t = dir switch
+                if (!_zHighGroundQuery.TryComp(uid, out var heightComp) ||
+                    !TryGetHighGroundHeight((uid.Value, heightComp), gridUid, grid, worldPos, out var groundY))
                 {
-                    Direction.East => heightComp.Corner ? (local.X + 1f - local.Y) / 2f : local.X,
-                    Direction.West => heightComp.Corner ? (1f - local.X + local.Y) / 2f : 1f - local.X,
-                    Direction.North => heightComp.Corner ? (local.X + local.Y) / 2f : local.Y,
-                    Direction.South => heightComp.Corner ? (1f - local.X + 1f - local.Y) / 2f : 1f - local.Y,
-                    _ => 0.5f,
-                };
-
-                t = float.Clamp(t, 0f, 1f);
-
-                var curve = heightComp.HeightCurve;
-                if (curve.Count == 0)
                     continue;
-
-                if (curve.Count == 1)
-                {
-                    var groundY = curve[0];
-                    // groundHeight is negative downwards: -floor + groundY
-                    return -floor + groundY;
                 }
 
-                var step = 1f / (curve.Count - 1);
-                var index = (int)(t / step);
-                var frac = (t - index * step) / step;
-
-                var y0 = curve[Math.Clamp(index, 0, curve.Count - 1)];
-                var y1 = curve[Math.Clamp(index + 1, 0, curve.Count - 1)];
-
-                var groundYInterp = MathHelper.Lerp(y0, y1, frac);
-
-                if (target.Comp.Velocity < 0 && target.Comp.Velocity > -2f && heightComp.Stick)
+                if (heightComp.HeightCurve.Count > 1 && target.Comp.Velocity < 0 && target.Comp.Velocity > -2f && heightComp.Stick)
                     stickyGround = true;
 
-                return -floor + groundYInterp;
+                // groundHeight is negative downwards: -floor + groundY
+                return -floor + groundY;
             }
 
             //No ZEntities found, check floor tiles
@@ -178,6 +164,54 @@ public abstract partial class CESharedZLevelsSystem
         }
 
         return -maxFloors;
+    }
+
+    /// <summary>
+    /// The height of a high ground entity's surface, over the floor it stands on, at <paramref name="worldPos"/>:
+    /// its height curve along the direction it faces.
+    /// </summary>
+    private bool TryGetHighGroundHeight(Entity<CEZLevelHighGroundComponent> ent,
+        EntityUid gridUid,
+        MapGridComponent grid,
+        Vector2 worldPos,
+        out float height)
+    {
+        height = 0;
+        var curve = ent.Comp.HeightCurve;
+        if (curve.Count == 0)
+            return false;
+
+        if (curve.Count == 1)
+        {
+            height = curve[0];
+            return true;
+        }
+
+        var dir = Transform(ent).LocalRotation.GetCardinalDir();
+
+        var gridLocal = _map.WorldToLocal(gridUid, grid, worldPos);
+        var local = new Vector2((gridLocal.X % 1 + 1) % 1, (gridLocal.Y % 1 + 1) % 1);
+
+        var t = dir switch
+        {
+            Direction.East => ent.Comp.Corner ? (local.X + 1f - local.Y) / 2f : local.X,
+            Direction.West => ent.Comp.Corner ? (1f - local.X + local.Y) / 2f : 1f - local.X,
+            Direction.North => ent.Comp.Corner ? (local.X + local.Y) / 2f : local.Y,
+            Direction.South => ent.Comp.Corner ? (1f - local.X + 1f - local.Y) / 2f : 1f - local.Y,
+            _ => 0.5f,
+        };
+
+        t = float.Clamp(t, 0f, 1f);
+
+        var step = 1f / (curve.Count - 1);
+        var index = (int)(t / step);
+        var frac = (t - index * step) / step;
+
+        var y0 = curve[Math.Clamp(index, 0, curve.Count - 1)];
+        var y1 = curve[Math.Clamp(index + 1, 0, curve.Count - 1)];
+
+        height = MathHelper.Lerp(y0, y1, frac);
+        return true;
     }
 
     /// <summary>

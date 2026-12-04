@@ -161,6 +161,14 @@ public abstract partial class CESharedZLevelsSystem
         if (float.Abs(oldHeight - zPhysicsComponent.LocalPosition) > 0.001f)
             DirtyField(entity, zPhysicsComponent, nameof(CEZPhysicsComponent.LocalPosition));
 
+        // Whatever stands on moving ground rises and sinks with it.
+        if (oldHeight != zPhysicsComponent.LocalPosition &&
+            _zHighGroundQuery.TryComp(entity, out var highGround) &&
+            highGround.Moving)
+        {
+            RefreshMovingGroundRiders(entity, Transform(entity));
+        }
+
         if (zPhysicsComponent.VelocityGravity)
         {
             var targetStatus = distanceToGround > AirborneHeightThreshold ? BodyStatus.InAir : BodyStatus.OnGround;

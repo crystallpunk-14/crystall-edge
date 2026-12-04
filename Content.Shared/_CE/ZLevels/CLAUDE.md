@@ -23,7 +23,12 @@ per-level screen offset to fake height.
 
 ## Systems
 - `CESharedZLevelsSystem` — partial: `.Maps .View .Update .Movement .Activation
-  .Cache .Constants`. Traversal + query API.
+  .Cache .Constants .MovingGround`. Traversal + query API.
+- Ground: floor tiles, anchored `CEZLevelHighGroundComponent` (stairs, walls; height curve), and moving
+  ground — unanchored Z-bodies with `CEZLevelHighGroundComponent.Moving` (lift platforms), ground on their tile
+  on their level and the ones next to it; riders follow by AutoStep/landing, see `.MovingGround`.
+- Flight `CESharedZFlightSystem` / `CEZFlyerComponent`: flies to `TargetMapHeight` + `HoverHeight`; `Rigid` for
+  machines (no swinging past the target).
 - Server `CEZLevelsSystem` (`.cs .Maps .View`): builds the network on
   `StationPostInitEvent`, loads MapsBelow/Above, calls `AddGridToStation` for each planet
   z-level, spawns PVS eyes per viewer.

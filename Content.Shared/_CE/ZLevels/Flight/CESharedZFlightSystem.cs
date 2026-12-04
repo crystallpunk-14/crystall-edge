@@ -125,16 +125,25 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
 
         var zPhys = args.Target.Comp;
         var currentPos = zPhys.CurrentZLevel + zPhys.LocalPosition;
-        var targetPos = ent.Comp.TargetMapHeight + 0.2f;
+        var targetPos = ent.Comp.TargetMapHeight + ent.Comp.HoverHeight;
         var currentVelocity = zPhys.Velocity;
 
         var distanceToTarget = targetPos - currentPos;
+        UpdateTraveling(ent, MathF.Abs(distanceToTarget) > ent.Comp.ArrivalTolerance);
 
-        var targetVelocity = Math.Clamp(distanceToTarget * ent.Comp.FlightSpeed, -ent.Comp.FlightSpeed, ent.Comp.FlightSpeed);
+        var braking = ent.Comp.Braking ?? ent.Comp.FlightSpeed;
+        var targetVelocity = Math.Clamp(distanceToTarget * braking, -ent.Comp.FlightSpeed, ent.Comp.FlightSpeed);
+
+        if (ent.Comp.Rigid)
+        {
+            args.VelocityDelta = (targetVelocity - currentVelocity) / args.FrameTime;
+            return;
+        }
+
         var velocityDelta = targetVelocity - currentVelocity;
 
-        var upperBound = ent.Comp.TargetMapHeight + 0.9f;
-        var lowerBound = ent.Comp.TargetMapHeight + 0.1f;
+        var upperBound = ent.Comp.TargetMapHeight + ent.Comp.MaxHeight;
+        var lowerBound = ent.Comp.TargetMapHeight + ent.Comp.MinHeight;
 
         var newVelocity = currentVelocity + velocityDelta;
         var nextPos = currentPos + newVelocity;
@@ -151,6 +160,24 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
         }
 
         args.VelocityDelta = velocityDelta;
+    }
+
+    /// <summary>
+    /// Tells when the flyer sets off for its hover height and when it gets there: checked as it flies, where the
+    /// distance is known anyway.
+    /// </summary>
+    private void UpdateTraveling(Entity<CEZFlyerComponent> ent, bool traveling)
+    {
+        if (ent.Comp.Traveling == traveling)
+            return;
+
+        ent.Comp.Traveling = traveling;
+        DirtyField(ent, ent.Comp, nameof(CEZFlyerComponent.Traveling));
+
+        if (traveling)
+            RaiseLocalEvent(ent, new CEFlightDepartedEvent());
+        else
+            RaiseLocalEvent(ent, new CEFlightArrivedEvent());
     }
 
     [SubscribeLocalEvent]
@@ -191,7 +218,9 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
         _zLevel.RefreshVelocityRaiseEvent((ent, zPhys));
         _zLevel.UpdateGravityState((ent, zPhys));
         _zLevel.WakeBody((ent, zPhys));
-        _gravity.RefreshWeightless(ent.Owner);
+        // Machines that fly, like lift platforms, have no weight to lose.
+        if (TryComp<GravityAffectedComponent>(ent, out var gravityAffected))
+            _gravity.RefreshWeightless((ent.Owner, gravityAffected));
 
         RaiseLocalEvent(ent, new CEFlightStartedEvent());
         return true;
@@ -214,7 +243,9 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
 
         _zLevel.RefreshVelocityRaiseEvent((ent, zPhys));
         _zLevel.UpdateGravityState((ent, zPhys));
-        _gravity.RefreshWeightless(ent.Owner);
+        // Machines that fly, like lift platforms, have no weight to lose.
+        if (TryComp<GravityAffectedComponent>(ent, out var gravityAffected))
+            _gravity.RefreshWeightless((ent.Owner, gravityAffected));
 
         RaiseLocalEvent(ent, new CEFlightStoppedEvent());
     }
@@ -262,6 +293,18 @@ public sealed partial class CEFlightStartedEvent : EntityEventArgs;
 /// Called on an entity when it exits flight mode
 /// </summary>
 public sealed partial class CEFlightStoppedEvent : EntityEventArgs;
+
+/// <summary>
+/// Called on a flyer when it sets off for its hover height over a new target level.
+/// See <see cref="CEZFlyerComponent.Traveling"/>.
+/// </summary>
+public sealed partial class CEFlightDepartedEvent : EntityEventArgs;
+
+/// <summary>
+/// Called on a flyer when it gets to its hover height over its target level.
+/// See <see cref="CEZFlyerComponent.Traveling"/>.
+/// </summary>
+public sealed partial class CEFlightArrivedEvent : EntityEventArgs;
 
 
 /// <summary>

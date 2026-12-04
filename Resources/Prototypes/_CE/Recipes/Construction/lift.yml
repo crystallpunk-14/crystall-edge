@@ -1,0 +1,8 @@
+- type: construction
+  hide: false
+  id: CELiftCore
+  graph: CELiftCore
+  startNode: start
+  targetNode: CELiftCore
+  category: construction-category-structures
+  objectType: Item

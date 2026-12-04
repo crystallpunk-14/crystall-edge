@@ -139,7 +139,7 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
 
             var localPosition = CEClientZLevelsSystem.GetVisualLocalPosition(uid, zPhys, xform, _zPhysQuery);
             _sprite.SetOffset((uid, sprite), zPhys.SpriteOffsetDefault);
-            _sprite.SetDrawDepth((uid, sprite), localPosition > 0 ? (int)Shared.DrawDepth.DrawDepth.OverMobs : zPhys.DrawDepthDefault);
+            _sprite.SetDrawDepth((uid, sprite), localPosition > 0 ? (int)(zPhys.AirDrawDepth ?? Shared.DrawDepth.DrawDepth.OverMobs) : zPhys.DrawDepthDefault);
             zPhys.VisualZApplied = localPosition != 0f;
         }
 
