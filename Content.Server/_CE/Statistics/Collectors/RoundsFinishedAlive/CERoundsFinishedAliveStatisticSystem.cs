@@ -1,12 +1,12 @@
 using Content.Shared._CE.Character;
 using Content.Shared.Mind;
 using Content.Shared.Roles.Jobs;
-using Robust.Shared.Network;
 
 namespace Content.Server._CE.Statistics.Collectors.RoundsFinishedAlive;
 
 /// <summary>
-/// Counts <see cref="CEStatistics.RoundsFinishedAlive"/> for characters whose body is still alive in the round at its end.
+/// Counts <see cref="CEStatistics.RoundsFinishedAlive"/> for characters whose body is still alive in the round at its end
+/// and still has its player.
 /// </summary>
 public sealed partial class CERoundsFinishedAliveStatisticSystem : EntitySystem
 {
@@ -17,18 +17,15 @@ public sealed partial class CERoundsFinishedAliveStatisticSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnCollect(CEStatisticsCollectEvent ev)
     {
-        var counted = new HashSet<NetUserId>();
         var query = EntityQueryEnumerator<CECharacterComponent, MindComponent>();
         while (query.MoveNext(out var mindId, out var character, out var mind))
         {
-            if (mind.OriginalOwnerUserId is not { } player ||
+            // A character left by its player has none, so there is at most one per player.
+            if (mind.UserId is not { } player ||
                 _character.GetBodyState(character.Body) is not (CEBodyState.Alive or CEBodyState.Critical))
             {
                 continue;
             }
-
-            if (!counted.Add(player))
-                continue;
 
             _statistic.AddStatistic(player, CEStatistics.RoundsFinishedAlive);
 

@@ -31,7 +31,6 @@ public sealed partial class CEGhostWarpPlayerRow : PanelContainer
         Color? secretRoleColor,
         string? secretRoleTooltip,
         Texture? originalSecretRoleIcon,
-        bool canShowInfo,
         bool isOut,
         bool canWarp)
     {
@@ -54,7 +53,7 @@ public sealed partial class CEGhostWarpPlayerRow : PanelContainer
         OriginalRoleIcon.Visible = originalSecretRoleIcon != null;
         OriginalRoleArrow.Visible = originalSecretRoleIcon != null;
         SecretRoleCell.ToolTip = secretRoleTooltip;
-        InfoButton.Visible = canShowInfo && canWarp;
+        InfoButton.Visible = canWarp;
         WarpButton.Disabled = !canWarp;
 
         WarpButton.ToolTip = Loc.GetString("ce-ghost-target-window-warp-tooltip", ("name", name));

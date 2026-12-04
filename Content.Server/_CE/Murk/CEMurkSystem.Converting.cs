@@ -1,14 +1,12 @@
+using Content.Server._CE.Limbo;
 using Content.Server.Ghost;
 using Content.Shared._CE.Murk;
 using Content.Shared._CE.Murk.Components;
-using Content.Shared._CE.Roundflow;
 using Content.Shared.CombatMode;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Robust.Shared.Audio;
-using Robust.Shared.Player;
 
 namespace Content.Server._CE.Murk;
 
@@ -19,8 +17,6 @@ public sealed partial class CEMurkSystem
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
-
-    private static readonly SoundSpecifier ConvertSound = new SoundPathSpecifier("/Audio/_CE/Announce/murked.ogg");
 
     [SubscribeLocalEvent]
     private void OnDissolved(Entity<CEMurkDissolvingComponent> ent, ref CEMurkDissolvedEvent args)
@@ -68,21 +64,12 @@ public sealed partial class CEMurkSystem
         if (!_mind.TryGetMind(uid, out var mindId, out var mind))
             return;
 
-        var actorEntity = mind.VisitingEntity ?? uid;
-
-        if (TryComp<ActorComponent>(actorEntity, out var actor))
-        {
-            RaiseNetworkEvent(
-                new CEScreenPopupShowEvent(Loc.GetString("ce-murk-soul-lost-title"), audioPath: ConvertSound),
-                actor.PlayerSession);
-        }
-
         if (mind.VisitingEntity is { } visiting)
         {
             _mind.TransferTo(mindId, visiting, mind: mind);
             return;
         }
 
-        _ghost.OnGhostAttempt(mindId, false, viaCommand: true, forced: true, mind: mind);
+        _ghost.OnGhostAttempt(mindId, false, viaCommand: true, forced: true, mind: mind, ceReason: CEGhostReason.Murk);
     }
 }

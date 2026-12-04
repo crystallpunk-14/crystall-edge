@@ -1,0 +1,18 @@
+# Granted by code to the dead waiting in their body.
+- type: entity
+  parent: BaseMentalAction
+  id: CEActionEnterLimbo
+  name: move on
+  description: Leave your body for limbo. There will be no way to revive you.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: Sprite
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:CEEnterLimboActionEvent

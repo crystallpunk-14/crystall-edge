@@ -144,11 +144,6 @@ public sealed partial class CEHumanoidProfileEditor
     }
 
     /// <summary>
-    /// Whether the picked species can be saved: not locked by its requirements.
-    /// </summary>
-    public bool SpeciesValid => Profile is null || !SpeciesPicker.IsLocked(Profile.Species);
-
-    /// <summary>
     /// Refreshes the species selector - on profile change, species prototype reload or unlock (achievement) updates.
     /// </summary>
     public void RefreshSpecies()
@@ -158,8 +153,6 @@ public sealed partial class CEHumanoidProfileEditor
         // If our species isn't available then reset it to default.
         if (Profile != null && SpeciesPicker.GetRoundStartSpecies().All(s => s.ID != Profile.Species))
             SetSpecies(HumanoidCharacterProfile.DefaultSpecies);
-
-        UpdateSaveButton();
     }
 
     /// <summary>
@@ -187,7 +180,6 @@ public sealed partial class CEHumanoidProfileEditor
         UpdateVoiceControls();
         SpeciesPicker.SetSelection(Profile?.Species);
         ReloadPreview();
-        UpdateSaveButton();
     }
 
     private void SetAge(int newAge)

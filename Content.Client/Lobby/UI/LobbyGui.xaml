@@ -41,6 +41,9 @@
                                                 StyleClasses="ButtonBig" MinWidth="137" />
                                     </BoxContainer>
                                 </controls:StripeBack>
+                                <!-- CrystallEdge: why the selected character can't join -->
+                                <RichTextLabel Name="CEJoinRefusals" Access="Public" Visible="False" HorizontalAlignment="Center" Margin="6 3" />
+                                <!-- CrystallEdge end -->
                                 <RichTextLabel Name="PlaytimeComment" Visible="False" Access="Public" HorizontalAlignment="Center" />
                             </BoxContainer>
                         </PanelContainer>

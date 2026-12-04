@@ -1,3 +1,4 @@
+using Content.Server._CE.Limbo;
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
@@ -70,6 +71,13 @@ public sealed partial class MindSystem : SharedMindSystem
 
         if (!component.GhostOnShutdown || _gameTicker.RunLevel == GameRunLevel.PreRoundLobby)
             return;
+
+        // CrystallEdge: a character who lost their body goes to limbo
+        var bodyLost = new CEBodyLostEvent((mindId, mind), uid);
+        RaiseLocalEvent(ref bodyLost);
+        if (bodyLost.Handled)
+            return;
+        // CrystallEdge end
 
         var ghost = _ghosts.SpawnGhost((mindId, mind), uid);
         if (ghost != null)

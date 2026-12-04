@@ -82,9 +82,6 @@ ent-CEActionZFlightDown = Спуститься
 ent-CEActionZFlightToggle = Переключить режим полёта
     .desc = Включает или выключает режим полёта
 
-ent-CEActionGhostForfeitReturn = Отказаться от возвращения
-    .desc = Откажитесь от любого шанса вернуться в этот раунд. В обмен вы увидите секретные роли и цели других игроков.
-
 ent-CEActionMurkStartConversation = Завести разговор
     .desc = Говорит что-нибудь кому-то поблизости и ждёт ответа.
 

@@ -80,7 +80,7 @@ public sealed class CESpeciesButton : ContainerButton
         _selected = selected;
         _locked = locked;
 
-        // Locked species stay clickable: they can be previewed and edited, just not saved.
+        // Locked species stay clickable: they can be previewed and saved, just not played.
         _icon.Modulate = locked ? Color.Black : Color.White;
         _lock.Visible = locked;
 

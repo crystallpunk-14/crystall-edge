@@ -1,0 +1,10 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               Resizable="False">
+    <BoxContainer Orientation="Vertical" SeparationOverride="10" MinWidth="360">
+        <RichTextLabel Name="Message" Access="Public" MaxWidth="360" />
+        <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="20">
+            <Button Name="AcceptButton" Access="Public" Text="{Loc 'ce-confirm-accept'}" />
+            <Button Name="DenyButton" Access="Public" Text="{Loc 'ce-confirm-deny'}" />
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>

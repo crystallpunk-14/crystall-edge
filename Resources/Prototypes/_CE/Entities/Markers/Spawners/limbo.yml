@@ -4,6 +4,7 @@
   name: limbo soul spawn point
   categories: [ ForkFiltered ]
   components:
+  - type: CELimboSoulSpawnPoint
   - type: Sprite
     sprite: Markers/jobs.rsi
     layers:

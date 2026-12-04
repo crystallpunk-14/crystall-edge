@@ -257,6 +257,15 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         message = SanitizeInGameOOCMessage(message);
 
+        // CrystallEdge: the dead waiting in their body have neither LOOC nor dead chat
+        if (!HasComp<GhostComponent>(source) &&
+            _mobStateSystem.IsDead(source) &&
+            !(_adminManager.IsAdmin(player) && _adminManager.HasAdminFlag(player, AdminFlags.Moderator)))
+        {
+            return;
+        }
+        // CrystallEdge end
+
         var sendType = type;
         // If dead player LOOC is disabled, unless you are an admin with Moderator perms, send dead messages to dead chat
         if ((_adminManager.IsAdmin(player) && _adminManager.HasAdminFlag(player, AdminFlags.Moderator)) // Override if admin

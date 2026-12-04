@@ -16,6 +16,7 @@ namespace Content.Server._CE.Achievements.Achievement;
 /// and have completed every objective they have;
 /// <see cref="CESecretDepartmentPrototype.VictoryAchievement"/> to every member of a department
 /// whose shared objectives are all completed.
+/// Characters their players have left get neither.
 /// </summary>
 public sealed partial class CESecretRoleVictoryAchievementSystem : EntitySystem
 {
@@ -38,7 +39,7 @@ public sealed partial class CESecretRoleVictoryAchievementSystem : EntitySystem
         var query = EntityQueryEnumerator<MindComponent>();
         while (query.MoveNext(out var mindId, out var mind))
         {
-            if (mind.OriginalOwnerUserId is not { } userId)
+            if (mind.UserId is not { } userId)
                 continue;
 
             if (!_role.MindHasRole<CESecretRoleComponent>((mindId, mind), out var roleEnt) ||

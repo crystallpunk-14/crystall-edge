@@ -2,7 +2,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
+using Content.Server._CE.Limbo;
 using Content.Server.GameTicking;
+using Content.Shared._CE.Character;
 using Content.Server.Mind;
 using Content.Server.Roles.Jobs;
 using Content.Shared.Actions;
@@ -157,6 +159,11 @@ namespace Content.Server.Ghost
 
             if (!_minds.TryGetMind(uid, out var mindId, out var mind) || mind.IsVisitingEntity)
                 return;
+
+            // CrystallEdge: a character stays in their body, moving does not make them leave it
+            if (HasComp<CECharacterComponent>(mindId))
+                return;
+            // CrystallEdge end
 
             if (component.MustBeDead && (_mobState.IsAlive(uid) || _mobState.IsCritical(uid)))
                 return;
@@ -545,7 +552,8 @@ namespace Content.Server.Ghost
             return ghost;
         }
 
-        public bool OnGhostAttempt(EntityUid mindId, bool canReturnGlobal, bool viaCommand = false, bool forced = false, MindComponent? mind = null)
+        public bool OnGhostAttempt(EntityUid mindId, bool canReturnGlobal, bool viaCommand = false, bool forced = false, MindComponent? mind = null,
+            CEGhostReason ceReason = CEGhostReason.None) // CrystallEdge: why the player leaves their body
         {
             if (!Resolve(mindId, ref mind))
                 return false;
@@ -569,7 +577,7 @@ namespace Content.Server.Ghost
                     return false;
             }
 
-            var handleEv = new GhostAttemptHandleEvent(mind, canReturnGlobal);
+            var handleEv = new GhostAttemptHandleEvent(mind, canReturnGlobal, mindId, forced, ceReason); // CrystallEdge: limbo needs the extra data
             RaiseLocalEvent(handleEv);
 
             // Something else has handled the ghost attempt for us! We return its result.
@@ -639,6 +647,8 @@ namespace Content.Server.Ghost
                 }
             }
 
+            canReturn = false; // CrystallEdge: ghosts see all meta information, so they never return to their body (aghost aside)
+
             if (playerEntity != null)
                 _adminLog.Add(LogType.Mind, $"{ToPrettyString(playerEntity.Value):player} ghosted{(!canReturn ? " (non-returnable)" : "")}");
 
@@ -651,8 +661,19 @@ namespace Content.Server.Ghost
         }
     }
 
-    public sealed class GhostAttemptHandleEvent(MindComponent mind, bool canReturnGlobal) : HandledEntityEventArgs
+    public sealed class GhostAttemptHandleEvent(
+        MindComponent mind,
+        bool canReturnGlobal,
+        EntityUid mindId, // CrystallEdge: limbo needs the extra data
+        bool forced, // CrystallEdge: limbo needs the extra data
+        CEGhostReason ceReason) // CrystallEdge: limbo needs the extra data
+        : HandledEntityEventArgs
     {
+        // CrystallEdge: limbo needs the extra data
+        public EntityUid MindId { get; } = mindId;
+        public bool Forced { get; } = forced;
+        public CEGhostReason CEReason { get; } = ceReason;
+        // CrystallEdge end
         public MindComponent Mind { get; } = mind;
         public bool CanReturnGlobal { get; } = canReturnGlobal;
         public bool Result { get; set; }

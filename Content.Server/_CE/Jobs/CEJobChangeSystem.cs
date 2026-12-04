@@ -2,9 +2,11 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Server._CE.CrewManifest;
 using Content.Server.Players.PlayTimeTracking;
 using Content.Server.Roles;
+using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._CE.Character;
 using Content.Shared._CE.RoundPortal;
+using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
@@ -22,6 +24,7 @@ public sealed partial class CEJobChangeSystem : EntitySystem
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private PlayTimeTrackingSystem _playTime = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private RoleSystem _roles = default!;
     [Dependency] private SharedJobSystem _jobs = default!;
     [Dependency] private StationJobsSystem _stationJobs = default!;
@@ -65,7 +68,7 @@ public sealed partial class CEJobChangeSystem : EntitySystem
 
         if (_manifest.TryGetCharacterRecord(mind, out var record))
         {
-            MoveJobSlot(record.Value.OriginStation, mind.Comp, oldJob, newJob);
+            MoveJobSlot(record.Value.OriginStation, mind.Owner, newJob);
             _manifest.SetRecordJob(record.Value, job);
         }
 
@@ -81,23 +84,46 @@ public sealed partial class CEJobChangeSystem : EntitySystem
     }
 
     /// <summary>
-    /// A player only holds the slots they really took, so a job taken beyond the limit
-    /// never turns into a new free slot later.
+    /// Gives the job slot of the character back to the station. Does nothing if it occupies none.
     /// </summary>
-    private void MoveJobSlot(EntityUid station,
-        MindComponent mind,
-        ProtoId<JobPrototype>? oldJob,
-        ProtoId<JobPrototype> newJob)
+    public void ReleaseJobSlot(EntityUid mindId)
     {
-        // A ghost role takes UserId away from the character's mind.
-        if (mind.OriginalOwnerUserId is not { } userId)
+        if (!TryComp<CEJobSlotComponent>(mindId, out var slot))
             return;
 
-        if (oldJob is { } old && _stationJobs.TryRemovePlayerJob(station, userId, old))
-            _stationJobs.TryAdjustJobSlot(station, old, 1);
+        if (HasComp<StationJobsComponent>(slot.Station))
+            _stationJobs.TryAdjustJobSlot(slot.Station, slot.Job, 1);
 
-        // Does nothing when there is no free slot.
-        _stationJobs.TryAssignJob(station, newJob, userId);
+        RemComp(mindId, slot);
+    }
+
+    // The station counts job slots by player, who may have several characters in a round, so the slot
+    // is handed over to the character as soon as it joins.
+    [SubscribeLocalEvent]
+    private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)
+    {
+        if (ev.JobId is not { } job ||
+            !_mind.TryGetMind(ev.Mob, out var mindId, out _) ||
+            !_stationJobs.TryRemovePlayerJob(ev.Station, ev.Player.UserId, job))
+            return;
+
+        SetJobSlot(mindId, ev.Station, job);
+    }
+
+    private void MoveJobSlot(EntityUid station, EntityUid mindId, ProtoId<JobPrototype> newJob)
+    {
+        ReleaseJobSlot(mindId);
+
+        // Fails when there is no free slot.
+        if (HasComp<StationJobsComponent>(station) && _stationJobs.TryAdjustJobSlot(station, newJob, -1))
+            SetJobSlot(mindId, station, newJob);
+    }
+
+    private void SetJobSlot(EntityUid mindId, EntityUid station, ProtoId<JobPrototype> job)
+    {
+        var slot = EnsureComp<CEJobSlotComponent>(mindId);
+        slot.Station = station;
+        slot.Job = job;
     }
 }
 

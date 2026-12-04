@@ -12,17 +12,19 @@
   - type: Parallax
     parallax: CEDarkness
   - type: MapLight
-    ambientLightColor: "#6a5a80"
+    ambientLightColor: "#4f95c7"
   - type: CEZLevelRoof
   - type: SunShadow
+    alpha: 0.8
+    direction: -0.3, -0.7
   - type: CECloudsOverlay
     seed: 490
-    frequency: 0.2
+    frequency: 0.3
     octaves: 4
-    lacunarity: 2.0
-    gain: 0.5
-    windVelocity: -1, 0.3
-    evolutionSpeed: 0.1
-    coverage: 0.6
-    shadowStrength: 0.6
-    shadowColor: "#000000"
+    lacunarity: 3
+    gain: 0.4
+    windVelocity: -3, 0.7
+    evolutionSpeed: 0.7
+    coverage: 0.7
+    shadowStrength: 1
+    shadowColor: "#542c7c"

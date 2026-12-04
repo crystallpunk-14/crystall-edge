@@ -123,7 +123,6 @@
   parent: MobObserverBase
   id: MobObserver
   components:
-  - type: CEGhostMeta # CrystallEdge: ghosts that can still return may give that up for meta information
   - type: Spectral
   - type: Tag
     tags:
