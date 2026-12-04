@@ -30,7 +30,7 @@ namespace Content.Server._CE.Limbo;
 // Limbo itself: its maps, the souls and the ways out.
 public sealed partial class CELimboSystem
 {
-    private static readonly SoundSpecifier DeathSound = new SoundPathSpecifier("/Audio/_CE/Announce/murked.ogg");
+    private static readonly SoundSpecifier ArrivalSound = new SoundPathSpecifier("/Audio/_CE/Announce/murked.ogg");
 
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -78,9 +78,8 @@ public sealed partial class CELimboSystem
 
         if (_player.TryGetSessionById(soulMind.Comp.UserId, out var session))
         {
-            var sound = reason == CELimboReason.LeftRound ? null : DeathSound;
             RaiseNetworkEvent(
-                new CEScreenPopupShowEvent(Loc.GetString(GetReasonTitle(reason)), audioPath: sound),
+                new CEScreenPopupShowEvent(Loc.GetString(GetReasonTitle(reason)), audioPath: ArrivalSound),
                 session);
         }
 
