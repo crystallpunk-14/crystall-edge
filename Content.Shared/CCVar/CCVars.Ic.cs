@@ -56,7 +56,7 @@ public sealed partial class CCVars
     ///     Whether or not players' characters are randomly generated rather than using their selected characters in the creator.
     /// </summary>
     public static readonly CVarDef<bool> ICRandomCharacters =
-        CVarDef.Create("ic.random_characters", false, CVar.SERVER);
+        CVarDef.Create("ic.random_characters", false, CVar.SERVER | CVar.REPLICATED); // CrystallEdge: the lobby needs it for join restrictions
 
     /// <summary>
     ///     A weighted random prototype used to determine the species selected for random characters.

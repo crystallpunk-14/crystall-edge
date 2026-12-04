@@ -180,7 +180,7 @@ namespace Content.Server.GameTicking
                 return;
             }
 
-            if (!_randomizeCharacters && _ceSpeciesRequirements.TryRefuseJoin(player, character)) // CrystallEdge: a character of a locked species stays in the lobby
+            if (_ceJoinRestriction.TryRefuseJoin(player, character)) // CrystallEdge: used or locked species characters stay in the lobby
                 return;
 
             string speciesId;
