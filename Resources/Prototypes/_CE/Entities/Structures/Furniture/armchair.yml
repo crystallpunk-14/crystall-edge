@@ -17,6 +17,7 @@
     sprite: _CE/Structures/Furniture/armchair.rsi
     state: frame
   - type: Anchorable
+  - type: CEZPhysics
 
 - type: entity
   id: CEArmchairWoodBase

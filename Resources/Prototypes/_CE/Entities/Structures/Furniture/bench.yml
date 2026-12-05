@@ -15,6 +15,7 @@
   - type: Injurable
     damageContainer: Inorganic
   - type: Rotatable
+  - type: CEZPhysics
   - type: Sprite
     noRot: false
     sprite: _CE/Structures/Furniture/bench.rsi

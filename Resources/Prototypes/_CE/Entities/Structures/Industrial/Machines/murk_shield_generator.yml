@@ -7,7 +7,7 @@
   id: CEMurkShieldGenerator
   categories: [ ForkFiltered ]
   name: murk shield generator
-  description: Kindles the murk shield at every dawn, if it has power. Only one shield burns at a time, no matter how many generators there are.
+  description: Kindles a murk shield at every dawn, if it has power.
   components:
   - type: CEPackable
     result: CEMachineCoreMurkShieldGenerator
@@ -82,31 +82,3 @@
           CEMachinePartEnergyLine1:
             min: 1
             max: 2
-
-- type: entity
-  id: CEMurkShieldSpawnFailureVFX
-  categories: [ HideSpawnMenu ]
-  save: false
-  components:
-  - type: Sprite
-    sprite: _CE/Effects/essence_consume.rsi
-    drawdepth: Effects
-    noRot: true
-    layers:
-    - state: effect
-      shader: unshaded
-  - type: Physics
-    canCollide: false
-  - type: Tag
-    tags:
-      - HideContextMenu
-  - type: TimedDespawn
-    lifetime: 2
-  - type: PointLight
-    color: "#eef2f5"
-    enabled: true
-    radius: 4
-    energy: 4
-    netsync: false
-  - type: LightFade
-    duration: 1.5
