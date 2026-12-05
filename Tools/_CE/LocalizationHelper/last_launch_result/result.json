@@ -104,6 +104,27 @@
         "parent": "CEOrganGoblin",
         "suffix": null
     },
+    "CEAppearanceGweeny": {
+        "id": "CEAppearanceGweeny",
+        "name": null,
+        "description": null,
+        "parent": "CEAppearanceCarrin",
+        "suffix": null
+    },
+    "CEOrganGweeny": {
+        "id": "CEOrganGweeny",
+        "name": null,
+        "description": null,
+        "parent": "OrganBase",
+        "suffix": "gweeny"
+    },
+    "CEOrganGweenyExternal": {
+        "id": "CEOrganGweenyExternal",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweeny",
+        "suffix": null
+    },
     "CEAppearanceHuman": {
         "id": "CEAppearanceHuman",
         "name": null,
@@ -123,6 +144,27 @@
         "name": null,
         "description": null,
         "parent": "CEOrganHuman",
+        "suffix": null
+    },
+    "CEAppearanceInfernal": {
+        "id": "CEAppearanceInfernal",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseSpeciesAppearance",
+        "suffix": null
+    },
+    "CEOrganInfernal": {
+        "id": "CEOrganInfernal",
+        "name": null,
+        "description": null,
+        "parent": "OrganBase",
+        "suffix": "infernal"
+    },
+    "CEOrganInfernalExternal": {
+        "id": "CEOrganInfernalExternal",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernal",
         "suffix": null
     },
     "CEAppearanceSilva": {
@@ -167,27 +209,6 @@
         "parent": "CEOrganSkeleton",
         "suffix": null
     },
-    "CEAppearanceTiefling": {
-        "id": "CEAppearanceTiefling",
-        "name": null,
-        "description": null,
-        "parent": "CEBaseSpeciesAppearance",
-        "suffix": null
-    },
-    "CEOrganTiefling": {
-        "id": "CEOrganTiefling",
-        "name": null,
-        "description": null,
-        "parent": "OrganBase",
-        "suffix": "tiefling"
-    },
-    "CEOrganTieflingExternal": {
-        "id": "CEOrganTieflingExternal",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTiefling",
-        "suffix": null
-    },
     "BaselineHealthAnalyzer": {
         "id": "BaselineHealthAnalyzer",
         "name": null,
@@ -228,6 +249,13 @@
         "name": "Toggle flight mode",
         "description": "Toggle flight mode on or off",
         "parent": "BaseToggleAction",
+        "suffix": null
+    },
+    "CEActionEnterLimbo": {
+        "id": "CEActionEnterLimbo",
+        "name": "move on",
+        "description": "Leave your body for limbo. There will be no way to revive you.",
+        "parent": "BaseMentalAction",
         "suffix": null
     },
     "CEActionMurkStartConversation": {
@@ -321,11 +349,25 @@
         "parent": "CEClothingBeltQuiver",
         "suffix": "Filled, Crossbow bolts"
     },
-    "CEClothingCloakBase": {
-        "id": "CEClothingCloakBase",
-        "name": null,
-        "description": null,
-        "parent": "Clothing",
+    "CEClothingCloakGovernor": {
+        "id": "CEClothingCloakGovernor",
+        "name": "governor's cloak",
+        "description": "A stately white cloak with gold trim, worn by the governor.",
+        "parent": "CEClothingCloakBase",
+        "suffix": null
+    },
+    "CEClothingCloakJacketWhite": {
+        "id": "CEClothingCloakJacketWhite",
+        "name": "white jacket",
+        "description": "A long white jacket with gold buttons.",
+        "parent": "CEClothingCloakBase",
+        "suffix": null
+    },
+    "CEClothingCloakHospitalWarden": {
+        "id": "CEClothingCloakHospitalWarden",
+        "name": "hospital warden's cloak",
+        "description": "A clean white cloak worn over the dress by the head of the hospital.",
+        "parent": "CEClothingCloakBase",
         "suffix": null
     },
     "CEClothingCloakBartenderVest1": {
@@ -419,6 +461,13 @@
         "parent": "CEClothingEyesGogglesFoldableBase",
         "suffix": null
     },
+    "CEClothingEyesMedicalGlasses": {
+        "id": "CEClothingEyesMedicalGlasses",
+        "name": "medical glasses",
+        "description": "Glasses that show how wounded and exhausted a creature is. Examining health through them gives more concrete information.",
+        "parent": "CEClothingEyesGogglesFoldableBase",
+        "suffix": null
+    },
     "CEClothingEyesMiningGlasses": {
         "id": "CEClothingEyesMiningGlasses",
         "name": "mining glasses",
@@ -429,7 +478,7 @@
     "CEClothingEyesEnergyScanner": {
         "id": "CEClothingEyesEnergyScanner",
         "name": "energy scanner glasses",
-        "description": "Engineering glasses that reveal the flow of mana through pipes, even through walls and floors, and show detailed readings of energy networks.",
+        "description": "Engineering glasses that reveal the flow of mana through pipes, even through walls and floors, show detailed readings of energy networks and how much mana a creature or an item holds.",
         "parent": "CEClothingEyesGogglesFoldableBase",
         "suffix": null
     },
@@ -489,10 +538,24 @@
         "parent": "CEClothingGlovesBase",
         "suffix": null
     },
-    "CEClothingGlovesBlacksmith": {
-        "id": "CEClothingGlovesBlacksmith",
-        "name": "blacksmith's gloves",
+    "CEClothingGlovesLeather": {
+        "id": "CEClothingGlovesLeather",
+        "name": "leather gloves",
         "description": "They say you can handle a newly poured ingot with them, but it's still not worth checking.",
+        "parent": "CEClothingGlovesBase",
+        "suffix": null
+    },
+    "CEClothingGlovesMedical": {
+        "id": "CEClothingGlovesMedical",
+        "name": "medical gloves",
+        "description": "Thin white gloves that keep the hands clean during treatment.",
+        "parent": "CEClothingGlovesBase",
+        "suffix": null
+    },
+    "CEClothingGlovesWhite": {
+        "id": "CEClothingGlovesWhite",
+        "name": "white gloves",
+        "description": "Clean white gloves. Better not touch anything in them.",
         "parent": "CEClothingGlovesBase",
         "suffix": null
     },
@@ -514,7 +577,7 @@
         "id": "CEClothingHeadBandanaAlchemist",
         "name": "alchemist's bandana",
         "description": "Hides your hair from chemical fumes",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBase": {
@@ -528,98 +591,154 @@
         "id": "CEClothingHeadBeretAlchemist",
         "name": "alchemist's beret",
         "description": "A scholarly beret worn by practitioners of the alchemical arts. The fabric seems to shimmer with traces of arcane knowledge.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBeretGuild": {
         "id": "CEClothingHeadBeretGuild",
         "name": "adventurer's guild beret",
         "description": "A distinctive beret worn by members of the adventurer's guild.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBeretGuildBlue": {
         "id": "CEClothingHeadBeretGuildBlue",
         "name": "blue guild worker's beret",
         "description": "A blue beret worn by workers of the adventurer's guild.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBeretGuildRed": {
         "id": "CEClothingHeadBeretGuildRed",
         "name": "red guild worker's beret",
         "description": "A red beret worn by combat specialists of the adventurer's guild.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBeretGuildYellow": {
         "id": "CEClothingHeadBeretGuildYellow",
         "name": "yellow guild worker's beret",
         "description": "A yellow beret worn by scholars and researchers of the adventurer's guild.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBeretMercenary": {
         "id": "CEClothingHeadBeretMercenary",
         "name": "mercenary's beret",
         "description": "A weathered beret worn by freelance mercenaries. Its worn appearance speaks of countless battles and contracts fulfilled for the highest bidder.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadBeretDoctor": {
+        "id": "CEClothingHeadBeretDoctor",
+        "name": "doctor's beret",
+        "description": "A soft beret worn by hospital doctors.",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadCapSheriff": {
         "id": "CEClothingHeadCapSheriff",
         "name": "sheriff's cap",
         "description": "Standard issue cap worn by the sheriff.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadCapOrderly": {
+        "id": "CEClothingHeadCapOrderly",
+        "name": "orderly's cap",
+        "description": "A neat cap worn by hospital orderlies.",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadFedoraSheriff": {
         "id": "CEClothingHeadFedoraSheriff",
         "name": "sheriff's hat",
         "description": "A stylish fedora worn by the sheriff.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadFedoraGuildmaster": {
         "id": "CEClothingHeadFedoraGuildmaster",
         "name": "guildmaster's fedora",
         "description": "A stylish crimson fedora worn by the head of the adventurers' guild.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadFedoraBlack": {
         "id": "CEClothingHeadFedoraBlack",
         "name": "black fedora",
         "description": "A sleek black fedora favored by skilled hunters.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadFedoraBlue": {
         "id": "CEClothingHeadFedoraBlue",
         "name": "blue fedora",
         "description": "A distinctive blue fedora worn by hunters.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadFedoraGreen": {
         "id": "CEClothingHeadFedoraGreen",
         "name": "green fedora",
         "description": "A forest green fedora perfect for hunters.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadFedoraRed": {
         "id": "CEClothingHeadFedoraRed",
         "name": "red fedora",
         "description": "A bold red fedora worn by veteran hunters.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadFedoraBrown": {
         "id": "CEClothingHeadFedoraBrown",
         "name": "brown fedora",
         "description": "A bold brown fedora worn by veteran hunters.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadCapGovernor": {
+        "id": "CEClothingHeadCapGovernor",
+        "name": "governor's cap",
+        "description": "A white cap with a gold badge, worn by the governor.",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadFedoraGovernor": {
+        "id": "CEClothingHeadFedoraGovernor",
+        "name": "governor's fedora",
+        "description": "A white fedora with gold trim, worn by the governor.",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadPlumedHatGovernor": {
+        "id": "CEClothingHeadPlumedHatGovernor",
+        "name": "governor's plumed hat",
+        "description": "A tall white hat with a gold band and a feather.",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadBowlerHatWhite": {
+        "id": "CEClothingHeadBowlerHatWhite",
+        "name": "white bowler hat",
+        "description": "A spotless white bowler hat.",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadBeretGovernor": {
+        "id": "CEClothingHeadBeretGovernor",
+        "name": "governor's beret",
+        "description": "A white beret with gold trim, worn by the governor.",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadWideHatGovernor": {
+        "id": "CEClothingHeadWideHatGovernor",
+        "name": "governor's wide hat",
+        "description": "A wide-brimmed white hat with a feather, worn by the governor.",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadHelmetSheriff": {
@@ -654,49 +773,49 @@
         "id": "CEClothingHeadAmanitaHelmet",
         "name": "amanita helmet",
         "description": "A peculiar helmet shaped like an amanita mushroom.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBowlerHat": {
         "id": "CEClothingHeadBowlerHat",
         "name": "bowler hat",
         "description": "A classic bowler hat that exudes sophistication and old-world charm.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBowlerGoldenHat": {
         "id": "CEClothingHeadBowlerGoldenHat",
         "name": "golden bowler hat",
         "description": "An exquisite golden bowler hat that speaks of wealth and prestige. A symbol of high society.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadChristmasHat": {
         "id": "CEClothingHeadChristmasHat",
         "name": "christmas hat",
         "description": "A festive holiday hat that brings joy and Christmas spirit wherever you go.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadJestersCap": {
         "id": "CEClothingHeadJestersCap",
         "name": "jester's cap",
         "description": "A colorful and whimsical jester's cap complete with bells. Perfect for entertaining crowds or confusing enemies.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadKasaHat": {
         "id": "CEClothingHeadKasaHat",
         "name": "kasa hat",
         "description": "A traditional wide-brimmed straw hat that provides excellent protection from sun and rain.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadStrawHat": {
         "id": "CEClothingHeadStrawHat",
         "name": "straw hat",
         "description": "A simple but practical straw hat perfect for working outdoors or casual wear.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadWreath": {
@@ -710,56 +829,77 @@
         "id": "CEClothingHeadBowlerLeather",
         "name": "leather bowler hat",
         "description": "It looks sturdy enough to withstand a couple of stone falls on the forehead. But that's not certain.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadNurseHat": {
+        "id": "CEClothingHeadNurseHat",
+        "name": "nurse's cap",
+        "description": "A starched white cap worn by the head of the hospital.",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadMirrorHat": {
+        "id": "CEClothingHeadMirrorHat",
+        "name": "head mirror",
+        "description": "A concave mirror strapped to the forehead to focus light on whatever the physician is examining.",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBeretBartender": {
         "id": "CEClothingHeadBeretBartender",
         "name": "bartender's beret",
         "description": "A neat beret worn by tavern bartenders.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadBeretChef": {
         "id": "CEClothingHeadBeretChef",
         "name": "chef's beret",
         "description": "A soft beret that keeps hair out of the soup.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadChefHat1": {
         "id": "CEClothingHeadChefHat1",
         "name": "chef's hat",
         "description": "A tall white hat. The taller it is, the better the cook, or so they say.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadChefHat2": {
         "id": "CEClothingHeadChefHat2",
         "name": "chef's cap",
         "description": "A practical kitchen cap worn by tavern cooks.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
+        "suffix": null
+    },
+    "CEClothingHeadBowlerTavernmaster": {
+        "id": "CEClothingHeadBowlerTavernmaster",
+        "name": "tavernmaster's bowler",
+        "description": "No! That's not a leprechaun!",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadTriangularSheriff": {
         "id": "CEClothingHeadTriangularSheriff",
         "name": "sheriff's triangular hat",
         "description": "A distinctive triangular hat worn by the sheriff. Its unique shape makes it easy to identify the sheriff from a distance.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadTriangularLeather": {
         "id": "CEClothingHeadTriangularLeather",
         "name": "leather triangular hat",
         "description": "A practical triangular hat made from quality leather. Durable and weather-resistant.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingHeadTriangularLeatherGolden": {
         "id": "CEClothingHeadTriangularLeatherGolden",
         "name": "golden leather triangular hat",
         "description": "An luxurious triangular hat made from fine leather with golden accents. A mark of high status and wealth.",
-        "parent": "CEClothingHeadBase",
+        "parent": "CEClothingHeadBaseButcherable",
         "suffix": null
     },
     "CEClothingMaskBase": {
@@ -780,27 +920,6 @@
         "id": "CEClothingMaskSteelMask",
         "name": "steel mask",
         "description": "A steel mask that protects the face from the external effects of iron.",
-        "parent": "CEClothingMaskIdentityBlockerBase",
-        "suffix": null
-    },
-    "CEClothingMaskNeckerchief": {
-        "id": "CEClothingMaskNeckerchief",
-        "name": "neckerchief",
-        "description": "It hides your face to the best of its ability.",
-        "parent": "CEClothingMaskIdentityBlockerBase",
-        "suffix": null
-    },
-    "CEClothingMaskRedNeckerchief": {
-        "id": "CEClothingMaskRedNeckerchief",
-        "name": "red neckerchief",
-        "description": "It hides your face to the best of its ability.",
-        "parent": "CEClothingMaskIdentityBlockerBase",
-        "suffix": null
-    },
-    "CEClothingMaskGreenNeckerchief": {
-        "id": "CEClothingMaskGreenNeckerchief",
-        "name": "green neckerchief",
-        "description": "It hides your face to the best of its ability.",
         "parent": "CEClothingMaskIdentityBlockerBase",
         "suffix": null
     },
@@ -860,17 +979,17 @@
         "parent": "Clothing",
         "suffix": null
     },
-    "CEClothingPantsBase": {
-        "id": "CEClothingPantsBase",
-        "name": null,
-        "description": "Pants to cover my thighs from the cold.",
-        "parent": "Clothing",
-        "suffix": null
-    },
     "CEClothingPantsDress": {
         "id": "CEClothingPantsDress",
         "name": null,
         "description": "A roomy, feminine skirt",
+        "parent": "CEClothingPantsBase",
+        "suffix": null
+    },
+    "CEClothingPantsExpensive": {
+        "id": "CEClothingPantsExpensive",
+        "name": "expensive pants",
+        "description": "White pants with gold stripes.",
         "parent": "CEClothingPantsBase",
         "suffix": null
     },
@@ -951,6 +1070,13 @@
         "parent": "CEClothingPantsBase",
         "suffix": null
     },
+    "CEClothingPantsMedicalSkirt": {
+        "id": "CEClothingPantsMedicalSkirt",
+        "name": "medical skirt",
+        "description": "A practical skirt in hospital colors.",
+        "parent": "CEClothingPantsBase",
+        "suffix": null
+    },
     "CEClothingPantsTavern": {
         "id": "CEClothingPantsTavern",
         "name": "tavern pants",
@@ -963,13 +1089,6 @@
         "name": "tavern skirt",
         "description": "A practical skirt for working in a busy tavern.",
         "parent": "CEClothingPantsBase",
-        "suffix": null
-    },
-    "CEClothingShirtBase": {
-        "id": "CEClothingShirtBase",
-        "name": null,
-        "description": "Pleasant to the touch material, in a comfortable loose shirt shape.",
-        "parent": "Clothing",
         "suffix": null
     },
     "CEClothingShirtDressBlack": {
@@ -1144,6 +1263,69 @@
         "id": "CEClothingShirtEngineeringDress",
         "name": "engineering dress",
         "description": "Girls also do physically demanding jobs, and they still want to look cute!",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtDressNurse": {
+        "id": "CEClothingShirtDressNurse",
+        "name": "nurse's dress",
+        "description": "A modest, immaculately kept dress worn by hospital staff.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtDressWhiteTeal": {
+        "id": "CEClothingShirtDressWhiteTeal",
+        "name": "white and teal dress",
+        "description": "A clean white dress with teal accents, favored by hospital staff.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtDressOpenGreen": {
+        "id": "CEClothingShirtDressOpenGreen",
+        "name": "open green dress",
+        "description": "A light green dress with an open front, easy to move in during long shifts.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtDressTealPanel": {
+        "id": "CEClothingShirtDressTealPanel",
+        "name": "dress with teal panel",
+        "description": "A white bodice over a dark skirt with a teal panel.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtDressMedicalGreenBelt": {
+        "id": "CEClothingShirtDressMedicalGreenBelt",
+        "name": "green belted dress",
+        "description": "A deep green dress cinched with a brown belt.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtDressTealCollar": {
+        "id": "CEClothingShirtDressTealCollar",
+        "name": "teal collar dress",
+        "description": "A teal dress with a neat collar.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtExpensive": {
+        "id": "CEClothingShirtExpensive",
+        "name": "expensive shirt",
+        "description": "A white shirt with gold embroidery. Costs more than most people earn in a week.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtJacketWhite": {
+        "id": "CEClothingShirtJacketWhite",
+        "name": "snow-white jacket",
+        "description": "A snow-white jacket with gold details.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtDressPurity": {
+        "id": "CEClothingShirtDressPurity",
+        "name": "dress of purity",
+        "description": "A long white dress-robe with gold trim.",
         "parent": "CEClothingShirtBase",
         "suffix": null
     },
@@ -1322,6 +1504,41 @@
         "parent": "CEClothingShirtBase",
         "suffix": null
     },
+    "CEClothingShirtMedicalWhite": {
+        "id": "CEClothingShirtMedicalWhite",
+        "name": "white medical shirt",
+        "description": "A plain white shirt, easy to keep clean.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtMedicalGreenCollar": {
+        "id": "CEClothingShirtMedicalGreenCollar",
+        "name": "green collar shirt",
+        "description": "A green shirt with a high collar.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtMedicalOpenTeal": {
+        "id": "CEClothingShirtMedicalOpenTeal",
+        "name": "open teal shirt",
+        "description": "A teal shirt with an open collar.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtMedicalOpenGreen": {
+        "id": "CEClothingShirtMedicalOpenGreen",
+        "name": "open green shirt",
+        "description": "A green shirt with an open collar.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
+    "CEClothingShirtMedicalWhiteTeal": {
+        "id": "CEClothingShirtMedicalWhiteTeal",
+        "name": "white and teal shirt",
+        "description": "A white shirt with teal trim.",
+        "parent": "CEClothingShirtBase",
+        "suffix": null
+    },
     "CEClothingShirtBartender": {
         "id": "CEClothingShirtBartender",
         "name": "bartender's shirt",
@@ -1364,11 +1581,11 @@
         "parent": "CEClothingShirtBase",
         "suffix": null
     },
-    "CEClothingShoesBase": {
-        "id": "CEClothingShoesBase",
-        "name": null,
-        "description": null,
-        "parent": "Clothing",
+    "CEClothingShoesGilded": {
+        "id": "CEClothingShoesGilded",
+        "name": "gilded boots",
+        "description": "Boots with gilded laces and trim.",
+        "parent": "CEClothingShoesBase",
         "suffix": null
     },
     "CEClothingShoesBlack": {
@@ -1420,6 +1637,41 @@
         "parent": "CEClothingShoesBase",
         "suffix": null
     },
+    "CEClothingShoesMedicalHeels": {
+        "id": "CEClothingShoesMedicalHeels",
+        "name": "medical heels",
+        "description": "Elegant heeled shoes in hospital colors.",
+        "parent": "CEClothingShoesHeels",
+        "suffix": null
+    },
+    "CEAlchemyMist": {
+        "id": "CEAlchemyMist",
+        "name": "mist",
+        "description": null,
+        "parent": "BaseFoam",
+        "suffix": null
+    },
+    "CEBloodHitEffect1": {
+        "id": "CEBloodHitEffect1",
+        "name": null,
+        "description": null,
+        "parent": "CEBloodHitEffectBase",
+        "suffix": null
+    },
+    "CEBloodHitEffect2": {
+        "id": "CEBloodHitEffect2",
+        "name": null,
+        "description": null,
+        "parent": "CEBloodHitEffectBase",
+        "suffix": null
+    },
+    "CEBloodHitEffect3": {
+        "id": "CEBloodHitEffect3",
+        "name": null,
+        "description": null,
+        "parent": "CEBloodHitEffectBase",
+        "suffix": null
+    },
     "CEEffectShinyBase": {
         "id": "CEEffectShinyBase",
         "name": "shine sparkle",
@@ -1468,6 +1720,27 @@
         "description": null,
         "parent": "CEEffectShinyBase",
         "suffix": "Energy Crystal"
+    },
+    "CEFootprint": {
+        "id": "CEFootprint",
+        "name": "trace",
+        "description": "It walks.",
+        "parent": null,
+        "suffix": null
+    },
+    "CETileFootprint": {
+        "id": "CETileFootprint",
+        "name": "trace",
+        "description": "It walks.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEBloodSplatter": {
+        "id": "CEBloodSplatter",
+        "name": "blood splatter",
+        "description": "Someone bled here. A lot.",
+        "parent": "CEFootprint",
+        "suffix": null
     },
     "CEEffectAreaHealingTelegraphy": {
         "id": "CEEffectAreaHealingTelegraphy",
@@ -1615,6 +1888,13 @@
         "description": null,
         "parent": null,
         "suffix": null
+    },
+    "CEAlchemyTransmuteVFX": {
+        "id": "CEAlchemyTransmuteVFX",
+        "name": "alchemy transmutation",
+        "description": null,
+        "parent": null,
+        "suffix": "VFX"
     },
     "CEShockWaveVFX": {
         "id": "CEShockWaveVFX",
@@ -1770,9 +2050,23 @@
         "parent": "SpawnPointJobBase",
         "suffix": null
     },
+    "CESpawnPointGovernor": {
+        "id": "CESpawnPointGovernor",
+        "name": "governor",
+        "description": null,
+        "parent": "CESpawnPointJobBase",
+        "suffix": null
+    },
     "CESpawnPointSheriff": {
         "id": "CESpawnPointSheriff",
         "name": "sheriff",
+        "description": null,
+        "parent": "CESpawnPointJobBase",
+        "suffix": null
+    },
+    "CESpawnPointOfficer": {
+        "id": "CESpawnPointOfficer",
+        "name": "officer",
         "description": null,
         "parent": "CESpawnPointJobBase",
         "suffix": null
@@ -1847,6 +2141,27 @@
         "parent": "CESpawnPointJobBase",
         "suffix": null
     },
+    "CESpawnPointHospitalWarden": {
+        "id": "CESpawnPointHospitalWarden",
+        "name": "hospital warden",
+        "description": null,
+        "parent": "CESpawnPointJobBase",
+        "suffix": null
+    },
+    "CESpawnPointDoctor": {
+        "id": "CESpawnPointDoctor",
+        "name": "doctor",
+        "description": null,
+        "parent": "CESpawnPointJobBase",
+        "suffix": null
+    },
+    "CESpawnPointLimboSoul": {
+        "id": "CESpawnPointLimboSoul",
+        "name": "limbo soul spawn point",
+        "description": null,
+        "parent": "MarkerBase",
+        "suffix": null
+    },
     "CELurkerRoarSound": {
         "id": "CELurkerRoarSound",
         "name": "lurker roar",
@@ -1859,6 +2174,55 @@
         "name": "spawn point lurker",
         "description": "Spawn point for the lurker ghost role",
         "parent": "MarkerBase",
+        "suffix": null
+    },
+    "CEMobOreCrabGold": {
+        "id": "CEMobOreCrabGold",
+        "name": "gold ore crab",
+        "description": null,
+        "parent": "CEMobOreCrabBase",
+        "suffix": null
+    },
+    "CEMobOreSpiderCoal": {
+        "id": "CEMobOreSpiderCoal",
+        "name": "coal ore spider",
+        "description": null,
+        "parent": "CEMobOreSpiderBase",
+        "suffix": null
+    },
+    "CEMobOreSpiderGold": {
+        "id": "CEMobOreSpiderGold",
+        "name": "gold ore spider",
+        "description": null,
+        "parent": "CEMobOreSpiderBase",
+        "suffix": null
+    },
+    "CEActionOreSpiderLunge": {
+        "id": "CEActionOreSpiderLunge",
+        "name": "Ore spider lunge",
+        "description": "Lunge at the target, knocking it down and throwing it back.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEMobShadowEater": {
+        "id": "CEMobShadowEater",
+        "name": null,
+        "description": null,
+        "parent": "CEMobShadowEaterBase",
+        "suffix": null
+    },
+    "CEMobShadowEaterRitualTargetSphere": {
+        "id": "CEMobShadowEaterRitualTargetSphere",
+        "name": null,
+        "description": null,
+        "parent": "CEMobShadowEaterBase",
+        "suffix": null
+    },
+    "CEMobShadowEaterRitualTargetPlayers": {
+        "id": "CEMobShadowEaterRitualTargetPlayers",
+        "name": null,
+        "description": null,
+        "parent": "CEMobShadowEaterBase",
         "suffix": null
     },
     "CEActionShadowEaterDevour": {
@@ -1938,11 +2302,11 @@
         "parent": "CEBasePaper",
         "suffix": null
     },
-    "CEPassport": {
-        "id": "CEPassport",
-        "name": "passport",
-        "description": "Identification document.",
-        "parent": "BaseItem",
+    "CEImperialLetter": {
+        "id": "CEImperialLetter",
+        "name": "imperial letter",
+        "description": "A letter from the Imperial Chancery.",
+        "parent": "CEPaper",
         "suffix": null
     },
     "CEPenFeather": {
@@ -1980,26 +2344,12 @@
         "parent": "CERubberStampBase",
         "suffix": null
     },
-    "CERubberStampGuildmaster": {
-        "id": "CERubberStampGuildmaster",
-        "name": "guildmaster's stamp",
-        "description": "A rubber stamp bearing the seal of the adventurers' guildmaster.",
+    "CERubberStampImperialChancery": {
+        "id": "CERubberStampImperialChancery",
+        "name": "Imperial Chancery seal",
+        "description": "The seal of the Imperial Chancery. Nobody in the city is supposed to hold it.",
         "parent": "CERubberStampBase",
-        "suffix": null
-    },
-    "CERubberStampAcademy": {
-        "id": "CERubberStampAcademy",
-        "name": "academy rector's stamp",
-        "description": "A rubber stamp bearing the seal of the academy rector.",
-        "parent": "CERubberStampBase",
-        "suffix": null
-    },
-    "CERubberStampEngineering": {
-        "id": "CERubberStampEngineering",
-        "name": "brigadier's stamp",
-        "description": "A rubber stamp bearing the seal of the brigadier.",
-        "parent": "CERubberStampBase",
-        "suffix": null
+        "suffix": "Admin"
     },
     "CEBookBase": {
         "id": "CEBookBase",
@@ -2022,9 +2372,9 @@
         "parent": "CEBookBase",
         "suffix": "Guidebook"
     },
-    "CEBookTieflingGambit": {
-        "id": "CEBookTieflingGambit",
-        "name": "Tiefling's Gambit",
+    "CEBookInfernalGambit": {
+        "id": "CEBookInfernalGambit",
+        "name": "Infernal's Gambit",
         "description": "Rules for gambling with dice, created by Callista Zyanur.",
         "parent": "CEBookWriteableBase",
         "suffix": null
@@ -2061,6 +2411,13 @@
         "id": "CEGuidebookCookingRecipes",
         "name": "cookbook",
         "description": "1000 and 1 recipes - as written on the cover. This is a blatant lie.",
+        "parent": "CEGuidebookBase",
+        "suffix": null
+    },
+    "CEGuidebookAlchemy": {
+        "id": "CEGuidebookAlchemy",
+        "name": "young alchemist's guide",
+        "description": "A detailed guide on how to turn gold into beer, without losing your mind.",
         "parent": "CEGuidebookBase",
         "suffix": null
     },
@@ -2743,13 +3100,6 @@
         "parent": "FoodInjectableBase",
         "suffix": null
     },
-    "CEFoodPotato": {
-        "id": "CEFoodPotato",
-        "name": "potato",
-        "description": "Cute potato.",
-        "parent": "FoodInjectableBase",
-        "suffix": null
-    },
     "CEFoodCucumberSlice": {
         "id": "CEFoodCucumberSlice",
         "name": "cucumber slice",
@@ -2768,13 +3118,6 @@
         "id": "CEFoodAppleSlice",
         "name": "apple slice",
         "description": "Small slices to eat at one time.",
-        "parent": "FoodInjectableBase",
-        "suffix": null
-    },
-    "CEFoodGarlicClove": {
-        "id": "CEFoodGarlicClove",
-        "name": "garlic clove",
-        "description": "A single clove of garlic, potent and aromatic.",
         "parent": "FoodInjectableBase",
         "suffix": null
     },
@@ -2806,40 +3149,12 @@
         "parent": "FoodInjectableBase",
         "suffix": null
     },
-    "CEFoodChanterelle": {
-        "id": "CEFoodChanterelle",
-        "name": "chanterelle",
-        "description": "A delicious mushroom.",
+    "CEChromiumSlime": {
+        "id": "CEChromiumSlime",
+        "name": "chromium slime",
+        "description": "This rare thick substance can be found in a stream of water as if it has a mind of its own. When trying to change the slime itself - the slime changes the reagent it interacts with.",
         "parent": "FoodInjectableBase",
         "suffix": null
-    },
-    "CEFoodAgaric": {
-        "id": "CEFoodAgaric",
-        "name": "fly agaric",
-        "description": "A bright red mushroom with white spots. Very pretty, and very poisonous.",
-        "parent": "FoodInjectableBase",
-        "suffix": null
-    },
-    "CEFoodLumishroom": {
-        "id": "CEFoodLumishroom",
-        "name": "lumishroom",
-        "description": "A glowing cave mushroom. It ferments right in the cap, so eating a few goes straight to your head.",
-        "parent": "FoodInjectableBase",
-        "suffix": null
-    },
-    "CEBloodpack": {
-        "id": "CEBloodpack",
-        "name": "blood pack",
-        "description": "Contains magical blood that is definitely not from space.",
-        "parent": "BaseHealingItem",
-        "suffix": "Full"
-    },
-    "CEBloodpack10": {
-        "id": "CEBloodpack10",
-        "name": null,
-        "description": null,
-        "parent": "CEBloodpack",
-        "suffix": "Single"
     },
     "CEGauze": {
         "id": "CEGauze",
@@ -2855,18 +3170,18 @@
         "parent": "CEGauze",
         "suffix": 1
     },
-    "CEPlastiseal": {
-        "id": "CEPlastiseal",
-        "name": "plastiseal",
-        "description": "A bandage net woven from afar powerful enough to remove poison and cure burn wounds.",
+    "CEHerbalOintment": {
+        "id": "CEHerbalOintment",
+        "name": "herbal ointment",
+        "description": "A thick salve of crushed herbs. Soothes burns and draws out poison.",
         "parent": "BaseItem",
         "suffix": 5
     },
-    "CEPlastiseal1": {
-        "id": "CEPlastiseal1",
+    "CEHerbalOintment1": {
+        "id": "CEHerbalOintment1",
         "name": null,
         "description": null,
-        "parent": "CEPlastiseal",
+        "parent": "CEHerbalOintment",
         "suffix": 1
     },
     "CESmokingPipe": {
@@ -3464,6 +3779,195 @@
         "parent": "MarkerBase",
         "suffix": null
     },
+    "CEBasePaintingItem": {
+        "id": "CEBasePaintingItem",
+        "name": null,
+        "description": null,
+        "parent": "BaseItem",
+        "suffix": "Item"
+    },
+    "CEPaintingSkullItem": {
+        "id": "CEPaintingSkullItem",
+        "name": "skull painting",
+        "description": "A bizarre skull painting. Depressing. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingCandleItem": {
+        "id": "CEPaintingCandleItem",
+        "name": "candle painting",
+        "description": "A nicely drawn candle in a frame. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingWomanItem": {
+        "id": "CEPaintingWomanItem",
+        "name": "painting of a woman",
+        "description": "The painting depicts a woman with a mysterious smile. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingSaintItem": {
+        "id": "CEPaintingSaintItem",
+        "name": "painting of a saint",
+        "description": "A drawing of a nun with a halo over her head. This is how you can feel the holiness of the picture. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingAelytaItem": {
+        "id": "CEPaintingAelytaItem",
+        "name": "aelyta painting",
+        "description": "A painting of a flower meadow, stretching to the horizon. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingCarcatItem": {
+        "id": "CEPaintingCarcatItem",
+        "name": "painting of a carcat",
+        "description": "Portrait of a prosperous carcat. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingFireItem": {
+        "id": "CEPaintingFireItem",
+        "name": "fire painting",
+        "description": "Abstract drawing of fire. Doesn't warm up. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingFishingItem": {
+        "id": "CEPaintingFishingItem",
+        "name": "painting of a fishing",
+        "description": "A painting of a fishing scene capturing the moment of the catch. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingFlemItem": {
+        "id": "CEPaintingFlemItem",
+        "name": "flem painting",
+        "description": "A painting of a two-legged fish. A fish of dreams. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingFrozeItem": {
+        "id": "CEPaintingFrozeItem",
+        "name": "froze painting",
+        "description": "Abstract drawing of freezing. Cool to the touch. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingLootgobItem": {
+        "id": "CEPaintingLootgobItem",
+        "name": "painting of a lootgob",
+        "description": "A portrait of a goblin. A good goblin. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingLumeraItem": {
+        "id": "CEPaintingLumeraItem",
+        "name": "painting of a lumera",
+        "description": "A painting dedicated to Lumera. A free interpretation by an unknown artist. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingArmorratusItem": {
+        "id": "CEPaintingArmorratusItem",
+        "name": "painting of a armorattus",
+        "description": "Portrait of Sir Armorratus. The envious call him a mouse. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingHedgehogItem": {
+        "id": "CEPaintingHedgehogItem",
+        "name": "painting of a hedgehog",
+        "description": "A drawing of a hedgehog in a chef's hat. An unusual combination. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingFightItem": {
+        "id": "CEPaintingFightItem",
+        "name": "fight painting",
+        "description": "A painting depicting a battle scene of pot warriors. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingGnomeItem": {
+        "id": "CEPaintingGnomeItem",
+        "name": "painting of a gnome",
+        "description": "A portrait of a gnome. Few have ever seen them in the flesh. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingGoblinItem": {
+        "id": "CEPaintingGoblinItem",
+        "name": "painting of a goblin",
+        "description": "A painting of a goblin with a stately nose. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingLurkerItem": {
+        "id": "CEPaintingLurkerItem",
+        "name": "painting of a lurker",
+        "description": "A painting of a monster lurking in the shadows. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingOmsoykItem": {
+        "id": "CEPaintingOmsoykItem",
+        "name": "painting of food",
+        "description": "A drawing of a mouse made from food. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingRainItem": {
+        "id": "CEPaintingRainItem",
+        "name": "rain painting",
+        "description": "A painting of rain. One feels a sense of coziness. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingRichItem": {
+        "id": "CEPaintingRichItem",
+        "name": "rich painting",
+        "description": "A painting of a goblin bathing in a mountain of gold. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingViatorItem": {
+        "id": "CEPaintingViatorItem",
+        "name": "silhouette painting",
+        "description": "Portrait of one of the former architects of the city. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingPitchforksItem": {
+        "id": "CEPaintingPitchforksItem",
+        "name": "painting of a pitchforks",
+        "description": "A painting of a peasant with pitchforks. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingPotItem": {
+        "id": "CEPaintingPotItem",
+        "name": "painting of a pot",
+        "description": "A painting of a potted soldier. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingSquidItem": {
+        "id": "CEPaintingSquidItem",
+        "name": "painting of a squid",
+        "description": "The painting is likely a squid. A breath of the new movement. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
+    "CEPaintingSunsetItem": {
+        "id": "CEPaintingSunsetItem",
+        "name": "painting of a sunset",
+        "description": "A painting of a sunset. Once, long ago, the sky was cloaked in blood. Can be hung on a wall.",
+        "parent": "CEBasePaintingItem",
+        "suffix": null
+    },
     "CEPlushieBase": {
         "id": "CEPlushieBase",
         "name": null,
@@ -3492,9 +3996,9 @@
         "parent": "CEPlushieBase",
         "suffix": null
     },
-    "CEPlushieTiefling": {
-        "id": "CEPlushieTiefling",
-        "name": "tiefling plushie",
+    "CEPlushieInfernal": {
+        "id": "CEPlushieInfernal",
+        "name": "infernal plushie",
         "description": "Be careful, don't stab your finger on the horn! So hot...",
         "parent": "CEPlushieBase",
         "suffix": null
@@ -3597,9 +4101,9 @@
         "parent": "CEPlushieGoldenBase",
         "suffix": null
     },
-    "CEPlushieGoldenTiefling": {
-        "id": "CEPlushieGoldenTiefling",
-        "name": "golden tiefling figurine",
+    "CEPlushieGoldenInfernal": {
+        "id": "CEPlushieGoldenInfernal",
+        "name": "golden infernal figurine",
         "description": "These sharp horns are made of metal! You heard that right. This golden figurine could easily be used as a weapon.",
         "parent": "CEPlushieGoldenBase",
         "suffix": null
@@ -3820,6 +4324,55 @@
         "description": null,
         "parent": "CEWallpaperItemBase",
         "suffix": "Stripes, Ash, Teal"
+    },
+    "CEWallLightItemBase": {
+        "id": "CEWallLightItemBase",
+        "name": "wall lamp",
+        "description": "A light fixture. Can be mounted on a wall, where it draws power and produces light.",
+        "parent": "BaseItem",
+        "suffix": "Item"
+    },
+    "CEWallLightOrangeItem": {
+        "id": "CEWallLightOrangeItem",
+        "name": null,
+        "description": null,
+        "parent": "CEWallLightItemBase",
+        "suffix": "Orange"
+    },
+    "CEWallLightPinkItem": {
+        "id": "CEWallLightPinkItem",
+        "name": null,
+        "description": null,
+        "parent": "CEWallLightItemBase",
+        "suffix": "Pink"
+    },
+    "CEWallLightCyanItem": {
+        "id": "CEWallLightCyanItem",
+        "name": null,
+        "description": null,
+        "parent": "CEWallLightItemBase",
+        "suffix": "Cyan"
+    },
+    "CEWallLightGreenItem": {
+        "id": "CEWallLightGreenItem",
+        "name": null,
+        "description": null,
+        "parent": "CEWallLightItemBase",
+        "suffix": "Green"
+    },
+    "CEWallLightPurpleItem": {
+        "id": "CEWallLightPurpleItem",
+        "name": null,
+        "description": null,
+        "parent": "CEWallLightItemBase",
+        "suffix": "Purple"
+    },
+    "CEWallLightRedItem": {
+        "id": "CEWallLightRedItem",
+        "name": null,
+        "description": null,
+        "parent": "CEWallLightItemBase",
+        "suffix": "Red"
     },
     "CEBaseDice": {
         "id": "CEBaseDice",
@@ -4052,6 +4605,27 @@
         "parent": "CECoinPlatinum1",
         "suffix": "10 coins"
     },
+    "CEConveyorBeltItem": {
+        "id": "CEConveyorBeltItem",
+        "name": "conveyor belt",
+        "description": "A rolled-up conveyor belt section. Lay it on the floor.",
+        "parent": "BaseItem",
+        "suffix": 1
+    },
+    "CEConveyorBeltItem10": {
+        "id": "CEConveyorBeltItem10",
+        "name": null,
+        "description": null,
+        "parent": "CEConveyorBeltItem",
+        "suffix": 10
+    },
+    "CEConveyorBeltItem20": {
+        "id": "CEConveyorBeltItem20",
+        "name": null,
+        "description": null,
+        "parent": "CEConveyorBeltItem",
+        "suffix": 20
+    },
     "CEDiamondOre1": {
         "id": "CEDiamondOre1",
         "name": "diamond ore",
@@ -4094,6 +4668,34 @@
         "parent": "CEDiamond1",
         "suffix": 10
     },
+    "CEFloraMaterial1": {
+        "id": "CEFloraMaterial1",
+        "name": "flora material",
+        "description": "An organic material used for medicinal or construction purposes.",
+        "parent": "BaseItem",
+        "suffix": 1
+    },
+    "CEFloraMaterial10": {
+        "id": "CEFloraMaterial10",
+        "name": null,
+        "description": null,
+        "parent": "CEFloraMaterial1",
+        "suffix": 10
+    },
+    "CEFunnelItem": {
+        "id": "CEFunnelItem",
+        "name": "funnel",
+        "description": "A dismantled funnel. Set it up on the floor or over a conveyor belt.",
+        "parent": "BaseItem",
+        "suffix": 1
+    },
+    "CEFunnelItem5": {
+        "id": "CEFunnelItem5",
+        "name": null,
+        "description": null,
+        "parent": "CEFunnelItem",
+        "suffix": 5
+    },
     "CEGlassShard": {
         "id": "CEGlassShard",
         "name": null,
@@ -4101,10 +4703,24 @@
         "parent": "ShardGlass",
         "suffix": null
     },
+    "CEIsolatorItem": {
+        "id": "CEIsolatorItem",
+        "name": "insulator loop",
+        "description": "A loose insulator loop. Set it up on a pipe to prevent unwanted connections.",
+        "parent": "BaseItem",
+        "suffix": 1
+    },
+    "CEIsolatorItem10": {
+        "id": "CEIsolatorItem10",
+        "name": null,
+        "description": null,
+        "parent": "CEIsolatorItem",
+        "suffix": 10
+    },
     "CEWoodenLadderItem": {
         "id": "CEWoodenLadderItem",
         "name": "wooden ladder",
-        "description": "A folded wooden ladder. Use it on a wall to mount it, or on an open edge next to you to hang it down to the level below.",
+        "description": "A folded wooden ladder. Mount it on a wall, or hang it down from an open edge next to you to the level below.",
         "parent": "BaseItem",
         "suffix": 1
     },
@@ -4146,121 +4762,184 @@
     "CEBaseMachineCore": {
         "id": "CEBaseMachineCore",
         "name": "machine core",
-        "description": "A modular control core containing the circuitry and logic needed to assemble and operate advanced machines.",
+        "description": "A packed machine, folded into its control core. Set it down on a free tile to deploy it.",
         "parent": "BaseItem",
         "suffix": null
     },
     "CEMachineCoreMeltingFurnace": {
         "id": "CEMachineCoreMeltingFurnace",
-        "name": "melting furnace machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "melting furnace"
     },
     "CEMachineCoreRecycler": {
         "id": "CEMachineCoreRecycler",
-        "name": "recycler machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "recycler"
     },
     "CEMachineCoreDrill": {
         "id": "CEMachineCoreDrill",
-        "name": "drill machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "drill"
     },
     "CEMachineCoreDrillAdvanced": {
         "id": "CEMachineCoreDrillAdvanced",
-        "name": "advanced drill machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "advanced drill"
     },
     "CEMachineCoreCharger": {
         "id": "CEMachineCoreCharger",
-        "name": "charger machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
-    },
-    "CEMachineCoreFunnel": {
-        "id": "CEMachineCoreFunnel",
-        "name": "funnel machine core",
-        "description": null,
-        "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "charger"
     },
     "CEMachineCoreHeater": {
         "id": "CEMachineCoreHeater",
-        "name": "heater machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "heater"
     },
-    "CEMachineCorePress": {
-        "id": "CEMachineCorePress",
-        "name": "press machine core",
+    "CEMachineCoreIndustrialPress": {
+        "id": "CEMachineCoreIndustrialPress",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "industrial press"
+    },
+    "CEMachineCoreAssemblyShop": {
+        "id": "CEMachineCoreAssemblyShop",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "assembly shop"
+    },
+    "CEMachineCoreEngineeringTable": {
+        "id": "CEMachineCoreEngineeringTable",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "engineering table"
+    },
+    "CEMachineCoreDispenser": {
+        "id": "CEMachineCoreDispenser",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "dispenser"
     },
     "CEMachineCoreDistributionUnit": {
         "id": "CEMachineCoreDistributionUnit",
-        "name": "distribution unit machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "distribution unit"
     },
     "CEMachineCoreEnergyExtractor": {
         "id": "CEMachineCoreEnergyExtractor",
-        "name": "energy extractor machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "energy extractor"
     },
     "CEMachineCoreAccumulatorVessel": {
         "id": "CEMachineCoreAccumulatorVessel",
-        "name": "accumulator vessel machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "accumulator vessel"
     },
     "CEMachineCoreTerminal": {
         "id": "CEMachineCoreTerminal",
-        "name": "terminal machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "terminal"
     },
     "CEMachineCoreGeneratorMagicCapacitor": {
         "id": "CEMachineCoreGeneratorMagicCapacitor",
-        "name": "magic capacitor machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "magic capacitor"
     },
     "CEMachineCoreMapProjector": {
         "id": "CEMachineCoreMapProjector",
-        "name": "map projector machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "map projector"
     },
     "CEMachineCoreGridProjector": {
         "id": "CEMachineCoreGridProjector",
-        "name": "island power grid projector machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "island power grid projector"
+    },
+    "CEMachineCorePulseProjector": {
+        "id": "CEMachineCorePulseProjector",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "pulse projector"
+    },
+    "CEMachineCoreResidentRegistry": {
+        "id": "CEMachineCoreResidentRegistry",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "resident registry"
+    },
+    "CEMachineCoreMailbox": {
+        "id": "CEMachineCoreMailbox",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "mailbox"
+    },
+    "CEMachineCoreAccountingDesk": {
+        "id": "CEMachineCoreAccountingDesk",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "accounting desk"
     },
     "CEMachineCoreMurkShieldGenerator": {
         "id": "CEMachineCoreMurkShieldGenerator",
-        "name": "murk shield generator machine core",
+        "name": null,
         "description": null,
         "parent": "CEBaseMachineCore",
-        "suffix": null
+        "suffix": "murk shield generator"
+    },
+    "CEMachineCoreKeyForge": {
+        "id": "CEMachineCoreKeyForge",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "key forge"
+    },
+    "CEMachineCoreLockForge": {
+        "id": "CEMachineCoreLockForge",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "lock forge"
+    },
+    "CEMachineCoreRevivalTable": {
+        "id": "CEMachineCoreRevivalTable",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseMachineCore",
+        "suffix": "revival table"
     },
     "CEMachinePartEnergyLine1": {
         "id": "CEMachinePartEnergyLine1",
@@ -4288,20 +4967,6 @@
         "name": null,
         "description": null,
         "parent": "CEMachinePartCoalDiffuser1",
-        "suffix": 5
-    },
-    "CEMachinePartDimensionalMatrix1": {
-        "id": "CEMachinePartDimensionalMatrix1",
-        "name": "dimensional matrix",
-        "description": "Fragments of demiplane cores filled with spatial distortions are used as ingredients to create more complex machines.",
-        "parent": "BaseItem",
-        "suffix": 1
-    },
-    "CEMachinePartDimensionalMatrix5": {
-        "id": "CEMachinePartDimensionalMatrix5",
-        "name": null,
-        "description": null,
-        "parent": "CEMachinePartDimensionalMatrix1",
         "suffix": 5
     },
     "CENail1": {
@@ -4360,13 +5025,6 @@
         "parent": "CESnowBlock1",
         "suffix": 10
     },
-    "CESaplingBase": {
-        "id": "CESaplingBase",
-        "name": null,
-        "description": null,
-        "parent": "BaseItem",
-        "suffix": null
-    },
     "CESeedAppleTree": {
         "id": "CESeedAppleTree",
         "name": "apple tree saplings",
@@ -4415,13 +5073,6 @@
         "description": null,
         "parent": "CEScrapBrass1",
         "suffix": 10
-    },
-    "CEBaseSeed": {
-        "id": "CEBaseSeed",
-        "name": null,
-        "description": null,
-        "parent": "BaseItem",
-        "suffix": 1
     },
     "CESeedWheat": {
         "id": "CESeedWheat",
@@ -4563,10 +5214,38 @@
         "parent": "CESeedCarrot",
         "suffix": 10
     },
+    "CESeedSilverNeedle": {
+        "id": "CESeedSilverNeedle",
+        "name": "silver needle seeds",
+        "description": "Tiny seeds of a frost-resistant berry. They sprout only in the snow.",
+        "parent": "CEBaseSeed",
+        "suffix": null
+    },
+    "CESeedSilverNeedle10": {
+        "id": "CESeedSilverNeedle10",
+        "name": null,
+        "description": null,
+        "parent": "CESeedSilverNeedle",
+        "suffix": 10
+    },
+    "CESeedEnergyIvy": {
+        "id": "CESeedEnergyIvy",
+        "name": "energy ivy seeds",
+        "description": "Faintly glowing seeds of the energy ivy. They take root in almost any soil.",
+        "parent": "CEBaseSeed",
+        "suffix": null
+    },
     "CEEnergyCrystalCell": {
         "id": "CEEnergyCrystalCell",
         "name": "energy crystal cell",
         "description": "An energy crystal encased in a secure brass cell. It protects the crystal from accidental destruction and energy spillage into the air.",
+        "parent": "BaseItem",
+        "suffix": null
+    },
+    "CEStoneHeart": {
+        "id": "CEStoneHeart",
+        "name": "stone heart",
+        "description": "The still-warm heart of a living stone creature.",
         "parent": "BaseItem",
         "suffix": null
     },
@@ -4699,6 +5378,20 @@
     "CEFloorTileRoofBlue": {
         "id": "CEFloorTileRoofBlue",
         "name": "blue roof tile",
+        "description": null,
+        "parent": "CEFloorTileBase",
+        "suffix": null
+    },
+    "CEFloorTileMarbleBricks": {
+        "id": "CEFloorTileMarbleBricks",
+        "name": "marble bricks",
+        "description": null,
+        "parent": "CEFloorTileBase",
+        "suffix": null
+    },
+    "CEFloorTileMarbleBig": {
+        "id": "CEFloorTileMarbleBig",
+        "name": "big marble slabs",
         "description": null,
         "parent": "CEFloorTileBase",
         "suffix": null
@@ -5025,6 +5718,146 @@
         "parent": "BaseItem",
         "suffix": null
     },
+    "CEVialMediumAlchemyMixture": {
+        "id": "CEVialMediumAlchemyMixture",
+        "name": null,
+        "description": null,
+        "parent": "CEVialMedium",
+        "suffix": "Alchemy mixture"
+    },
+    "CEVialMediumSilverNeedle": {
+        "id": "CEVialMediumSilverNeedle",
+        "name": null,
+        "description": null,
+        "parent": "CEVialMedium",
+        "suffix": "Silver needle"
+    },
+    "CEVialMediumAmanitaJuice": {
+        "id": "CEVialMediumAmanitaJuice",
+        "name": null,
+        "description": null,
+        "parent": "CEVialMedium",
+        "suffix": "Fly agaric juice"
+    },
+    "CEVialSmallStoneHeart": {
+        "id": "CEVialSmallStoneHeart",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSmall",
+        "suffix": "Stone heart"
+    },
+    "CEVialSmallChromiumSlime": {
+        "id": "CEVialSmallChromiumSlime",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSmall",
+        "suffix": "Chromium slime"
+    },
+    "CEVialSmallLumishroomSap": {
+        "id": "CEVialSmallLumishroomSap",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSmall",
+        "suffix": "Lumishroom sap"
+    },
+    "CEAlchemyInjectorBradHealing": {
+        "id": "CEAlchemyInjectorBradHealing",
+        "name": null,
+        "description": null,
+        "parent": "CEAlchemyInjector",
+        "suffix": "Brad healing"
+    },
+    "CEAlchemyInjectorBradBurn": {
+        "id": "CEAlchemyInjectorBradBurn",
+        "name": null,
+        "description": null,
+        "parent": "CEAlchemyInjector",
+        "suffix": "Brad burn"
+    },
+    "CEAlchemyInjectorBradBlood": {
+        "id": "CEAlchemyInjectorBradBlood",
+        "name": null,
+        "description": null,
+        "parent": "CEAlchemyInjector",
+        "suffix": "Brad blood"
+    },
+    "CEAlchemyInjectorBradStamina": {
+        "id": "CEAlchemyInjectorBradStamina",
+        "name": null,
+        "description": null,
+        "parent": "CEAlchemyInjector",
+        "suffix": "Brad stamina"
+    },
+    "CEAlchemyInjectorBradHaste": {
+        "id": "CEAlchemyInjectorBradHaste",
+        "name": null,
+        "description": null,
+        "parent": "CEAlchemyInjector",
+        "suffix": "Brad haste"
+    },
+    "CEAlchemyInjectorBradMana": {
+        "id": "CEAlchemyInjectorBradMana",
+        "name": null,
+        "description": null,
+        "parent": "CEAlchemyInjector",
+        "suffix": "Brad mana"
+    },
+    "CEVialSkullBloodHuman": {
+        "id": "CEVialSkullBloodHuman",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSkull",
+        "suffix": "Human blood"
+    },
+    "CEVialSkullBloodInfernal": {
+        "id": "CEVialSkullBloodInfernal",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSkull",
+        "suffix": "Infernal blood"
+    },
+    "CEVialSkullBloodElf": {
+        "id": "CEVialSkullBloodElf",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSkull",
+        "suffix": "Elf blood"
+    },
+    "CEVialSkullBloodGoblin": {
+        "id": "CEVialSkullBloodGoblin",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSkull",
+        "suffix": "Goblin blood"
+    },
+    "CEVialSkullBloodCarcat": {
+        "id": "CEVialSkullBloodCarcat",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSkull",
+        "suffix": "Carcat blood"
+    },
+    "CEVialSkullBloodSilva": {
+        "id": "CEVialSkullBloodSilva",
+        "name": null,
+        "description": null,
+        "parent": "CEVialSkull",
+        "suffix": "Silva blood"
+    },
+    "CEPestle": {
+        "id": "CEPestle",
+        "name": "pestle",
+        "description": "A device for conveniently grinding various materials into liquid",
+        "parent": "BaseItem",
+        "suffix": null
+    },
+    "CEMortar": {
+        "id": "CEMortar",
+        "name": "mortar",
+        "description": "Alchemical sturdy plate for grinding reagents",
+        "parent": "BaseStorageItem",
+        "suffix": null
+    },
     "CEDropper": {
         "id": "CEDropper",
         "name": "dropper",
@@ -5036,6 +5869,13 @@
         "id": "CESyringe",
         "name": "syringe",
         "description": "Used to draw blood samples from mobs, or to inject them with reagents.",
+        "parent": "BaseItem",
+        "suffix": null
+    },
+    "CEAlchemyInjector": {
+        "id": "CEAlchemyInjector",
+        "name": "injector",
+        "description": "An injector for quickly injecting chemical solutions directly into your bloodstream. Most alchemical solutions aren't as effective if you just drink them instead of injecting them.",
         "parent": "BaseItem",
         "suffix": null
     },
@@ -5121,6 +5961,13 @@
         "name": "reinforced skull vial",
         "description": "A skull-shaped reinforced glass vial to hold a small amount of liquid, now the poison is sure not to accidentally spill onto your skin.",
         "parent": "CEBaseVial",
+        "suffix": null
+    },
+    "CEVialAlchemyBomb": {
+        "id": "CEVialAlchemyBomb",
+        "name": "alchemical bomb",
+        "description": "A vial of liquid that bursts into a cloud of its contents when thrown.",
+        "parent": "CEVialSmall",
         "suffix": null
     },
     "CEGroundTobacco": {
@@ -5210,7 +6057,7 @@
     "CESafeFallingAmulet": {
         "id": "CESafeFallingAmulet",
         "name": "Emergency Levitation Amulet",
-        "description": "An essential piece of everyday equipment for residents of the flying islands, protecting them from accidental falls from the island. Put it on your belt, and if you accidentally fall from the island, you will have a chance to save yourself.",
+        "description": "An essential piece of everyday equipment for residents of the flying islands. Worn on the belt, it spends a quarter of its charge to soften a dangerous fall or catch you above the abyss. Recharge it on a charging platform.",
         "parent": "BaseItem",
         "suffix": null
     },
@@ -5218,6 +6065,20 @@
         "id": "CEVoiceDistortionAmulet",
         "name": "voice distortion amulet",
         "description": "A shadowy trinket from the Murk. Worn on the belt, it distorts the wearer's voice beyond recognition.",
+        "parent": "BaseItem",
+        "suffix": null
+    },
+    "CEPulseAmulet": {
+        "id": "CEPulseAmulet",
+        "name": "pulse amulet",
+        "description": "Reports to every pulse projector where you are and whether you still breathe.",
+        "parent": "BaseItem",
+        "suffix": null
+    },
+    "CECompassLucson": {
+        "id": "CECompassLucson",
+        "name": "Lucson compass",
+        "description": "A brass compass whose needle always points to the Lucson Sphere, no matter how deep underground or high above you are.",
         "parent": "BaseItem",
         "suffix": null
     },
@@ -5613,6 +6474,20 @@
         "parent": "CEKeyEngineeringBase",
         "suffix": "Engineering Storage"
     },
+    "CEKeyCouncilHall": {
+        "id": "CEKeyCouncilHall",
+        "name": null,
+        "description": null,
+        "parent": "CEKeyIronBlank",
+        "suffix": "Council Hall"
+    },
+    "CEKeyGovernorRoom": {
+        "id": "CEKeyGovernorRoom",
+        "name": null,
+        "description": null,
+        "parent": "CEKeyIronBlank",
+        "suffix": "Governor Room"
+    },
     "CEKeyGuildLobby": {
         "id": "CEKeyGuildLobby",
         "name": null,
@@ -5640,6 +6515,27 @@
         "description": null,
         "parent": "CEKeyIronBlank",
         "suffix": "Guildmaster Room"
+    },
+    "CEKeyHospitalHall": {
+        "id": "CEKeyHospitalHall",
+        "name": null,
+        "description": null,
+        "parent": "CEKeyIronBlank",
+        "suffix": "Hospital Hall"
+    },
+    "CEKeyHospitalStaff": {
+        "id": "CEKeyHospitalStaff",
+        "name": null,
+        "description": null,
+        "parent": "CEKeyIronBlank",
+        "suffix": "Hospital Staff"
+    },
+    "CEKeyHospitalWarden": {
+        "id": "CEKeyHospitalWarden",
+        "name": null,
+        "description": null,
+        "parent": "CEKeyIronBlank",
+        "suffix": "Hospital Warden"
     },
     "CEKeySheriffBase": {
         "id": "CEKeySheriffBase",
@@ -5802,6 +6698,13 @@
         "parent": "CEKeyIronBlank",
         "suffix": "Home Goods Home"
     },
+    "CEArbiterHitscan": {
+        "id": "CEArbiterHitscan",
+        "name": null,
+        "description": null,
+        "parent": "BasicHitscan",
+        "suffix": null
+    },
     "CEJusticeHitscan": {
         "id": "CEJusticeHitscan",
         "name": null,
@@ -5815,13 +6718,6 @@
         "description": null,
         "parent": "BasicHitscan",
         "suffix": null
-    },
-    "CEWeaponGunPeacekeeperGolden": {
-        "id": "CEWeaponGunPeacekeeperGolden",
-        "name": "golden Peacemaker",
-        "description": "A low-charge energy rifle that fires a powerful repulsive beam of concentrated mana. This is a special item, made as a one-off piece to order for the sheriff. It has a slightly higher ammunition capacity.",
-        "parent": "CEWeaponGunPeacekeeper",
-        "suffix": "Theft Target"
     },
     "CEWeaponClubWooden": {
         "id": "CEWeaponClubWooden",
@@ -5898,6 +6794,62 @@
         "name": "iron pickaxe",
         "description": "A sturdy iron pickaxe, perfect for mining and not for combat.",
         "parent": "CEBaseWeaponPickaxe",
+        "suffix": null
+    },
+    "CEWeaponRapierIron": {
+        "id": "CEWeaponRapierIron",
+        "name": "rapier",
+        "description": "An elegant and finely balanced blade, favored by Zellasian officers for its reach and precision. Its craftsmanship reflects imperial tradition and deadly efficiency.",
+        "parent": "CEBaseWeaponRapier",
+        "suffix": null
+    },
+    "CEBaseWeaponShield": {
+        "id": "CEBaseWeaponShield",
+        "name": null,
+        "description": null,
+        "parent": "BaseItem",
+        "suffix": null
+    },
+    "CEWeaponBucklerIron": {
+        "id": "CEWeaponBucklerIron",
+        "name": "iron buckler",
+        "description": "A small metallic shield, designed for quick parrying in close combat. A well-timed raise knocks the weapon out of the attacker's hands.",
+        "parent": "CEBaseWeaponShield",
+        "suffix": null
+    },
+    "CEStatusEffectBucklerStance": {
+        "id": "CEStatusEffectBucklerStance",
+        "name": "buckler stance",
+        "description": null,
+        "parent": "StatusEffectDamageModifierBase",
+        "suffix": null
+    },
+    "CEWeaponShieldWooden": {
+        "id": "CEWeaponShieldWooden",
+        "name": "wooden shield",
+        "description": "A wooden shield capable of withstanding multiple blows. Raise it to halve incoming damage.",
+        "parent": "CEBaseWeaponShield",
+        "suffix": null
+    },
+    "CEStatusEffectShieldStance": {
+        "id": "CEStatusEffectShieldStance",
+        "name": "shield stance",
+        "description": null,
+        "parent": "StatusEffectDamageModifierBase",
+        "suffix": null
+    },
+    "CEWeaponTowerShieldWooden": {
+        "id": "CEWeaponTowerShieldWooden",
+        "name": "wooden tower shield",
+        "description": "A huge spiked wooden shield. Raised, it stops almost any blow, but its bearer barely moves.",
+        "parent": "CEBaseWeaponShield",
+        "suffix": null
+    },
+    "CEStatusEffectTowerShieldStance": {
+        "id": "CEStatusEffectTowerShieldStance",
+        "name": "tower shield stance",
+        "description": null,
+        "parent": "StatusEffectDamageModifierBase",
         "suffix": null
     },
     "CEWeaponShovelIron": {
@@ -6019,6 +6971,13 @@
         "parent": "StatusEffectBase",
         "suffix": null
     },
+    "CEStatusEffectSafeFallAmulet": {
+        "id": "CEStatusEffectSafeFallAmulet",
+        "name": "safe fall",
+        "description": null,
+        "parent": "StatusEffectBase",
+        "suffix": null
+    },
     "CEWeatherRain": {
         "id": "CEWeatherRain",
         "name": null,
@@ -6059,6 +7018,41 @@
         "name": null,
         "description": null,
         "parent": "WeatherBase",
+        "suffix": null
+    },
+    "CEWeatherMurkStorm": {
+        "id": "CEWeatherMurkStorm",
+        "name": null,
+        "description": null,
+        "parent": "WeatherBase",
+        "suffix": null
+    },
+    "CEWeatherMurkStormStrong": {
+        "id": "CEWeatherMurkStormStrong",
+        "name": null,
+        "description": null,
+        "parent": "CEWeatherMurkStorm",
+        "suffix": null
+    },
+    "CEWeatherLimboPebbles": {
+        "id": "CEWeatherLimboPebbles",
+        "name": null,
+        "description": null,
+        "parent": "WeatherBase",
+        "suffix": null
+    },
+    "CELimboPortalObserver": {
+        "id": "CELimboPortalObserver",
+        "name": "rift to the beyond",
+        "description": "Leads to watching the rest of the story. There is no way back.",
+        "parent": "CELimboPortalBase",
+        "suffix": null
+    },
+    "CELimboPortalLobby": {
+        "id": "CELimboPortalLobby",
+        "name": "rift to a new life",
+        "description": "Leads back, as someone else.",
+        "parent": "CELimboPortalBase",
         "suffix": null
     },
     "CEMurkLucsonSphere": {
@@ -6102,6 +7096,27 @@
         "description": null,
         "parent": "CEMurkLucsonSphere",
         "suffix": "One per Map, 100 radius"
+    },
+    "CERoundPortal": {
+        "id": "CERoundPortal",
+        "name": "portal",
+        "description": "A stable tear in the world. Newcomers arrive through it, and those who are done with this place can leave through it forever.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEEffectRoundPortalArrival": {
+        "id": "CEEffectRoundPortalArrival",
+        "name": "portal arrival",
+        "description": null,
+        "parent": null,
+        "suffix": "VFX"
+    },
+    "CEEffectRoundPortalDeparture": {
+        "id": "CEEffectRoundPortalDeparture",
+        "name": "portal departure",
+        "description": null,
+        "parent": "CEEffectRoundPortalArrival",
+        "suffix": null
     },
     "CEBaseDoor": {
         "id": "CEBaseDoor",
@@ -6264,6 +7279,34 @@
         "parent": "CEFenceGateBigIron",
         "suffix": "Engineering Tunnels"
     },
+    "CEIronDoorCouncilHall": {
+        "id": "CEIronDoorCouncilHall",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoorWindowed",
+        "suffix": "Council Hall"
+    },
+    "CEIronDoorCouncilHallMirrored": {
+        "id": "CEIronDoorCouncilHallMirrored",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoorWindowedMirrored",
+        "suffix": "Council Hall, Mirrored"
+    },
+    "CEIronDoorGovernorRoom": {
+        "id": "CEIronDoorGovernorRoom",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoor",
+        "suffix": "Governor Room"
+    },
+    "CEIronDoorGovernorRoomMirrored": {
+        "id": "CEIronDoorGovernorRoomMirrored",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoorMirrored",
+        "suffix": "Governor Room, Mirrored"
+    },
     "CEWoodenDoorGuildLobby": {
         "id": "CEWoodenDoorGuildLobby",
         "name": null,
@@ -6305,6 +7348,48 @@
         "description": null,
         "parent": "CEIronDoorMirrored",
         "suffix": "Guildmaster Room, Mirrored"
+    },
+    "CEIronDoorHospitalHall": {
+        "id": "CEIronDoorHospitalHall",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoorWindowed",
+        "suffix": "Hospital Hall"
+    },
+    "CEIronDoorHospitalHallMirrored": {
+        "id": "CEIronDoorHospitalHallMirrored",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoorWindowedMirrored",
+        "suffix": "Hospital Hall, Mirrored"
+    },
+    "CEIronDoorHospitalStaff": {
+        "id": "CEIronDoorHospitalStaff",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoor",
+        "suffix": "Hospital Staff"
+    },
+    "CEIronDoorHospitalStaffMirrored": {
+        "id": "CEIronDoorHospitalStaffMirrored",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoorMirrored",
+        "suffix": "Hospital Staff, Mirrored"
+    },
+    "CEIronDoorHospitalWarden": {
+        "id": "CEIronDoorHospitalWarden",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoor",
+        "suffix": "Hospital Warden"
+    },
+    "CEIronDoorHospitalWardenMirrored": {
+        "id": "CEIronDoorHospitalWardenMirrored",
+        "name": null,
+        "description": null,
+        "parent": "CEIronDoorMirrored",
+        "suffix": "Hospital Warden, Mirrored"
     },
     "CEIronDoorSheriffHall": {
         "id": "CEIronDoorSheriffHall",
@@ -6698,11 +7783,32 @@
         "parent": "BaseStructureWall",
         "suffix": "Diagonal"
     },
+    "CEWallBrass": {
+        "id": "CEWallBrass",
+        "name": "brass wall",
+        "description": null,
+        "parent": "CEBaseWall",
+        "suffix": null
+    },
     "CEWallInvinsible": {
         "id": "CEWallInvinsible",
         "name": "invinsible barrier",
         "description": "invinsible and indestructible wall for admemes.",
         "parent": null,
+        "suffix": null
+    },
+    "CEWallFrameMarbleBrick": {
+        "id": "CEWallFrameMarbleBrick",
+        "name": "marble brick wall base",
+        "description": null,
+        "parent": "CEBaseWallFrame",
+        "suffix": null
+    },
+    "CEWallMarbleBrick": {
+        "id": "CEWallMarbleBrick",
+        "name": "marble brick wall",
+        "description": null,
+        "parent": "CEBaseWall",
         "suffix": null
     },
     "CEWallStone": {
@@ -6807,6 +7913,13 @@
         "id": "CEWallGoldCore",
         "name": "gold ore core",
         "description": "An extremely hard and gold-rich ore core. You can certainly break it with a pickaxe, but it's better to use some kind of automatic drill...",
+        "parent": "CEOreCoreBase",
+        "suffix": null
+    },
+    "CEWallBrassCore": {
+        "id": "CEWallBrassCore",
+        "name": "brass debris",
+        "description": "A tangled heap of old brass hull plates, pipes and gears, fused together over time. Drilling it yields brass scrap and other junk.",
         "parent": "CEOreCoreBase",
         "suffix": null
     },
@@ -6943,6 +8056,209 @@
         "parent": "CEBaseBoneStructure",
         "suffix": null
     },
+    "CEBaseChessPiece": {
+        "id": "CEBaseChessPiece",
+        "name": null,
+        "description": "A chess piece. Your move.",
+        "parent": "BaseStructure",
+        "suffix": null
+    },
+    "CEBaseChessMarble": {
+        "id": "CEBaseChessMarble",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseChessPiece",
+        "suffix": "Marble"
+    },
+    "CEChessMarblePawn": {
+        "id": "CEChessMarblePawn",
+        "name": "pawn",
+        "description": null,
+        "parent": "CEBaseChessMarble",
+        "suffix": null
+    },
+    "CEChessMarbleRook": {
+        "id": "CEChessMarbleRook",
+        "name": "rook",
+        "description": null,
+        "parent": "CEBaseChessMarble",
+        "suffix": null
+    },
+    "CEChessMarbleKnight": {
+        "id": "CEChessMarbleKnight",
+        "name": "knight",
+        "description": null,
+        "parent": "CEBaseChessMarble",
+        "suffix": null
+    },
+    "CEChessMarbleBishop": {
+        "id": "CEChessMarbleBishop",
+        "name": "bishop",
+        "description": null,
+        "parent": "CEBaseChessMarble",
+        "suffix": null
+    },
+    "CEChessMarbleQueen": {
+        "id": "CEChessMarbleQueen",
+        "name": "queen",
+        "description": null,
+        "parent": "CEBaseChessMarble",
+        "suffix": null
+    },
+    "CEChessMarbleKing": {
+        "id": "CEChessMarbleKing",
+        "name": "king",
+        "description": null,
+        "parent": "CEBaseChessMarble",
+        "suffix": null
+    },
+    "CEBaseChessCoal": {
+        "id": "CEBaseChessCoal",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseChessPiece",
+        "suffix": "Coal"
+    },
+    "CEChessCoalPawn": {
+        "id": "CEChessCoalPawn",
+        "name": "pawn",
+        "description": null,
+        "parent": "CEBaseChessCoal",
+        "suffix": null
+    },
+    "CEChessCoalRook": {
+        "id": "CEChessCoalRook",
+        "name": "rook",
+        "description": null,
+        "parent": "CEBaseChessCoal",
+        "suffix": null
+    },
+    "CEChessCoalKnight": {
+        "id": "CEChessCoalKnight",
+        "name": "knight",
+        "description": null,
+        "parent": "CEBaseChessCoal",
+        "suffix": null
+    },
+    "CEChessCoalBishop": {
+        "id": "CEChessCoalBishop",
+        "name": "bishop",
+        "description": null,
+        "parent": "CEBaseChessCoal",
+        "suffix": null
+    },
+    "CEChessCoalQueen": {
+        "id": "CEChessCoalQueen",
+        "name": "queen",
+        "description": null,
+        "parent": "CEBaseChessCoal",
+        "suffix": null
+    },
+    "CEChessCoalKing": {
+        "id": "CEChessCoalKing",
+        "name": "king",
+        "description": null,
+        "parent": "CEBaseChessCoal",
+        "suffix": null
+    },
+    "CEBaseChessGold": {
+        "id": "CEBaseChessGold",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseChessPiece",
+        "suffix": "Gold"
+    },
+    "CEChessGoldPawn": {
+        "id": "CEChessGoldPawn",
+        "name": "pawn",
+        "description": null,
+        "parent": "CEBaseChessGold",
+        "suffix": null
+    },
+    "CEChessGoldRook": {
+        "id": "CEChessGoldRook",
+        "name": "rook",
+        "description": null,
+        "parent": "CEBaseChessGold",
+        "suffix": null
+    },
+    "CEChessGoldKnight": {
+        "id": "CEChessGoldKnight",
+        "name": "knight",
+        "description": null,
+        "parent": "CEBaseChessGold",
+        "suffix": null
+    },
+    "CEChessGoldBishop": {
+        "id": "CEChessGoldBishop",
+        "name": "bishop",
+        "description": null,
+        "parent": "CEBaseChessGold",
+        "suffix": null
+    },
+    "CEChessGoldQueen": {
+        "id": "CEChessGoldQueen",
+        "name": "queen",
+        "description": null,
+        "parent": "CEBaseChessGold",
+        "suffix": null
+    },
+    "CEChessGoldKing": {
+        "id": "CEChessGoldKing",
+        "name": "king",
+        "description": null,
+        "parent": "CEBaseChessGold",
+        "suffix": null
+    },
+    "CEBaseChessLapis": {
+        "id": "CEBaseChessLapis",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseChessPiece",
+        "suffix": "Lapis"
+    },
+    "CEChessLapisPawn": {
+        "id": "CEChessLapisPawn",
+        "name": "pawn",
+        "description": null,
+        "parent": "CEBaseChessLapis",
+        "suffix": null
+    },
+    "CEChessLapisRook": {
+        "id": "CEChessLapisRook",
+        "name": "rook",
+        "description": null,
+        "parent": "CEBaseChessLapis",
+        "suffix": null
+    },
+    "CEChessLapisKnight": {
+        "id": "CEChessLapisKnight",
+        "name": "knight",
+        "description": null,
+        "parent": "CEBaseChessLapis",
+        "suffix": null
+    },
+    "CEChessLapisBishop": {
+        "id": "CEChessLapisBishop",
+        "name": "bishop",
+        "description": null,
+        "parent": "CEBaseChessLapis",
+        "suffix": null
+    },
+    "CEChessLapisQueen": {
+        "id": "CEChessLapisQueen",
+        "name": "queen",
+        "description": null,
+        "parent": "CEBaseChessLapis",
+        "suffix": null
+    },
+    "CEChessLapisKing": {
+        "id": "CEChessLapisKing",
+        "name": "king",
+        "description": null,
+        "parent": "CEBaseChessLapis",
+        "suffix": null
+    },
     "CEWallmountGarlandRed": {
         "id": "CEWallmountGarlandRed",
         "name": null,
@@ -7011,6 +8327,174 @@
         "name": "painting of a saint",
         "description": "A drawing of a nun with a halo over her head. This is how you can feel the holiness of the picture.",
         "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingAelyta": {
+        "id": "CEWallmountPaintingAelyta",
+        "name": "aelyta painting",
+        "description": "A painting of a flower meadow, stretching to the horizon.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingCarcat": {
+        "id": "CEWallmountPaintingCarcat",
+        "name": "painting of a carcat",
+        "description": "Portrait of a prosperous carcat",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingFire": {
+        "id": "CEWallmountPaintingFire",
+        "name": "fire painting",
+        "description": "Abstract drawing of fire. Doesn't warm up.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingFishing": {
+        "id": "CEWallmountPaintingFishing",
+        "name": "painting of a fishing",
+        "description": "A painting of a fishing scene capturing the moment of the catch.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingFlem": {
+        "id": "CEWallmountPaintingFlem",
+        "name": "flem painting",
+        "description": "A painting of a two-legged fish. A fish of dreams.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingFroze": {
+        "id": "CEWallmountPaintingFroze",
+        "name": "froze painting",
+        "description": "Abstract drawing of freezing. Cool to the touch.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingLootgob": {
+        "id": "CEWallmountPaintingLootgob",
+        "name": "painting of a lootgob",
+        "description": "A portrait of a goblin. A good goblin.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingLumera": {
+        "id": "CEWallmountPaintingLumera",
+        "name": "painting of a lumera",
+        "description": "A painting dedicated to Lumera. A free interpretation by an unknown artist.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingArmorratus": {
+        "id": "CEWallmountPaintingArmorratus",
+        "name": "painting of a armorattus",
+        "description": "Portrait of Sir Armorratus. The envious call him a mouse.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingHedgehog": {
+        "id": "CEWallmountPaintingHedgehog",
+        "name": "painting of a hedgehog",
+        "description": "A drawing of a hedgehog in a chef's hat. An unusual combination.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingFight": {
+        "id": "CEWallmountPaintingFight",
+        "name": "fight painting",
+        "description": "A painting depicting a battle scene of pot warriors.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingGnome": {
+        "id": "CEWallmountPaintingGnome",
+        "name": "painting of a gnome",
+        "description": "A portrait of a gnome. Few have ever seen them in the flesh.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingGoblin": {
+        "id": "CEWallmountPaintingGoblin",
+        "name": "painting of a goblin",
+        "description": "A painting of a goblin with a stately nose.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingLurker": {
+        "id": "CEWallmountPaintingLurker",
+        "name": "painting of a lurker",
+        "description": "A painting of a monster lurking in the shadows.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingOmsoyk": {
+        "id": "CEWallmountPaintingOmsoyk",
+        "name": "painting of food",
+        "description": "A drawing of a mouse made from food.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingRain": {
+        "id": "CEWallmountPaintingRain",
+        "name": "rain painting",
+        "description": "A painting of rain. One feels a sense of coziness.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingRich": {
+        "id": "CEWallmountPaintingRich",
+        "name": "rich painting",
+        "description": "A painting of a goblin bathing in a mountain of gold.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingViator": {
+        "id": "CEWallmountPaintingViator",
+        "name": "silhouette painting",
+        "description": "Portrait of one of the former architects of the city.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingPitchforks": {
+        "id": "CEWallmountPaintingPitchforks",
+        "name": "painting of a pitchforks",
+        "description": "A painting of a peasant with pitchforks.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingPot": {
+        "id": "CEWallmountPaintingPot",
+        "name": "painting of a pot",
+        "description": "A painting of a potted soldier.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingSquid": {
+        "id": "CEWallmountPaintingSquid",
+        "name": "painting of a squid",
+        "description": "The painting is likely a squid. A breath of the new movement.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingSunset": {
+        "id": "CEWallmountPaintingSunset",
+        "name": "painting of a sunset",
+        "description": "A painting of a sunset. Once, long ago, the sky was cloaked in blood.",
+        "parent": "CEBaseWallmountPainting",
+        "suffix": null
+    },
+    "CEWallmountPaintingRandomSpawner": {
+        "id": "CEWallmountPaintingRandomSpawner",
+        "name": "random painting spawner",
+        "description": "Hangs a random painting facing the same way as the marker.",
+        "parent": "MarkerBase",
+        "suffix": null
+    },
+    "CEShadowSparks": {
+        "id": "CEShadowSparks",
+        "name": "shadow sparks",
+        "description": "Violet sparks flickering in cracks of reality.",
+        "parent": null,
         "suffix": null
     },
     "CEStatueGob": {
@@ -8063,6 +9547,13 @@
         "parent": "BaseStructureDynamic",
         "suffix": null
     },
+    "CEBrassPot": {
+        "id": "CEBrassPot",
+        "name": "brass pot",
+        "description": "A brass pot. Who knows what is hidden inside?",
+        "parent": "CEPot",
+        "suffix": null
+    },
     "CEPottedPlantBase": {
         "id": "CEPottedPlantBase",
         "name": "potted plant",
@@ -8168,6 +9659,13 @@
         "parent": "CEBaseCrate",
         "suffix": null
     },
+    "CESmallBrassCrate": {
+        "id": "CESmallBrassCrate",
+        "name": "small brass crate",
+        "description": "Sturdy brass crate.",
+        "parent": "CEBaseSmallCrate",
+        "suffix": null
+    },
     "CETableWoodenFrame": {
         "id": "CETableWoodenFrame",
         "name": "wooden table frame",
@@ -8223,6 +9721,48 @@
         "description": "Wooden wall board with slots for keys.",
         "parent": "CEBaseWallmount",
         "suffix": null
+    },
+    "CEWallmountKeyRackEngineering": {
+        "id": "CEWallmountKeyRackEngineering",
+        "name": null,
+        "description": null,
+        "parent": "CEWallmountKeyRack",
+        "suffix": "Filled, Engineering"
+    },
+    "CEWallmountKeyRackTavern": {
+        "id": "CEWallmountKeyRackTavern",
+        "name": null,
+        "description": null,
+        "parent": "CEWallmountKeyRack",
+        "suffix": "Filled, Tavern"
+    },
+    "CEWallmountKeyRackTavernDorms": {
+        "id": "CEWallmountKeyRackTavernDorms",
+        "name": null,
+        "description": null,
+        "parent": "CEWallmountKeyRack",
+        "suffix": "Filled, Tavern Rooms"
+    },
+    "CEWallmountKeyRackGuard": {
+        "id": "CEWallmountKeyRackGuard",
+        "name": null,
+        "description": null,
+        "parent": "CEWallmountKeyRack",
+        "suffix": "Filled, Guard"
+    },
+    "CEWallmountKeyRackGuild": {
+        "id": "CEWallmountKeyRackGuild",
+        "name": null,
+        "description": null,
+        "parent": "CEWallmountKeyRack",
+        "suffix": "Filled, Guild"
+    },
+    "CEWallmountKeyRackHospital": {
+        "id": "CEWallmountKeyRackHospital",
+        "name": null,
+        "description": null,
+        "parent": "CEWallmountKeyRack",
+        "suffix": "Filled, Hospital"
     },
     "CEBaseLadder": {
         "id": "CEBaseLadder",
@@ -8308,13 +9848,6 @@
         "parent": "CELamppostBase",
         "suffix": "Curve"
     },
-    "CEPressTargetAnvil": {
-        "id": "CEPressTargetAnvil",
-        "name": "industrial anvil",
-        "description": "A solid anvil for an industrial press. It is used to flatten objects into flatter shapes.",
-        "parent": "CEPressTargetBase",
-        "suffix": null
-    },
     "CEShuttleWingBase": {
         "id": "CEShuttleWingBase",
         "name": "airship wing",
@@ -8399,6 +9932,13 @@
         "parent": "CEWallLightBase",
         "suffix": "Red"
     },
+    "CEAssemblyShop": {
+        "id": "CEAssemblyShop",
+        "name": "assembly shop",
+        "description": "An automated workshop that assembles tools, machine parts and machine cores.",
+        "parent": "CEBaseAutoCrafter",
+        "suffix": null
+    },
     "CEBaseMachinePowered": {
         "id": "CEBaseMachinePowered",
         "name": null,
@@ -8413,25 +9953,46 @@
         "parent": "CEDrill",
         "suffix": null
     },
-    "CEMachineFrameBase": {
-        "id": "CEMachineFrameBase",
-        "name": "machine frame",
-        "description": null,
-        "parent": null,
-        "suffix": null
-    },
-    "CEMachineFrame": {
-        "id": "CEMachineFrame",
-        "name": null,
-        "description": null,
-        "parent": "CEMachineFrameBase",
-        "suffix": null
-    },
     "CEMachineFrameDestroyed": {
         "id": "CEMachineFrameDestroyed",
         "name": "destroyed machine frame",
         "description": null,
-        "parent": "CEMachineFrameBase",
+        "parent": null,
+        "suffix": null
+    },
+    "CEFunnel": {
+        "id": "CEFunnel",
+        "name": "funnel",
+        "description": "A device for placing items inside storage facilities or removing items from them. A conveyor belt running away from the storage makes it extract items, running across makes it grab items from the belt. Put sample items inside to filter what it lets through.",
+        "parent": "BaseStructure",
+        "suffix": null
+    },
+    "CEBaseLockKeyForge": {
+        "id": "CEBaseLockKeyForge",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseAutoCrafter",
+        "suffix": null
+    },
+    "CEKeyForge": {
+        "id": "CEKeyForge",
+        "name": "key forge",
+        "description": "An automated machine that cuts keys of the configured shape out of iron bars.",
+        "parent": "CEBaseLockKeyForge",
+        "suffix": null
+    },
+    "CELockForge": {
+        "id": "CELockForge",
+        "name": "lock forge",
+        "description": "An automated machine that assembles locks of the configured shape out of iron bars.",
+        "parent": "CEBaseLockKeyForge",
+        "suffix": null
+    },
+    "CEIndustrialPress": {
+        "id": "CEIndustrialPress",
+        "name": "industrial press",
+        "description": "A heavy powered press that automatically stamps metal into sheets.",
+        "parent": "CEBaseAutoCrafter",
         "suffix": null
     },
     "CEAccumulatorVessel": {
@@ -8574,6 +10135,13 @@
         "parent": "CEHighBush",
         "suffix": "Full growth"
     },
+    "CEGatherableChromiumSlime": {
+        "id": "CEGatherableChromiumSlime",
+        "name": "chromium slime",
+        "description": "This rare thick substance can be found in a stream of water as if it has a mind of its own. When trying to change the slime itself - the slime changes the reagent it interacts with.",
+        "parent": "BaseStructure",
+        "suffix": "Gatherable"
+    },
     "CECrystalGrowths": {
         "id": "CECrystalGrowths",
         "name": "crystalline growths",
@@ -8586,6 +10154,13 @@
         "name": "crystal growths",
         "description": "Crystallized magical energy that appears in places with high concentrations of mana. Can be used as a one-time source of energy.",
         "parent": "BaseStructure",
+        "suffix": null
+    },
+    "CEMoss": {
+        "id": "CEMoss",
+        "name": "moss",
+        "description": "Soft green moss creeping along the walls.",
+        "parent": null,
         "suffix": null
     },
     "CEBaseRock": {
@@ -8637,27 +10212,6 @@
         "parent": "CEPlantAgaric",
         "suffix": "Grown"
     },
-    "CEPlantCabbageDead": {
-        "id": "CEPlantCabbageDead",
-        "name": "dead cabbage",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": null
-    },
-    "CEPlantCarrotDead": {
-        "id": "CEPlantCarrotDead",
-        "name": "dead carrot",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": "SPRITE TODO"
-    },
-    "CEPlantChanterelleDead": {
-        "id": "CEPlantChanterelleDead",
-        "name": "dead chanterelle",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": "SPRITE TODO"
-    },
     "CEPlantChanterelleGrown": {
         "id": "CEPlantChanterelleGrown",
         "name": null,
@@ -8665,40 +10219,12 @@
         "parent": "CEPlantChanterelle",
         "suffix": "Grown"
     },
-    "CEPlantCornDead": {
-        "id": "CEPlantCornDead",
-        "name": "dead corn",
+    "CEPlantEnergyIvyGrown": {
+        "id": "CEPlantEnergyIvyGrown",
+        "name": null,
         "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": "SPRITE TODO"
-    },
-    "CEPlantCottonDead": {
-        "id": "CEPlantCottonDead",
-        "name": "dead cotton",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": "SPRITE TODO"
-    },
-    "CEPlantCucumberDead": {
-        "id": "CEPlantCucumberDead",
-        "name": "dead cucumber",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": null
-    },
-    "CEPlantGarlicDead": {
-        "id": "CEPlantGarlicDead",
-        "name": "dead garlic",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": "SPRITE TODO"
-    },
-    "CEPlantLumishroomDead": {
-        "id": "CEPlantLumishroomDead",
-        "name": "dead lumishroom",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": "SPRITE TODO"
+        "parent": "CEPlantEnergyIvy",
+        "suffix": "Grown"
     },
     "CEPlantLumishroomGrown": {
         "id": "CEPlantLumishroomGrown",
@@ -8707,54 +10233,12 @@
         "parent": "CEPlantLumishroom",
         "suffix": "Grown"
     },
-    "CEPlantOnionDead": {
-        "id": "CEPlantOnionDead",
-        "name": "dead onion",
+    "CEPlantSilverNeedleGrown": {
+        "id": "CEPlantSilverNeedleGrown",
+        "name": null,
         "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": null
-    },
-    "CEPlantPepperDead": {
-        "id": "CEPlantPepperDead",
-        "name": "dead pepper",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": null
-    },
-    "CEPlantPotatoDead": {
-        "id": "CEPlantPotatoDead",
-        "name": "dead potato",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": null
-    },
-    "CEPlantPumpkinDead": {
-        "id": "CEPlantPumpkinDead",
-        "name": "dead pumpkin",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": null
-    },
-    "CEPlantSunflowerDead": {
-        "id": "CEPlantSunflowerDead",
-        "name": "dead sunflower",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": "SPRITE TODO"
-    },
-    "CEPlantTomatoesDead": {
-        "id": "CEPlantTomatoesDead",
-        "name": "dead tomatoes",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": null
-    },
-    "CEPlantWheatDead": {
-        "id": "CEPlantWheatDead",
-        "name": "dead wheat",
-        "description": null,
-        "parent": "CEPlantDeadBase",
-        "suffix": null
+        "parent": "CEPlantSilverNeedle",
+        "suffix": "Grown"
     },
     "CEPlantVisualBase": {
         "id": "CEPlantVisualBase",
@@ -8775,13 +10259,6 @@
         "name": null,
         "description": null,
         "parent": "CEPlantBase",
-        "suffix": null
-    },
-    "CEPlantDeadBase": {
-        "id": "CEPlantDeadBase",
-        "name": "dead plant",
-        "description": "A withered, lifeless husk. Clear it away before planting here again.",
-        "parent": "CEPlantVisualBase",
         "suffix": null
     },
     "CEPlantBaseMetabolizerFast": {
@@ -9064,8 +10541,22 @@
         "parent": "CEBaseWildlandsModifier",
         "suffix": null
     },
+    "CEWildlandsModifierEnergyIvy": {
+        "id": "CEWildlandsModifierEnergyIvy",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseWildlandsModifier",
+        "suffix": null
+    },
     "CEWildlandsModifierLumishrooms": {
         "id": "CEWildlandsModifierLumishrooms",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseWildlandsModifier",
+        "suffix": null
+    },
+    "CEWildlandsModifierLumishroomsConstant3": {
+        "id": "CEWildlandsModifierLumishroomsConstant3",
         "name": null,
         "description": null,
         "parent": "CEBaseWildlandsModifier",
@@ -9080,6 +10571,27 @@
     },
     "CEWildlandsModifierOreCoalNoise": {
         "id": "CEWildlandsModifierOreCoalNoise",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseWildlandsModifier",
+        "suffix": null
+    },
+    "CEWildlandsModifierOreCrabsGold": {
+        "id": "CEWildlandsModifierOreCrabsGold",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseWildlandsModifier",
+        "suffix": null
+    },
+    "CEWildlandsModifierOreSpidersCoal": {
+        "id": "CEWildlandsModifierOreSpidersCoal",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseWildlandsModifier",
+        "suffix": null
+    },
+    "CEWildlandsModifierOreSpidersGold": {
+        "id": "CEWildlandsModifierOreSpidersGold",
         "name": null,
         "description": null,
         "parent": "CEBaseWildlandsModifier",
@@ -9176,6 +10688,27 @@
         "parent": "CEBaseWildlandsModifier",
         "suffix": null
     },
+    "CEWildlandsModifierSilverNeedles": {
+        "id": "CEWildlandsModifierSilverNeedles",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseWildlandsModifier",
+        "suffix": null
+    },
+    "CEWildlandsModifierUndergroundRivers": {
+        "id": "CEWildlandsModifierUndergroundRivers",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseWildlandsModifier",
+        "suffix": null
+    },
+    "CEWildlandsModifierRiverChromiumSlime": {
+        "id": "CEWildlandsModifierRiverChromiumSlime",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseWildlandsModifier",
+        "suffix": null
+    },
     "CEWalletFilledBard": {
         "id": "CEWalletFilledBard",
         "name": null,
@@ -9203,6 +10736,27 @@
         "description": null,
         "parent": "CEWallet",
         "suffix": null
+    },
+    "CEKeyRingGovernor": {
+        "id": "CEKeyRingGovernor",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseKeyRing",
+        "suffix": null
+    },
+    "CEWalletFilledGovernor": {
+        "id": "CEWalletFilledGovernor",
+        "name": null,
+        "description": null,
+        "parent": "CEWallet",
+        "suffix": null
+    },
+    "CEBedsideTableFilledGovernor": {
+        "id": "CEBedsideTableFilledGovernor",
+        "name": null,
+        "description": null,
+        "parent": "CEBedsideTableWooden",
+        "suffix": "Filled, Governor"
     },
     "CEWalletFilledBrigadier": {
         "id": "CEWalletFilledBrigadier",
@@ -9290,6 +10844,76 @@
     },
     "CEKeyRingGuildmaster": {
         "id": "CEKeyRingGuildmaster",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseKeyRing",
+        "suffix": null
+    },
+    "CEWalletFilledDoctor": {
+        "id": "CEWalletFilledDoctor",
+        "name": null,
+        "description": null,
+        "parent": "CEWallet",
+        "suffix": null
+    },
+    "CEKeyRingHospital": {
+        "id": "CEKeyRingHospital",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseKeyRing",
+        "suffix": null
+    },
+    "CEChestFilledDoctor": {
+        "id": "CEChestFilledDoctor",
+        "name": null,
+        "description": null,
+        "parent": "CEWoodenChest",
+        "suffix": "Filled, Doctor"
+    },
+    "CEBedsideTableFilledDoctor": {
+        "id": "CEBedsideTableFilledDoctor",
+        "name": null,
+        "description": null,
+        "parent": "CEBedsideTableWooden",
+        "suffix": "Filled, Doctor"
+    },
+    "CEWalletFilledHospitalWarden": {
+        "id": "CEWalletFilledHospitalWarden",
+        "name": null,
+        "description": null,
+        "parent": "CEWallet",
+        "suffix": null
+    },
+    "CEChestFilledHospitalWarden": {
+        "id": "CEChestFilledHospitalWarden",
+        "name": null,
+        "description": null,
+        "parent": "CEGoldChest",
+        "suffix": "Filled, Hospital Warden"
+    },
+    "CEBedsideTableFilledHospitalWarden": {
+        "id": "CEBedsideTableFilledHospitalWarden",
+        "name": null,
+        "description": null,
+        "parent": "CEBedsideTableWooden",
+        "suffix": "Filled, Hospital Warden"
+    },
+    "CEKeyRingHospitalWarden": {
+        "id": "CEKeyRingHospitalWarden",
+        "name": null,
+        "description": null,
+        "parent": "CEBaseKeyRing",
+        "suffix": null
+    },
+    "CEWalletFilledOfficer": {
+        "id": "CEWalletFilledOfficer",
+        "name": null,
+        "description": null,
+        "parent": "CEWallet",
+        "suffix": null
+    },
+    "CEKeyRingOfficer": {
+        "id": "CEKeyRingOfficer",
         "name": null,
         "description": null,
         "parent": "CEBaseKeyRing",
@@ -9442,6 +11066,13 @@
         "parent": "BaseMindRole",
         "suffix": null
     },
+    "CEObjectiveAssassinKill": {
+        "id": "CEObjectiveAssassinKill",
+        "name": "Kill someone",
+        "description": "The contract must be fulfilled - this person has to die.",
+        "parent": null,
+        "suffix": null
+    },
     "CEObjectiveRecruiterRecruit": {
         "id": "CEObjectiveRecruiterRecruit",
         "name": "Recruit people",
@@ -9505,6 +11136,20 @@
         "parent": null,
         "suffix": null
     },
+    "CEActionChooseBeloved": {
+        "id": "CEActionChooseBeloved",
+        "name": "Choose your beloved",
+        "description": "Click on a person you can see to give them your heart. There is no taking it back. If you don't choose within 10 minutes of becoming a lover, your heart will choose at random.",
+        "parent": "BaseAction",
+        "suffix": null
+    },
+    "CEStatusEffectChooseBeloved": {
+        "id": "CEStatusEffectChooseBeloved",
+        "name": "choosing a beloved",
+        "description": null,
+        "parent": "StatusEffectBase",
+        "suffix": null
+    },
     "CEObjectivePriestSurvive": {
         "id": "CEObjectivePriestSurvive",
         "name": "Survive",
@@ -9533,13 +11178,6 @@
         "parent": null,
         "suffix": null
     },
-    "CEObjectiveNightmareKillPriests": {
-        "id": "CEObjectiveNightmareKillPriests",
-        "name": "Kill every priest",
-        "description": "There are priests of light in this city whose very existence is repugnant to your nature. Find them out and kill them.",
-        "parent": null,
-        "suffix": null
-    },
     "CEObjectiveNightmareSphereCollapse": {
         "id": "CEObjectiveNightmareSphereCollapse",
         "name": "Keep the Lucson Sphere from being restored",
@@ -9547,32 +11185,25 @@
         "parent": null,
         "suffix": null
     },
-    "CEActionDarkSideBanishment": {
-        "id": "CEActionDarkSideBanishment",
-        "name": "Banishment to the dark side",
-        "description": "With a touch, you cast a creature out of the material world for a minute. Only those who perceive magic can see it there.",
+    "CEObjectiveNightmareKillPriests": {
+        "id": "CEObjectiveNightmareKillPriests",
+        "name": "Kill every priest",
+        "description": "There are priests of light in this city whose very existence is repugnant to your nature. Find them out and kill them.",
         "parent": null,
         "suffix": null
     },
-    "CEActionToggleDarkSideWalk": {
-        "id": "CEActionToggleDarkSideWalk",
-        "name": "Walk on the dark side",
-        "description": "Step out of the material world, or return to it, at will.",
+    "CEActionToggleAttachment": {
+        "id": "CEActionToggleAttachment",
+        "name": "Attachment",
+        "description": "You always feel where the people you are bound to are.",
         "parent": "BaseAction",
         "suffix": null
     },
-    "CEStatusEffectDarkSide": {
-        "id": "CEStatusEffectDarkSide",
-        "name": "on the dark side",
-        "description": "You are outside the material world. Only those who perceive magic can see you.",
-        "parent": "StatusEffectSlowdown",
-        "suffix": null
-    },
-    "CEActionImperialSalary200": {
-        "id": "CEActionImperialSalary200",
-        "name": "Imperial salary",
-        "description": "The Empire pays its servants 2 gold coins at every dawn. Collect the salary accumulated so far.",
-        "parent": null,
+    "CEStatusEffectAttachment": {
+        "id": "CEStatusEffectAttachment",
+        "name": "attachment",
+        "description": "You feel where the people you are bound to are.",
+        "parent": "StatusEffectBase",
         "suffix": null
     },
     "CEActionToggleMagicVision": {
@@ -9607,6 +11238,20 @@
         "id": "CEStatusEffectManaDrain",
         "name": "mana drain",
         "description": "Your mana is constantly being spent.",
+        "parent": "StatusEffectBase",
+        "suffix": null
+    },
+    "CEStatusEffectManaVision": {
+        "id": "CEStatusEffectManaVision",
+        "name": "Mana Vision",
+        "description": "You see how much mana a creature or an item holds.",
+        "parent": "StatusEffectBase",
+        "suffix": null
+    },
+    "CEStatusEffectMedicalVision": {
+        "id": "CEStatusEffectMedicalVision",
+        "name": "Medical Vision",
+        "description": "You see how wounded and exhausted a creature is, and its health examine gives exact numbers.",
         "parent": "StatusEffectBase",
         "suffix": null
     },
@@ -9680,6 +11325,20 @@
         "parent": null,
         "suffix": null
     },
+    "CEActionSpellManaGift": {
+        "id": "CEActionSpellManaGift",
+        "name": "Mana gift",
+        "description": "You restore mana to the selected target.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEActionSpellManaSteal": {
+        "id": "CEActionSpellManaSteal",
+        "name": "Mana steal",
+        "description": "You steal mana from the target and add it to your own reserves.",
+        "parent": null,
+        "suffix": null
+    },
     "CEStatusEffectMysticVitality": {
         "id": "CEStatusEffectMysticVitality",
         "name": "Mystic Vitality",
@@ -9712,6 +11371,27 @@
         "id": "CEActionLurkerShadowStep",
         "name": "Shadow Step",
         "description": "A step through a tear in reality to a nearby spot you can see.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEActionDarkSideBanishment": {
+        "id": "CEActionDarkSideBanishment",
+        "name": "Banishment to the dark side",
+        "description": "With a touch, you cast a creature out of the material world for a minute. Only those who perceive magic can see it there.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEActionToggleDarkSideWalk": {
+        "id": "CEActionToggleDarkSideWalk",
+        "name": "Walk on the dark side",
+        "description": "Step out of the material world, or return to it, at will.",
+        "parent": "BaseAction",
+        "suffix": null
+    },
+    "CEStatusEffectDarkSide": {
+        "id": "CEStatusEffectDarkSide",
+        "name": "on the dark side",
+        "description": "You are outside the material world. Only those who perceive magic can see you.",
         "parent": null,
         "suffix": null
     },
@@ -9778,20 +11458,6 @@
         "parent": "BaseItem",
         "suffix": "120 seconds"
     },
-    "CEActionSpellManaGift": {
-        "id": "CEActionSpellManaGift",
-        "name": "Mana gift",
-        "description": "You restore mana to the selected target.",
-        "parent": null,
-        "suffix": null
-    },
-    "CEActionSpellManaSteal": {
-        "id": "CEActionSpellManaSteal",
-        "name": "Mana steal",
-        "description": "You steal mana from the target and add it to your own reserves.",
-        "parent": null,
-        "suffix": null
-    },
     "CEActionSpellPlantGrowth": {
         "id": "CEActionSpellPlantGrowth",
         "name": "Plant Growth",
@@ -9816,7 +11482,7 @@
     "CEActionWerewolfTransform": {
         "id": "CEActionWerewolfTransform",
         "name": "True Form",
-        "description": "Give in to the beast and take your true, wolf form. Only works at night.",
+        "description": "Give in to the beast and take your true, wolf form.",
         "parent": null,
         "suffix": null
     },
@@ -10276,6 +11942,93 @@
         "parent": "CEOrganGoblinExternal",
         "suffix": null
     },
+    "CEMobGweeny": {
+        "id": "CEMobGweeny",
+        "name": "Mr. Gweeny",
+        "description": null,
+        "parent": [
+            "CEAppearanceGweeny",
+            "CEMobCarrin"
+        ],
+        "suffix": null
+    },
+    "CEOrganGweenyTorso": {
+        "id": "CEOrganGweenyTorso",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyHead": {
+        "id": "CEOrganGweenyHead",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyArmLeft": {
+        "id": "CEOrganGweenyArmLeft",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyArmRight": {
+        "id": "CEOrganGweenyArmRight",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyHandLeft": {
+        "id": "CEOrganGweenyHandLeft",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyHandRight": {
+        "id": "CEOrganGweenyHandRight",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyLegLeft": {
+        "id": "CEOrganGweenyLegLeft",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyLegRight": {
+        "id": "CEOrganGweenyLegRight",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyFootLeft": {
+        "id": "CEOrganGweenyFootLeft",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyFootRight": {
+        "id": "CEOrganGweenyFootRight",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
+    "CEOrganGweenyEyes": {
+        "id": "CEOrganGweenyEyes",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganGweenyExternal",
+        "suffix": null
+    },
     "CEMobHuman": {
         "id": "CEMobHuman",
         "name": "Mr. Human",
@@ -10361,6 +12114,93 @@
         "name": null,
         "description": null,
         "parent": "CEOrganHumanExternal",
+        "suffix": null
+    },
+    "CEMobInfernal": {
+        "id": "CEMobInfernal",
+        "name": "Mr. Infernal",
+        "description": null,
+        "parent": [
+            "CEAppearanceInfernal",
+            "CEBaseSpeciesMobOrganic"
+        ],
+        "suffix": null
+    },
+    "CEOrganInfernalTorso": {
+        "id": "CEOrganInfernalTorso",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalHead": {
+        "id": "CEOrganInfernalHead",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalArmLeft": {
+        "id": "CEOrganInfernalArmLeft",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalArmRight": {
+        "id": "CEOrganInfernalArmRight",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalHandLeft": {
+        "id": "CEOrganInfernalHandLeft",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalHandRight": {
+        "id": "CEOrganInfernalHandRight",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalLegLeft": {
+        "id": "CEOrganInfernalLegLeft",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalLegRight": {
+        "id": "CEOrganInfernalLegRight",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalFootLeft": {
+        "id": "CEOrganInfernalFootLeft",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalFootRight": {
+        "id": "CEOrganInfernalFootRight",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
+        "suffix": null
+    },
+    "CEOrganInfernalEyes": {
+        "id": "CEOrganInfernalEyes",
+        "name": null,
+        "description": null,
+        "parent": "CEOrganInfernalExternal",
         "suffix": null
     },
     "CEMobSilva": {
@@ -10530,93 +12370,6 @@
         "parent": "CEOrganSkeletonExternal",
         "suffix": null
     },
-    "CEMobTiefling": {
-        "id": "CEMobTiefling",
-        "name": "Mr. Tiefling",
-        "description": null,
-        "parent": [
-            "CEAppearanceTiefling",
-            "CEBaseSpeciesMobOrganic"
-        ],
-        "suffix": null
-    },
-    "CEOrganTieflingTorso": {
-        "id": "CEOrganTieflingTorso",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingHead": {
-        "id": "CEOrganTieflingHead",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingArmLeft": {
-        "id": "CEOrganTieflingArmLeft",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingArmRight": {
-        "id": "CEOrganTieflingArmRight",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingHandLeft": {
-        "id": "CEOrganTieflingHandLeft",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingHandRight": {
-        "id": "CEOrganTieflingHandRight",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingLegLeft": {
-        "id": "CEOrganTieflingLegLeft",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingLegRight": {
-        "id": "CEOrganTieflingLegRight",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingFootLeft": {
-        "id": "CEOrganTieflingFootLeft",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingFootRight": {
-        "id": "CEOrganTieflingFootRight",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
-    "CEOrganTieflingEyes": {
-        "id": "CEOrganTieflingEyes",
-        "name": null,
-        "description": null,
-        "parent": "CEOrganTieflingExternal",
-        "suffix": null
-    },
     "CESmallWoodenCrateFilled": {
         "id": "CESmallWoodenCrateFilled",
         "name": null,
@@ -10633,6 +12386,13 @@
     },
     "CEClothingBackContainerBase": {
         "id": "CEClothingBackContainerBase",
+        "name": null,
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEClothingCloakBase": {
+        "id": "CEClothingCloakBase",
         "name": null,
         "description": null,
         "parent": null,
@@ -10663,13 +12423,6 @@
         "id": "CEClothingCloakBlue",
         "name": "blue cloak",
         "description": "A simple blue cloak for everyday travel and protection.",
-        "parent": "CEClothingCloakBase",
-        "suffix": null
-    },
-    "CEClothingCloakCommandant": {
-        "id": "CEClothingCloakCommandant",
-        "name": "commandant's cloak",
-        "description": "A stately cloak worn by high-ranking officers and commandants.",
         "parent": "CEClothingCloakBase",
         "suffix": null
     },
@@ -10750,9 +12503,9 @@
         "parent": "CEClothingCloakBase",
         "suffix": null
     },
-    "CEClothingCloakBlacksmithApron": {
-        "id": "CEClothingCloakBlacksmithApron",
-        "name": "blacksmith apron",
+    "CEClothingCloakLeatherApron": {
+        "id": "CEClothingCloakLeatherApron",
+        "name": "leather apron",
         "description": "A heavy apron used by blacksmiths to protect against sparks and heat.",
         "parent": "CEClothingCloakBase",
         "suffix": null
@@ -10806,12 +12559,54 @@
         "parent": "CEClothingCloakBase",
         "suffix": null
     },
+    "CEClothingHeadBaseButcherable": {
+        "id": "CEClothingHeadBaseButcherable",
+        "name": null,
+        "description": null,
+        "parent": "CEClothingHeadBase",
+        "suffix": null
+    },
+    "CEClothingMaskNeckerchief": {
+        "id": "CEClothingMaskNeckerchief",
+        "name": "neckerchief",
+        "description": "It hides your face to the best of its ability.",
+        "parent": "CEClothingMaskIdentityBlockerBase",
+        "suffix": null
+    },
+    "CEClothingMaskRedNeckerchief": {
+        "id": "CEClothingMaskRedNeckerchief",
+        "name": "red neckerchief",
+        "description": "It hides your face to the best of its ability.",
+        "parent": "CEClothingMaskIdentityBlockerBase",
+        "suffix": null
+    },
+    "CEClothingMaskGreenNeckerchief": {
+        "id": "CEClothingMaskGreenNeckerchief",
+        "name": "green neckerchief",
+        "description": "It hides your face to the best of its ability.",
+        "parent": "CEClothingMaskIdentityBlockerBase",
+        "suffix": null
+    },
     "CEClothingMaskVampireVoiceBase": {
         "id": "CEClothingMaskVampireVoiceBase",
         "name": null,
         "description": "This mask reeks of blood. Effectively conceals the identity of the wearer.",
         "parent": "CEClothingMaskBase",
         "suffix": "Voice mask"
+    },
+    "CEClothingPantsBase": {
+        "id": "CEClothingPantsBase",
+        "name": null,
+        "description": "Pants to cover my thighs from the cold.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEClothingShirtBase": {
+        "id": "CEClothingShirtBase",
+        "name": null,
+        "description": "Pleasant to the touch material, in a comfortable loose shirt shape.",
+        "parent": null,
+        "suffix": null
     },
     "CEClothingShirtSyurkoBlack": {
         "id": "CEClothingShirtSyurkoBlack",
@@ -10862,6 +12657,13 @@
         "parent": "CEClothingShirtBase",
         "suffix": null
     },
+    "CEClothingShoesBase": {
+        "id": "CEClothingShoesBase",
+        "name": null,
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
     "CEMobSimple": {
         "id": "CEMobSimple",
         "name": null,
@@ -10883,6 +12685,20 @@
         "parent": "CEMobSimple",
         "suffix": null
     },
+    "CEMobOreCrabBase": {
+        "id": "CEMobOreCrabBase",
+        "name": "ore crab",
+        "description": "A small, skittish crab with a shell of living stone, overgrown with ore.",
+        "parent": "CEMobSimple",
+        "suffix": null
+    },
+    "CEMobOreSpiderBase": {
+        "id": "CEMobOreSpiderBase",
+        "name": "ore spider",
+        "description": "A huge spider of living stone, its back overgrown with ore.",
+        "parent": "CEMobSimple",
+        "suffix": null
+    },
     "CEMobRat": {
         "id": "CEMobRat",
         "name": "rat",
@@ -10890,8 +12706,8 @@
         "parent": "CEMobSimple",
         "suffix": null
     },
-    "CEMobShadowEater": {
-        "id": "CEMobShadowEater",
+    "CEMobShadowEaterBase": {
+        "id": "CEMobShadowEaterBase",
         "name": "shadow eater",
         "description": "A being of darkness that feeds on the shadows of living creatures.",
         "parent": "CEMobSimple",
@@ -10920,6 +12736,16 @@
         "description": null,
         "parent": [
             "CEAppearanceCarrin",
+            "CEMobShadowTrader"
+        ],
+        "suffix": null
+    },
+    "CEMobShadowTraderGweeny": {
+        "id": "CEMobShadowTraderGweeny",
+        "name": null,
+        "description": null,
+        "parent": [
+            "CEAppearanceGweeny",
             "CEMobShadowTrader"
         ],
         "suffix": null
@@ -10974,12 +12800,12 @@
         ],
         "suffix": null
     },
-    "CEMobShadowTraderTiefling": {
-        "id": "CEMobShadowTraderTiefling",
+    "CEMobShadowTraderInfernal": {
+        "id": "CEMobShadowTraderInfernal",
         "name": null,
         "description": null,
         "parent": [
-            "CEAppearanceTiefling",
+            "CEAppearanceInfernal",
             "CEMobShadowTrader"
         ],
         "suffix": null
@@ -11082,6 +12908,13 @@
         "parent": null,
         "suffix": null
     },
+    "CEFoodPotato": {
+        "id": "CEFoodPotato",
+        "name": "potato",
+        "description": "Cute potato.",
+        "parent": null,
+        "suffix": null
+    },
     "CEFoodCucumber": {
         "id": "CEFoodCucumber",
         "name": "cucumber",
@@ -11117,6 +12950,13 @@
         "parent": null,
         "suffix": null
     },
+    "CEFoodGarlicClove": {
+        "id": "CEFoodGarlicClove",
+        "name": "garlic clove",
+        "description": "A single clove of garlic, potent and aromatic.",
+        "parent": null,
+        "suffix": null
+    },
     "CEFoodCorn": {
         "id": "CEFoodCorn",
         "name": "ear of corn",
@@ -11135,6 +12975,34 @@
         "id": "CEFoodOnion",
         "name": "onion",
         "description": "If you eat too much, you can cry tears of joy.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEFoodChanterelle": {
+        "id": "CEFoodChanterelle",
+        "name": "chanterelle",
+        "description": "A delicious mushroom.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEFoodAgaric": {
+        "id": "CEFoodAgaric",
+        "name": "fly agaric",
+        "description": "A bright red mushroom with white spots. Very pretty, and very poisonous.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEFoodLumishroom": {
+        "id": "CEFoodLumishroom",
+        "name": "lumishroom",
+        "description": "A glowing cave mushroom. It ferments right in the cap, so eating a few goes straight to your head.",
+        "parent": null,
+        "suffix": null
+    },
+    "CEFoodSilverNeedle": {
+        "id": "CEFoodSilverNeedle",
+        "name": "silver needle",
+        "description": "Bright orange berries of a frost-resistant plant. Widely used in medicine.",
         "parent": null,
         "suffix": null
     },
@@ -11179,6 +13047,20 @@
         "description": "A little cute bush! You can put some seeds in it, but sadly, they won't grow...",
         "parent": "CEPlushieBase",
         "suffix": null
+    },
+    "CESaplingBase": {
+        "id": "CESaplingBase",
+        "name": null,
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEBaseSeed": {
+        "id": "CEBaseSeed",
+        "name": null,
+        "description": null,
+        "parent": null,
+        "suffix": 1
     },
     "CEEnergyCrystalShard": {
         "id": "CEEnergyCrystalShard",
@@ -11236,6 +13118,13 @@
         "parent": null,
         "suffix": null
     },
+    "CEWeaponGunArbiter": {
+        "id": "CEWeaponGunArbiter",
+        "name": "arbiter",
+        "description": "A high quality, long range, rifle that shoots 2 powerful mana bursts in quick succession. It is loud and able to be heard by half the island.",
+        "parent": null,
+        "suffix": null
+    },
     "CEWeaponGunJustice": {
         "id": "CEWeaponGunJustice",
         "name": "Justice Revolver",
@@ -11280,6 +13169,13 @@
     },
     "CEBaseWeaponPickaxe": {
         "id": "CEBaseWeaponPickaxe",
+        "name": null,
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEBaseWeaponRapier": {
+        "id": "CEBaseWeaponRapier",
         "name": null,
         "description": null,
         "parent": null,
@@ -11337,6 +13233,55 @@
     "CEStandardImperialFloatingIsland": {
         "id": "CEStandardImperialFloatingIsland",
         "name": null,
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEStatusEffectAlchemyHaste": {
+        "id": "CEStatusEffectAlchemyHaste",
+        "name": "haste",
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEStatusEffectAlchemySlowdown": {
+        "id": "CEStatusEffectAlchemySlowdown",
+        "name": "slowdown",
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEStatusEffectAlchemyShake": {
+        "id": "CEStatusEffectAlchemyShake",
+        "name": "tremor",
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEStatusEffectAlchemyNausea": {
+        "id": "CEStatusEffectAlchemyNausea",
+        "name": "nausea",
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEStatusEffectAlchemyWeakHands": {
+        "id": "CEStatusEffectAlchemyWeakHands",
+        "name": "weak hands",
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEStatusEffectAlchemyFatigue": {
+        "id": "CEStatusEffectAlchemyFatigue",
+        "name": "fatigue",
+        "description": null,
+        "parent": null,
+        "suffix": null
+    },
+    "CEStatusEffectBradHaste": {
+        "id": "CEStatusEffectBradHaste",
+        "name": "haste",
         "description": null,
         "parent": null,
         "suffix": null
@@ -11975,25 +13920,11 @@
         "parent": "CEBaseMachinePowered",
         "suffix": null
     },
-    "CEPress": {
-        "id": "CEPress",
-        "name": "industrial press",
-        "description": "Once powered up, the heavy press will be ready to rise and crush any objects beneath it. Use specialized press platforms to achieve the desired result.",
-        "parent": "CEBaseMachinePowered",
-        "suffix": null
-    },
-    "CEPressShockWaveVFX": {
-        "id": "CEPressShockWaveVFX",
-        "name": null,
-        "description": null,
-        "parent": "CEDustTileEffect",
-        "suffix": null
-    },
-    "CEPressTargetBase": {
-        "id": "CEPressTargetBase",
-        "name": null,
-        "description": null,
-        "parent": "CEBaseMachinePowered",
+    "CEAccountingDesk": {
+        "id": "CEAccountingDesk",
+        "name": "accounting desk",
+        "description": "A desk for the paperwork of the city. Lay a clean sheet on it, pick a form and send it to the Imperial Chancery.",
+        "parent": null,
         "suffix": null
     },
     "CEBaseAutoCrafter": {
@@ -12017,6 +13948,13 @@
         "parent": "CEBaseMachinePowered",
         "suffix": null
     },
+    "CEDispenser": {
+        "id": "CEDispenser",
+        "name": "dispenser",
+        "description": "While powered, throws the items from its storage forward one by one.",
+        "parent": "CEBaseMachinePowered",
+        "suffix": null
+    },
     "CEDrill": {
         "id": "CEDrill",
         "name": "stationary drill",
@@ -12024,10 +13962,10 @@
         "parent": "CEBaseMachinePowered",
         "suffix": null
     },
-    "CEFunnel": {
-        "id": "CEFunnel",
-        "name": "funnel",
-        "description": "A device for placing items inside storage facilities or removing items from them. To extract items, attach a conveyor belt.",
+    "CEMailbox": {
+        "id": "CEMailbox",
+        "name": "mailbox",
+        "description": "Hand it something to send to a resident of the city, or take what was sent to you.",
         "parent": null,
         "suffix": null
     },
@@ -12041,7 +13979,7 @@
     "CEMurkShieldGenerator": {
         "id": "CEMurkShieldGenerator",
         "name": "murk shield generator",
-        "description": "Kindles the murk shield at every dawn, if it has power. Only one shield burns at a time, no matter how many generators there are.",
+        "description": "Kindles a murk shield at every dawn. Without power it waits and kindles it once power returns before sunset.",
         "parent": "CEBaseMachinePowered",
         "suffix": null
     },
@@ -12052,10 +13990,38 @@
         "parent": "CEBaseMachinePowered",
         "suffix": null
     },
+    "CEPressShockWaveVFX": {
+        "id": "CEPressShockWaveVFX",
+        "name": null,
+        "description": null,
+        "parent": "CEDustTileEffect",
+        "suffix": null
+    },
+    "CEPulseProjector": {
+        "id": "CEPulseProjector",
+        "name": "pulse projector",
+        "description": "Projects the island and every charged pulse amulet on it. Flashes when one of the wearers is dying or dead.",
+        "parent": "CEBaseMachinePowered",
+        "suffix": null
+    },
     "CERecycler": {
         "id": "CERecycler",
         "name": "recycler",
         "description": "A large destructive machine used to extract energy from magical items by destroying them. It can also be used as a way to recycle items into basic materials.",
+        "parent": "CEBaseMachinePowered",
+        "suffix": null
+    },
+    "CEResidentRegistry": {
+        "id": "CEResidentRegistry",
+        "name": "resident registry",
+        "description": "Projects the list of every resident of the city and the job they hold right now.",
+        "parent": "CEBaseMachinePowered",
+        "suffix": null
+    },
+    "CERevivalTable": {
+        "id": "CERevivalTable",
+        "name": "revival table",
+        "description": "A powered table that strikes whoever is strapped to it with a discharge. A healed enough corpse comes back to life, a living one gets burned.",
         "parent": "CEBaseMachinePowered",
         "suffix": null
     },
@@ -12195,6 +14161,16 @@
         ],
         "suffix": null
     },
+    "CEPlantEnergyIvy": {
+        "id": "CEPlantEnergyIvy",
+        "name": "energy ivy",
+        "description": "A creeping plant that gathers magical energy. Once fully grown, it starts radiating it back into the air.",
+        "parent": [
+            "CEPlantBase",
+            "CEPlantBaseMetabolizerSlow"
+        ],
+        "suffix": null
+    },
     "CEPlantGarlic": {
         "id": "CEPlantGarlic",
         "name": "garlic",
@@ -12249,6 +14225,16 @@
         "id": "CEPlantPumpkin",
         "name": "pumpkin",
         "description": "Legends say there is a pumpkin king who stares into your soul through the crowns of trees.",
+        "parent": [
+            "CEPlantBase",
+            "CEPlantBaseMetabolizerMedium"
+        ],
+        "suffix": null
+    },
+    "CEPlantSilverNeedle": {
+        "id": "CEPlantSilverNeedle",
+        "name": "silver needle",
+        "description": "Blue sharp shoots breaking through the snow, with bright orange berries. The ability of this plant to survive even in regions with severe frosts is simply amazing.",
         "parent": [
             "CEPlantBase",
             "CEPlantBaseMetabolizerMedium"

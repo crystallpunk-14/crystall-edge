@@ -9,22 +9,8 @@
 # Table: null
 
 # CrystallEdge migration zone
-
-# 2026-12-03
-CESpawnPointOrderly: CESpawnPointDoctor
-CEChestFilledOrderly: CEChestFilledDoctor
-CEBedsideTableFilledOrderly: CEBedsideTableFilledDoctor
-CEWalletFilledOrderly: CEWalletFilledDoctor
-
-# 2026-12-01
-CEPassport: null
-
-# 2026-11-30
-CEMachineFrame: null
-
-# 2026-11-24
-CEBloodpack: null
-CEBloodpack10: null
+# New entries go to the END of this zone, right above "CrystallEdge migration zone end",
+# under a "# YYYY-MM-DD" header (reuse the header if today's one is already last).
 
 # 2025-11-08
 CEWallFrameStonebrick: CEWallFrameStoneBrick
@@ -448,6 +434,35 @@ CEMachinePartDimensionalMatrix5: CEEnergyCrystalCell
 CEPress: null
 CEMachineCorePress: CEMachineCoreIndustrialPress
 CEPressTargetAnvil: null
+
+# 2026-11-24
+CEBloodpack: null
+CEBloodpack10: null
+
+# 2026-11-30
+CEMachineFrame: null
+
+# 2026-12-01
+CEPassport: null
+
+# 2026-12-02
+CEAlchemyTuner: CESolutionNormalizer
+
+# 2026-12-03
+CESpawnPointOrderly: CESpawnPointDoctor
+CEChestFilledOrderly: CEChestFilledDoctor
+CEBedsideTableFilledOrderly: CEBedsideTableFilledDoctor
+CEWalletFilledOrderly: CEWalletFilledDoctor
+
+# 2026-12-05
+# Terminal removed
+CEPipeTerminalDebug: CEDispenser
+CEMachineCoreTerminal: CEMachineCoreDispenser
+# Lock forge merged into key forge
+CELockForge: CEKeyForge
+CEMachineCoreLockForge: CEMachineCoreKeyForge
+# Omni key became the skeleton key
+CEKeyUniversal: CESkeletonKey
 
 # CrystallEdge migration zone end
 
@@ -1997,7 +2012,3 @@ TargetClown: null
 VisitorClownSpawner: null
 
 # P.s. Dont paste CrystallEdge migrations here, we have dedicated CE block in start of this file
-
-
-# 2026-12-02
-CEAlchemyTuner: CESolutionNormalizer

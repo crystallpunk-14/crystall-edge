@@ -481,25 +481,6 @@
   resultCount: 1
 
 - type: workbenchRecipe
-  id: MachineCoreLockForge
-  parent: BaseAssemblyShopRecipe
-  category: MachineCore
-  craftTime: 2.0
-  requirements:
-  - !type:StackResource
-    stack: CEBrassBar
-    count: 2
-  - !type:StackResource
-    stack: CEBrassSheet
-    count: 4
-  - !type:StackResource
-    stack: CEIronBar
-    count: 3
-  result: CEMachineCoreLockForge
-  preview: CELockForge
-  resultCount: 1
-
-- type: workbenchRecipe
   id: MachineCoreGeneratorMagicCapacitor
   parent: BaseAssemblyShopRecipe
   category: MachineCore

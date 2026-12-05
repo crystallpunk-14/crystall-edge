@@ -6,11 +6,12 @@
   color: White
 
 - type: waypointer
+  abstract: true
   parent: BaseWaypointer
-  id: OreCoreWaypointer
-  color: "#e17d44"
+  id: BaseOreCoreWaypointer
   trackedComponents:
   - type: CEOreVein
+    # Only the presence of the component is tracked, but its required fields must be filled for the prototype to load.
     damage:
       types:
         Structural: 60
@@ -19,6 +20,54 @@
       - id: CEIronOre1
   maxRange: 10
   workOnGrid: true
+
+- type: waypointer
+  parent: BaseOreCoreWaypointer
+  id: OreCoreIronWaypointer
+  color: "#c0c8d4"
+  whitelist:
+    tags:
+    - CEOreVeinIron
+
+- type: waypointer
+  parent: BaseOreCoreWaypointer
+  id: OreCoreCoalWaypointer
+  color: "#6b6b6b"
+  whitelist:
+    tags:
+    - CEOreVeinCoal
+
+- type: waypointer
+  parent: BaseOreCoreWaypointer
+  id: OreCoreCrystalWaypointer
+  color: "#00ddff"
+  whitelist:
+    tags:
+    - CEOreVeinCrystal
+
+- type: waypointer
+  parent: BaseOreCoreWaypointer
+  id: OreCoreDiamondWaypointer
+  color: "#b48cff"
+  whitelist:
+    tags:
+    - CEOreVeinDiamond
+
+- type: waypointer
+  parent: BaseOreCoreWaypointer
+  id: OreCoreGoldWaypointer
+  color: "#ffd23f"
+  whitelist:
+    tags:
+    - CEOreVeinGold
+
+- type: waypointer
+  parent: BaseOreCoreWaypointer
+  id: OreCoreBrassWaypointer
+  color: "#d9772f"
+  whitelist:
+    tags:
+    - CEOreVeinBrass
 
 - type: waypointer
   parent: BaseWaypointer

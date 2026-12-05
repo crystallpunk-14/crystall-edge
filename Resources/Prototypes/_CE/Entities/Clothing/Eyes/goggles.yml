@@ -53,7 +53,12 @@
   - type: VisionCorrection
   - type: CEWaypointerClothing
     waypointerProtoIds:
-    - OreCoreWaypointer
+    - OreCoreIronWaypointer
+    - OreCoreCoalWaypointer
+    - OreCoreCrystalWaypointer
+    - OreCoreDiamondWaypointer
+    - OreCoreGoldWaypointer
+    - OreCoreBrassWaypointer
   - type: GuideHelp
     guides:
     - CEMiningGuideEN

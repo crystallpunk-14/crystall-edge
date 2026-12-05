@@ -1,7 +1,8 @@
 - type: entity
   parent: CEBaseAutoCrafter
-  id: CEBaseLockKeyForge
-  abstract: true
+  id: CEKeyForge
+  name: key forge
+  description: An automated machine that cuts keys and assembles locks of the configured shape out of iron bars.
   components:
   - type: ActivatableUI
     key: enum.CELockKeyForgeUiKey.Key
@@ -12,6 +13,12 @@
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
   - type: CELockKeyForge
+  - type: CEPackable
+    result: CEMachineCoreKeyForge
+  - type: CEWorkbench
+    recipeTags:
+    - CERecipeKeyForge
+    selectedRecipe: KeyForgeKey
   - type: Sprite # TODO: placeholder sprite
     snapCardinals: true
     drawdepth: Mobs
@@ -25,29 +32,3 @@
     guides:
     - CELocksKeysGuideEN
     - CELocksKeysGuideRU
-
-- type: entity
-  parent: CEBaseLockKeyForge
-  id: CEKeyForge
-  name: key forge
-  description: An automated machine that cuts keys of the configured shape out of iron bars.
-  components:
-  - type: CEPackable
-    result: CEMachineCoreKeyForge
-  - type: CEWorkbench
-    recipeTags:
-    - CERecipeKeyForge
-    selectedRecipe: KeyForgeKey
-
-- type: entity
-  parent: CEBaseLockKeyForge
-  id: CELockForge
-  name: lock forge
-  description: An automated machine that assembles locks of the configured shape out of iron bars.
-  components:
-  - type: CEPackable
-    result: CEMachineCoreLockForge
-  - type: CEWorkbench
-    recipeTags:
-    - CERecipeLockForge
-    selectedRecipe: LockForgeLock

@@ -446,6 +446,26 @@ public sealed partial class CEMurkConsumingRuleSystem : GameRuleSystem<CEMurkCon
     }
 
     /// <summary>
+    /// How long until the running Restoration Ritual completes, if an active rule has one.
+    /// </summary>
+    public bool TryGetRitualTimeLeft(out TimeSpan timeLeft)
+    {
+        timeLeft = TimeSpan.Zero;
+
+        var query = QueryActiveRules();
+        while (query.MoveNext(out _, out _, out var consuming, out _))
+        {
+            if (consuming.RitualStartTime is not { } ritualStart)
+                return false;
+
+            timeLeft = ritualStart + consuming.RitualDuration - Timing.CurTime;
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// The highest number of active players seen this round, if a rule is active.
     /// </summary>
     public bool TryGetMaxOnline(out int maxOnline)

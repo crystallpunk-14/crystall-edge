@@ -71,18 +71,24 @@ public sealed partial class CERitualSiegeComponent : Component
     [DataField]
     public TimeSpan FirstCalmDuration = TimeSpan.FromSeconds(10);
 
-    // With the ~125 s ritual track these phases fit at least 4 waves (usually 5).
+    // Fixed so every ritual gets the same waves: at 10, 38, 66 and 94 s of the ~125 s ritual track.
     [DataField]
-    public TimeSpan MinCalmDuration = TimeSpan.FromSeconds(8);
+    public TimeSpan CalmDuration = TimeSpan.FromSeconds(10);
 
     [DataField]
-    public TimeSpan MaxCalmDuration = TimeSpan.FromSeconds(12);
+    public TimeSpan DangerDuration = TimeSpan.FromSeconds(18);
 
+    /// <summary>
+    /// No new danger phase starts with less than this left of the ritual, so the last wave has time to fight.
+    /// </summary>
     [DataField]
-    public TimeSpan MinDangerDuration = TimeSpan.FromSeconds(15);
+    public TimeSpan MinWaveTimeLeft = TimeSpan.FromSeconds(30);
 
+    /// <summary>
+    /// Each mob of a wave appears after its own random delay up to this one.
+    /// </summary>
     [DataField]
-    public TimeSpan MaxDangerDuration = TimeSpan.FromSeconds(20);
+    public TimeSpan MaxSpawnDelay = TimeSpan.FromSeconds(1);
 
     [DataField]
     public EntProtoId CalmWeather = "CEWeatherMurkStorm";
@@ -107,4 +113,20 @@ public sealed partial class CERitualSiegeComponent : Component
 
     [DataField]
     public TimeSpan NextPhaseTime;
+
+    /// <summary>
+    /// Mobs of the current wave that haven't appeared yet.
+    /// </summary>
+    [DataField]
+    public List<CERitualSiegePendingSpawn> PendingSpawns = new();
+}
+
+[DataDefinition]
+public sealed partial class CERitualSiegePendingSpawn
+{
+    [DataField]
+    public EntProtoId Proto;
+
+    [DataField]
+    public TimeSpan Time;
 }

@@ -113,19 +113,7 @@ public abstract partial class CESharedLockKeySystem : EntitySystem
                 return;
         }
 
-        var keyShape = key.Comp.Shape;
-        var lockShape = target.Comp.Shape;
-
-        var isEqual = keyShape.SequenceEqual(lockShape);
-
-        // Make new shape for key and force equality for this use
-        if (HasComp<CEKeyUniversalComponent>(key) && !isEqual && TrySetShape((key, key.Comp), lockShape))
-        {
-            _popup.PopupClient(Loc.GetString("ce-lock-key-transforming"), key, user);
-            isEqual = true;
-        }
-
-        if (isEqual)
+        if (KeyFits(key, target))
         {
             if (lockComp.Locked)
                 _lock.TryUnlock(target, user);
@@ -136,9 +124,17 @@ public abstract partial class CESharedLockKeySystem : EntitySystem
             _popup.PopupClient(Loc.GetString("ce-lock-key-no-fit"), target, user);
     }
 
+    private bool KeyFits(Entity<CEKeyComponent> key, Entity<CELockComponent> target)
+    {
+        return HasComp<CEKeyUniversalComponent>(key) || key.Comp.Shape.SequenceEqual(target.Comp.Shape);
+    }
+
     [SubscribeLocalEvent]
     private void OnKeyExamine(Entity<CEKeyComponent> ent, ref ExaminedEvent args)
     {
+        if (HasComp<CEKeyUniversalComponent>(ent))
+            return;
+
         var parent = Transform(ent).ParentUid;
         if (parent != args.Examiner)
             return;

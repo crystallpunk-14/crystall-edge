@@ -12,8 +12,8 @@
 
 - type: workbenchRecipe
   id: LockForgeLock
-  tag: CERecipeLockForge
-  workbench: CELockForge
+  tag: CERecipeKeyForge
+  workbench: CEKeyForge
   craftTime: 3
   requirements:
   - !type:StackResource

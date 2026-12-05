@@ -200,14 +200,6 @@
     price: 350
 
 - type: entity
-  id: CEMachineCoreTerminal
-  parent: CEBaseMachineCore
-  suffix: terminal
-  components:
-  - type: CEPlaceable
-    prototype: CEPipeTerminalDebug
-
-- type: entity
   id: CEMachineCoreGeneratorMagicCapacitor
   parent: CEBaseMachineCore
   suffix: magic capacitor
@@ -319,20 +311,6 @@
   components:
   - type: CEPlaceable
     prototype: CEKeyForge
-  - type: StaticPrice
-    price: 60
-  - type: GuideHelp
-    guides:
-    - CELocksKeysGuideEN
-    - CELocksKeysGuideRU
-
-- type: entity
-  id: CEMachineCoreLockForge
-  parent: CEBaseMachineCore
-  suffix: lock forge
-  components:
-  - type: CEPlaceable
-    prototype: CELockForge
   - type: StaticPrice
     price: 60
   - type: GuideHelp

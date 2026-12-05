@@ -15,13 +15,14 @@ using Content.Shared.Weather;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server._CE.RitualSiege;
 
 /// <summary>
 /// Runs <see cref="CERitualSiegeComponent"/>: replaces the station weather with the murk storm once the
 /// Restoration Ritual starts, then alternates calm and danger phases, spawning a player-scaled wave of
-/// murk mobs around the Lucson Sphere at the start of every danger phase.
+/// murk mobs around the Lucson Sphere at the start of every danger phase, each mob after a short random delay.
 /// </summary>
 public sealed partial class CERitualSiegeSystem : GameRuleSystem<CERitualSiegeComponent>
 {
@@ -31,6 +32,7 @@ public sealed partial class CERitualSiegeSystem : GameRuleSystem<CERitualSiegeCo
     [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private CEGOAPSystem _goap = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
 
@@ -70,6 +72,7 @@ public sealed partial class CERitualSiegeSystem : GameRuleSystem<CERitualSiegeCo
         siege.Sphere = null;
         siege.Network = null;
         siege.Danger = false;
+        siege.PendingSpawns.Clear();
     }
 
     private void StartSiege(CERitualSiegeComponent siege, EntityUid sphere)
@@ -126,25 +129,71 @@ public sealed partial class CERitualSiegeSystem : GameRuleSystem<CERitualSiegeCo
             sphereComp.State != CEMurkSphereState.Ritual)
             return;
 
+        SpawnPending(component, sphere);
+
         if (Timing.CurTime < component.NextPhaseTime)
+            return;
+
+        // Too close to the end for another wave: the calm lasts until the ritual is over.
+        if (!component.Danger &&
+            _consuming.TryGetRitualTimeLeft(out var timeLeft) &&
+            timeLeft < component.MinWaveTimeLeft)
             return;
 
         component.Danger = !component.Danger;
 
         if (component.Danger)
         {
-            component.NextPhaseTime = Timing.CurTime + RobustRandom.Next(component.MinDangerDuration, component.MaxDangerDuration);
+            component.NextPhaseTime = Timing.CurTime + component.DangerDuration;
             SetSiegeWeather(component, component.DangerWeather);
-            SpawnWave(component, sphere);
+            QueueWave(component);
         }
         else
         {
-            component.NextPhaseTime = Timing.CurTime + RobustRandom.Next(component.MinCalmDuration, component.MaxCalmDuration);
+            component.NextPhaseTime = Timing.CurTime + component.CalmDuration;
             SetSiegeWeather(component, component.CalmWeather);
         }
     }
 
-    private void SpawnWave(CERitualSiegeComponent siege, EntityUid sphere)
+    private void QueueWave(CERitualSiegeComponent siege)
+    {
+        _consuming.TryGetMaxOnline(out var maxOnline);
+        _consuming.TryGetRitualProgress(out var progress);
+
+        var multiplier = MathHelper.Lerp(siege.StartMultiplier, siege.EndMultiplier, progress);
+        var threat = siege.BaseRolls + siege.RollsPerPlayer * MathF.Pow(maxOnline, siege.PlayerExponent);
+        var rolls = (int) MathF.Round(threat * multiplier);
+
+        for (var i = 0; i < rolls; i++)
+        {
+            foreach (var proto in _entityTable.GetSpawns(siege.Table, _random))
+            {
+                siege.PendingSpawns.Add(new CERitualSiegePendingSpawn
+                {
+                    Proto = proto,
+                    Time = Timing.CurTime + _random.Next(TimeSpan.Zero, siege.MaxSpawnDelay),
+                });
+            }
+        }
+    }
+
+    /// <summary>
+    /// Spawns the queued mobs whose delay has passed around the sphere.
+    /// </summary>
+    private void SpawnPending(CERitualSiegeComponent siege, EntityUid sphere)
+    {
+        for (var i = siege.PendingSpawns.Count - 1; i >= 0; i--)
+        {
+            var pending = siege.PendingSpawns[i];
+            if (Timing.CurTime < pending.Time)
+                continue;
+
+            siege.PendingSpawns.RemoveAt(i);
+            SpawnMob(siege, sphere, pending.Proto);
+        }
+    }
+
+    private void SpawnMob(CERitualSiegeComponent siege, EntityUid sphere, EntProtoId proto)
     {
         var sphereXform = Transform(sphere);
         if (sphereXform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp))
@@ -153,28 +202,15 @@ public sealed partial class CERitualSiegeSystem : GameRuleSystem<CERitualSiegeCo
             return;
         }
 
-        _consuming.TryGetMaxOnline(out var maxOnline);
-        _consuming.TryGetRitualProgress(out var progress);
-
-        var multiplier = MathHelper.Lerp(siege.StartMultiplier, siege.EndMultiplier, progress);
-        var threat = siege.BaseRolls + siege.RollsPerPlayer * MathF.Pow(maxOnline, siege.PlayerExponent);
-        var rolls = (int) MathF.Round(threat * multiplier);
-
         var center = _transform.GetWorldPosition(sphereXform);
-        for (var i = 0; i < rolls; i++)
-        {
-            foreach (var proto in _entityTable.GetSpawns(siege.Table, RobustRandom))
-            {
-                if (!TryFindSpawnTile(siege, (grid, gridComp), center, out var coords))
-                    continue;
+        if (!TryFindSpawnTile(siege, (grid, gridComp), center, out var coords))
+            return;
 
-                var mob = Spawn(proto, coords);
+        var mob = Spawn(proto, coords);
 
-                // The mobs see only a few tiles: tell them where the sphere is right away.
-                if (TryComp<CEGOAPComponent>(mob, out var goap))
-                    _goap.Remember((mob, goap), sphere, sphereXform.Coordinates, siege.SphereMemory);
-            }
-        }
+        // The mobs see only a few tiles: tell them where the sphere is right away.
+        if (TryComp<CEGOAPComponent>(mob, out var goap))
+            _goap.Remember((mob, goap), sphere, sphereXform.Coordinates, siege.SphereMemory);
     }
 
     /// <summary>
@@ -188,8 +224,8 @@ public sealed partial class CERitualSiegeSystem : GameRuleSystem<CERitualSiegeCo
     {
         for (var attempt = 0; attempt < siege.SpawnAttempts; attempt++)
         {
-            var distance = RobustRandom.NextFloat(siege.MinSpawnRadius, siege.MaxSpawnRadius);
-            var position = center + RobustRandom.NextAngle().ToVec() * distance;
+            var distance = _random.NextFloat(siege.MinSpawnRadius, siege.MaxSpawnRadius);
+            var position = center + _random.NextAngle().ToVec() * distance;
 
             if (!_map.TryGetTileRef(grid, grid.Comp, position, out var tile) || tile.Tile.IsEmpty)
                 continue;

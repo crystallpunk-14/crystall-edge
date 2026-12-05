@@ -1,6 +1,7 @@
 using Content.Server._CE.Workbench;
 using Content.Shared._CE.LockKey;
 using Content.Shared._CE.LockKey.Components;
+using Content.Shared._CE.Workbench;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
@@ -44,6 +45,13 @@ public sealed partial class CELockKeyForgeSystem : EntitySystem
         UpdateUi(ent);
     }
 
+    // The workbench applies the new recipe first, then the preview is refreshed
+    [SubscribeLocalEvent(after: [typeof(CEWorkbenchSystem)])]
+    private void OnSelectRecipe(Entity<CELockKeyForgeComponent> ent, ref CEWorkbenchUiClickRecipeMessage args)
+    {
+        UpdateUi(ent);
+    }
+
     [SubscribeLocalEvent]
     private void OnCrafted(Entity<CELockKeyForgeComponent> ent, ref CEWorkbenchCraftedEvent args)
     {
@@ -59,14 +67,21 @@ public sealed partial class CELockKeyForgeSystem : EntitySystem
 
     private void UpdateUi(Entity<CELockKeyForgeComponent> ent)
     {
+        if (!TryComp<CEWorkbenchComponent>(ent, out var workbench))
+            return;
+
         EntProtoId? result = null;
-        if (TryComp<CEWorkbenchComponent>(ent, out var workbench) &&
-            _proto.Resolve(workbench.SelectedRecipe, out var recipe))
+        if (_proto.Resolve(workbench.SelectedRecipe, out var recipe))
             result = recipe.Result;
 
         _ui.SetUiState(ent.Owner,
             CELockKeyForgeUiKey.Key,
-            new CELockKeyForgeUiState(new List<int>(ent.Comp.Shape), ent.Comp.MaxComplexity, result));
+            new CELockKeyForgeUiState(new List<int>(ent.Comp.Shape),
+                ent.Comp.MaxComplexity,
+                result,
+                ent.Comp.KeyRecipe,
+                ent.Comp.LockRecipe,
+                workbench.SelectedRecipe));
     }
 
     private static bool IsValidShape(CELockKeyForgeComponent forge, List<int> shape)

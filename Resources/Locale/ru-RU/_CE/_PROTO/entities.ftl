@@ -38,6 +38,14 @@ ent-CEOrganGoblinExternal = { "" }
     .desc = { "" }
     .suffix = goblin
 
+ent-CEOrganGweeny = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyExternal = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
 ent-CEOrganHuman = { "" }
     .desc = { "" }
     .suffix = human
@@ -45,6 +53,14 @@ ent-CEOrganHuman = { "" }
 ent-CEOrganHumanExternal = { "" }
     .desc = { "" }
     .suffix = human
+
+ent-CEOrganInfernal = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalExternal = { "" }
+    .desc = { "" }
+    .suffix = infernal
 
 ent-CEOrganSilva = { "" }
     .desc = { "" }
@@ -62,14 +78,6 @@ ent-CEOrganSkeletonExternal = { "" }
     .desc = { "" }
     .suffix = skeleton
 
-ent-CEOrganInfernal = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalExternal = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
 ent-CEActionEnergyScannerMode = Переключить режим сканера
     .desc = Меняет, какие энергетические трубы показывают очки: текущий уровень и нижний, только текущий, текущий и верхний или ничего.
 
@@ -81,6 +89,9 @@ ent-CEActionZFlightDown = Спуститься
 
 ent-CEActionZFlightToggle = Переключить режим полёта
     .desc = Включает или выключает режим полёта
+
+ent-CEActionEnterLimbo = Уйти в мир иной
+    .desc = Покиньте своё тело и отправьтесь в лимб. Воскресить вас будет уже невозможно.
 
 ent-CEActionMurkStartConversation = Завести разговор
     .desc = Говорит что-нибудь кому-то поблизости и ждёт ответа.
@@ -117,6 +128,15 @@ ent-CEClothingBeltQuiverBolts = { ent-CEClothingBeltQuiver }
     .desc = { ent-CEClothingBeltQuiver.desc }
     .suffix = Filled, Crossbow bolts
 
+ent-CEClothingCloakGovernor = плащ губернатора
+    .desc = Величественный белый плащ с золотой отделкой, который носит губернатор.
+
+ent-CEClothingCloakJacketWhite = белый камзол
+    .desc = Длинный белый камзол с золотыми пуговицами.
+
+ent-CEClothingCloakHospitalWarden = плащ смотрителя госпиталя
+    .desc = Чистый белый плащ, который глава госпиталя носит поверх платья.
+
 ent-CEClothingCloakBartenderVest1 = жилет бармена
     .desc = Элегантный жилет для элегантного бармена.
 
@@ -150,11 +170,14 @@ ent-CEClothingEyesGlasses = очки
 ent-CEClothingEyesAlchemyGlasses = алхимические очки
     .desc = Особые очки, пропитанные магией, позволяющие ясно видеть состав любых смесей.
 
+ent-CEClothingEyesMedicalGlasses = медицинские очки
+    .desc = Очки, показывающие, насколько существо ранено и измотано. При осмотре здоровья через них можно получить более точные сведения.
+
 ent-CEClothingEyesMiningGlasses = шахтёрские очки
     .desc = Шахтёрские очки, настроенные на поиск ближайших рудных жил.
 
 ent-CEClothingEyesEnergyScanner = очки-энергосканер
-    .desc = Инженерные очки, показывающие течение маны по трубам даже сквозь стены и перекрытия, а также подробные показания энергосетей.
+    .desc = Инженерные очки, показывающие течение маны по трубам даже сквозь стены и перекрытия, подробные показания энергосетей и запас маны в существе или предмете.
 
 ent-CEClothingEyesMonocle = монокль
     .desc = Аристократично, изысканно.
@@ -180,14 +203,17 @@ ent-CEClothingGlovesJagermeister = перчатки егеря
 ent-CEClothingGlovesLeather = кожаные перчатки
     .desc = Говорят, в них можно держать свежеотлитый слиток, но проверять всё же не стоит.
 
+ent-CEClothingGlovesMedical = медицинские перчатки
+    .desc = Тонкие белые перчатки, сохраняющие руки чистыми во время лечения.
+
+ent-CEClothingGlovesWhite = белые перчатки
+    .desc = Чистые белые перчатки. Лучше ничего в них не трогать.
+
 ent-CEClothingWristwatch = латунные наручные часы
     .desc = Небольшие латунные часы, которые носят на запястье. Показывают, сколько времени осталось до рассвета или заката.
 
 ent-CEClothingWristwatchGold = золотые наручные часы
     .desc = Дорогие позолоченные часы, которые носят на запястье. Показывают, сколько времени осталось до рассвета или заката.
-
-ent-CECompassLucson = компас Люксона
-    .desc = Латунный компас, стрелка которого всегда указывает на Сферу Люксона, как бы глубоко под землёй или высоко над ней вы ни находились.
 
 ent-CEClothingHeadBandanaAlchemist = платок алхимика
     .desc = Скрывает ваши волосы от химических паров
@@ -210,8 +236,14 @@ ent-CEClothingHeadBeretGuildYellow = жёлтый берет рабочего г
 ent-CEClothingHeadBeretMercenary = берет наёмника
     .desc = Потёртый берет, носимый свободными наёмниками. Его изношенный вид говорит о бесчисленных битвах и контрактах.
 
+ent-CEClothingHeadBeretDoctor = берет доктора
+    .desc = Мягкий берет, который носят доктора госпиталя.
+
 ent-CEClothingHeadCapSheriff = кепка шерифа
     .desc = Стандартная кепка, которую носит шериф.
+
+ent-CEClothingHeadCapOrderly = шапочка санитара
+    .desc = Аккуратная шапочка, которую носят санитары госпиталя.
 
 ent-CEClothingHeadFedoraSheriff = шляпа шерифа
     .desc = Стильная шляпа-федора, которую носит шериф.
@@ -233,6 +265,24 @@ ent-CEClothingHeadFedoraRed = красная федора
 
 ent-CEClothingHeadFedoraBrown = коричневая федора
     .desc = Яркая коричневая федора, которую носят охотники-ветераны.
+
+ent-CEClothingHeadCapGovernor = фуражка губернатора
+    .desc = Белая фуражка с золотой кокардой, которую носит губернатор.
+
+ent-CEClothingHeadFedoraGovernor = федора губернатора
+    .desc = Белая федора с золотой отделкой, которую носит губернатор.
+
+ent-CEClothingHeadPlumedHatGovernor = шляпа губернатора с пером
+    .desc = Высокая белая шляпа с золотой лентой и пером.
+
+ent-CEClothingHeadBowlerHatWhite = белый котелок
+    .desc = Безупречно белый котелок.
+
+ent-CEClothingHeadBeretGovernor = берет губернатора
+    .desc = Белый берет с золотой отделкой, который носит губернатор.
+
+ent-CEClothingHeadWideHatGovernor = широкая шляпа губернатора
+    .desc = Белая широкополая шляпа с пером, которую носит губернатор.
 
 ent-CEClothingHeadHelmetSheriff = шлем шерифа
     .desc = Прочный шлем, который шериф носит для защиты в опасных ситуациях.
@@ -273,6 +323,12 @@ ent-CEClothingHeadWreath = венок
 ent-CEClothingHeadBowlerLeather = кожаный котелок
     .desc = Выглядит достаточно крепким, чтобы выдержать пару падающих на лоб камней. Но это не точно.
 
+ent-CEClothingHeadNurseHat = сестринская шапочка
+    .desc = Накрахмаленная белая шапочка, которую носит глава госпиталя.
+
+ent-CEClothingHeadMirrorHat = лобный рефлектор
+    .desc = Вогнутое зеркало на ремешке, крепящееся на лоб, чтобы направлять свет на то, что осматривает лекарь.
+
 ent-CEClothingHeadBeretBartender = берет бармена
     .desc = Аккуратный берет, который носят бармены таверн.
 
@@ -285,6 +341,9 @@ ent-CEClothingHeadChefHat1 = поварской колпак
 ent-CEClothingHeadChefHat2 = поварская шапочка
     .desc = Практичная кухонная шапочка, которую носят повара таверн.
 
+ent-CEClothingHeadBowlerTavernmaster = котелок трактирщика
+    .desc = Нет! Это не лепрекон!
+
 ent-CEClothingHeadTriangularSheriff = треугольная шляпа шерифа
     .desc = Отличительная треугольная шляпа, которую носит шериф. Её уникальная форма позволяет узнать шерифа издалека.
 
@@ -296,15 +355,6 @@ ent-CEClothingHeadTriangularLeatherGolden = золотая кожаная тре
 
 ent-CEClothingMaskSteelMask = стальная маска
     .desc = Стальная маска, защищающая лицо от внешнего воздействия железа.
-
-ent-CEClothingMaskNeckerchief = шейный платок
-    .desc = Скрывает ваше лицо, как может.
-
-ent-CEClothingMaskRedNeckerchief = красный шейный платок
-    .desc = Скрывает ваше лицо, как может.
-
-ent-CEClothingMaskGreenNeckerchief = зелёный шейный платок
-    .desc = Скрывает ваше лицо, как может.
 
 ent-CEClothingMaskBoneMask = костяная маска
     .desc = Костяная маска, сделанная из человеческих костей.
@@ -333,11 +383,11 @@ ent-CEClothingOuterClothingBrassInsulator = латунный изолятор д
 ent-CEClothingOuterClothingBase = { "" }
     .desc = Броня или что-то важное, что нужно носить.
 
-ent-CEClothingPantsBase = { "" }
-    .desc = Штаны, чтобы защитить мои бедра от холода.
-
 ent-CEClothingPantsDress = { "" }
     .desc = Просторная, женственная юбка
+
+ent-CEClothingPantsExpensive = дорогие штаны
+    .desc = Белые штаны с золотыми лампасами.
 
 ent-CEClothingPantsAristocratic = аристократические штаны
     .desc = Аристократические штаны, достойные дворянина.
@@ -372,14 +422,14 @@ ent-CEClothingPantsMerchantsPantaloons = шаровары купца
 ent-CEClothingPantsEngineering = инженерные штаны
     .desc = Прочные штаны для выносливых людей.
 
+ent-CEClothingPantsMedicalSkirt = медицинская юбка
+    .desc = Практичная юбка в цветах госпиталя.
+
 ent-CEClothingPantsTavern = штаны работника таверны
     .desc = Простые штаны для тех, кто весь день на ногах.
 
 ent-CEClothingPantsTavernSkirt = юбка работницы таверны
     .desc = Практичная юбка для работы в шумной таверне.
-
-ent-CEClothingShirtBase = { "" }
-    .desc = Приятный на ощупь материал в удобной, свободной форме рубашки.
 
 ent-CEClothingShirtDressBlack = чёрное платье
     .desc = Гладкое чёрное платье, подходящее для официальных случаев.
@@ -456,6 +506,33 @@ ent-CEClothingShirtDressMerchant = платье купца
 ent-CEClothingShirtEngineeringDress = инженерное платье
     .desc = Девушки тоже занимаются физически тяжёлой работой, и им тоже хочется выглядеть мило!
 
+ent-CEClothingShirtDressNurse = платье медсестры
+    .desc = Скромное, безупречно ухоженное платье, которое носят работники госпиталя.
+
+ent-CEClothingShirtDressWhiteTeal = бело-бирюзовое платье
+    .desc = Чистое белое платье с бирюзовыми акцентами, излюбленное работниками госпиталя.
+
+ent-CEClothingShirtDressOpenGreen = открытое зелёное платье
+    .desc = Светло-зелёное платье с открытым передом, в котором удобно двигаться во время долгой работы.
+
+ent-CEClothingShirtDressTealPanel = платье с бирюзовой вставкой
+    .desc = Белый лиф поверх тёмной юбки с бирюзовой вставкой.
+
+ent-CEClothingShirtDressMedicalGreenBelt = зелёное платье с ремнём
+    .desc = Тёмно-зелёное платье, перехваченное коричневым ремнём.
+
+ent-CEClothingShirtDressTealCollar = бирюзовое платье с воротником
+    .desc = Бирюзовое платье с аккуратным воротничком.
+
+ent-CEClothingShirtExpensive = дорогая рубаха
+    .desc = Белая рубаха с золотой вышивкой. Стоит больше, чем многие зарабатывают за неделю.
+
+ent-CEClothingShirtJacketWhite = белоснежный жакет
+    .desc = Белоснежный жакет с золотыми деталями.
+
+ent-CEClothingShirtDressPurity = платье-мантия чистоты
+    .desc = Длинное белое платье-мантия с золотой отделкой.
+
 ent-CEClothingShirtWarriorGarb = боевое облачение
     .desc = Грубое и практичное облачение, носимое воинами и бойцами. Созданная для прочности и свободы движений в бою.
 
@@ -531,6 +608,21 @@ ent-CEClothingShirtAcademyRobe = мантия академии
 ent-CEClothingShirtAcademyRobe2 = мантия академии
     .desc = Парадная мантия, которую носят учёные Тауматургической академии.
 
+ent-CEClothingShirtMedicalWhite = белая медицинская рубашка
+    .desc = Простая белая рубашка, которую легко содержать в чистоте.
+
+ent-CEClothingShirtMedicalGreenCollar = рубашка с зелёным воротником
+    .desc = Зелёная рубашка с высоким воротником.
+
+ent-CEClothingShirtMedicalOpenTeal = открытая бирюзовая рубашка
+    .desc = Бирюзовая рубашка с открытым воротом.
+
+ent-CEClothingShirtMedicalOpenGreen = открытая зелёная рубашка
+    .desc = Зелёная рубашка с открытым воротом.
+
+ent-CEClothingShirtMedicalWhiteTeal = бело-бирюзовая рубашка
+    .desc = Белая рубашка с бирюзовой отделкой.
+
 ent-CEClothingShirtBartender = рубашка бармена
     .desc = Чистая рубашка, чтобы разливать напитки и выслушивать жалобы.
 
@@ -548,6 +640,9 @@ ent-CEClothingShirtFarmer1 = рубашка фермера
 
 ent-CEClothingShirtFarmer2 = рабочая рубашка фермера
     .desc = Залатанная рубашка, повидавшая немало урожаев.
+
+ent-CEClothingShoesGilded = позолоченные ботинки
+    .desc = Ботинки с позолоченными шнурками и отделкой.
 
 ent-CEClothingShoesBlack = простые чёрные сапоги
     .desc = Они не будут задерживать влагу, но это лучше, чем ходить босиком.
@@ -569,6 +664,12 @@ ent-CEClothingShoesPinkSlippers = розовые тапочки
 
 ent-CEClothingShoesHeels = туфли на каблуках
     .desc = Элегантные туфли на высоком каблуке.
+
+ent-CEClothingShoesMedicalHeels = медицинские туфли на каблуках
+    .desc = Изящные туфли на каблуках в цветах госпиталя.
+
+ent-CEAlchemyMist = туман
+    .desc = { "" }
 
 ent-CEEffectShinyBase = блеск
     .desc = { "" }
@@ -597,6 +698,15 @@ ent-CEEffectShinyDiamond = { ent-CEEffectShinyBase }
 ent-CEEffectShinyEnergyCrystal = { ent-CEEffectShinyBase }
     .desc = { "" }
     .suffix = Energy Crystal
+
+ent-CEFootprint = след
+    .desc = Оно ходит.
+
+ent-CETileFootprint = след
+    .desc = Оно ходит.
+
+ent-CEBloodSplatter = брызги крови
+    .desc = Тут кто-то истекал кровью. Сильно.
 
 ent-CEEffectAreaHealingTelegraphy = область исцеления
     .desc = { "" }
@@ -677,6 +787,10 @@ ent-CEEffectPulse = импульс
 
 ent-CEEffectExplosion = взрыв
     .desc = { "" }
+
+ent-CEAlchemyTransmuteVFX = алхимическая трансмутация
+    .desc = { "" }
+    .suffix = VFX
 
 ent-CEShockWaveVFX = ударная волна
     .desc = { "" }
@@ -760,13 +874,16 @@ ent-CEBiomeSpawnerLeafMaze = { ent-CEBaseBiomeSpawner }
     .desc = { ent-CEBaseBiomeSpawner.desc }
     .suffix = Leaf Maze
 
+ent-CESpawnPointGovernor = губернатор
+    .desc = { "" }
+
 ent-CESpawnPointSheriff = шериф
     .desc = { "" }
 
-ent-CESpawnPointGuildmaster = гильдмастер
+ent-CESpawnPointOfficer = офицер
     .desc = { "" }
 
-ent-CESpawnPointGovernor = губернатор
+ent-CESpawnPointGuildmaster = гильдмастер
     .desc = { "" }
 
 ent-CESpawnPointAdventurer = авантюрист
@@ -796,11 +913,41 @@ ent-CESpawnPointBrigadier = бригадир
 ent-CESpawnPointTechnician = техник
     .desc = { "" }
 
+ent-CESpawnPointHospitalWarden = смотритель госпиталя
+    .desc = { "" }
+
+ent-CESpawnPointDoctor = доктор
+    .desc = { "" }
+
+ent-CESpawnPointLimboSoul = точка появления душ лимба
+    .desc = { "" }
+
 ent-CELurkerRoarSound = рёв луркера
     .desc = { "" }
 
 ent-CESpawnPointGhostMobLurker = точка появления луркера
     .desc = Точка появления для роли призрака-луркера
+
+ent-CEMobOreCrabGold = золотой рудный краб
+    .desc = { ent-CEMobOreCrabBase.desc }
+
+ent-CEMobOreSpiderCoal = угольный рудный паук
+    .desc = { ent-CEMobOreSpiderBase.desc }
+
+ent-CEMobOreSpiderGold = золотой рудный паук
+    .desc = { ent-CEMobOreSpiderBase.desc }
+
+ent-CEActionOreSpiderLunge = Рывок рудного паука
+    .desc = Бросьтесь на цель, сбив её с ног и отшвырнув назад.
+
+ent-CEMobShadowEater = { ent-CEMobShadowEaterBase }
+    .desc = { ent-CEMobShadowEaterBase.desc }
+
+ent-CEMobShadowEaterRitualTargetSphere = { ent-CEMobShadowEaterBase }
+    .desc = { ent-CEMobShadowEaterBase.desc }
+
+ent-CEMobShadowEaterRitualTargetPlayers = { ent-CEMobShadowEaterBase }
+    .desc = { ent-CEMobShadowEaterBase.desc }
 
 ent-CEActionShadowEaterDevour = Поглотить тень
     .desc = Поглотите полностью растворившееся существо, восстановив здоровье и породив из его останков нового пожирателя теней.
@@ -832,6 +979,9 @@ ent-CEPaperFolderPurple = { ent-CEPaperFolderBase }
 ent-CEPaper = бумага
     .desc = Лист белой бумаги
 
+ent-CEImperialLetter = имперское письмо
+    .desc = Письмо из Имперской канцелярии.
+
 ent-CEPenFeather = перьевая ручка
     .desc = Острый обрезанный перо птицы, адаптированный в качестве письменного инструмента.
 
@@ -846,6 +996,10 @@ ent-CERubberStampDenied = печать «ОТКАЗАНО»
 
 ent-CERubberStampBank = печать банка
     .desc = Резиновая печать с оттиском имперского банка.
+
+ent-CERubberStampImperialChancery = печать Имперской канцелярии
+    .desc = Печать Имперской канцелярии. Ни у кого в городе её быть не должно.
+    .suffix = Admin
 
 ent-CEBookBase = книга
     .desc = Книга в твёрдом переплёте.
@@ -875,6 +1029,10 @@ ent-CEGuidebookFarmingGuide = справочник фермера
 
 ent-CEGuidebookCookingRecipes = кулинарная книга
     .desc = 1001 рецепт — так написано на обложке. Это наглая ложь.
+    .suffix = Путеводитель
+
+ent-CEGuidebookAlchemy = руководство юного алхимика
+    .desc = Подробное руководство о том, как превратить золото в пиво и не сойти с ума.
     .suffix = Путеводитель
 
 ent-CEDrinkGlass = стакан
@@ -1183,9 +1341,6 @@ ent-CEFoodCabbageSlice = капустный лист
 ent-CEFoodPumpkinSlice = ломтик тыквы
     .desc = Нарезанная тыква, готовая к приготовлению или употреблению в сыром виде.
 
-ent-CEFoodPotato = картофель
-    .desc = Симпатичный картофель.
-
 ent-CEFoodCucumberSlice = ломтик огурца
     .desc = Огурец, нарезанный ровно, всё ещё такой же зелёный и водянистый.
 
@@ -1194,9 +1349,6 @@ ent-CEFoodTomatoesSlice = ломтик помидора
 
 ent-CEFoodAppleSlice = ломтик яблока
     .desc = Маленькие ломтики для одноразового употребления.
-
-ent-CEFoodGarlicClove = зубчик чеснока
-    .desc = Один зубчик чеснока, острый и ароматный.
 
 ent-CEFoodCornKernel = кукурузное зёрнышко
     .desc = Одно зёрнышко кукурузы.
@@ -1210,14 +1362,8 @@ ent-CEFoodPepperSlice = ломтик перца
 ent-CEFoodOnionSlice = кольцо лука
     .desc = Более переносимое и легкое в употреблении кольцо лука.
 
-ent-CEFoodChanterelle = лисичка
-    .desc = Вкусный гриб.
-
-ent-CEFoodAgaric = мухомор
-    .desc = Ярко-красный гриб с белыми крапинками. Очень красивый и очень ядовитый.
-
-ent-CEFoodLumishroom = люмигриб
-    .desc = Светящийся пещерный гриб. Он бродит прямо в шляпке, так что пара штук сразу ударяет в голову.
+ent-CEChromiumSlime = хромиевая слизь
+    .desc = Эту редкую густую субстанцию можно найти в потоке воды, и ведёт она себя так, будто обладает собственным разумом. При попытке изменить саму слизь она меняет реагент, с которым взаимодействует.
 
 ent-CEGauze = марля
     .desc = Плотная тканевая марля, чтобы предотвратить вытекание ценной крови из тела.
@@ -1234,14 +1380,6 @@ ent-CEHerbalOintment = растительная мазь
 ent-CEHerbalOintment1 = { ent-CEHerbalOintment }
     .desc = { ent-CEHerbalOintment.desc }
     .suffix = 1
-
-ent-CEFloraMaterial1 = растительный материал
-    .desc = Органический материал, используемый в лечебных или строительных целях. Из него можно разводить мох на земле или оклеивать им стены.
-    .suffix = 1
-
-ent-CEFloraMaterial10 = { ent-CEFloraMaterial1 }
-    .desc = { ent-CEFloraMaterial1.desc }
-    .suffix = 10
 
 ent-CESmokingPipe = трубка
     .desc = Удобная и практичная курительная трубка, последний писк моды в Империи.
@@ -1568,6 +1706,114 @@ ent-CEJackOLanternVariant4 = { ent-CEHalloweenPumpkinEmmisiveBase }
 ent-CEJackOLantern = спавнер тыквенного фонаря
     .desc = У-у-у! Страшно!
 
+ent-CEBasePaintingItem = { "" }
+    .desc = { "" }
+    .suffix = Item
+
+ent-CEPaintingSkullItem = картина с черепом
+    .desc = Причудливая картина с черепом. Удручает. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingCandleItem = картина со свечой
+    .desc = Красиво нарисованная свеча в рамке. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingWomanItem = портрет женщины
+    .desc = На картине изображена женщина с загадочной улыбкой. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingSaintItem = портрет святой
+    .desc = Рисунок монахини с нимбом над головой. Так можно ощутить святость картины. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingAelytaItem = картина с аэлитами
+    .desc = Картина с цветочным лугом, простирающимся до самого горизонта. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingCarcatItem = портрет карката
+    .desc = Портрет преуспевающего карката. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingFireItem = картина с огнём
+    .desc = Абстрактный рисунок огня. Не греет. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingFishingItem = картина с рыбалкой
+    .desc = Картина со сценой рыбалки, запечатлевшая момент улова. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingFlemItem = портрет флема
+    .desc = Картина с двуногой рыбой. Рыба мечты. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingFrozeItem = картина с морозом
+    .desc = Абстрактный рисунок мороза. Прохладный на ощупь. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingLootgobItem = портрет лутгоба
+    .desc = Портрет гоблина. Хорошего гоблина. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingLumeraItem = картина с Люмерой
+    .desc = Картина, посвящённая Люмере. Вольная трактовка неизвестного художника. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingArmorratusItem = портрет арморраттуса
+    .desc = Портрет сэра Арморраттуса. Завистники зовут его мышью. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingHedgehogItem = картина с ежом
+    .desc = Рисунок ежа в поварском колпаке. Необычное сочетание. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingFightItem = картина с битвой
+    .desc = Картина со сценой сражения горшечных воинов. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingGnomeItem = портрет гнома
+    .desc = Портрет гнома. Мало кто видел их воочию. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingGoblinItem = картина с гоблином
+    .desc = Картина с гоблином, обладателем статного носа. Можно повесить на стену.
+    .suffix = Item
+
+ent-CEPaintingLurkerItem = картина с луркером
+    .desc = A painting of a monster lurking in the shadows. Can be hung on a wall.
+    .suffix = Item
+
+ent-CEPaintingOmsoykItem = painting of food
+    .desc = A drawing of a mouse made from food. Can be hung on a wall.
+    .suffix = Item
+
+ent-CEPaintingRainItem = rain painting
+    .desc = A painting of rain. One feels a sense of coziness. Can be hung on a wall.
+    .suffix = Item
+
+ent-CEPaintingRichItem = rich painting
+    .desc = A painting of a goblin bathing in a mountain of gold. Can be hung on a wall.
+    .suffix = Item
+
+ent-CEPaintingViatorItem = silhouette painting
+    .desc = Portrait of one of the former architects of the city. Can be hung on a wall.
+    .suffix = Item
+
+ent-CEPaintingPitchforksItem = painting of a pitchforks
+    .desc = A painting of a peasant with pitchforks. Can be hung on a wall.
+    .suffix = Item
+
+ent-CEPaintingPotItem = painting of a pot
+    .desc = A painting of a potted soldier. Can be hung on a wall.
+    .suffix = Item
+
+ent-CEPaintingSquidItem = painting of a squid
+    .desc = The painting is likely a squid. A breath of the new movement. Can be hung on a wall.
+    .suffix = Item
+
+ent-CEPaintingSunsetItem = painting of a sunset
+    .desc = A painting of a sunset. Once, long ago, the sky was cloaked in blood. Can be hung on a wall.
+    .suffix = Item
+
 ent-CEPlushieHuman = плюшевый человек
     .desc = Самый простой — не значит худший!
 
@@ -1739,6 +1985,34 @@ ent-CEWallpaperItemStripesAshTeal = { ent-CEWallpaperItemBase }
     .desc = { ent-CEWallpaperItemBase.desc }
     .suffix = Stripes, Ash, Teal
 
+ent-CEWallLightItemBase = настенная лампа
+    .desc = A light fixture. Can be mounted on a wall, where it draws power and produces light.
+    .suffix = Item
+
+ent-CEWallLightOrangeItem = { ent-CEWallLightItemBase }
+    .desc = { ent-CEWallLightItemBase.desc }
+    .suffix = Orange
+
+ent-CEWallLightPinkItem = { ent-CEWallLightItemBase }
+    .desc = { ent-CEWallLightItemBase.desc }
+    .suffix = Pink
+
+ent-CEWallLightCyanItem = { ent-CEWallLightItemBase }
+    .desc = { ent-CEWallLightItemBase.desc }
+    .suffix = Cyan
+
+ent-CEWallLightGreenItem = { ent-CEWallLightItemBase }
+    .desc = { ent-CEWallLightItemBase.desc }
+    .suffix = Green
+
+ent-CEWallLightPurpleItem = { ent-CEWallLightItemBase }
+    .desc = { ent-CEWallLightItemBase.desc }
+    .suffix = Purple
+
+ent-CEWallLightRedItem = { ent-CEWallLightItemBase }
+    .desc = { ent-CEWallLightItemBase.desc }
+    .suffix = Red
+
 ent-CEd20Dice = d20
     .desc = Каковы шансы, что я выпью вина, подавлюсь и уроню свечу дварфу на голову?
 
@@ -1859,6 +2133,18 @@ ent-CECoinPlatinum10 = { ent-CECoinPlatinum1 }
     .desc = { ent-CECoinPlatinum1.desc }
     .suffix = 10 монет
 
+ent-CEConveyorBeltItem = конвейерная лента
+    .desc = A rolled-up conveyor belt section. Lay it on the floor.
+    .suffix = 1
+
+ent-CEConveyorBeltItem10 = { ent-CEConveyorBeltItem }
+    .desc = { ent-CEConveyorBeltItem.desc }
+    .suffix = 10
+
+ent-CEConveyorBeltItem20 = { ent-CEConveyorBeltItem }
+    .desc = { ent-CEConveyorBeltItem.desc }
+    .suffix = 20
+
 ent-CEDiamondOre1 = алмазная руда
     .desc = Кусок породы с вкраплениями необработанных алмазов. Можно переплавить, чтобы получить чистые алмазы.
     .suffix = 1
@@ -1883,8 +2169,32 @@ ent-CEDiamond10 = { ent-CEDiamond1 }
     .desc = { ent-CEDiamond1.desc }
     .suffix = 10
 
+ent-CEFloraMaterial1 = растительный материал
+    .desc = Органический материал, используемый в лечебных или строительных целях. Из него можно разводить мох на земле или оклеивать им стены.
+    .suffix = 1
+
+ent-CEFloraMaterial10 = { ent-CEFloraMaterial1 }
+    .desc = { ent-CEFloraMaterial1.desc }
+    .suffix = 10
+
+ent-CEFunnelItem = воронка
+    .desc = A dismantled funnel. Set it up on the floor or over a conveyor belt.
+    .suffix = 1
+
+ent-CEFunnelItem5 = { ent-CEFunnelItem }
+    .desc = { ent-CEFunnelItem.desc }
+    .suffix = 5
+
+ent-CEIsolatorItem = изолирующая петля
+    .desc = Снятая изолирующая петля. Установите на трубу, чтобы предотвратить нежелательные соединения.
+    .suffix = 1
+
+ent-CEIsolatorItem10 = { ent-CEIsolatorItem }
+    .desc = { ent-CEIsolatorItem.desc }
+    .suffix = 10
+
 ent-CEWoodenLadderItem = деревянная лестница
-    .desc = Сложенная деревянная лестница. Используйте её на стене, чтобы закрепить, или на открытом краю рядом с собой, чтобы спустить её на уровень ниже.
+    .desc = A folded wooden ladder. Mount it on a wall, or hang it down from an open edge next to you to the level below.
     .suffix = 1
 
 ent-CEWoodenLadderItem5 = { ent-CEWoodenLadderItem }
@@ -1908,7 +2218,7 @@ ent-CELeather10 = { ent-CELeather1 }
     .suffix = 10
 
 ent-CEBaseMachineCore = машинное ядро
-    .desc = Машина, свёрнутая в управляющее ядро. Поставьте на свободный тайл, чтобы развернуть.
+    .desc = A packed machine, folded into its control core. Set it down on a free tile to deploy it.
 
 ent-CEMachineCoreMeltingFurnace = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
@@ -1962,10 +2272,6 @@ ent-CEMachineCoreAccumulatorVessel = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = аккумулирующий сосуд
 
-ent-CEMachineCoreTerminal = { ent-CEBaseMachineCore }
-    .desc = { ent-CEBaseMachineCore.desc }
-    .suffix = терминал
-
 ent-CEMachineCoreGeneratorMagicCapacitor = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = магический конденсатор
@@ -1982,6 +2288,18 @@ ent-CEMachineCorePulseProjector = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = проектор пульса
 
+ent-CEMachineCoreResidentRegistry = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = resident registry
+
+ent-CEMachineCoreMailbox = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = mailbox
+
+ent-CEMachineCoreAccountingDesk = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = accounting desk
+
 ent-CEMachineCoreMurkShieldGenerator = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = генератор щита от мрака
@@ -1989,10 +2307,6 @@ ent-CEMachineCoreMurkShieldGenerator = { ent-CEBaseMachineCore }
 ent-CEMachineCoreKeyForge = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = кузница ключей
-
-ent-CEMachineCoreLockForge = { ent-CEBaseMachineCore }
-    .desc = { ent-CEBaseMachineCore.desc }
-    .suffix = кузница замков
 
 ent-CEMachineCoreRevivalTable = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
@@ -2069,10 +2383,6 @@ ent-CEScrapBrass5 = { ent-CEScrapBrass1 }
 ent-CEScrapBrass10 = { ent-CEScrapBrass1 }
     .desc = { ent-CEScrapBrass1.desc }
     .suffix = 10
-
-ent-CEBaseSeed = { "" }
-    .desc = { "" }
-    .suffix = 1
 
 ent-CESeedWheat = семена пшеницы
     .desc = Мелкие семена пшеницы. Что вы с ними будете делать? Смолоть их в муку или пересадить заново?
@@ -2154,8 +2464,23 @@ ent-CESeedCarrot10 = { ent-CESeedCarrot }
     .desc = { ent-CESeedCarrot.desc }
     .suffix = 30
 
+ent-CESeedSilverNeedle = silver needle seeds
+    .desc = Tiny seeds of a frost-resistant berry. They sprout only in the snow.
+    .suffix = 1
+
+ent-CESeedSilverNeedle10 = { ent-CESeedSilverNeedle }
+    .desc = { ent-CESeedSilverNeedle.desc }
+    .suffix = 10
+
+ent-CESeedEnergyIvy = energy ivy seeds
+    .desc = Faintly glowing seeds of the energy ivy. They take root in almost any soil.
+    .suffix = 1
+
 ent-CEEnergyCrystalCell = ячейка энергокристалла
     .desc = Энергокристалл в надёжной латунной ячейке. Защищает кристалл от случайного разрушения и утечки энергии в воздух.
+
+ent-CEStoneHeart = stone heart
+    .desc = The still-warm heart of a living stone creature.
 
 ent-CEFloorTileBase = { "" }
     .desc = Делает пол более приятным для ваших ног. И для ваших глаз.
@@ -2212,6 +2537,12 @@ ent-CEFloorTileRoofGreen = зелёная кровельная плитка
     .desc = { ent-CEFloorTileBase.desc }
 
 ent-CEFloorTileRoofBlue = синяя кровельная плитка
+    .desc = { ent-CEFloorTileBase.desc }
+
+ent-CEFloorTileMarbleBricks = marble bricks
+    .desc = { ent-CEFloorTileBase.desc }
+
+ent-CEFloorTileMarbleBig = big marble slabs
     .desc = { ent-CEFloorTileBase.desc }
 
 ent-CEFloorTileGrassBagBase = { "" }
@@ -2392,6 +2723,78 @@ ent-CEGlassSheet10 = { ent-CEGlassSheet1 }
 ent-CEMurkShield = щит от мрака
     .desc = Небольшая сфера, защищающая от мрака. Действует до самого заката.
 
+ent-CEVialMediumAlchemyMixture = { ent-CEVialMedium }
+    .desc = { ent-CEVialMedium.desc }
+    .suffix = Alchemy mixture
+
+ent-CEVialMediumSilverNeedle = { ent-CEVialMedium }
+    .desc = { ent-CEVialMedium.desc }
+    .suffix = Silver needle
+
+ent-CEVialMediumAmanitaJuice = { ent-CEVialMedium }
+    .desc = { ent-CEVialMedium.desc }
+    .suffix = Fly agaric juice
+
+ent-CEVialSmallStoneHeart = { ent-CEVialSmall }
+    .desc = { ent-CEVialSmall.desc }
+    .suffix = Stone heart
+
+ent-CEVialSmallChromiumSlime = { ent-CEVialSmall }
+    .desc = { ent-CEVialSmall.desc }
+    .suffix = Chromium slime
+
+ent-CEVialSmallLumishroomSap = { ent-CEVialSmall }
+    .desc = { ent-CEVialSmall.desc }
+    .suffix = Lumishroom sap
+
+ent-CEAlchemyInjectorBradHealing = { ent-CEAlchemyInjector }
+    .desc = { ent-CEAlchemyInjector.desc }
+    .suffix = Brad healing
+
+ent-CEAlchemyInjectorBradBurn = { ent-CEAlchemyInjector }
+    .desc = { ent-CEAlchemyInjector.desc }
+    .suffix = Brad burn
+
+ent-CEAlchemyInjectorBradBlood = { ent-CEAlchemyInjector }
+    .desc = { ent-CEAlchemyInjector.desc }
+    .suffix = Brad blood
+
+ent-CEAlchemyInjectorBradStamina = { ent-CEAlchemyInjector }
+    .desc = { ent-CEAlchemyInjector.desc }
+    .suffix = Brad stamina
+
+ent-CEAlchemyInjectorBradHaste = { ent-CEAlchemyInjector }
+    .desc = { ent-CEAlchemyInjector.desc }
+    .suffix = Brad haste
+
+ent-CEAlchemyInjectorBradMana = { ent-CEAlchemyInjector }
+    .desc = { ent-CEAlchemyInjector.desc }
+    .suffix = Brad mana
+
+ent-CEVialSkullBloodHuman = { ent-CEVialSkull }
+    .desc = { ent-CEVialSkull.desc }
+    .suffix = Human blood
+
+ent-CEVialSkullBloodInfernal = { ent-CEVialSkull }
+    .desc = { ent-CEVialSkull.desc }
+    .suffix = Infernal blood
+
+ent-CEVialSkullBloodElf = { ent-CEVialSkull }
+    .desc = { ent-CEVialSkull.desc }
+    .suffix = Elf blood
+
+ent-CEVialSkullBloodGoblin = { ent-CEVialSkull }
+    .desc = { ent-CEVialSkull.desc }
+    .suffix = Goblin blood
+
+ent-CEVialSkullBloodCarcat = { ent-CEVialSkull }
+    .desc = { ent-CEVialSkull.desc }
+    .suffix = Carcat blood
+
+ent-CEVialSkullBloodSilva = { ent-CEVialSkull }
+    .desc = { ent-CEVialSkull.desc }
+    .suffix = Silva blood
+
 ent-CEPestle = пестик
     .desc = Устройство для удобного измельчения различных материалов в жидкость.
 
@@ -2403,6 +2806,9 @@ ent-CEDropper = пипетка
 
 ent-CESyringe = шприц
     .desc = Используется для взятия образцов крови у существ или для введения им реагентов.
+
+ent-CEAlchemyInjector = injector
+    .desc = An injector for quickly injecting chemical solutions directly into your bloodstream. Most alchemical solutions aren't as effective if you just drink them instead of injecting them.
 
 ent-CEVialTiny = крошечный флакон
     .desc = Хрупкий стеклянный флакон для крошечного количества жидкости.
@@ -2433,6 +2839,9 @@ ent-CEVialSkull = флакон-череп
 
 ent-CEVialSkullReinforced = укреплённый флакон-череп
     .desc = Укреплённый стеклянный флакон в форме черепа для небольшого количества жидкости. Теперь яд точно не прольётся на кожу.
+
+ent-CEVialAlchemyBomb = alchemical bomb
+    .desc = A vial of liquid that bursts into a cloud of its contents when thrown.
 
 ent-CEGroundTobacco = молотый табак
     .desc = Измельчённые и высушенные листья табака. Некоторые считают его лекарством.
@@ -2471,13 +2880,16 @@ ent-CEHandTeleporterAdminRift = разлом
     .desc = Прореха в мире, ведущая в какое-то другое место.
 
 ent-CESafeFallingAmulet = амулет экстренной левитации
-    .desc = Необходимая часть повседневного снаряжения жителей летающих островов. Надетый на пояс, он тратит четверть заряда, чтобы смягчить опасное падение или удержать вас над бездной. Заряжается на зарядной платформе.
+    .desc = An essential piece of everyday equipment for residents of the flying islands. Worn on the belt, it spends a quarter of its charge to soften a dangerous fall or catch you above the abyss. Recharge it on a charging platform.
 
 ent-CEVoiceDistortionAmulet = амулет искажения голоса
     .desc = Теневая безделушка из Мрака. Если надеть её на пояс, она искажает голос носителя до неузнаваемости.
 
 ent-CEPulseAmulet = амулет пульса
     .desc = Надетый на пояс, он сообщает всем проекторам пульса, где вы и дышите ли ещё. Понемногу разряжается, пока его носят; заряжается на зарядной платформе.
+
+ent-CECompassLucson = компас Люксона
+    .desc = Латунный компас, стрелка которого всегда указывает на Сферу Люксона, как бы глубоко под землёй или высоко над ней вы ни находились.
 
 ent-CECrayonBase = мелок
     .desc = Разноцветный мелок.
@@ -2655,6 +3067,14 @@ ent-CEKeyEngineeringStorage = { ent-CEKeyEngineeringBase }
     .desc = { ent-CEKeyEngineeringBase.desc }
     .suffix = Engineering Storage
 
+ent-CEKeyCouncilHall = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Здание совета
+
+ent-CEKeyGovernorRoom = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Кабинет губернатора
+
 ent-CEKeyGuildLobby = { ent-CEKeyIronBlank }
     .desc = { ent-CEKeyIronBlank.desc }
     .suffix = Guild Lobby
@@ -2671,6 +3091,18 @@ ent-CEKeyGuildmasterRoom = { ent-CEKeyIronBlank }
     .desc = { ent-CEKeyIronBlank.desc }
     .suffix = Guildmaster Room
 
+ent-CEKeyHospitalHall = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Hospital Hall
+
+ent-CEKeyHospitalStaff = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Hospital Staff
+
+ent-CEKeyHospitalWarden = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Hospital Warden
+
 ent-CEKeySheriffBase = { ent-CEKeyIronBlank }
     .desc = { ent-CEKeyIronBlank.desc }
 
@@ -2681,14 +3113,6 @@ ent-CEKeySheriffHall = { ent-CEKeySheriffBase }
 ent-CEKeySheriffStaff = { ent-CEKeySheriffBase }
     .desc = { ent-CEKeySheriffBase.desc }
     .suffix = Персонал шерифа
-
-ent-CEKeyCouncilHall = { ent-CEKeyIronBlank }
-    .desc = { ent-CEKeyIronBlank.desc }
-    .suffix = Здание совета
-
-ent-CEKeyGovernorRoom = { ent-CEKeyIronBlank }
-    .desc = { ent-CEKeyIronBlank.desc }
-    .suffix = Кабинет губернатора
 
 ent-CEKeyTavernHall = { ent-CEKeyIronBlank }
     .desc = { ent-CEKeyIronBlank.desc }
@@ -2769,10 +3193,6 @@ ent-CEKeyHomeGoodsHome = { ent-CEKeyIronBlank }
     .desc = { ent-CEKeyIronBlank.desc }
     .suffix = Home Goods Home
 
-ent-CEWeaponGunPeacekeeperGolden = золотой Миротворец
-    .desc = Низкозарядная энергетическая винтовка, которая стреляет мощным отталкивающим лучом концентрированной маны. Особый экземпляр, изготовленный в единственном числе на заказ для шерифа. Вмещает чуть больше зарядов.
-    .suffix = Theft Target
-
 ent-CEWeaponClubWooden = тяжёлая дубина
     .desc = Тяжёлая деревянная дубина. Тупая, жестокая и эффективная.
 
@@ -2802,6 +3222,27 @@ ent-CEWeaponMop = швабра
 
 ent-CEWeaponPickaxeIron = железная кирка
     .desc = Прочная железная кирка, идеальная для добычи, а не для боя.
+
+ent-CEWeaponRapierIron = rapier
+    .desc = An elegant and finely balanced blade, favored by Zellasian officers for its reach and precision. Its craftsmanship reflects imperial tradition and deadly efficiency.
+
+ent-CEWeaponBucklerIron = iron buckler
+    .desc = A small metallic shield, designed for quick parrying in close combat. A well-timed raise knocks the weapon out of the attacker's hands.
+
+ent-CEStatusEffectBucklerStance = buckler stance
+    .desc = { "" }
+
+ent-CEWeaponShieldWooden = wooden shield
+    .desc = A wooden shield capable of withstanding multiple blows. Raise it to halve incoming damage.
+
+ent-CEStatusEffectShieldStance = shield stance
+    .desc = { "" }
+
+ent-CEWeaponTowerShieldWooden = wooden tower shield
+    .desc = A huge spiked wooden shield. Raised, it stops almost any blow, but its bearer barely moves.
+
+ent-CEStatusEffectTowerShieldStance = tower shield stance
+    .desc = { "" }
 
 ent-CEWeaponShovelIron = железная лопата
     .desc = Прочная железная лопата, идеальная для копания, а не для боя.
@@ -2848,6 +3289,15 @@ ent-CEStatusEffectGoodFoodRegen = приятное послевкусие
 ent-CEStatusEffectBadFoodVomit = ужасное послевкусие
     .desc = { "" }
 
+ent-CEStatusEffectSafeFallAmulet = safe fall
+    .desc = { "" }
+
+ent-CELimboPortalObserver = разрыв за грань
+    .desc = Ведёт досматривать историю со стороны. Обратной дороги нет.
+
+ent-CELimboPortalLobby = разрыв в новую жизнь
+    .desc = Ведёт обратно, но уже кем-то другим.
+
 ent-CEMurkLucsonSphere = Сфера Люксона
     .desc = Ваша последняя надежда на выживание. Барьер против мрака, луч света в царстве тьмы.
 
@@ -2870,6 +3320,17 @@ ent-CEMurkLucsonSphere75 = { ent-CEMurkLucsonSphere }
 ent-CEMurkLucsonSphere100 = { ent-CEMurkLucsonSphere }
     .desc = { ent-CEMurkLucsonSphere.desc }
     .suffix = One per Map, 100 radius
+
+ent-CERoundPortal = portal
+    .desc = A stable tear in the world. Newcomers arrive through it, and those who are done with this place can leave through it forever.
+
+ent-CEEffectRoundPortalArrival = portal arrival
+    .desc = { "" }
+    .suffix = VFX
+
+ent-CEEffectRoundPortalDeparture = portal departure
+    .desc = { "" }
+    .suffix = VFX
 
 ent-CEWoodenDoorFrame = деревянная дверная рама
     .desc = Незавершённая деревянная дверь.
@@ -2951,6 +3412,22 @@ ent-CEIronGrateEngineeringTunnels = { ent-CEFenceGateBigIron }
     .desc = { ent-CEFenceGateBigIron.desc }
     .suffix = Engineering Tunnels
 
+ent-CEIronDoorCouncilHall = { ent-CEIronDoorWindowed }
+    .desc = { ent-CEIronDoorWindowed.desc }
+    .suffix = Здание совета
+
+ent-CEIronDoorCouncilHallMirrored = { ent-CEIronDoorWindowedMirrored }
+    .desc = { ent-CEIronDoorWindowedMirrored.desc }
+    .suffix = Здание совета, Отзеркалено
+
+ent-CEIronDoorGovernorRoom = { ent-CEIronDoor }
+    .desc = { ent-CEIronDoor.desc }
+    .suffix = Кабинет губернатора
+
+ent-CEIronDoorGovernorRoomMirrored = { ent-CEIronDoorMirrored }
+    .desc = { ent-CEIronDoorMirrored.desc }
+    .suffix = Кабинет губернатора, Отзеркалено
+
 ent-CEWoodenDoorGuildLobby = { ent-CEWoodenDoorWindowed }
     .desc = { ent-CEWoodenDoorWindowed.desc }
     .suffix = Guild Lobby
@@ -2975,6 +3452,30 @@ ent-CEIronDoorGuildmasterRoomMirrored = { ent-CEIronDoorMirrored }
     .desc = { ent-CEIronDoorMirrored.desc }
     .suffix = Guildmaster Room, Mirrored
 
+ent-CEIronDoorHospitalHall = { ent-CEIronDoorWindowed }
+    .desc = { ent-CEIronDoorWindowed.desc }
+    .suffix = Hospital Hall
+
+ent-CEIronDoorHospitalHallMirrored = { ent-CEIronDoorWindowedMirrored }
+    .desc = { ent-CEIronDoorWindowedMirrored.desc }
+    .suffix = Hospital Hall, Mirrored
+
+ent-CEIronDoorHospitalStaff = { ent-CEIronDoor }
+    .desc = { ent-CEIronDoor.desc }
+    .suffix = Hospital Staff
+
+ent-CEIronDoorHospitalStaffMirrored = { ent-CEIronDoorMirrored }
+    .desc = { ent-CEIronDoorMirrored.desc }
+    .suffix = Hospital Staff, Mirrored
+
+ent-CEIronDoorHospitalWarden = { ent-CEIronDoor }
+    .desc = { ent-CEIronDoor.desc }
+    .suffix = Hospital Warden
+
+ent-CEIronDoorHospitalWardenMirrored = { ent-CEIronDoorMirrored }
+    .desc = { ent-CEIronDoorMirrored.desc }
+    .suffix = Hospital Warden, Mirrored
+
 ent-CEIronDoorSheriffHall = { ent-CEIronDoorWindowed }
     .desc = { ent-CEIronDoorWindowed.desc }
     .suffix = Зал шерифа
@@ -2990,22 +3491,6 @@ ent-CEIronDoorSheriffStaff = { ent-CEIronDoor }
 ent-CEIronDoorSheriffStaffMirrored = { ent-CEIronDoorMirrored }
     .desc = { ent-CEIronDoorMirrored.desc }
     .suffix = Персонал шерифа, Отзеркалено
-
-ent-CEIronDoorCouncilHall = { ent-CEIronDoorWindowed }
-    .desc = { ent-CEIronDoorWindowed.desc }
-    .suffix = Здание совета
-
-ent-CEIronDoorCouncilHallMirrored = { ent-CEIronDoorWindowedMirrored }
-    .desc = { ent-CEIronDoorWindowedMirrored.desc }
-    .suffix = Здание совета, Отзеркалено
-
-ent-CEIronDoorGovernorRoom = { ent-CEIronDoor }
-    .desc = { ent-CEIronDoor.desc }
-    .suffix = Кабинет губернатора
-
-ent-CEIronDoorGovernorRoomMirrored = { ent-CEIronDoorMirrored }
-    .desc = { ent-CEIronDoorMirrored.desc }
-    .suffix = Кабинет губернатора, Отзеркалено
 
 ent-CEWoodenDoorTavernHall = { ent-CEWoodenDoorWindowed }
     .desc = { ent-CEWoodenDoorWindowed.desc }
@@ -3191,8 +3676,17 @@ ent-CEBaseWallDiagonal = { "" }
     .desc = { "" }
     .suffix = Diagonal
 
+ent-CEWallBrass = brass wall
+    .desc = { ent-CEBaseWall.desc }
+
 ent-CEWallInvinsible = невидимый барьер
     .desc = Невидимая и неразрушимая стена для администраторов.
+
+ent-CEWallFrameMarbleBrick = marble brick wall base
+    .desc = { ent-CEBaseWallFrame.desc }
+
+ent-CEWallMarbleBrick = marble brick wall
+    .desc = { ent-CEBaseWall.desc }
 
 ent-CEWallStone = скала
     .desc = Твёрдая каменная естественная стена. Она имеет пещеру холода.
@@ -3243,6 +3737,9 @@ ent-CEWallDiamondCore = ядро алмазной руды
 
 ent-CEWallGoldCore = ядро золотой руды
     .desc = Невероятно твёрдое и богатое золотом рудное ядро. Вы можете разбить его киркой, но лучше использовать какой-нибудь автоматический бур...
+
+ent-CEWallBrassCore = brass debris
+    .desc = A tangled heap of old brass hull plates, pipes and gears, fused together over time. Drilling it yields brass scrap and other junk.
 
 ent-CEWallFrameStoneBrick = основание каменной кирпичной стены
     .desc = { ent-CEBaseWallFrame.desc }
@@ -3300,6 +3797,121 @@ ent-CEBoneSpine = костяной хребет
 ent-CEBoneDragon = костяной дракон
     .desc = Огромный скелет дракона. Возможность встретить такое существо одновременно завораживает и пугает.
 
+ent-CEBaseChessPiece = { "" }
+    .desc = A chess piece. Your move.
+
+ent-CEBaseChessMarble = { "" }
+    .desc = { ent-CEBaseChessPiece.desc }
+    .suffix = Marble
+
+ent-CEChessMarblePawn = pawn
+    .desc = { ent-CEBaseChessMarble.desc }
+    .suffix = Marble
+
+ent-CEChessMarbleRook = rook
+    .desc = { ent-CEBaseChessMarble.desc }
+    .suffix = Marble
+
+ent-CEChessMarbleKnight = knight
+    .desc = { ent-CEBaseChessMarble.desc }
+    .suffix = Marble
+
+ent-CEChessMarbleBishop = bishop
+    .desc = { ent-CEBaseChessMarble.desc }
+    .suffix = Marble
+
+ent-CEChessMarbleQueen = queen
+    .desc = { ent-CEBaseChessMarble.desc }
+    .suffix = Marble
+
+ent-CEChessMarbleKing = king
+    .desc = { ent-CEBaseChessMarble.desc }
+    .suffix = Marble
+
+ent-CEBaseChessCoal = { "" }
+    .desc = { ent-CEBaseChessPiece.desc }
+    .suffix = Coal
+
+ent-CEChessCoalPawn = pawn
+    .desc = { ent-CEBaseChessCoal.desc }
+    .suffix = Coal
+
+ent-CEChessCoalRook = rook
+    .desc = { ent-CEBaseChessCoal.desc }
+    .suffix = Coal
+
+ent-CEChessCoalKnight = knight
+    .desc = { ent-CEBaseChessCoal.desc }
+    .suffix = Coal
+
+ent-CEChessCoalBishop = bishop
+    .desc = { ent-CEBaseChessCoal.desc }
+    .suffix = Coal
+
+ent-CEChessCoalQueen = queen
+    .desc = { ent-CEBaseChessCoal.desc }
+    .suffix = Coal
+
+ent-CEChessCoalKing = king
+    .desc = { ent-CEBaseChessCoal.desc }
+    .suffix = Coal
+
+ent-CEBaseChessGold = { "" }
+    .desc = { ent-CEBaseChessPiece.desc }
+    .suffix = Gold
+
+ent-CEChessGoldPawn = pawn
+    .desc = { ent-CEBaseChessGold.desc }
+    .suffix = Gold
+
+ent-CEChessGoldRook = rook
+    .desc = { ent-CEBaseChessGold.desc }
+    .suffix = Gold
+
+ent-CEChessGoldKnight = knight
+    .desc = { ent-CEBaseChessGold.desc }
+    .suffix = Gold
+
+ent-CEChessGoldBishop = bishop
+    .desc = { ent-CEBaseChessGold.desc }
+    .suffix = Gold
+
+ent-CEChessGoldQueen = queen
+    .desc = { ent-CEBaseChessGold.desc }
+    .suffix = Gold
+
+ent-CEChessGoldKing = king
+    .desc = { ent-CEBaseChessGold.desc }
+    .suffix = Gold
+
+ent-CEBaseChessLapis = { "" }
+    .desc = { ent-CEBaseChessPiece.desc }
+    .suffix = Lapis
+
+ent-CEChessLapisPawn = pawn
+    .desc = { ent-CEBaseChessLapis.desc }
+    .suffix = Lapis
+
+ent-CEChessLapisRook = rook
+    .desc = { ent-CEBaseChessLapis.desc }
+    .suffix = Lapis
+
+ent-CEChessLapisKnight = knight
+    .desc = { ent-CEBaseChessLapis.desc }
+    .suffix = Lapis
+
+ent-CEChessLapisBishop = bishop
+    .desc = { ent-CEBaseChessLapis.desc }
+    .suffix = Lapis
+
+ent-CEChessLapisQueen = queen
+    .desc = { ent-CEBaseChessLapis.desc }
+    .suffix = Lapis
+
+ent-CEChessLapisKing = king
+    .desc = { ent-CEBaseChessLapis.desc }
+    .suffix = Lapis
+
 ent-CEWallmountGarlandRed = { ent-CEWallmauntGarlandBase }
     .desc = { ent-CEWallmauntGarlandBase.desc }
     .suffix = Red
@@ -3331,6 +3943,78 @@ ent-CEWallmountPaintingWoman = портрет женщины
 
 ent-CEWallmountPaintingSaint = портрет святой
     .desc = Рисунок монахини с нимбом над головой. Так и чувствуется святость картины.
+
+ent-CEWallmountPaintingAelyta = aelyta painting
+    .desc = A painting of a flower meadow, stretching to the horizon.
+
+ent-CEWallmountPaintingCarcat = painting of a carcat
+    .desc = Portrait of a prosperous carcat
+
+ent-CEWallmountPaintingFire = fire painting
+    .desc = Abstract drawing of fire. Doesn't warm up.
+
+ent-CEWallmountPaintingFishing = painting of a fishing
+    .desc = A painting of a fishing scene capturing the moment of the catch.
+
+ent-CEWallmountPaintingFlem = flem painting
+    .desc = A painting of a two-legged fish. A fish of dreams.
+
+ent-CEWallmountPaintingFroze = froze painting
+    .desc = Abstract drawing of freezing. Cool to the touch.
+
+ent-CEWallmountPaintingLootgob = painting of a lootgob
+    .desc = A portrait of a goblin. A good goblin.
+
+ent-CEWallmountPaintingLumera = painting of a lumera
+    .desc = A painting dedicated to Lumera. A free interpretation by an unknown artist.
+
+ent-CEWallmountPaintingArmorratus = painting of a armorattus
+    .desc = Portrait of Sir Armorratus. The envious call him a mouse.
+
+ent-CEWallmountPaintingHedgehog = painting of a hedgehog
+    .desc = A drawing of a hedgehog in a chef's hat. An unusual combination.
+
+ent-CEWallmountPaintingFight = fight painting
+    .desc = A painting depicting a battle scene of pot warriors.
+
+ent-CEWallmountPaintingGnome = painting of a gnome
+    .desc = A portrait of a gnome. Few have ever seen them in the flesh.
+
+ent-CEWallmountPaintingGoblin = painting of a goblin
+    .desc = A painting of a goblin with a stately nose.
+
+ent-CEWallmountPaintingLurker = painting of a lurker
+    .desc = A painting of a monster lurking in the shadows.
+
+ent-CEWallmountPaintingOmsoyk = painting of food
+    .desc = A drawing of a mouse made from food.
+
+ent-CEWallmountPaintingRain = rain painting
+    .desc = A painting of rain. One feels a sense of coziness.
+
+ent-CEWallmountPaintingRich = rich painting
+    .desc = A painting of a goblin bathing in a mountain of gold.
+
+ent-CEWallmountPaintingViator = silhouette painting
+    .desc = Portrait of one of the former architects of the city.
+
+ent-CEWallmountPaintingPitchforks = painting of a pitchforks
+    .desc = A painting of a peasant with pitchforks.
+
+ent-CEWallmountPaintingPot = painting of a pot
+    .desc = A painting of a potted soldier.
+
+ent-CEWallmountPaintingSquid = painting of a squid
+    .desc = The painting is likely a squid. A breath of the new movement.
+
+ent-CEWallmountPaintingSunset = painting of a sunset
+    .desc = A painting of a sunset. Once, long ago, the sky was cloaked in blood.
+
+ent-CEWallmountPaintingRandomSpawner = random painting spawner
+    .desc = Hangs a random painting facing the same way as the marker.
+
+ent-CEShadowSparks = теневые искры
+    .desc = Фиолетовые искры, мерцающие в трещинах реальности.
 
 ent-CEStatueGob = статуя Гоба
     .desc = Она прекрасна.
@@ -3868,9 +4552,6 @@ ent-CEOrderBoardYellow = { ent-CEOrderBoard }
     .desc = { ent-CEOrderBoard.desc }
     .suffix = Yellow flag
 
-ent-CEMoss = мох
-    .desc = Мягкий зелёный мох, ползущий по стенам.
-
 ent-CEPot = глиняный горшок
     .desc = Хрупкий глиняный горшок. Кто знает, что внутри?
 
@@ -3920,6 +4601,9 @@ ent-CEOldWoodenChest = старый деревянный сундук
 ent-CEGoldChest = золотой сундук
     .desc = Богато украшенный позолоченный сундук.
 
+ent-CESmallBrassCrate = малый латунный ящик
+    .desc = Прочный латунный ящик.
+
 ent-CETableWoodenFrame = каркас стола
     .desc = Основание для любого дервянного стола.
 
@@ -3943,6 +4627,30 @@ ent-CEWallmountBarShelf = барная полка
 
 ent-CEWallmountKeyRack = вешалка для ключей
     .desc = Деревянная настенная доска с пазами для ключей.
+
+ent-CEWallmountKeyRackEngineering = { ent-CEWallmountKeyRack }
+    .desc = { ent-CEWallmountKeyRack.desc }
+    .suffix = Filled, Engineering
+
+ent-CEWallmountKeyRackTavern = { ent-CEWallmountKeyRack }
+    .desc = { ent-CEWallmountKeyRack.desc }
+    .suffix = Filled, Tavern
+
+ent-CEWallmountKeyRackTavernDorms = { ent-CEWallmountKeyRack }
+    .desc = { ent-CEWallmountKeyRack.desc }
+    .suffix = Filled, Tavern Rooms
+
+ent-CEWallmountKeyRackGuard = { ent-CEWallmountKeyRack }
+    .desc = { ent-CEWallmountKeyRack.desc }
+    .suffix = Filled, Guard
+
+ent-CEWallmountKeyRackGuild = { ent-CEWallmountKeyRack }
+    .desc = { ent-CEWallmountKeyRack.desc }
+    .suffix = Filled, Guild
+
+ent-CEWallmountKeyRackHospital = { ent-CEWallmountKeyRack }
+    .desc = { ent-CEWallmountKeyRack.desc }
+    .suffix = Filled, Hospital
 
 ent-CEWoodenLadder = деревянная лестница
     .desc = Деревянная лестница, прибитая к стене. Идите в стену, чтобы взбираться, идите шагом, чтобы держаться.
@@ -3968,14 +4676,6 @@ ent-CEGridStabilityCoreNatural = природное ядро левитации
 ent-CEIsolator = изолирующая петля
     .desc = Предотвращает нежелательные соединения между трубами.
 
-ent-CEIsolatorItem = изолирующая петля
-    .desc = Снятая изолирующая петля. Установите на трубу, чтобы предотвратить нежелательные соединения.
-    .suffix = 1
-
-ent-CEIsolatorItem10 = { ent-CEIsolatorItem }
-    .desc = { ent-CEIsolatorItem.desc }
-    .suffix = 10
-
 ent-CELamppostBase = фонарный столб
     .desc = Высокий столб с фонарём, освещающий окружающие территории.
 
@@ -3990,9 +4690,6 @@ ent-CELamppostDouble = { ent-CELamppostBase }
 ent-CELamppostCurve = { ent-CELamppostBase }
     .desc = { ent-CELamppostBase.desc }
     .suffix = Изогнутый
-
-ent-CEPressTargetAnvil = промышленная наковальня
-    .desc = Прочная наковальня для промышленного пресса. Используется, чтобы сплющивать предметы.
 
 ent-CEShuttleWingBase = крыло дирижабля
     .desc = Гигантские перепончатые крылья, способные, вместе с магией, удерживать в воздухе самые тяжёлые объекты.
@@ -4039,11 +4736,23 @@ ent-CEWallLightRed = { ent-CEWallLightBase }
     .desc = { ent-CEWallLightBase.desc }
     .suffix = Red
 
+ent-CEAssemblyShop = assembly shop
+    .desc = An automated workshop that assembles tools, machine parts and machine cores.
+
 ent-CEDrillAdvanced = улучшенный стационарный бур
     .desc = Промышленный бур, перестроенный с усиленными компонентами, бьёт вдвое сильнее стандартной модели.
 
 ent-CEMachineFrameDestroyed = разрушенный каркас машины
     .desc = { "" }
+
+ent-CEFunnel = воронка
+    .desc = A device for placing items inside storage facilities or removing items from them. A conveyor belt running away from the storage makes it extract items, running across makes it grab items from the belt. Put sample items inside to filter what it lets through.
+
+ent-CEKeyForge = key forge
+    .desc = An automated machine that cuts keys of the configured shape out of iron bars.
+
+ent-CEIndustrialPress = industrial press
+    .desc = A heavy powered press that automatically stamps metal into sheets.
 
 ent-CEAccumulatorVessel = { ent-CEAccumulatorVesselBase }
     .desc = { ent-CEAccumulatorVesselBase.desc }
@@ -4114,11 +4823,18 @@ ent-CEHighBushFull = { ent-CEHighBush }
     .desc = { ent-CEHighBush.desc }
     .suffix = Полный рост
 
+ent-CEGatherableChromiumSlime = chromium slime
+    .desc = This rare thick substance can be found in a stream of water as if it has a mind of its own. When trying to change the slime itself - the slime changes the reagent it interacts with.
+    .suffix = Gatherable
+
 ent-CECrystalGrowths = кристаллические наросты
     .desc = Кристаллизованная магическая энергия, появляющаяся в местах с высокой концентрацией маны. Может использоваться как одноразовый источник энергии.
 
 ent-CEFloorCrystal = кристаллические наросты
     .desc = Кристаллизованная магическая энергия, появляющаяся в местах с высокой концентрацией маны. Может использоваться как одноразовый источник энергии.
+
+ent-CEMoss = мох
+    .desc = Мягкий зелёный мох, ползущий по стенам.
 
 ent-CEBaseRock = камень
     .desc = Кусок камня. Твёрдый, тяжёлый, бесполезный.
@@ -4149,8 +4865,16 @@ ent-CEPlantChanterelleGrown = { ent-CEPlantChanterelle }
     .desc = { ent-CEPlantChanterelle.desc }
     .suffix = Grown
 
+ent-CEPlantEnergyIvyGrown = { ent-CEPlantEnergyIvy }
+    .desc = { ent-CEPlantEnergyIvy.desc }
+    .suffix = Grown
+
 ent-CEPlantLumishroomGrown = { ent-CEPlantLumishroom }
     .desc = { ent-CEPlantLumishroom.desc }
+    .suffix = Grown
+
+ent-CEPlantSilverNeedleGrown = { ent-CEPlantSilverNeedle }
+    .desc = { ent-CEPlantSilverNeedle.desc }
     .suffix = Grown
 
 ent-CEBaseTree = дерево
@@ -4268,6 +4992,18 @@ ent-CEWalletFilledTownfolk = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
+ent-CEKeyRingGovernor = { ent-CEBaseKeyRing }
+    .desc = { ent-CEBaseKeyRing.desc }
+    .suffix = Пусто
+
+ent-CEWalletFilledGovernor = { ent-CEWallet }
+    .desc = { ent-CEWallet.desc }
+    .suffix = Пусто
+
+ent-CEBedsideTableFilledGovernor = { ent-CEBedsideTableWooden }
+    .desc = { ent-CEBedsideTableWooden.desc }
+    .suffix = Filled, Governor
+
 ent-CEWalletFilledBrigadier = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
@@ -4308,10 +5044,6 @@ ent-CEWalletFilledGuildmaster = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEWalletFilledGovernor = { ent-CEWallet }
-    .desc = { ent-CEWallet.desc }
-    .suffix = Пусто
-
 ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
     .desc = { ent-CEGoldChest.desc }
     .suffix = Filled, Guildmaster
@@ -4320,11 +5052,47 @@ ent-CEBedsideTableFilledGuildmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Guildmaster
 
-ent-CEBedsideTableFilledGovernor = { ent-CEBedsideTableWooden }
-    .desc = { ent-CEBedsideTableWooden.desc }
-    .suffix = Filled, Governor
-
 ent-CEKeyRingGuildmaster = { ent-CEBaseKeyRing }
+    .desc = { ent-CEBaseKeyRing.desc }
+    .suffix = Пусто
+
+ent-CEWalletFilledDoctor = { ent-CEWallet }
+    .desc = { ent-CEWallet.desc }
+    .suffix = Пусто
+
+ent-CEKeyRingHospital = { ent-CEBaseKeyRing }
+    .desc = { ent-CEBaseKeyRing.desc }
+    .suffix = Пусто
+
+ent-CEChestFilledDoctor = { ent-CEWoodenChest }
+    .desc = { ent-CEWoodenChest.desc }
+    .suffix = Filled, Doctor
+
+ent-CEBedsideTableFilledDoctor = { ent-CEBedsideTableWooden }
+    .desc = { ent-CEBedsideTableWooden.desc }
+    .suffix = Filled, Doctor
+
+ent-CEWalletFilledHospitalWarden = { ent-CEWallet }
+    .desc = { ent-CEWallet.desc }
+    .suffix = Пусто
+
+ent-CEChestFilledHospitalWarden = { ent-CEGoldChest }
+    .desc = { ent-CEGoldChest.desc }
+    .suffix = Filled, Hospital Warden
+
+ent-CEBedsideTableFilledHospitalWarden = { ent-CEBedsideTableWooden }
+    .desc = { ent-CEBedsideTableWooden.desc }
+    .suffix = Filled, Hospital Warden
+
+ent-CEKeyRingHospitalWarden = { ent-CEBaseKeyRing }
+    .desc = { ent-CEBaseKeyRing.desc }
+    .suffix = Пусто
+
+ent-CEWalletFilledOfficer = { ent-CEWallet }
+    .desc = { ent-CEWallet.desc }
+    .suffix = Пусто
+
+ent-CEKeyRingOfficer = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -4333,10 +5101,6 @@ ent-CEWalletFilledSheriff = { ent-CEWallet }
     .suffix = Пусто
 
 ent-CEKeyRingSheriff = { ent-CEBaseKeyRing }
-    .desc = { ent-CEBaseKeyRing.desc }
-    .suffix = Пусто
-
-ent-CEKeyRingGovernor = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -4415,6 +5179,9 @@ ent-CEKeyRingTavernmaster = { ent-CEBaseKeyRing }
 ent-CEMindRoleSecret = Секретная роль
     .desc = { "" }
 
+ent-CEObjectiveAssassinKill = Убить кое-кого
+    .desc = Контракт должен быть исполнен - этот человек должен умереть.
+
 ent-CEObjectiveRecruiterRecruit = Завербовать людей
     .desc = Найдите лояльных людей, готовых бросить свои личные цели ради того, чтобы стать частью братства.
 
@@ -4430,9 +5197,6 @@ ent-CEObjectiveBrotherhoodPatronage = Помочь кое-кому выполн�
 ent-CEObjectiveBrotherhoodDebt = Трижды довести кое-кого до крита, не убив
     .desc = Этот человек в прошлом перешёл дорогу братству. Сделайте его жизнь невыносимой. Он должен оказаться в критическом состоянии 3 раза, но при этом выжить, чтобы выучить свой урок.
 
-ent-CEObjectiveAssassinKill = Убить кое-кого
-    .desc = Контракт должен быть исполнен - этот человек должен умереть.
-
 ent-CEObjectiveBountyHunterEliminate = Убить всех членов братства
     .desc = Все члены братства должны быть мертвы.
 
@@ -4445,11 +5209,11 @@ ent-CEObjectiveLoverAssist = Помочь возлюбленному
 ent-CEObjectiveLoverSurvive = Сохранить жизнь возлюбленному
     .desc = Человек, которого вы тайно любите, должен выжить.
 
-ent-CEActionToggleAttachment = Привязанность
-    .desc = Вы всегда чувствуете, где находятся те, к кому вы привязаны.
+ent-CEActionChooseBeloved = Choose your beloved
+    .desc = Click on a person you can see to give them your heart. There is no taking it back. If you don't choose within 10 minutes of becoming a lover, your heart will choose at random.
 
-ent-CEStatusEffectAttachment = привязанность
-    .desc = Вы чувствуете, где находятся те, к кому вы привязаны.
+ent-CEStatusEffectChooseBeloved = choosing a beloved
+    .desc = { "" }
 
 ent-CEObjectivePriestSurvive = Выжить
     .desc = Среди этого города есть существа, жаждающие моей смерти.
@@ -4463,21 +5227,17 @@ ent-CEObjectiveSheriffDestroyDarkness = Убить всех кошмаров
 ent-CEObjectiveCityRestoreLucsonSphere = Восстановить Сферу Люксона
     .desc = Купите у Каравана теней осколки светсердца и книгу восстановления сферы, затем проведите Ритуал восстановления у Сферы Люксона, пока мрак не поглотил город.
 
-ent-CEObjectiveNightmareKillPriests = Убить всех жрецов
-    .desc = В этом городе есть жрецы света, чье существование противно вашей природе. Вычислите и убейте их.
-
 ent-CEObjectiveNightmareSphereCollapse = Не дать восстановить Сферу Люксона
     .desc = Сфера Люксона дала трещину. Не позвольте городу восстановить её, пока мрак не поглотил его.
 
-ent-CEActionDarkSideBanishment = Изгнание на тёмную сторону
-    .desc = Прикосновением вы изгоняете существо из материального мира на минуту. Увидеть его там смогут лишь те, кто воспринимает магию.
+ent-CEObjectiveNightmareKillPriests = Убить всех жрецов
+    .desc = В этом городе есть жрецы света, чье существование противно вашей природе. Вычислите и убейте их.
 
-ent-CEActionToggleDarkSideWalk = Шаг на тёмную сторону
-    .desc = Покиньте материальный мир или вернитесь в него по своему желанию.
+ent-CEActionToggleAttachment = Привязанность
+    .desc = Вы всегда чувствуете, где находятся те, к кому вы привязаны.
 
-ent-CEStatusEffectDarkSide = на тёмной стороне
-    .desc = Вы находитесь вне материального мира. Увидеть вас могут лишь те, кто воспринимает магию.
-
+ent-CEStatusEffectAttachment = привязанность
+    .desc = Вы чувствуете, где находятся те, к кому вы привязаны.
 
 ent-CEActionToggleMagicVision = Магическое зрение
     .desc = Вы сосредотачиваетесь на магических потоках и видите скрытый мир магии.
@@ -4493,6 +5253,12 @@ ent-CEStatusEffectManaRegen = восстановление маны
 
 ent-CEStatusEffectManaDrain = расход маны
     .desc = Ваша мана постоянно расходуется.
+
+ent-CEStatusEffectManaVision = Mana Vision
+    .desc = You see how much mana a creature or an item holds.
+
+ent-CEStatusEffectMedicalVision = Medical Vision
+    .desc = You see how wounded and exhausted a creature is, and its health examine gives exact numbers.
 
 ent-CEActionMilitaryTraining = Военная подготовка
     .desc = Жёсткая муштра научила ваше тело преодолевать усталость и страх. Переведите дух, чтобы мгновенно восстановить выносливость и стряхнуть первобытный ужас.
@@ -4524,6 +5290,12 @@ ent-CEActionSoulGaze = Взгляд в душу
 ent-CEActionDarkVesselSwap = Сменить сосуд
     .desc = Покинуть это старое тело, старый сосуд, и переселиться в новое, переняв все его цели и способности. Работает только на трупе игрока, у которого была тайная роль.
 
+ent-CEActionSpellManaGift = Дар маны
+    .desc = Вы восстанавливаете ману выбранной цели.
+
+ent-CEActionSpellManaSteal = Кража маны
+    .desc = Вы крадёте ману у цели и добавляете её в свои запасы.
+
 ent-CEStatusEffectMysticVitality = Мистическая живучесть
     .desc = Как бы сильно вас ни били, вас почти невозможно убить: вы раз за разом возвращаетесь, восстанавливаясь от любого урона. Убить вас, конечно, всё ещё можно — например, сбросив с острова, — но постарайтесь об этом не болтать.
 
@@ -4538,6 +5310,15 @@ ent-CEActionLurkerJump = Прыжок
 
 ent-CEActionLurkerShadowStep = Теневой шаг
     .desc = Шаг сквозь разрыв реальности в ближайшее место, которое вы видите.
+
+ent-CEActionDarkSideBanishment = Изгнание на тёмную сторону
+    .desc = Прикосновением вы изгоняете существо из материального мира на минуту. Увидеть его там смогут лишь те, кто воспринимает магию.
+
+ent-CEActionToggleDarkSideWalk = Шаг на тёмную сторону
+    .desc = Покиньте материальный мир или вернитесь в него по своему желанию.
+
+ent-CEStatusEffectDarkSide = на тёмной стороне
+    .desc = Вы находитесь вне материального мира. Увидеть вас могут лишь те, кто воспринимает магию.
 
 ent-CEActionSpellCureWounds = Лечение ран
     .desc = Вы восстанавливаете здоровье существа, к которому прикасаетесь.
@@ -4568,12 +5349,6 @@ ent-CEWeaponSwordFrostTemporary = ледяной клинок
     .desc = Магическое оружие, сплетённое изо льда, которое скоро растает.
     .suffix = 120 seconds
 
-ent-CEActionSpellManaGift = Дар маны
-    .desc = Вы восстанавливаете ману выбранной цели.
-
-ent-CEActionSpellManaSteal = Кража маны
-    .desc = Вы крадёте ману у цели и добавляете её в свои запасы.
-
 ent-CEActionSpellPlantGrowth = Рост растений
     .desc = Вы направляете жизненную эссенцию в область, питая ближайшие растения энергией и ресурсами и ускоряя их рост, а также залечивая раны всех существ, попавших в цветение.
 
@@ -4586,7 +5361,7 @@ ent-CEEffectAreaHealingTelegraphyPlantGrowth = зелёный всплеск п�
     .suffix = VFX
 
 ent-CEActionWerewolfTransform = Истинная форма
-    .desc = Поддайтесь зверю и примите свою истинную, волчью форму.
+    .desc = Give in to the beast and take your true, wolf form.
 
 ent-CEMobCarcat = Мистер Кот
     .desc = { "" }
@@ -4823,6 +5598,53 @@ ent-CEOrganGoblinEyes = { "" }
     .desc = { "" }
     .suffix = goblin
 
+ent-CEMobGweeny = Mr. Gweeny
+    .desc = { "" }
+
+ent-CEOrganGweenyTorso = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyHead = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyArmLeft = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyArmRight = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyHandLeft = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyHandRight = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyLegLeft = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyLegRight = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyFootLeft = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyFootRight = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
+ent-CEOrganGweenyEyes = { "" }
+    .desc = { "" }
+    .suffix = gweeny
+
 ent-CEMobHuman = Мистер Человек
     .desc = { "" }
 
@@ -4869,6 +5691,53 @@ ent-CEOrganHumanFootRight = { "" }
 ent-CEOrganHumanEyes = { "" }
     .desc = { "" }
     .suffix = human
+
+ent-CEMobInfernal = Мистер Инфернал
+    .desc = { "" }
+
+ent-CEOrganInfernalTorso = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalHead = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalArmLeft = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalArmRight = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalHandLeft = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalHandRight = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalLegLeft = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalLegRight = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalFootLeft = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalFootRight = { "" }
+    .desc = { "" }
+    .suffix = infernal
+
+ent-CEOrganInfernalEyes = { "" }
+    .desc = { "" }
+    .suffix = infernal
 
 ent-CEMobSilva = Мистер Сильва
     .desc = { "" }
@@ -4960,53 +5829,6 @@ ent-CEOrganSkeletonFootRight = { "" }
     .desc = { "" }
     .suffix = skeleton
 
-ent-CEMobInfernal = Мистер Инфернал
-    .desc = { "" }
-
-ent-CEOrganInfernalTorso = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalHead = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalArmLeft = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalArmRight = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalHandLeft = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalHandRight = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalLegLeft = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalLegRight = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalFootLeft = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalFootRight = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
-ent-CEOrganInfernalEyes = { "" }
-    .desc = { "" }
-    .suffix = infernal
-
 ent-CESmallWoodenCrateFilled = { ent-CESmallWoodenCrate }
     .desc = { ent-CESmallWoodenCrate.desc }
     .suffix = Filled, Tools and Fluff
@@ -5026,48 +5848,6 @@ ent-CEClothingCloakCapeFur2 = меховой плащ, вариант
 
 ent-CEClothingCloakBlue = синий плащ
     .desc = Простой синий плащ для повседневных путешествий и защиты.
-
-ent-CEClothingCloakGovernor = плащ губернатора
-    .desc = Величественный белый плащ с золотой отделкой, который носит губернатор.
-
-ent-CEClothingCloakJacketWhite = белый камзол
-    .desc = Длинный белый камзол с золотыми пуговицами.
-
-ent-CEClothingHeadCapGovernor = фуражка губернатора
-    .desc = Белая фуражка с золотой кокардой, которую носит губернатор.
-
-ent-CEClothingHeadFedoraGovernor = федора губернатора
-    .desc = Белая федора с золотой отделкой, которую носит губернатор.
-
-ent-CEClothingHeadPlumedHatGovernor = шляпа губернатора с пером
-    .desc = Высокая белая шляпа с золотой лентой и пером.
-
-ent-CEClothingHeadBowlerHatWhite = белый котелок
-    .desc = Безупречно белый котелок.
-
-ent-CEClothingHeadBeretGovernor = берет губернатора
-    .desc = Белый берет с золотой отделкой, который носит губернатор.
-
-ent-CEClothingHeadWideHatGovernor = широкая шляпа губернатора
-    .desc = Белая широкополая шляпа с пером, которую носит губернатор.
-
-ent-CEClothingShirtExpensive = дорогая рубаха
-    .desc = Белая рубаха с золотой вышивкой. Стоит больше, чем многие зарабатывают за неделю.
-
-ent-CEClothingShirtJacketWhite = белоснежный жакет
-    .desc = Белоснежный жакет с золотыми деталями.
-
-ent-CEClothingShirtDressPurity = платье-мантия чистоты
-    .desc = Длинное белое платье-мантия с золотой отделкой.
-
-ent-CEClothingPantsExpensive = дорогие штаны
-    .desc = Белые штаны с золотыми лампасами.
-
-ent-CEClothingShoesGilded = позолоченные ботинки
-    .desc = Ботинки с позолоченными шнурками и отделкой.
-
-ent-CEClothingGlovesWhite = белые перчатки
-    .desc = Чистые белые перчатки. Лучше ничего в них не трогать.
 
 ent-CEClothingCloakSheriff = плащ шерифа
     .desc = Престижный плащ, который носит шериф, — знак его власти.
@@ -5126,9 +5906,24 @@ ent-CEClothingCloakRaincoatSheriff = дождевик шерифа
 ent-CEClothingCloakRaincoatWhite = белый дождевик
     .desc = Чистый белый дождевик, часто используемый профессионалами, которым нужен опрятный вид.
 
+ent-CEClothingMaskNeckerchief = шейный платок
+    .desc = Скрывает ваше лицо, как может.
+
+ent-CEClothingMaskRedNeckerchief = красный шейный платок
+    .desc = Скрывает ваше лицо, как может.
+
+ent-CEClothingMaskGreenNeckerchief = зелёный шейный платок
+    .desc = Скрывает ваше лицо, как может.
+
 ent-CEClothingMaskVampireVoiceBase = { "" }
     .desc = От этой маски разит кровью. Эффективно скрывает личность владельца.
     .suffix = Voice mask
+
+ent-CEClothingPantsBase = { "" }
+    .desc = Штаны, чтобы защитить мои бедра от холода.
+
+ent-CEClothingShirtBase = { "" }
+    .desc = Приятный на ощупь материал в удобной, свободной форме рубашки.
 
 ent-CEClothingShirtSyurkoBlack = чёрное сюрко
     .desc = Традиционный плащ сюрко в чёрном цвете.
@@ -5157,11 +5952,17 @@ ent-CEMobWerewolf = оборотень
 ent-CEMobLurker = луркер
     .desc = Дух голода и ночи. Охотник на заблудших одиночек.
 
+ent-CEMobOreCrabBase = ore crab
+    .desc = A small, skittish crab with a shell of living stone, overgrown with ore.
+
+ent-CEMobOreSpiderBase = ore spider
+    .desc = A huge spider of living stone, its back overgrown with ore.
+
 ent-CEMobRat = крыса
     .desc = Маленький неприятный грызун.
 
-ent-CEMobShadowEater = пожиратель теней
-    .desc = Существо тьмы, питающееся тенями живых созданий.
+ent-CEMobShadowEaterBase = shadow eater
+    .desc = A being of darkness that feeds on the shadows of living creatures.
 
 ent-CEMobShadowTrader = теневой торговец
     .desc = Безмолвная тень, следящая, чтобы полки лавки не пустели.
@@ -5170,6 +5971,9 @@ ent-CEMobShadowTraderCarcat = { ent-CEMobShadowTrader }
     .desc = { ent-CEMobShadowTrader.desc }
 
 ent-CEMobShadowTraderCarrin = { ent-CEMobShadowTrader }
+    .desc = { ent-CEMobShadowTrader.desc }
+
+ent-CEMobShadowTraderGweeny = { ent-CEMobShadowTrader }
     .desc = { ent-CEMobShadowTrader.desc }
 
 ent-CEMobShadowTraderDwarf = { ent-CEMobShadowTrader }
@@ -5229,6 +6033,9 @@ ent-CEFoodCabbage = капуста
 ent-CEFoodPumpkin = тыква
     .desc = Большая, классная тыква.
 
+ent-CEFoodPotato = картофель
+    .desc = Симпатичный картофель.
+
 ent-CEFoodCucumber = огурец
     .desc = Удлинённый зелёный овощ. Освежающий!
 
@@ -5244,6 +6051,9 @@ ent-CEFoodPepper = перец
 ent-CEFoodGarlic = чеснок
     .desc = Головка чеснока, полная вкуса и остроты.
 
+ent-CEFoodGarlicClove = зубчик чеснока
+    .desc = Один зубчик чеснока, острый и ароматный.
+
 ent-CEFoodCorn = початок кукурузы
     .desc = Хорошо бы с маслом! И приготовить...
 
@@ -5252,6 +6062,18 @@ ent-CEFoodCarrot = морковь
 
 ent-CEFoodOnion = лук
     .desc = Если вы съедите слишком много, вы можете плакать от радости.
+
+ent-CEFoodChanterelle = лисичка
+    .desc = Вкусный гриб.
+
+ent-CEFoodAgaric = мухомор
+    .desc = Ярко-красный гриб с белыми крапинками. Очень красивый и очень ядовитый.
+
+ent-CEFoodLumishroom = люмигриб
+    .desc = Светящийся пещерный гриб. Он бродит прямо в шляпке, так что пара штук сразу ударяет в голову.
+
+ent-CEFoodSilverNeedle = silver needle
+    .desc = Bright orange berries of a frost-resistant plant. Widely used in medicine.
 
 ent-CEFoodSunflowerHead = подсолнечная головка
     .desc = Срезанный цветок от весёлого растения, любящего солнце. Внутри много вкусных семян.
@@ -5270,6 +6092,10 @@ ent-CEPlushieGoblin = плюшевый гоблин
 
 ent-CEPlushieSilva = плюшевая сильва
     .desc = Маленький милый кустик! В него можно насыпать семена, но, увы, они не прорастут...
+
+ent-CEBaseSeed = { "" }
+    .desc = { "" }
+    .suffix = 1
 
 ent-CEEnergyCrystalShard = осколок энергетического кристалла
     .desc = Кристаллизованная магическая энергия, появляющаяся в местах с высокой концентрацией маны. Может использоваться как одноразовый источник энергии.
@@ -5296,11 +6122,35 @@ ent-CEWrench = гаечный ключ
 ent-CESnowball = снежок
     .desc = Небольшая горсть снега, удобная для метания.
 
+ent-CEWeaponGunArbiter = arbiter
+    .desc = A high quality, long range, rifle that shoots 2 powerful mana bursts in quick succession. It is loud and able to be heard by half the island.
+
 ent-CEWeaponGunJustice = Револьвер "Справедливость"
     .desc = Быстрый и удобный револьвер шерифа, из которого легко стрелять двумя руками.
 
 ent-CEWeaponGunPeacekeeper = Миротворец
     .desc = Низкозарядная энергетическая винтовка, которая стреляет мощным отталкивающим лучом концентрированной маны.
+
+ent-CEStatusEffectAlchemyHaste = haste
+    .desc = { "" }
+
+ent-CEStatusEffectAlchemySlowdown = slowdown
+    .desc = { "" }
+
+ent-CEStatusEffectAlchemyShake = tremor
+    .desc = { "" }
+
+ent-CEStatusEffectAlchemyNausea = nausea
+    .desc = { "" }
+
+ent-CEStatusEffectAlchemyWeakHands = weak hands
+    .desc = { "" }
+
+ent-CEStatusEffectAlchemyFatigue = fatigue
+    .desc = { "" }
+
+ent-CEStatusEffectBradHaste = haste
+    .desc = { "" }
 
 ent-CEIronDoor = железная дверь
     .desc = Что ж, если есть прочная железная дверь, за ней должно быть что-то ценное.
@@ -5562,9 +6412,6 @@ ent-CELargeWoodenCrate = большой деревянный ящик
 ent-CESmallWoodenCrate = малый деревянный ящик
     .desc = Прочный деревянный ящик.
 
-ent-CESmallBrassCrate = малый латунный ящик
-    .desc = Прочный латунный ящик.
-
 ent-CEWorkbench = верстак
     .desc = Стол для производства различных базовых инструментов.
 
@@ -5574,12 +6421,8 @@ ent-CEEngineeringTable = инженерный стол
 ent-CEHeater = нагреватель
     .desc = Механизм, который преобразует энергию в контролируемое горящее пламя.
 
-ent-CEPress = промышленный пресс
-    .desc = После включения тяжёлый пресс будет готов подняться и раздавить любые предметы под собой. Используйте специальные платформы пресса, чтобы получить нужный результат.
-
-ent-CEPressShockWaveVFX = { ent-CEDustTileEffect }
-    .desc = { ent-CEDustTileEffect.desc }
-    .suffix = VFX
+ent-CEAccountingDesk = accounting desk
+    .desc = A desk for the paperwork of the city. Lay a clean sheet on it, pick a form and send it to the Imperial Chancery.
 
 ent-CEBaseAutoCrafter = автоматический верстак
     .desc = Автоматизированная станция крафта, непрерывно производящая выбранный рецепт.
@@ -5590,26 +6433,39 @@ ent-CEMeltingFurnace = плавильная печь
 ent-CECharger = энергозарядная станция
     .desc = Механизм, который позволяет заполнять маной что угодно, от инструментов до гоблинов.
 
+ent-CEDispenser = dispenser
+    .desc = While powered, throws the items from its storage forward one by one.
+
 ent-CEDrill = стационарная дрель
     .desc = Большая промышленная дрель, способная разрушить что угодно при постоянной подаче энергии. Она была разработана имперскими инженерами для добычи особо твёрдых рудных залежей.
 
-ent-CEFunnel = воронка
-    .desc = Устройство для помещения предметов в хранилища или извлечения из них. Для извлечения предметов подключите конвейерную ленту.
+ent-CEMailbox = mailbox
+    .desc = Hand it something to send to a resident of the city, or take what was sent to you.
 
 ent-CEMapProjector = проектор карты
     .desc = Проецирует трёхмерную вращающуюся модель острова.
 
-ent-CEPulseProjector = проектор пульса
-    .desc = Проецирует остров и все заряженные амулеты пульса на нём. Мигает, когда кто-то из носителей при смерти или мёртв.
-
 ent-CEMurkShieldGenerator = генератор щита от мрака
-    .desc = Зажигает щит от мрака каждый рассвет, если подключён к питанию. Горит только один щит одновременно, независимо от количества генераторов.
+    .desc = Kindles a murk shield at every dawn. Without power it waits and kindles it once power returns before sunset.
 
 ent-CEPowerGridProjector = проектор энергосети острова
     .desc = Проецирует трёхмерную вращающуюся модель острова с подробной схемой всех энергетических устройств.
 
+ent-CEPressShockWaveVFX = { ent-CEDustTileEffect }
+    .desc = { ent-CEDustTileEffect.desc }
+    .suffix = VFX
+
+ent-CEPulseProjector = проектор пульса
+    .desc = Проецирует остров и все заряженные амулеты пульса на нём. Мигает, когда кто-то из носителей при смерти или мёртв.
+
 ent-CERecycler = переработчик
     .desc = Большая разрушительная машина, используемая для извлечения энергии из магических предметов путём их уничтожения. Также может использоваться как способ переработки предметов в базовые материалы.
+
+ent-CEResidentRegistry = resident registry
+    .desc = Projects the list of every resident of the city and the job they hold right now.
+
+ent-CERevivalTable = revival table
+    .desc = A powered table that strikes whoever is strapped to it with a discharge. A healed enough corpse comes back to life, a living one gets burned.
 
 ent-CESolutionNormalizer = нормализатор растворов
     .desc = Алхимическое устройство, уничтожающее реагент, которого в залитом в него растворе меньше всего, постепенно приводя смеси к их преобладающим реагентам. Для работы требуется энергия.
@@ -5619,10 +6475,6 @@ ent-CEAccumulatorVesselBase = аккумулирующий сосуд
 
 ent-CEDistributionUnitBase = блок распределения энергии
     .desc = { "" }
-
-ent-CEPipeTerminalDebug = терминал
-    .desc = TODO
-    .suffix = DONT WORKING
 
 ent-CEEnergyExtractor = извлекатель энергии
     .desc = Расщепляет кристаллы и другие нестабильные предметы, помещённые в его загрузочный бункер, и направляет высвободившуюся энергию прямо в сеть города. Подключите воронку и конвейерную ленту, чтобы он не пустовал.
@@ -5660,6 +6512,9 @@ ent-CEPlantCotton = хлопок
 ent-CEPlantCucumber = огурец
     .desc = Не доверяйте людям, которые умеют превращаться в огурцы.
 
+ent-CEPlantEnergyIvy = energy ivy
+    .desc = A creeping plant that gathers magical energy. Once fully grown, it starts radiating it back into the air.
+
 ent-CEPlantGarlic = чеснок
     .desc = Только люди догадались взять острый, невкусный корнеплод и использовать его как приправу где только можно.
 
@@ -5678,6 +6533,9 @@ ent-CEPlantPotato = картофель
 ent-CEPlantPumpkin = тыква
     .desc = Легенды гласят, что есть тыквенный король, который смотрит в вашу душу сквозь кроны деревьев.
 
+ent-CEPlantSilverNeedle = silver needle
+    .desc = Blue sharp shoots breaking through the snow, with bright orange berries. The ability of this plant to survive even in regions with severe frosts is simply amazing.
+
 ent-CEPlantSunflower = подсолнух
     .desc = Высокое солнцелюбивое растение, которое производит крупные ярко-жёлтые цветы.
 
@@ -5690,13 +6548,3 @@ ent-CEPlantWheat = пшеница
 ent-CEVehicleHoverboard = ховерборд
     .desc = Парящее личное транспортное средство.
 
-ent-CEShadowSparks = теневые искры
-    .desc = Фиолетовые искры, мерцающие в трещинах реальности.
-
-ent-CELimboPortalObserver = разрыв за грань
-    .desc = Ведёт досматривать историю со стороны. Обратной дороги нет.
-
-ent-CELimboPortalLobby = разрыв в новую жизнь
-    .desc = Ведёт обратно, но уже кем-то другим.
-
-ent-CESpawnPointLimboSoul = точка появления душ лимба

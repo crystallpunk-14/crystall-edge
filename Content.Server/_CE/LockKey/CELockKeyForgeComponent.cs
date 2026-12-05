@@ -1,3 +1,6 @@
+using Content.Shared._CE.Workbench.Prototypes;
+using Robust.Shared.Prototypes;
+
 namespace Content.Server._CE.LockKey;
 
 /// <summary>
@@ -17,4 +20,10 @@ public sealed partial class CELockKeyForgeComponent : Component
     /// </summary>
     [DataField]
     public int DefaultComplexity = 3;
+
+    [DataField]
+    public ProtoId<CEWorkbenchRecipePrototype> KeyRecipe = "KeyForgeKey";
+
+    [DataField]
+    public ProtoId<CEWorkbenchRecipePrototype> LockRecipe = "LockForgeLock";
 }
