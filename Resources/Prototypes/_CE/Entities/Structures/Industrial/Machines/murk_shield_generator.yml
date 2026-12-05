@@ -7,7 +7,7 @@
   id: CEMurkShieldGenerator
   categories: [ ForkFiltered ]
   name: murk shield generator
-  description: Kindles a murk shield at every dawn, if it has power.
+  description: Kindles a murk shield at every dawn. Without power it waits and kindles it once power returns before sunset.
   components:
   - type: CEPackable
     result: CEMachineCoreMurkShieldGenerator

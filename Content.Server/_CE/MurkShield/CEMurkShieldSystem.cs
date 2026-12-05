@@ -6,12 +6,13 @@ using Content.Shared._CE.MurkShield;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared.Light.Components;
+using Content.Shared.Power;
 using Robust.Shared.Timing;
 
 namespace Content.Server._CE.MurkShield;
 
 /// <summary>
-/// Creates a murk shield on every powered generator at dawn and dims it with the time of day.
+/// Creates a murk shield on every generator once per day and dims it with the time of day.
 /// </summary>
 public sealed partial class CEMurkShieldSystem : EntitySystem
 {
@@ -38,9 +39,30 @@ public sealed partial class CEMurkShieldSystem : EntitySystem
         var query = EntityQueryEnumerator<CEMurkShieldGeneratorComponent>();
         while (query.MoveNext(out var uid, out var generator))
         {
+            generator.ShieldPending = true;
+
             if (_power.IsPowered(uid))
-                SpawnAtPosition(generator.Shield, Transform(uid).Coordinates);
+                SpawnShield((uid, generator));
         }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPowerChanged(Entity<CEMurkShieldGeneratorComponent> ent, ref PowerChangedEvent args)
+    {
+        if (!args.Powered || !ent.Comp.ShieldPending)
+            return;
+
+        // A shield created after sunset would collapse right away
+        if (GetSurfaceMap(ent) is not { } surface || !_dayCycle.TryGetDaylightProgress(surface, out _))
+            return;
+
+        SpawnShield(ent);
+    }
+
+    private void SpawnShield(Entity<CEMurkShieldGeneratorComponent> ent)
+    {
+        ent.Comp.ShieldPending = false;
+        SpawnAtPosition(ent.Comp.Shield, Transform(ent).Coordinates);
     }
 
     public override void Update(float frameTime)
