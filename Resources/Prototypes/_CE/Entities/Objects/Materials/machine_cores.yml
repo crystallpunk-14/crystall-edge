@@ -318,20 +318,6 @@
     - CELocksKeysGuideEN
     - CELocksKeysGuideRU
 
-- type: entity
-  id: CEMachineCoreLockForge
-  parent: CEBaseMachineCore
-  suffix: lock forge
-  components:
-  - type: CEPlaceable
-    prototype: CELockForge
-  - type: StaticPrice
-    price: 60
-  - type: GuideHelp
-    guides:
-    - CELocksKeysGuideEN
-    - CELocksKeysGuideRU
-
 # Hospital
 
 - type: entity

@@ -12,6 +12,12 @@
                              HorizontalAlignment="Center"
                              Margin="0 5" />
 
+        <!-- What to craft out of the shape -->
+        <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 5">
+            <Button Name="KeyModeButton" Text="{Loc 'ce-lock-forge-ui-mode-key'}" MinWidth="100" StyleClasses="OpenRight" />
+            <Button Name="LockModeButton" Text="{Loc 'ce-lock-forge-ui-mode-lock'}" MinWidth="100" StyleClasses="OpenLeft" />
+        </BoxContainer>
+
         <!-- Shape editor, applied on every change -->
         <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 5">
             <Button Name="RemoveToothButton" Text="-" MinWidth="30" />

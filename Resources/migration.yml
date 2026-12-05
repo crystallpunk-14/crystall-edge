@@ -458,6 +458,9 @@ CEWalletFilledOrderly: CEWalletFilledDoctor
 # Terminal removed
 CEPipeTerminalDebug: CEDispenser
 CEMachineCoreTerminal: CEMachineCoreDispenser
+# Lock forge merged into key forge
+CELockForge: CEKeyForge
+CEMachineCoreLockForge: CEMachineCoreKeyForge
 
 # CrystallEdge migration zone end
 

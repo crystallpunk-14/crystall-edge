@@ -2308,10 +2308,6 @@ ent-CEMachineCoreKeyForge = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = кузница ключей
 
-ent-CEMachineCoreLockForge = { ent-CEBaseMachineCore }
-    .desc = { ent-CEBaseMachineCore.desc }
-    .suffix = кузница замков
-
 ent-CEMachineCoreRevivalTable = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = стол воскрешения
@@ -4752,14 +4748,8 @@ ent-CEMachineFrameDestroyed = разрушенный каркас машины
 ent-CEFunnel = воронка
     .desc = A device for placing items inside storage facilities or removing items from them. A conveyor belt running away from the storage makes it extract items, running across makes it grab items from the belt. Put sample items inside to filter what it lets through.
 
-ent-CEBaseLockKeyForge = { ent-CEBaseAutoCrafter }
-    .desc = { ent-CEBaseAutoCrafter.desc }
-
 ent-CEKeyForge = key forge
     .desc = An automated machine that cuts keys of the configured shape out of iron bars.
-
-ent-CELockForge = lock forge
-    .desc = An automated machine that assembles locks of the configured shape out of iron bars.
 
 ent-CEIndustrialPress = industrial press
     .desc = A heavy powered press that automatically stamps metal into sheets.

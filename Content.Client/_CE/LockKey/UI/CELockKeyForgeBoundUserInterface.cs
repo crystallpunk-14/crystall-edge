@@ -1,5 +1,6 @@
 using Content.Shared._CE.LockKey;
 using Content.Shared._CE.LockKey.Components;
+using Content.Shared._CE.Workbench;
 using JetBrains.Annotations;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
@@ -21,6 +22,7 @@ public sealed partial class CELockKeyForgeBoundUserInterface(EntityUid owner, En
         _window = this.CreateWindow<CELockKeyForgeWindow>();
         _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
         _window.OnShapeSelected += shape => SendMessage(new CELockKeyForgeSetShapeMessage(shape));
+        _window.OnRecipeSelected += recipe => SendMessage(new CEWorkbenchUiClickRecipeMessage(recipe));
         RefreshTemplates();
     }
 

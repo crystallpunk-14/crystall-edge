@@ -30,17 +30,15 @@ A lock can be opened without a key using a lockpick.
   <GuideEntityEmbed Entity="CEBaseLockpick"/>
 </Box>
 
-## Forges
+## Key forge
 
-The main way to work with keys and locks is two automatic forges.
+The main way to work with keys and locks is the automatic key forge.
 
 <Box>
   <GuideEntityEmbed Entity="CEKeyForge"/>
-  <GuideEntityEmbed Entity="CELockForge"/>
 </Box>
 
-- The [color=yellow]key forge[/color] makes keys.
-- The [color=yellow]lock forge[/color] makes portable locks.
+The [color=yellow]key forge[/color] makes both keys and portable locks. Pick what to make in its window.
 
 Each key or lock costs [color=yellow]1 iron bar[/color].
 
