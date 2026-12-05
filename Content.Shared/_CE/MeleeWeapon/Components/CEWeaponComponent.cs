@@ -68,8 +68,8 @@ public sealed partial class CEWeaponComponent : Component
     public float Range = 1f;
 
     /// <summary>
-    /// Visibility revealed (see <see cref="SharedStealthSystem.ModifyVisibility"/>) on the attacker
-    /// whenever a swing with this weapon starts. No-op for entities without a StealthComponent.
+    /// Visibility revealed (see <see cref="StealthSystem.ModifyVisibility"/>) on the attacker
+    /// whenever a swing with this weapon starts. No-op for entities that are not currently in stealth.
     /// </summary>
     [DataField]
     public float StealthRevealOnAttack = 0.5f;

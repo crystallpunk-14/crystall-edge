@@ -9,7 +9,7 @@
     components:
     - type: Stealth
       enabledOnDeath: false
-      maxVisibility: 1.2
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.1
-      movementVisibilityRate: 0.2
+      data:
+        maxVisibility: 1.2
+        passiveVisibilityRate: -0.1
+        movementVisibilityRate: 0.2
