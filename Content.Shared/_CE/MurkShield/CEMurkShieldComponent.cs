@@ -3,7 +3,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared._CE.MurkShield;
 
 /// <summary>
-/// The single daily murk shield of the adventurers' guild. Follows the time of day of its z-network surface:
+/// A daily murk shield of the adventurers' guild. Follows the time of day of its z-network surface:
 /// dims linearly from full strength at dawn down to <see cref="DuskFraction"/> at sunset, then collapses to nothing
 /// over <see cref="CollapseDuration"/> and vanishes. Drives the murk source intensity and the point light radius together.
 /// </summary>

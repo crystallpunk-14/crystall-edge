@@ -3,8 +3,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._CE.MurkShield;
 
 /// <summary>
-/// Creates the murk shield at the moment of dawn, if powered. With several generators only one random
-/// powered generator creates it, so there is never more than one shield.
+/// Creates one murk shield per dawn: right at dawn if powered, otherwise as soon as power returns before sunset.
 /// </summary>
 [RegisterComponent]
 public sealed partial class CEMurkShieldGeneratorComponent : Component
@@ -13,11 +12,8 @@ public sealed partial class CEMurkShieldGeneratorComponent : Component
     public EntProtoId Shield = "CEMurkShield";
 
     /// <summary>
-    /// Spawned on every other generator at dawn, when the shield is created somewhere else.
+    /// Set at dawn, cleared once this generator has created its shield or at sunset.
     /// </summary>
     [DataField]
-    public EntProtoId SpawnFailureEffect = "CEMurkShieldSpawnFailureVFX";
-
-    [DataField]
-    public LocId SpawnFailurePopup = "ce-murk-shield-spawn-failure";
+    public bool ShieldPending;
 }
