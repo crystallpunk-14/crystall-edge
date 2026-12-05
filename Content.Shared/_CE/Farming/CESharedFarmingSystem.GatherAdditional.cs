@@ -43,24 +43,10 @@ public abstract partial class CESharedFarmingSystem
         if (!PlantQuery.TryComp(ent, out var plant))
             return;
 
-        var pos = Transform(ent).Coordinates;
-
         foreach (var (produceProto, maxCount) in ent.Comp.Produce)
         {
             var produceCount = ContentHelpers.RoundToEqualLevels(plant.GrowthLevel, 1, maxCount + 1);
-
-            if (produceCount == 0)
-                continue;
-
-            if (_net.IsServer)
-            {
-                for (var i = 0; i < produceCount; i++)
-                {
-                    var spawnPos = pos.Offset(_random.NextVector2(0.3f)); //Boo hardcoding
-                    var spawned = SpawnAtPosition(produceProto, spawnPos);
-                    _transform.SetLocalRotation(spawned, _random.NextAngle());
-                }
-            }
+            SpawnProduce(ent, produceProto, produceCount, 0.3f);
         }
     }
 
@@ -86,6 +72,7 @@ public abstract partial class CESharedFarmingSystem
                 ent.Comp.GatherDelay,
                 new CEPlantGatherDoAfterEvent(hashSet),
                 ent,
+                target: GetHarvestTarget(ent),
                 used: args.Used)
             {
                 BreakOnDamage = true,
@@ -115,26 +102,21 @@ public abstract partial class CESharedFarmingSystem
 
         args.Handled = true;
 
-        var pos = Transform(ent).Coordinates;
+        HarvestWhole(ent, plant);
 
+        if (_net.IsServer)
+            QueueDel(ent);
+    }
+
+    /// <summary>
+    /// The harvest of the plant itself, scaled by its growth. The caller destroys the plant.
+    /// </summary>
+    private void HarvestWhole(Entity<CEPlantAdditionalProduceOnInteractComponent> ent, CEPlantComponent plant)
+    {
         foreach (var (produceProto, maxCount) in ent.Comp.Produce)
         {
             var produceCount = ContentHelpers.RoundToEqualLevels(plant.GrowthLevel, 1, maxCount + 1);
-
-            if (produceCount == 0)
-                continue;
-
-            if (_net.IsServer)
-            {
-                for (var i = 0; i < produceCount; i++)
-                {
-                    var spawnPos = pos.Offset(_random.NextVector2(0.3f)); //Boo hardcoding
-                    var spawned = SpawnAtPosition(produceProto, spawnPos);
-                    _transform.SetLocalRotation(spawned, _random.NextAngle());
-                }
-            }
+            SpawnProduce(ent, produceProto, produceCount, 0.3f);
         }
-        if (_net.IsServer)
-            QueueDel(ent);
     }
 }

@@ -2,6 +2,7 @@
   id: CEPlantEnergyIvy
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadSingle
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseGrowingSlow

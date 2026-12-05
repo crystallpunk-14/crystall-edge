@@ -13,7 +13,7 @@ public sealed partial class CEFarmingSystem
     [SubscribeLocalEvent]
     private void OnKudzuUpdate(Entity<CEPlantKudzuComponent> ent, ref CEAfterPlantUpdateEvent args)
     {
-        if (!PlantQuery.TryComp(ent, out var plant))
+        if (!PlantQuery.TryComp(ent, out var plant) || !HasComp<CEPlantRootedComponent>(ent))
         {
             RemCompDeferred<ActiveEdgeSpreaderComponent>(ent);
             return;
@@ -28,7 +28,7 @@ public sealed partial class CEFarmingSystem
     [SubscribeLocalEvent]
     private void OnKudzuSpread(Entity<CEPlantKudzuComponent> ent, ref SpreadNeighborsEvent args)
     {
-        if (!PlantQuery.TryComp(ent, out var plant))
+        if (!PlantQuery.TryComp(ent, out var plant) || !HasComp<CEPlantRootedComponent>(ent))
             return;
 
         if (plant.GrowthLevel < 1f)

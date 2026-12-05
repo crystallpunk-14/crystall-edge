@@ -9,7 +9,7 @@ public sealed partial class CEFarmingSystem
 {
 
     [SubscribeLocalEvent]
-    private void OnGroundUpdate(Entity<CEPlantComponent> ent, ref CEPlantUpdateEvent args)
+    private void OnGroundUpdate(Entity<CEPlantRootedComponent> ent, ref CEPlantUpdateEvent args)
     {
         var xform = Transform(ent);
         var map =xform.MapUid;
@@ -18,18 +18,20 @@ public sealed partial class CEFarmingSystem
 
         var position = xform.Coordinates;
 
+        var plant = args.Plant.Comp;
+
         if (ent.Comp.CachedResource is null) //Check current tile and cache resource gathering level
         {
             var tileRef = MapSystem.GetTileRef(map.Value, gridComp, position);
             var tile = Turf.GetContentTileDefinition(tileRef);
 
-            if (!ent.Comp.SoilResourceGathering.TryGetValue(tile, out var resLevel))
+            if (!plant.SoilResourceGathering.TryGetValue(tile, out var resLevel))
                 ent.Comp.CachedResource = 0;
             else
                 ent.Comp.CachedResource = resLevel;
         }
 
-        AffectResource(ent, ent.Comp.CachedResource.Value);
+        AffectResource(args.Plant, ent.Comp.CachedResource.Value);
     }
 
     [SubscribeLocalEvent]

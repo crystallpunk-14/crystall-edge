@@ -3,6 +3,7 @@
   parent:
   - CEPlantBaseFungalType
   - CEPlantBase
+  - CEPlantBaseHeadScatter
   - CEPlantBaseDarknessEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseGrowingFast

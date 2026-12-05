@@ -1,0 +1,80 @@
+- type: entity
+  id: CEPlanterBoxBase
+  parent: BaseStructureDynamic
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: InteractionOutline
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _CE/Structures/Furniture/planter_box.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 150
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: CEPlanter
+    slot: soil
+    blacklist:
+      tags:
+      - CEPlantTree
+  - type: CEPlanterForwardInteract
+  - type: CEPlanterVisuals
+    offset: 0, 0.15
+  - type: Damageable
+    damageModifierSet: CEWood
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEWoodenPlanks1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  id: CEPlanterBoxSoil
+  parent: CEPlanterBoxBase
+  name: wooden planter
+  description: A box of loosened earth. Crops can grow in it, and it can be dragged wherever there is light.
+  components:
+  - type: Sprite
+    layers:
+    - state: soil
+  - type: CEPlanterSoil
+    tile: CEDirtSeedbed
+  - type: Construction
+    graph: CEPlanterBoxSoil
+    node: CEPlanterBoxSoil
+
+- type: entity
+  id: CEPlanterBoxMycelium
+  parent: CEPlanterBoxBase
+  name: mycelium planter
+  description: A box overgrown with mycelium. Mushrooms can grow in it, and it can be dragged wherever it is dark.
+  components:
+  - type: Sprite
+    layers:
+    - state: mycelium
+  - type: CEPlanterSoil
+    tile: CEMycelium
+  - type: Construction
+    graph: CEPlanterBoxMycelium
+    node: CEPlanterBoxMycelium

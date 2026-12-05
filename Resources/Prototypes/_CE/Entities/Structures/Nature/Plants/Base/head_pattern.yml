@@ -1,0 +1,35 @@
+# How the sprite of a plant is laid out, to fit it onto a wearer.
+- type: entity
+  abstract: true
+  id: CEPlantBaseHeadField
+  components:
+  - type: CEPlantHeadPattern
+    pattern: field
+
+- type: entity
+  abstract: true
+  id: CEPlantBaseHeadSingle
+  components:
+  - type: CEPlantHeadPattern
+    pattern: single
+
+- type: entity
+  abstract: true
+  id: CEPlantBaseHeadTwo
+  components:
+  - type: CEPlantHeadPattern
+    pattern: two
+
+- type: entity
+  abstract: true
+  id: CEPlantBaseHeadThree
+  components:
+  - type: CEPlantHeadPattern
+    pattern: three
+
+- type: entity
+  abstract: true
+  id: CEPlantBaseHeadScatter
+  components:
+  - type: CEPlantHeadPattern
+    pattern: scatter

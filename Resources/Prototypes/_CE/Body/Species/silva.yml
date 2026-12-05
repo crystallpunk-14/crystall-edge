@@ -194,6 +194,82 @@
       reagents:
       - ReagentId: CEBloodSilva
         Quantity: 300
+  - type: CEPlanter # plants grow on the head
+    slot: head
+    plantDelay: 5
+    blacklist:
+      tags:
+      - CEPlantTree
+    plantComponents:
+    - type: Item
+    - type: Clothing
+      slots:
+      - head
+      quickEquip: false
+    - type: Unremoveable
+    - type: CEStripToolUsable
+  - type: CEPlanterSatiation
+  - type: CEPlanterWornVisuals
+    offset: 0, 0.4375 # 14 px, the maps are drawn for this lift
+    displacements:
+      field:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_32.rsi
+            state: field
+          48:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_48.rsi
+            state: field
+          64:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_64.rsi
+            state: field
+      single:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_32.rsi
+            state: single
+          48:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_48.rsi
+            state: single
+          64:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_64.rsi
+            state: single
+      two:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_32.rsi
+            state: two
+          48:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_48.rsi
+            state: two
+          64:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_64.rsi
+            state: two
+      three:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_32.rsi
+            state: three
+          48:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_48.rsi
+            state: three
+          64:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_64.rsi
+            state: three
+      scatter:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_32.rsi
+            state: scatter
+          48:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_48.rsi
+            state: scatter
+          64:
+            sprite: _CE/Mobs/Species/Silva/plant_displacement_64.rsi
+            state: scatter
+  - type: ActionGrant
+    actions:
+    - CEActionSilvaPlantBoost
 
 - type: entity
   parent: OrganBase

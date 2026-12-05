@@ -1,0 +1,25 @@
+- type: construction
+  hide: false
+  id: CEPlanterBoxSoil
+  graph: CEPlanterBoxSoil
+  startNode: start
+  targetNode: CEPlanterBoxSoil
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  hide: false
+  id: CEPlanterBoxMycelium
+  graph: CEPlanterBoxMycelium
+  startNode: start
+  targetNode: CEPlanterBoxMycelium
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked

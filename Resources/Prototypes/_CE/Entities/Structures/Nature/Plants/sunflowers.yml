@@ -2,6 +2,7 @@
   id: CEPlantSunflower
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadSingle
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

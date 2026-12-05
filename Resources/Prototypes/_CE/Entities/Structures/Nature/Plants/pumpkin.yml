@@ -2,6 +2,7 @@
   id: CEPlantPumpkin
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadField
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

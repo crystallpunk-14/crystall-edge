@@ -2,6 +2,7 @@
   id: CEPlantTomatoes
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadTwo
   - CEPlantBaseSolarEnergy
   - CEPlantBaseFloralDelicateType
   - CEPlantBaseGrowingSlow

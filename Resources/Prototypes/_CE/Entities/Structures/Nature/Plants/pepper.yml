@@ -2,6 +2,7 @@
   id: CEPlantPepper
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadTwo
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

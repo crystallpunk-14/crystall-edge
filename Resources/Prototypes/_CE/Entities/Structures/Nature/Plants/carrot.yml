@@ -2,6 +2,7 @@
   id: CEPlantCarrot
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadThree
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

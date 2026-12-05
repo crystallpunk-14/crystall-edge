@@ -1,0 +1,53 @@
+- type: constructionGraph
+  id: CEPlanterBoxSoil
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity {}
+      edges:
+        - to: CEPlanterBoxSoil
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: CEWood
+              amount: 3
+              doAfter: 3
+    - node: CEPlanterBoxSoil
+      entity: CEPlanterBoxSoil
+      edges:
+        - to: start
+          steps:
+            - tool: Prying
+              doAfter: 3
+          completed:
+            - !type:SpawnPrototype
+              prototype: CEWoodenPlanks1
+              amount: 3
+
+- type: constructionGraph
+  id: CEPlanterBoxMycelium
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity {}
+      edges:
+        - to: CEPlanterBoxMycelium
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: CEWood
+              amount: 3
+              doAfter: 3
+    - node: CEPlanterBoxMycelium
+      entity: CEPlanterBoxMycelium
+      edges:
+        - to: start
+          steps:
+            - tool: Prying
+              doAfter: 3
+          completed:
+            - !type:SpawnPrototype
+              prototype: CEWoodenPlanks1
+              amount: 3
