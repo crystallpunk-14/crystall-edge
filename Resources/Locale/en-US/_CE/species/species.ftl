@@ -14,7 +14,7 @@ ce-species-name-goblin = Goblin
 ce-species-desc-goblin = These small, slightly dim, but utterly charming creatures have equal rights with every other race on Sileita! And just try to hurt one of them, because, as the saying goes, gob to gob is gob!
 
 ce-species-name-silva = Silva
-ce-species-desc-silva = Oops, I haven't finished this race yet either! I want Silvas to be able to grow plants on their heads! But for now plants aren't an important enough part of the gameplay for that to be useful...
+ce-species-desc-silva = Sentient plants. Silvas can grow plants and mushrooms on their heads at tremendous speed, sometimes gaining certain "special" abilities from them.
 
 ce-species-name-carcat = Carcat
 ce-species-desc-carcat = Natural predators with a silent step and night vision. Taller than you, with powerful clawed paws, and it goes "teow" instead of meow.

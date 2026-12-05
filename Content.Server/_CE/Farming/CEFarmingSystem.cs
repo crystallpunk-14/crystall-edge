@@ -1,5 +1,6 @@
 using Content.Shared._CE.Farming;
 using Content.Shared._CE.Farming.Components;
+using Content.Shared.Rejuvenate;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Destructible;
 using Robust.Shared.Analyzers;
@@ -17,10 +18,12 @@ public sealed partial class CEFarmingSystem : CESharedFarmingSystem
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private SharedDestructibleSystem _destructible = default!;
 
+    [Dependency] private EntityQuery<CEPlantUpdateRateComponent> _updateRateQuery = default!;
+
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<CEPlantComponent> plant, ref MapInitEvent args)
     {
-        var newTime = _random.NextFloat(plant.Comp.UpdateFrequency);
+        var newTime = _random.NextFloat(GetUpdateInterval(plant));
         plant.Comp.NextUpdateTime = _timing.CurTime + TimeSpan.FromSeconds(newTime);
 
         if (plant.Comp.RandomGrowthLevel)
@@ -47,6 +50,24 @@ public sealed partial class CEFarmingSystem : CESharedFarmingSystem
             _destructible.DestroyEntity(ent.Owner);
     }
 
+    [SubscribeLocalEvent]
+    private void OnRejuvenate(Entity<CEPlantComponent> ent, ref RejuvenateEvent args)
+    {
+        AffectEnergy(ent, ent.Comp.EnergyMax - ent.Comp.Energy);
+        AffectResource(ent, ent.Comp.ResourceMax - ent.Comp.Resource);
+        AffectGrowth(ent, 1f - ent.Comp.GrowthLevel);
+
+        if (!PlantProducingQuery.TryComp(ent, out var producing))
+            return;
+
+        foreach (var entry in producing.GatherKeys.Values)
+        {
+            entry.Growth = 1f;
+        }
+
+        Dirty(ent, producing);
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -57,7 +78,7 @@ public sealed partial class CEFarmingSystem : CESharedFarmingSystem
             if (_timing.CurTime <= plant.NextUpdateTime)
                 continue;
 
-            plant.NextUpdateTime = _timing.CurTime + TimeSpan.FromSeconds(plant.UpdateFrequency);
+            plant.NextUpdateTime = _timing.CurTime + TimeSpan.FromSeconds(GetUpdateInterval((uid, plant)));
 
             var ev = new CEPlantUpdateEvent((uid, plant));
             RaiseLocalEvent(uid, ev);
@@ -65,5 +86,16 @@ public sealed partial class CEFarmingSystem : CESharedFarmingSystem
             var ev2 = new CEAfterPlantUpdateEvent((uid, plant));
             RaiseLocalEvent(uid, ev2);
         }
+    }
+
+    /// <summary>
+    /// Seconds between the updates of this plant.
+    /// </summary>
+    private float GetUpdateInterval(Entity<CEPlantComponent> plant)
+    {
+        if (!_updateRateQuery.TryComp(plant, out var rate))
+            return plant.Comp.UpdateFrequency;
+
+        return plant.Comp.UpdateFrequency / rate.Multiplier;
     }
 }

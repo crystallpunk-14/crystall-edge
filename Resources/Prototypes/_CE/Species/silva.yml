@@ -6,6 +6,12 @@
   icon:
     sprite: _CE/Interface/species.rsi
     state: silva
+  hoveredIcon:
+    sprite: _CE/Interface/species.rsi
+    state: silva_hovered
+  skills:
+  - HeadGarden
+  skillsBadgeColor: "#8fbf3f"
   prototype: CEMobSilva
   dollPrototype: CEAppearanceSilva
   skinColoration: CESilvasHues

@@ -9,13 +9,13 @@ namespace Content.Shared._CE.Farming.Planter;
 /// An entity that holds a growing plant in one of its containers. Where the plant gets its resource from
 /// is decided by other components of the planter, see <see cref="CEPlanterResourceEvent"/>.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class CEPlanterComponent : Component
 {
     /// <summary>
     /// Container holding the plant. May be an inventory slot.
     /// </summary>
-    [DataField(required: true)]
+    [DataField(required: true), AutoNetworkedField]
     public string Slot = string.Empty;
 
     /// <summary>

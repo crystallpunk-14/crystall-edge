@@ -194,22 +194,7 @@
       reagents:
       - ReagentId: CEBloodSilva
         Quantity: 300
-  - type: CEPlanter # plants grow on the head
-    slot: head
-    plantDelay: 5
-    blacklist:
-      tags:
-      - CEPlantTree
-    plantComponents:
-    - type: Item
-    - type: Clothing
-      slots:
-      - head
-      quickEquip: false
-    - type: Unremoveable
-    - type: CEStripToolUsable
-  - type: CEPlanterSatiation
-  - type: CEPlanterWornVisuals
+  - type: CEPlanterWornVisuals # how plants fit this body; growing them is the HeadGarden skill
     offset: 0, 0.4375 # 14 px, the maps are drawn for this lift
     displacements:
       field:
