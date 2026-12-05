@@ -15,6 +15,7 @@
     - Ensnareable
     - Buckle
     - Climbing
+    - SSDIndicator
     # No fighting, no damage
     - CombatMode
     - CEWeapon
