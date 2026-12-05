@@ -2102,3 +2102,15 @@
   id: 1173
   time: '2026-12-05T12:02:04.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/608
+- author: TheShuEd
+  changes:
+  - message: Key Forge and Lock Forge have been combined into a single structure.
+    type: Tweak
+  - message: Miner's Goggles now display different ores in different colors.
+    type: Tweak
+  - message: Using Alt+click on a door now automatically attempts to use the ring
+      of keys on the door if it is attached to your belt.
+    type: Add
+  id: 1174
+  time: '2026-12-05T19:53:47.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/627
