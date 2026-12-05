@@ -49,14 +49,21 @@ public sealed partial class CEMurkShieldSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnPowerChanged(Entity<CEMurkShieldGeneratorComponent> ent, ref PowerChangedEvent args)
     {
-        if (!args.Powered || !ent.Comp.ShieldPending)
+        if (args.Powered && ent.Comp.ShieldPending)
+            SpawnShield(ent);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnStartNight(CEStartNightEvent args)
+    {
+        if (!TryComp<CEZMapComponent>(args.MapUid, out var zMap) || zMap.Depth != 0)
             return;
 
-        // A shield created after sunset would collapse right away
-        if (GetSurfaceMap(ent) is not { } surface || !_dayCycle.TryGetDaylightProgress(surface, out _))
-            return;
-
-        SpawnShield(ent);
+        var query = EntityQueryEnumerator<CEMurkShieldGeneratorComponent>();
+        while (query.MoveNext(out _, out var generator))
+        {
+            generator.ShieldPending = false;
+        }
     }
 
     private void SpawnShield(Entity<CEMurkShieldGeneratorComponent> ent)

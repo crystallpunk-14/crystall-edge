@@ -12,7 +12,7 @@ public sealed partial class CEMurkShieldGeneratorComponent : Component
     public EntProtoId Shield = "CEMurkShield";
 
     /// <summary>
-    /// Set at dawn, cleared once this generator has created its shield for that day.
+    /// Set at dawn, cleared once this generator has created its shield or at sunset.
     /// </summary>
     [DataField]
     public bool ShieldPending;
