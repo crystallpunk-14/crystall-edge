@@ -19,5 +19,7 @@ ce-lock-insert-success = Новый замок успешно установле
 
 ce-lock-key-transforming = Ключ изменяет свою форму!
 
+ce-lock-examine-keyring-belt = [color=yellow]Вы можете автоматически разблокировать и заблокировать замки, нося это на поясе[/color]
+
 ce-directional-latch-cannot-unlock = Не отпирается с этой стороны!
 ce-directional-latch-cannot-lock = Не запирается с этой стороны!

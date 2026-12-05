@@ -58,24 +58,25 @@ public abstract partial class CESharedLockKeySystem
             return;
 
         args.Handled = true;
+        UseKeyRingOnLock(args.User, (args.Target.Value, ceLockComponent), storageComp);
+    }
 
-        foreach (var (key, _) in storageComp.StoredItems)
+    private void UseKeyRingOnLock(EntityUid user, Entity<CELockComponent> target, StorageComponent keyring)
+    {
+        foreach (var (key, _) in keyring.StoredItems)
         {
             if (!_keyQuery.TryComp(key, out var keyComp))
                 continue;
 
-            if (!keyComp.Shape.SequenceEqual(ceLockComponent.Shape))
+            if (!keyComp.Shape.SequenceEqual(target.Comp.Shape))
                 continue;
 
-            UseKeyOnLock(args.User,
-                new Entity<CELockComponent>(args.Target.Value, ceLockComponent),
-                new Entity<CEKeyComponent>(key, keyComp));
-            args.Handled = true;
+            UseKeyOnLock(user, target, (key, keyComp));
             return;
         }
 
         if (_timing.IsFirstTimePredicted)
-            _popup.PopupPredicted(Loc.GetString("ce-lock-key-no-fit"), args.Target.Value, args.User);
+            _popup.PopupPredicted(Loc.GetString("ce-lock-key-no-fit"), target, user);
     }
 
     [SubscribeLocalEvent]

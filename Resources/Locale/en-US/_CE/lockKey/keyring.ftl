@@ -19,5 +19,7 @@ ce-lock-insert-success = The new lock has been successfully installed in {$name}
 
 ce-lock-key-transforming = The key changing its shape!
 
+ce-lock-examine-keyring-belt = [color=yellow]You can automatically unlock and lock locks while wearing this on your belt.[/color]
+
 ce-directional-latch-cannot-unlock = It doesn't unlock from this side!
 ce-directional-latch-cannot-lock = It doesn't lock on this side!
