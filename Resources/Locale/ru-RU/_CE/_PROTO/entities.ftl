@@ -2272,10 +2272,6 @@ ent-CEMachineCoreAccumulatorVessel = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = аккумулирующий сосуд
 
-ent-CEMachineCoreTerminal = { ent-CEBaseMachineCore }
-    .desc = { ent-CEBaseMachineCore.desc }
-    .suffix = терминал
-
 ent-CEMachineCoreGeneratorMagicCapacitor = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = магический конденсатор
@@ -6489,10 +6485,6 @@ ent-CEAccumulatorVesselBase = аккумулирующий сосуд
 
 ent-CEDistributionUnitBase = блок распределения энергии
     .desc = { "" }
-
-ent-CEPipeTerminalDebug = терминал
-    .desc = TODO
-    .suffix = DONT WORKING
 
 ent-CEEnergyExtractor = извлекатель энергии
     .desc = Расщепляет кристаллы и другие нестабильные предметы, помещённые в его загрузочный бункер, и направляет высвободившуюся энергию прямо в сеть города. Подключите воронку и конвейерную ленту, чтобы он не пустовал.
