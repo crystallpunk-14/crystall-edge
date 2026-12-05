@@ -71,6 +71,9 @@
       radius: 2
       energy: 1.5
       color: "#309fdf"
+    - type: CEPlantGrantSkills # only works on a planter that can know skills, such as a Silva
+      skills:
+      - StableManaCircuit
 
 # Already grown energy ivy for mapping and world generation
 - type: entity

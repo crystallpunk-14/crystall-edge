@@ -124,6 +124,17 @@ public abstract partial class CESharedSkillSystem : EntitySystem
     }
 
     /// <summary>
+    /// Localized source name shown on the badge.
+    /// </summary>
+    public string GetDescriptorName(CESkillDescriptor descriptor)
+    {
+        if (descriptor.NameEntity is { } entity && _proto.Resolve(entity, out var indexed))
+            return indexed.Name;
+
+        return Loc.GetString(descriptor.Name);
+    }
+
+    /// <summary>
     ///  Checks if the player has the skill.
     /// </summary>
     public bool HaveSkill(EntityUid target,

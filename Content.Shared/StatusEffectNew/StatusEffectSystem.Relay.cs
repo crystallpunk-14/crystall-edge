@@ -1,5 +1,6 @@
 using Content.Shared._CE.DayCycle;
 using Content.Shared._CE.EntityEffect.Effects;
+using Content.Shared._CE.MagicEnergy.Systems;
 using Content.Shared._CE.MagicVision.Events;
 using Content.Shared._CE.ManaVision;
 using Content.Shared._CE.MedicalVision;
@@ -56,6 +57,8 @@ public sealed partial class StatusEffectsSystem
         SubscribeLocalEvent<StatusEffectContainerComponent, CEZFallingDamageCalculateEvent>(RelayStatusEffectEvent);
         SubscribeLocalEvent<StatusEffectContainerComponent, CEZLevelChasmAttempt>(RelayStatusEffectEvent);
         SubscribeLocalEvent<StatusEffectContainerComponent, CEGetOutgoingDamageEvent>(RelayStatusEffectEvent);
+        SubscribeLocalEvent<StatusEffectContainerComponent, CEEnergyOverchargeEvent>(RefRelayStatusEffectEvent);
+        SubscribeLocalEvent<StatusEffectContainerComponent, CEEnergyDeficitEvent>(RefRelayStatusEffectEvent);
         SubscribeLocalEvent<StatusEffectContainerComponent, CECheckMagicVisionEvent>(RelayStatusEffectEvent);
         SubscribeLocalEvent<StatusEffectContainerComponent, CERefreshWaypointersEvent>(RefRelayStatusEffectEvent);
         SubscribeLocalEvent<StatusEffectContainerComponent, RefreshEquipmentHudEvent<CETimeSenseComponent>>(RefRelayStatusEffectEvent);

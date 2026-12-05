@@ -178,7 +178,7 @@ public sealed partial class CECharacterUIController : UIController, IOnStateEnte
         var ordered = learned
             .Select(skill => (skill, descriptor: _clientSkill.GetDescriptor(target, skill)))
             .OrderBy(entry => entry.descriptor is null)
-            .ThenBy(entry => entry.descriptor is { } d ? Loc.GetString(d.Name) : string.Empty, StringComparer.CurrentCultureIgnoreCase);
+            .ThenBy(entry => entry.descriptor is { } d ? _clientSkill.GetDescriptorName(d) : string.Empty, StringComparer.CurrentCultureIgnoreCase);
 
         foreach (var (skill, _) in ordered)
         {
