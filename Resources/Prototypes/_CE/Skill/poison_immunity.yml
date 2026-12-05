@@ -1,0 +1,20 @@
+- type: skill
+  id: PoisonImmunity
+  name: ce-skill-poison-immunity-name
+  desc: ce-skill-poison-immunity-desc
+  icon:
+    sprite: _CE/Structures/Nature/Farm/agaric.rsi
+    state: grown-1
+  effect: !type:AddStatusEffect
+    effect: CEStatusEffectPoisonImmunity
+
+- type: entity
+  parent: StatusEffectDamageModifierBase
+  id: CEStatusEffectPoisonImmunity
+  name: poison immunity
+  description: Poison does not harm you.
+  components:
+  - type: DamageModifierStatusEffect
+    modifiers:
+      coefficients:
+        Poison: 0

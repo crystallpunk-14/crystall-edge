@@ -1,0 +1,51 @@
+- type: skill
+  id: PoisonCloud
+  name: ce-skill-poison-cloud-name
+  desc: ce-skill-poison-cloud-desc
+  icon:
+    sprite: _CE/Structures/Nature/Farm/agaric.rsi
+    state: grown-1
+  effect: !type:AddAction
+    action: CEActionPoisonCloud
+
+- type: entity
+  id: CEActionPoisonCloud
+  name: Poison cloud
+  description: You release a cloud of fly agaric juice around yourself.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 60
+  - type: Sprite
+    sprite: _CE/Structures/Nature/Farm/agaric.rsi
+    layers:
+    - state: grown-1
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: PoisonCloud
+
+- type: entityEffectAnimation
+  id: PoisonCloud
+  movementSpeed: 1
+  duration: 0.4
+  events:
+    0:
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0
+        scale: 1, 1
+      - time: 0.2
+        scale: 1.2, 0.8
+      - time: 0.3
+        scale: 1.2, 0.8
+      - time: 0.4
+        scale: 1, 1
+    0.3:
+    - !type:ReagentCloud
+      effectTarget: User
+      reagents:
+      - ReagentId: CEAmanitaJuice
+        Quantity: 1
+      - ReagentId: CEAlchemyMixture
+        Quantity: 9
