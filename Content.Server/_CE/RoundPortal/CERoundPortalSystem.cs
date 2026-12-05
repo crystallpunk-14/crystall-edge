@@ -1,13 +1,10 @@
 using System.Globalization;
-using Content.Server._CE.Achievements;
-using Content.Server._CE.Roles;
-using Content.Server._CE.Statistics;
+using Content.Server._CE.Jobs;
+using Content.Server._CE.Limbo;
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
-using Content.Server.Ghost;
 using Content.Server.Mind;
 using Content.Server.Spawners.EntitySystems;
-using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._CE.Character;
 using Content.Shared._CE.RoundPortal;
@@ -28,16 +25,16 @@ namespace Content.Server._CE.RoundPortal;
 /// <summary>
 /// Spawns late joiners at a <see cref="CERoundPortalComponent"/> and lets players leave the round through it:
 /// their job slot and secret role slot are freed, the body is stored alive on a paused map and the player
-/// stays a ghost for the rest of the round.
+/// goes to limbo.
 /// </summary>
 public sealed partial class CERoundPortalSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private CECharacterSystem _character = default!;
-    [Dependency] private CESecretRoleSelectionSystem _secretRoles = default!;
+    [Dependency] private CEJobChangeSystem _jobChange = default!;
+    [Dependency] private CELimboSystem _limbo = default!;
     [Dependency] private GameTicker _gameTicker = default!;
-    [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -48,7 +45,6 @@ public sealed partial class CERoundPortalSystem : EntitySystem
     [Dependency] private SharedStationSystem _station = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private StationJobsSystem _stationJobs = default!;
     [Dependency] private StationRecordsSystem _stationRecords = default!;
     [Dependency] private StationSpawningSystem _stationSpawning = default!;
 
@@ -120,21 +116,6 @@ public sealed partial class CERoundPortalSystem : EntitySystem
         LeaveRound(ent, args.User);
     }
 
-    [SubscribeLocalEvent]
-    private void OnAchievementAttempt(ref CEAchievementAttemptEvent args)
-    {
-        if (_character.HasLeftRound(args.Player))
-            args.Cancelled = true;
-    }
-
-    // Statistics gained before leaving are already buffered and stay; only new ones are refused.
-    [SubscribeLocalEvent]
-    private void OnStatisticAttempt(ref CEStatisticAttemptEvent args)
-    {
-        if (_character.HasLeftRound(args.Player))
-            args.Cancelled = true;
-    }
-
     private bool CanLeave(EntityUid user)
     {
         return _gameTicker.RunLevel == GameRunLevel.InRound &&
@@ -149,25 +130,11 @@ public sealed partial class CERoundPortalSystem : EntitySystem
             return;
 
         var name = Name(body);
+        var player = ToPrettyString(body);
         var hasJob = _jobs.MindTryGetJobName(mindId, out var jobName);
         var station = _station.GetOwningStation(portal) ?? _station.GetOwningStation(body);
 
-        if (mind.UserId is { } userId)
-        {
-            foreach (var uniqueStation in _station.GetStationsSet())
-            {
-                if (!TryComp<StationJobsComponent>(uniqueStation, out var stationJobs) ||
-                    !_stationJobs.TryGetPlayerJobs(uniqueStation, userId, out var jobs, stationJobs))
-                    continue;
-
-                foreach (var job in jobs)
-                {
-                    _stationJobs.TryAdjustJobSlot(uniqueStation, job, 1, clamp: true);
-                }
-
-                _stationJobs.TryRemovePlayerJobs(uniqueStation, userId, stationJobs);
-            }
-        }
+        _jobChange.ReleaseJobSlot(mindId);
 
         if (station != null &&
             TryComp<StationRecordsComponent>(station, out var stationRecords) &&
@@ -176,7 +143,6 @@ public sealed partial class CERoundPortalSystem : EntitySystem
             _stationRecords.RemoveRecord(new StationRecordKey(recordId, station.Value), stationRecords);
         }
 
-        _secretRoles.ReleaseSecretRoleSlot((mindId, mind));
         _character.MarkLeftRound(mindId, body);
 
         var coords = Transform(body).Coordinates;
@@ -184,8 +150,9 @@ public sealed partial class CERoundPortalSystem : EntitySystem
         if (portal.Comp.DepartureEffect != null)
             Spawn(portal.Comp.DepartureEffect, coords);
 
-        // The ghost appears where the body stood, then the body is stored alive and frozen.
-        _ghost.OnGhostAttempt(mindId, false, forced: true, mind: mind);
+        // The player goes to limbo, then the body is stored alive and frozen.
+        _limbo.SendToLimbo((mindId, mind), CELimboReason.LeftRound);
+
         _transform.SetParent(body, EnsureStorageMap());
 
         if (station != null)
@@ -207,7 +174,7 @@ public sealed partial class CERoundPortalSystem : EntitySystem
 
         _adminLog.Add(LogType.Mind,
             LogImpact.High,
-            $"{ToPrettyString(mindId):player} left the round through the round portal {ToPrettyString(portal)} with {ToPrettyString(body):entity}");
+            $"{player:player} left the round through the round portal {ToPrettyString(portal)} with {ToPrettyString(body):entity}");
     }
 
     private EntityUid EnsureStorageMap()

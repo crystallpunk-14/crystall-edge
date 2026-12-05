@@ -1,0 +1,32 @@
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtExpensive
+  name: expensive shirt
+  description: A white shirt with gold embroidery. Costs more than most people earn in a week.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Governor/shirt_expensive.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Governor/shirt_expensive.rsi
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtJacketWhite
+  name: snow-white jacket
+  description: A snow-white jacket with gold details.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Governor/jacket_white.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Governor/jacket_white.rsi
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtDressPurity
+  name: dress of purity
+  description: A long white dress-robe with gold trim.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Governor/dress_purity.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Governor/dress_purity.rsi

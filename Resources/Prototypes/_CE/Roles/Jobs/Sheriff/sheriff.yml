@@ -46,6 +46,7 @@
     contents:
     - id: CEKeySheriffHall
     - id: CEKeySheriffStaff
+    - id: CEKeyCouncilHall
 
 - type: entity
   id: CEBedsideTableFilledSheriff

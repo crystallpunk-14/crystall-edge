@@ -1,0 +1,9 @@
+ce-accounting-desk-slot-name = Paper
+ce-accounting-desk-back = Back to forms
+ce-accounting-desk-requires = Requirements
+ce-accounting-desk-choose = Choose a form
+ce-accounting-desk-none = —
+ce-accounting-desk-send = Send the request to the Empire
+ce-accounting-desk-empty = The slot is empty. Place a clean sheet of paper in it.
+ce-accounting-desk-signed = The form is signed. Its settings are locked and cannot be changed.
+ce-accounting-desk-cert-hint = Take the sheet out of the desk, sign it with a pen and place it back.

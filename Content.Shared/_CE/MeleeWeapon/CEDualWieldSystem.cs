@@ -22,6 +22,20 @@ public sealed partial class CEDualWieldSystem : EntitySystem
         SubscribeLocalEvent<CEDualWieldComponent, CEGetWeaponAnimationsEvent>(OnGetAnimations);
         SubscribeLocalEvent<CEDualWieldComponent, CEWeaponUseAttemptEvent>(OnUseAttempt);
         SubscribeLocalEvent<CEDualWieldComponent, CEWeaponUsedEvent>(OnUsed);
+        SubscribeLocalEvent<CEDualWieldComponent, CEGetWeaponStaminaCostEvent>(OnGetStaminaCost);
+    }
+
+    private void OnGetStaminaCost(Entity<CEDualWieldComponent> ent, ref CEGetWeaponStaminaCostEvent args)
+    {
+        if (!TryGetOffHandWeapon(ent.Owner, args.User, out var offHandWeapon))
+            return;
+
+        if (!HasMatchingAnimSet(ent.Comp, offHandWeapon.Value, args.UseType))
+            return;
+
+        var offHandCost = new CEGetWeaponStaminaCostEvent(args.User, args.UseType);
+        RaiseLocalEvent(offHandWeapon.Value, offHandCost);
+        args.Cost += offHandCost.Cost;
     }
 
     private void OnGetAnimations(Entity<CEDualWieldComponent> ent, ref CEGetWeaponAnimationsEvent args)

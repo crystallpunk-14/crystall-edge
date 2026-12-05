@@ -1,3 +1,4 @@
+using Content.Shared._CE.Animation.Item.Components;
 using Content.Shared._CE.MeleeWeapon.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -21,8 +22,26 @@ public abstract partial class CESharedWeaponSystem
         if (!TryComp<StaminaComponent>(args.User, out var stamina))
             return;
 
-        if (stamina.Critical)
+        // Spending the whole remainder would stamina-crit the user, so it is not allowed either.
+        var totalCost = GetStaminaCost(args.User, ent, args.UseType);
+        if (stamina.Critical || stamina.StaminaDamage + totalCost >= stamina.CritThreshold)
             args.Cancel();
+    }
+
+    /// <summary>
+    /// Total stamina a single use of the weapon would spend, including everything used together with it.
+    /// </summary>
+    public float GetStaminaCost(EntityUid user, EntityUid weapon, CEUseType useType)
+    {
+        var ev = new CEGetWeaponStaminaCostEvent(user, useType);
+        RaiseLocalEvent(weapon, ev);
+        return ev.Cost;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnGetStaminaCost(Entity<CEWeaponStaminaCostComponent> ent, ref CEGetWeaponStaminaCostEvent args)
+    {
+        args.Cost += ent.Comp.Costs.GetValueOrDefault(args.UseType);
     }
 
     [SubscribeLocalEvent]

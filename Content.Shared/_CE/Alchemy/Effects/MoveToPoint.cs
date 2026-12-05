@@ -13,6 +13,8 @@ public sealed partial class MoveToPoint : CEAlchemyEffect
     [DataField(required: true)]
     public Vector2 Pos;
 
+    public override string GuidebookText() => Loc.GetString("ce-alchemy-effect-move-to-point");
+
     public override void Apply(ref CEAlchemyState state, CEAlchemyApplyArgs args)
     {
         var total = state.Carriers + args.Amount;

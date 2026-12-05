@@ -1,3 +1,4 @@
+using Content.Server._CE.Limbo;
 using Content.Server.Ghost;
 using Content.Server.Hands.Systems;
 using Content.Shared.Administration.Logs;
@@ -106,7 +107,8 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
         if (_tagSystem.HasTag(victim, CannotSuicideTag))
             args.CanReturnToBody = true;
 
-        if (_ghostSystem.OnGhostAttempt(victim.Comp.Mind.Value, args.CanReturnToBody, mind: mindComponent))
+        if (_ghostSystem.OnGhostAttempt(victim.Comp.Mind.Value, args.CanReturnToBody, mind: mindComponent,
+                ceReason: CEGhostReason.Suicide)) // CrystallEdge: suicide only kills
             args.Handled = true;
     }
 

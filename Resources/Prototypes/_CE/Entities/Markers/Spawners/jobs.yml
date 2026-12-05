@@ -7,6 +7,34 @@
   - type: Sprite
     snapCardinals: true
 
+# Governor
+
+- type: entity
+  id: CESpawnPointGovernor
+  parent: CESpawnPointJobBase
+  name: governor
+  categories:
+  - Spawner
+  components:
+  - type: SpawnPoint
+    job_id: CEGovernor
+  - type: Sprite
+    layers:
+    - sprite: _CE/Markers/jobs.rsi
+      state: green
+    - sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _CE/Clothing/Pants/Governor/pants_expensive.rsi
+      state: equipped-PANTS
+    - sprite: _CE/Clothing/Shoes/Governor/gilded.rsi
+      state: equipped-FEET
+    - sprite: _CE/Clothing/Shirt/Governor/shirt_expensive.rsi
+      state: equipped-SHIRT
+    - sprite: _CE/Clothing/Cloak/Governor/cloak.rsi
+      state: equipped-CLOAK
+    - sprite: _CE/Clothing/Head/Governor/cap.rsi
+      state: equipped-HELMET
+
 # Sheriff
 
 - type: entity
@@ -33,6 +61,32 @@
     - sprite: _CE/Clothing/Cloak/Sheriff/sheriff.rsi
       state: equipped-CLOAK
     - sprite: _CE/Clothing/Head/Sheriff/cap.rsi
+      state: equipped-HELMET
+
+- type: entity
+  id: CESpawnPointOfficer
+  parent: CESpawnPointJobBase
+  name: officer
+  categories:
+  - Spawner
+  components:
+  - type: SpawnPoint
+    job_id: CEOfficer
+  - type: Sprite
+    layers:
+    - sprite: _CE/Markers/jobs.rsi
+      state: green
+    - sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _CE/Clothing/Pants/Sheriff/pants.rsi
+      state: equipped-PANTS
+    - sprite: _CE/Clothing/Shoes/Generic/black.rsi
+      state: equipped-FEET
+    - sprite: _CE/Clothing/Shirt/Sheriff/syurko.rsi
+      state: equipped-SHIRT
+    - sprite: _CE/Clothing/Cloak/Sheriff/raincoat.rsi
+      state: equipped-CLOAK
+    - sprite: _CE/Clothing/Head/Sheriff/Helmets/basic.rsi
       state: equipped-HELMET
 
 # Guild
@@ -349,34 +403,4 @@
     - sprite: _CE/Clothing/Cloak/Generic/Raincoat/alchemist.rsi
       state: equipped-CLOAK
     - sprite: _CE/Clothing/Head/Hospital/doctor_beret.rsi
-      state: equipped-HELMET
-
-- type: entity
-  id: CESpawnPointOrderly
-  parent: CESpawnPointJobBase
-  name: orderly
-  categories:
-  - Spawner
-  components:
-  - type: SpawnPoint
-    job_id: CEOrderly
-  - type: Sprite
-    layers:
-    - sprite: _CE/Markers/jobs.rsi
-      state: green
-    - sprite: _CE/Mobs/Species/Human/parts.rsi
-      state: full
-    - sprite: _CE/Clothing/Pants/Hospital/skirt.rsi
-      state: equipped-PANTS
-    - sprite: _CE/Clothing/Shoes/Hospital/heels.rsi
-      state: equipped-FEET
-    - sprite: _CE/Clothing/Shirt/Hospital/shirt_green_collar.rsi
-      state: equipped-SHIRT
-    - sprite: _CE/Clothing/Eyes/Hospital/alchemy_glasses.rsi
-      state: equipped-EYES
-    - sprite: _CE/Clothing/Gloves/Hospital/medical_gloves.rsi
-      state: equipped-HAND
-    - sprite: _CE/Clothing/Cloak/Generic/mantle_alchemist.rsi
-      state: equipped-CLOAK
-    - sprite: _CE/Clothing/Head/Hospital/orderly_cap.rsi
       state: equipped-HELMET

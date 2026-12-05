@@ -10,8 +10,8 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: Machine
-    board: CEMachineCoreTerminal
+  - type: CEPackable
+    result: CEMachineCoreTerminal
   - type: PlacementReplacement
     key: walls
   - type: Sprite

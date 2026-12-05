@@ -1,0 +1,69 @@
+- type: entity
+  id: CEDispenser
+  parent:
+  - CEConstructibleMachine
+  - CEBaseMachinePowered
+  - BaseMachine
+  name: dispenser
+  description: While powered, throws the items from its storage forward one by one.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: CEPackable
+    result: CEMachineCoreDispenser
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Rotatable
+  - type: Climbable
+  - type: Clickable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _CE/Structures/Industrial/dispenser.rsi
+    layers:
+    - state: base
+    - state: powered
+      visible: false
+      shader: unshaded
+      map: ["powered"]
+  - type: Icon
+    sprite: _CE/Structures/Industrial/dispenser.rsi
+    state: base
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        powered:
+          True: {visible: true}
+          False: {visible: false}
+  - type: CEDispenser
+  - type: Storage
+    grid:
+    - 0,0,7,7
+    maxItemSize: Ginormous
+    ignorelist: # these are used on the machine instead of being put inside
+      components:
+      - Prying
+      - CEPlaceable
+    storageOpenSound: /Audio/Effects/closetopen.ogg
+    storageCloseSound: /Audio/Effects/closetclose.ogg
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: [ ]

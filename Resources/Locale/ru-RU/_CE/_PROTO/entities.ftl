@@ -82,9 +82,6 @@ ent-CEActionZFlightDown = Спуститься
 ent-CEActionZFlightToggle = Переключить режим полёта
     .desc = Включает или выключает режим полёта
 
-ent-CEActionGhostForfeitReturn = Отказаться от возвращения
-    .desc = Откажитесь от любого шанса вернуться в этот раунд. В обмен вы увидите секретные роли и цели других игроков.
-
 ent-CEActionMurkStartConversation = Завести разговор
     .desc = Говорит что-нибудь кому-то поблизости и ждёт ответа.
 
@@ -769,6 +766,9 @@ ent-CESpawnPointSheriff = шериф
 ent-CESpawnPointGuildmaster = гильдмастер
     .desc = { "" }
 
+ent-CESpawnPointGovernor = губернатор
+    .desc = { "" }
+
 ent-CESpawnPointAdventurer = авантюрист
     .desc = { "" }
 
@@ -832,9 +832,6 @@ ent-CEPaperFolderPurple = { ent-CEPaperFolderBase }
 ent-CEPaper = бумага
     .desc = Лист белой бумаги
 
-ent-CEPassport = паспорт
-    .desc = Документ, удостоверяющий личность.
-
 ent-CEPenFeather = перьевая ручка
     .desc = Острый обрезанный перо птицы, адаптированный в качестве письменного инструмента.
 
@@ -849,18 +846,6 @@ ent-CERubberStampDenied = печать «ОТКАЗАНО»
 
 ent-CERubberStampBank = печать банка
     .desc = Резиновая печать с оттиском имперского банка.
-
-ent-CERubberStampGuildmaster = печать гильдмастера
-    .desc = Резиновая печать с оттиском гильдмастера гильдии авантюристов.
-
-ent-CERubberStampAcademy = печать ректора академии
-    .desc = Резиновая печать с оттиском ректора академии.
-
-ent-CERubberStampEngineering = печать бригадира
-    .desc = Резиновая печать с оттиском бригадира.
-
-ent-CERubberStampHospital = печать смотрителя госпиталя
-    .desc = Резиновая печать с оттиском смотрителя госпиталя.
 
 ent-CEBookBase = книга
     .desc = Книга в твёрдом переплёте.
@@ -1922,59 +1907,96 @@ ent-CELeather10 = { ent-CELeather1 }
     .desc = { ent-CELeather1.desc }
     .suffix = 10
 
-ent-CEBaseMachineCore = ядро машины
-    .desc = Модульное управляющее ядро со схемами и логикой, необходимыми для сборки и работы сложных машин.
+ent-CEBaseMachineCore = машинное ядро
+    .desc = Машина, свёрнутая в управляющее ядро. Поставьте на свободный тайл, чтобы развернуть.
 
-ent-CEMachineCoreMeltingFurnace = ядро плавильной печи
+ent-CEMachineCoreMeltingFurnace = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = плавильная печь
 
-ent-CEMachineCoreRecycler = ядро переработчика
+ent-CEMachineCoreRecycler = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = переработчик
 
-ent-CEMachineCoreDrill = ядро бура
+ent-CEMachineCoreDrill = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = бур
 
-ent-CEMachineCoreDrillAdvanced = ядро улучшенного бура
+ent-CEMachineCoreDrillAdvanced = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = улучшенный бур
 
-ent-CEMachineCoreCharger = ядро зарядника
+ent-CEMachineCoreCharger = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = зарядник
 
-ent-CEMachineCoreFunnel = ядро воронки
+ent-CEMachineCoreHeater = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = нагреватель
 
-ent-CEMachineCoreHeater = ядро нагревателя
+ent-CEMachineCoreIndustrialPress = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = промышленный пресс
 
-ent-CEMachineCorePress = ядро пресса
+ent-CEMachineCoreAssemblyShop = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = сборочный цех
 
-ent-CEMachineCoreDistributionUnit = ядро блока распределения
+ent-CEMachineCoreEngineeringTable = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = инженерный стол
 
-ent-CEMachineCoreEnergyExtractor = ядро извлекателя энергии
+ent-CEMachineCoreDispenser = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = раздатчик
 
-ent-CEMachineCoreAccumulatorVessel = ядро аккумулирующего сосуда
+ent-CEMachineCoreDistributionUnit = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = блок распределения
 
-ent-CEMachineCoreTerminal = ядро терминала
+ent-CEMachineCoreEnergyExtractor = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = извлекатель энергии
 
-ent-CEMachineCoreGeneratorMagicCapacitor = ядро магического конденсатора
+ent-CEMachineCoreAccumulatorVessel = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = аккумулирующий сосуд
 
-ent-CEMachineCoreMapProjector = ядро проектора карты
+ent-CEMachineCoreTerminal = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = терминал
 
-ent-CEMachineCorePulseProjector = ядро проектора пульса
+ent-CEMachineCoreGeneratorMagicCapacitor = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = магический конденсатор
 
-ent-CEMachineCoreGridProjector = ядро проектора энергосети острова
+ent-CEMachineCoreMapProjector = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = проектор карты
 
-ent-CEMachineCoreMurkShieldGenerator = ядро генератора щита от мрака
+ent-CEMachineCoreGridProjector = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = проектор энергосети острова
+
+ent-CEMachineCorePulseProjector = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = проектор пульса
+
+ent-CEMachineCoreMurkShieldGenerator = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = генератор щита от мрака
+
+ent-CEMachineCoreKeyForge = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = кузница ключей
+
+ent-CEMachineCoreLockForge = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = кузница замков
+
+ent-CEMachineCoreRevivalTable = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = стол воскрешения
 
 ent-CEMachinePartEnergyLine1 = энерголиния
     .desc = Усиленные энергоячейки, соединённые в линию. Механический компонент, часто используемый для создания крупных машин.
@@ -2660,6 +2682,14 @@ ent-CEKeySheriffStaff = { ent-CEKeySheriffBase }
     .desc = { ent-CEKeySheriffBase.desc }
     .suffix = Персонал шерифа
 
+ent-CEKeyCouncilHall = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Здание совета
+
+ent-CEKeyGovernorRoom = { ent-CEKeyIronBlank }
+    .desc = { ent-CEKeyIronBlank.desc }
+    .suffix = Кабинет губернатора
+
 ent-CEKeyTavernHall = { ent-CEKeyIronBlank }
     .desc = { ent-CEKeyIronBlank.desc }
     .suffix = Зал таверны
@@ -2960,6 +2990,22 @@ ent-CEIronDoorSheriffStaff = { ent-CEIronDoor }
 ent-CEIronDoorSheriffStaffMirrored = { ent-CEIronDoorMirrored }
     .desc = { ent-CEIronDoorMirrored.desc }
     .suffix = Персонал шерифа, Отзеркалено
+
+ent-CEIronDoorCouncilHall = { ent-CEIronDoorWindowed }
+    .desc = { ent-CEIronDoorWindowed.desc }
+    .suffix = Здание совета
+
+ent-CEIronDoorCouncilHallMirrored = { ent-CEIronDoorWindowedMirrored }
+    .desc = { ent-CEIronDoorWindowedMirrored.desc }
+    .suffix = Здание совета, Отзеркалено
+
+ent-CEIronDoorGovernorRoom = { ent-CEIronDoor }
+    .desc = { ent-CEIronDoor.desc }
+    .suffix = Кабинет губернатора
+
+ent-CEIronDoorGovernorRoomMirrored = { ent-CEIronDoorMirrored }
+    .desc = { ent-CEIronDoorMirrored.desc }
+    .suffix = Кабинет губернатора, Отзеркалено
 
 ent-CEWoodenDoorTavernHall = { ent-CEWoodenDoorWindowed }
     .desc = { ent-CEWoodenDoorWindowed.desc }
@@ -3922,6 +3968,14 @@ ent-CEGridStabilityCoreNatural = природное ядро левитации
 ent-CEIsolator = изолирующая петля
     .desc = Предотвращает нежелательные соединения между трубами.
 
+ent-CEIsolatorItem = изолирующая петля
+    .desc = Снятая изолирующая петля. Установите на трубу, чтобы предотвратить нежелательные соединения.
+    .suffix = 1
+
+ent-CEIsolatorItem10 = { ent-CEIsolatorItem }
+    .desc = { ent-CEIsolatorItem.desc }
+    .suffix = 10
+
 ent-CELamppostBase = фонарный столб
     .desc = Высокий столб с фонарём, освещающий окружающие территории.
 
@@ -3987,12 +4041,6 @@ ent-CEWallLightRed = { ent-CEWallLightBase }
 
 ent-CEDrillAdvanced = улучшенный стационарный бур
     .desc = Промышленный бур, перестроенный с усиленными компонентами, бьёт вдвое сильнее стандартной модели.
-
-ent-CEMachineFrameBase = каркас машины
-    .desc = { "" }
-
-ent-CEMachineFrame = { ent-CEMachineFrameBase }
-    .desc = { "" }
 
 ent-CEMachineFrameDestroyed = разрушенный каркас машины
     .desc = { "" }
@@ -4260,6 +4308,10 @@ ent-CEWalletFilledGuildmaster = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
+ent-CEWalletFilledGovernor = { ent-CEWallet }
+    .desc = { ent-CEWallet.desc }
+    .suffix = Пусто
+
 ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
     .desc = { ent-CEGoldChest.desc }
     .suffix = Filled, Guildmaster
@@ -4267,6 +4319,10 @@ ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
 ent-CEBedsideTableFilledGuildmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Guildmaster
+
+ent-CEBedsideTableFilledGovernor = { ent-CEBedsideTableWooden }
+    .desc = { ent-CEBedsideTableWooden.desc }
+    .suffix = Filled, Governor
 
 ent-CEKeyRingGuildmaster = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
@@ -4277,6 +4333,10 @@ ent-CEWalletFilledSheriff = { ent-CEWallet }
     .suffix = Пусто
 
 ent-CEKeyRingSheriff = { ent-CEBaseKeyRing }
+    .desc = { ent-CEBaseKeyRing.desc }
+    .suffix = Пусто
+
+ent-CEKeyRingGovernor = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -4418,8 +4478,6 @@ ent-CEActionToggleDarkSideWalk = Шаг на тёмную сторону
 ent-CEStatusEffectDarkSide = на тёмной стороне
     .desc = Вы находитесь вне материального мира. Увидеть вас могут лишь те, кто воспринимает магию.
 
-ent-CEActionImperialSalary200 = Жалование Империи
-    .desc = Империя платит своим слугам 2 золотых на каждом рассвете. Заберите накопившееся жалование.
 
 ent-CEActionToggleMagicVision = Магическое зрение
     .desc = Вы сосредотачиваетесь на магических потоках и видите скрытый мир магии.
@@ -4969,8 +5027,47 @@ ent-CEClothingCloakCapeFur2 = меховой плащ, вариант
 ent-CEClothingCloakBlue = синий плащ
     .desc = Простой синий плащ для повседневных путешествий и защиты.
 
-ent-CEClothingCloakCommandant = плащ коменданта
-    .desc = Величественный плащ, носимый высокопоставленными офицерами и комендантами.
+ent-CEClothingCloakGovernor = плащ губернатора
+    .desc = Величественный белый плащ с золотой отделкой, который носит губернатор.
+
+ent-CEClothingCloakJacketWhite = белый камзол
+    .desc = Длинный белый камзол с золотыми пуговицами.
+
+ent-CEClothingHeadCapGovernor = фуражка губернатора
+    .desc = Белая фуражка с золотой кокардой, которую носит губернатор.
+
+ent-CEClothingHeadFedoraGovernor = федора губернатора
+    .desc = Белая федора с золотой отделкой, которую носит губернатор.
+
+ent-CEClothingHeadPlumedHatGovernor = шляпа губернатора с пером
+    .desc = Высокая белая шляпа с золотой лентой и пером.
+
+ent-CEClothingHeadBowlerHatWhite = белый котелок
+    .desc = Безупречно белый котелок.
+
+ent-CEClothingHeadBeretGovernor = берет губернатора
+    .desc = Белый берет с золотой отделкой, который носит губернатор.
+
+ent-CEClothingHeadWideHatGovernor = широкая шляпа губернатора
+    .desc = Белая широкополая шляпа с пером, которую носит губернатор.
+
+ent-CEClothingShirtExpensive = дорогая рубаха
+    .desc = Белая рубаха с золотой вышивкой. Стоит больше, чем многие зарабатывают за неделю.
+
+ent-CEClothingShirtJacketWhite = белоснежный жакет
+    .desc = Белоснежный жакет с золотыми деталями.
+
+ent-CEClothingShirtDressPurity = платье-мантия чистоты
+    .desc = Длинное белое платье-мантия с золотой отделкой.
+
+ent-CEClothingPantsExpensive = дорогие штаны
+    .desc = Белые штаны с золотыми лампасами.
+
+ent-CEClothingShoesGilded = позолоченные ботинки
+    .desc = Ботинки с позолоченными шнурками и отделкой.
+
+ent-CEClothingGlovesWhite = белые перчатки
+    .desc = Чистые белые перчатки. Лучше ничего в них не трогать.
 
 ent-CEClothingCloakSheriff = плащ шерифа
     .desc = Престижный плащ, который носит шериф, — знак его власти.
@@ -5514,6 +5611,9 @@ ent-CEPowerGridProjector = проектор энергосети острова
 ent-CERecycler = переработчик
     .desc = Большая разрушительная машина, используемая для извлечения энергии из магических предметов путём их уничтожения. Также может использоваться как способ переработки предметов в базовые материалы.
 
+ent-CESolutionNormalizer = нормализатор растворов
+    .desc = Алхимическое устройство, уничтожающее реагент, которого в залитом в него растворе меньше всего, постепенно приводя смеси к их преобладающим реагентам. Для работы требуется энергия.
+
 ent-CEAccumulatorVesselBase = аккумулирующий сосуд
     .desc = Конструкция, собирающая магическую энергию и хранящая её для дальнейшего использования.
 
@@ -5590,3 +5690,13 @@ ent-CEPlantWheat = пшеница
 ent-CEVehicleHoverboard = ховерборд
     .desc = Парящее личное транспортное средство.
 
+ent-CEShadowSparks = теневые искры
+    .desc = Фиолетовые искры, мерцающие в трещинах реальности.
+
+ent-CELimboPortalObserver = разрыв за грань
+    .desc = Ведёт досматривать историю со стороны. Обратной дороги нет.
+
+ent-CELimboPortalLobby = разрыв в новую жизнь
+    .desc = Ведёт обратно, но уже кем-то другим.
+
+ent-CESpawnPointLimboSoul = точка появления душ лимба

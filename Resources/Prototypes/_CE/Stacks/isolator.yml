@@ -1,0 +1,6 @@
+- type: stack
+  id: CEIsolator
+  name: ce-stack-isolator
+  spawn: CEIsolatorItem
+  icon: { sprite: _CE/Structures/Industrial/isolator.rsi, state: icon }
+  maxCount: 30

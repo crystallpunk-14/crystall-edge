@@ -76,7 +76,6 @@ public sealed partial class CEGhostTargetWindow : DefaultWindow
     private List<PlayerRow> _allPlayers = new();
     private List<LocationRow> _allLocations = new();
     private string _searchText = string.Empty;
-    private bool _canSeeMeta;
 
     private PlayerColumn _playerSortColumn = PlayerColumn.Name;
     private bool _playerSortAscending = true;
@@ -106,9 +105,8 @@ public sealed partial class CEGhostTargetWindow : DefaultWindow
         UpdateHeaderText();
     }
 
-    public void UpdateWarps(IEnumerable<CEGhostWarp> warps, bool canSeeMeta)
+    public void UpdateWarps(IEnumerable<CEGhostWarp> warps)
     {
-        _canSeeMeta = canSeeMeta;
         _allPlayers = new List<PlayerRow>();
         _allLocations = new List<LocationRow>();
 
@@ -256,7 +254,6 @@ public sealed partial class CEGhostTargetWindow : DefaultWindow
                 row.SecretRoleColor,
                 row.SecretRoleTooltip,
                 row.OriginalSecretRoleIcon,
-                _canSeeMeta,
                 row.IsOut,
                 row.CanWarp);
             control.PanelOverride = new StyleBoxFlat(i % 2 == 0 ? AltColor : DefaultColor);

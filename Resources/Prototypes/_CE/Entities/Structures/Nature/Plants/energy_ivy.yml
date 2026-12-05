@@ -1,0 +1,81 @@
+- type: entity
+  id: CEPlantEnergyIvy
+  parent:
+  - CEPlantBase
+  - CEPlantBaseSolarEnergy
+  - CEPlantBaseSingleHarvest
+  - CEPlantBaseGrowingSlow
+  - CEPlantBaseMetabolizerSlow
+  - CEPlantBaseMetabolizerWater
+  name: energy ivy
+  description: A creeping plant that gathers magical energy. Once fully grown, it starts radiating it back into the air.
+  components:
+  - type: CEPlant
+    soilResourceGathering: # takes root in any soil
+      CEGrass: 0.2
+      CEGrassLight: 0.2
+      CEGrassTall: 0.2
+      CEGrassBlood: 0.2
+      CEGrassLightBlood: 0.2
+      CEGrassTallBlood: 0.2
+      CEGrassAutumn: 0.2
+      CEGrassAutumnLight: 0.2
+      CEGrassAutumnTall: 0.2
+      CEDirt: 0.2
+      CEDirtSeedbed: 0.2
+      CESnow: 0.2
+      CESnowDeep: 0.2
+      CESnowDeepDeep: 0.2
+      CEMycelium: 0.2
+      CEMyceliumLight: 0.2
+  - type: CEPlantVisuals
+    growthSteps: 3
+    readyVariations: 2
+  - type: Sprite
+    snapCardinals: false
+    noRot: true
+    offset: 0, 0.25
+    drawdepth: Mobs
+    sprite: _CE/Structures/Nature/Farm/energy_ivy.rsi
+    layers:
+    - state: liq-1
+      sprite: _CE/Structures/Nature/Farm/watered.rsi
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: grow-1
+      map: ["enum.PlantVisualLayers.Base"]
+    - sprite: _CE/Effects/energy_overcharge.rsi
+      state: electrified
+      shader: unshaded
+      visible: false
+      offset: 0, 0.25
+      map: ["sparkle"]
+  - type: GenericVisualizer
+    visuals:
+      enum.CEPlantStateVisuals.Grown:
+        sparkle:
+          True: { visible: true }
+          False: { visible: false }
+  - type: CEPlantAdditionalProduceOnInteract
+    produce:
+      CESeedEnergyIvy: 2
+      CEEnergyCrystalShard: 2
+      CEFloraMaterial1: 1
+  - type: CEPlantGrownComponents
+    components:
+    - type: RadiationSource
+      intensity: 6
+      slope: 1.5
+    - type: PointLight
+      radius: 2
+      energy: 1.5
+      color: "#309fdf"
+
+# Already grown energy ivy for mapping and world generation
+- type: entity
+  id: CEPlantEnergyIvyGrown
+  parent: CEPlantEnergyIvy
+  suffix: Grown
+  components:
+  - type: CEPlant
+    growthLevel: 1

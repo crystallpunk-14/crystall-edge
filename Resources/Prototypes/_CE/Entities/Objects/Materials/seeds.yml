@@ -277,3 +277,18 @@
   - type: Stack
     stackType: CESeedSilverNeedle
     count: 10
+
+- type: entity
+  id: CESeedEnergyIvy
+  name: energy ivy seeds
+  description: Faintly glowing seeds of the energy ivy. They take root in almost any soil.
+  parent: CEBaseSeed
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/energy_ivy.rsi
+  - type: CEPlaceable
+    prototype: CEPlantEnergyIvy
+  - type: Stack
+    stackType: CESeedEnergyIvy
+  - type: StackPrice
+    price: 20

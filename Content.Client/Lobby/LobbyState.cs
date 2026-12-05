@@ -174,6 +174,7 @@ namespace Content.Client.Lobby
         private void LobbyLateJoinStatusUpdated()
         {
             Lobby!.ReadyButton.Disabled = _gameTicker.DisallowedLateJoin;
+            CEUpdateJoinRefusals(); // CrystallEdge: join restrictions
         }
 
         private void UpdateLobbyUi()
@@ -194,6 +195,8 @@ namespace Content.Client.Lobby
                 Lobby!.ReadyButton.Disabled = false;
                 Lobby!.ObserveButton.Disabled = true;
             }
+
+            CEUpdateJoinRefusals(); // CrystallEdge: join restrictions
 
             if (_gameTicker.ServerInfoBlob != null)
             {

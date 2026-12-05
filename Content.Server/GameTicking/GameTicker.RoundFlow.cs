@@ -1,4 +1,5 @@
 using Content.Server._CE.Humanoid;
+using Content.Server._CE.JoinRestrictions;
 using System.Linq;
 using System.Numerics;
 using Content.Server._CE.Roles;
@@ -35,7 +36,7 @@ namespace Content.Server.GameTicking
         [Dependency] private RoleSystem _role = default!;
         [Dependency] private ITaskManager _taskManager = default!;
         [Dependency] private CESecretRoleSelectionSystem _secretRoles = default!; // CrystallEdge: reveal secret role in round-end manifest
-        [Dependency] private CESpeciesRequirementsSystem _ceSpeciesRequirements = default!; // CrystallEdge: species requirements
+        [Dependency] private CEJoinRestrictionSystem _ceJoinRestriction = default!; // CrystallEdge: join restrictions
 
         private static readonly Counter RoundNumberMetric = Metrics.CreateCounter(
             "ss14_round_number",
@@ -382,7 +383,7 @@ namespace Content.Server.GameTicking
             var readyPlayers = new List<ICommonSession>();
             var readyPlayerProfiles = new Dictionary<NetUserId, HumanoidCharacterProfile>();
             var autoDeAdmin = _cfg.GetCVar(CCVars.AdminDeadminOnJoin);
-            var lockedSpeciesPlayers = new List<ICommonSession>(); // CrystallEdge: species requirements
+            var refusedPlayers = new List<ICommonSession>(); // CrystallEdge: join restrictions
             foreach (var (userId, status) in _playerGameStatuses)
             {
                 if (LobbyEnabled && status != PlayerGameStatus.ReadyToPlay) continue;
@@ -409,10 +410,10 @@ namespace Content.Server.GameTicking
                     profile = HumanoidCharacterProfile.Random(speciesToBlacklist);
                 }
 
-                // CrystallEdge: a character of a locked species stays in the lobby, before jobs are handed out
-                if (!_randomizeCharacters && _ceSpeciesRequirements.TryRefuseJoin(session, profile))
+                // CrystallEdge: a character that can't join stays in the lobby, before jobs are handed out
+                if (_ceJoinRestriction.TryRefuseJoin(session, profile))
                 {
-                    lockedSpeciesPlayers.Add(session);
+                    refusedPlayers.Add(session);
                     continue;
                 }
                 // CrystallEdge end
@@ -421,8 +422,8 @@ namespace Content.Server.GameTicking
                 readyPlayerProfiles.Add(userId, profile);
             }
 
-            // CrystallEdge: species requirements
-            foreach (var session in lockedSpeciesPlayers)
+            // CrystallEdge: join restrictions
+            foreach (var session in refusedPlayers)
             {
                 _playerGameStatuses[session.UserId] = PlayerGameStatus.NotReadyToPlay;
                 RaiseNetworkEvent(GetStatusMsg(session), session.Channel);

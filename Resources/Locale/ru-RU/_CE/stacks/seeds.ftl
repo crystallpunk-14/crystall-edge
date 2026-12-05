@@ -10,3 +10,4 @@ ce-stack-sunflower-seeds = семена подсолнуха
 ce-stack-corn-seeds = семена кукурузы
 ce-stack-carrot-seeds = семена моркови
 ce-stack-silver-needle-seeds = семена серебряной иглы
+ce-stack-energy-ivy-seeds = семена энергоплюща

@@ -1,0 +1,51 @@
+- type: entity
+  abstract: true
+  id: CELimboPortalBase
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _CE/Structures/Industrial/DimensionalLift/demiplan_rift.rsi
+    layers:
+    - state: anom
+      shader: unshaded
+  - type: PointLight
+    color: MediumPurple
+    radius: 3
+    energy: 2
+  - type: Clickable
+  - type: InteractionOutline
+  - type: UseDelay # so a double click does not stack confirmation windows
+
+- type: entity
+  parent: CELimboPortalBase
+  id: CELimboPortalObserver
+  name: rift to the beyond
+  description: Leads to watching the rest of the story. There is no way back.
+  components:
+  - type: MapText
+    locText: ce-limbo-sign-observer
+    offset: 0, -56
+  - type: CELimboPortal
+    exit: Observer
+    confirmTitle: ce-limbo-confirm-observer-title
+    confirmText: ce-limbo-confirm-observer-text
+
+- type: entity
+  parent: CELimboPortalBase
+  id: CELimboPortalLobby
+  name: rift to a new life
+  description: Leads back, as someone else.
+  components:
+  - type: MapText
+    locText: ce-limbo-sign-lobby
+    offset: 0, -56
+  - type: CELimboPortal
+    exit: Lobby
+    confirmTitle: ce-limbo-confirm-lobby-title
+    confirmText: ce-limbo-confirm-lobby-text

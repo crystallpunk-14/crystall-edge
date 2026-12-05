@@ -36,7 +36,7 @@ public sealed partial class CEAlchemySystem
             rate = entry.MetabolismRate.Float();
         }
 
-        rate *= data.Multiplier;
+        rate *= GetMultiplier(data);
         return rate <= 0 ? TimeSpan.Zero : TimeSpan.FromSeconds(dose.Float() / rate);
     }
 
@@ -127,12 +127,6 @@ public sealed partial class CEAlchemySystem
         var duration = GetDuration(data, quantity);
         message.PushNewline();
         message.AddMarkupOrThrow(Loc.GetString("ce-alchemy-scan-header", ("amount", quantity)));
-
-        var sign = data.Tune > FixedPoint2.Zero ? "+" : string.Empty;
-        message.PushNewline();
-        message.AddMarkupOrThrow(Loc.GetString("ce-alchemy-scan-tune",
-            ("tune", sign + data.Tune.Float().ToString("0.00", CultureInfo.InvariantCulture)),
-            ("multiplier", data.Multiplier.ToString("0.00", CultureInfo.InvariantCulture))));
 
         var any = false;
         foreach (var hit in Analyze(data))

@@ -15,3 +15,6 @@ department-CEGuild-desc = Наёмники, охотники и искатели
 
 department-CEHospital = Госпиталь
 department-CEHospital-desc = Лечите раненых и больных, возвращайте мёртвых к жизни. Без лекарей город не переживёт мглу.
+
+department-CEGuard = Стража
+department-CEGuard-desc = Шериф и его офицеры, защищающие город от тёмных тварей.

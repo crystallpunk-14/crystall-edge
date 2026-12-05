@@ -19,6 +19,8 @@
   - type: RefillableSolution
     solution: plant
     maxRefill: 50
+  - type: ExaminableSolution
+    solution: plant
   - type: SolutionContainerVisuals
     maxFillLevels: 4
     fillBaseName: liq-

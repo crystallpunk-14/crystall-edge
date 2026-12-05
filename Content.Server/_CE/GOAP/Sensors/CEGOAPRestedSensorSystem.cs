@@ -2,7 +2,6 @@ using Content.Server._CE.MeleeWeapon;
 using Content.Shared._CE.Animation.Item.Components;
 using Content.Shared._CE.GOAP.Components;
 using Content.Shared._CE.GOAP.Selectors;
-using Content.Shared._CE.MeleeWeapon.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 
@@ -39,7 +38,6 @@ public sealed partial class CEGOAPRestedSensorSystem
 
     [Dependency] private EntityQuery<CEGOAPComponent> _goapQuery = default!;
     [Dependency] private EntityQuery<StaminaComponent> _staminaQuery = default!;
-    [Dependency] private EntityQuery<CEWeaponStaminaCostComponent> _costQuery = default!;
 
     [SubscribeLocalEvent]
     private void OnStaminaChanged(Entity<CEGOAPRestedSensorComponent> ent, ref CEStaminaChangedEvent args)
@@ -77,9 +75,9 @@ public sealed partial class CEGOAPRestedSensorSystem
 
     private float GetSwingCost(EntityUid agent, CEUseType useType)
     {
-        if (!_weapon.TryGetWeapon(agent, out var weapon) || !_costQuery.TryComp(weapon.Value, out var cost))
+        if (!_weapon.TryGetWeapon(agent, out var weapon))
             return 0f;
 
-        return cost.Costs.GetValueOrDefault(useType);
+        return _weapon.GetStaminaCost(agent, weapon.Value, useType);
     }
 }

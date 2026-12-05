@@ -273,24 +273,6 @@
 #MARK: Floor Tiles
 
 - type: tradeOffer
-  id: BuyFloorTileGrass30
-  weight: 0.2
-  shop: Horticulture
-  bonus: 1
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEFloorTileGrass30
-
-- type: tradeOffer
-  id: BuyFloorTileGrassAutumn30
-  weight: 0.2
-  shop: Horticulture
-  bonus: 1
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEFloorTileGrassAutumn30
-
-- type: tradeOffer
   id: BuyFloorTileMycelium30
   weight: 0.2
   shop: Horticulture
@@ -537,3 +519,12 @@
   - !type:CETradeSpawnReward
     proto: CESteelGobletGold
     count: 5
+
+- type: tradeOffer
+  id: BuySeedEnergyIvy
+  weight: 0.1
+  shop: Horticulture
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedEnergyIvy

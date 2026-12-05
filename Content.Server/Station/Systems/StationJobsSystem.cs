@@ -219,6 +219,22 @@ public sealed partial class StationJobsSystem : EntitySystem
         return jobsComponent.PlayerJobs.Remove(userId);
     }
 
+    // CrystallEdge: mid-round job change frees a single job
+    /// <summary>
+    /// Forgets that the player holds one slot of the job. Doesn't give the slot back.
+    /// </summary>
+    public bool TryRemovePlayerJob(EntityUid station,
+        NetUserId userId,
+        ProtoId<JobPrototype> job,
+        StationJobsComponent? jobsComponent = null)
+    {
+        if (!Resolve(station, ref jobsComponent, false))
+            return false;
+
+        return jobsComponent.PlayerJobs.TryGetValue(userId, out var jobs) && jobs.Remove(job);
+    }
+    // CrystallEdge end
+
     /// <inheritdoc cref="TrySetJobSlot(Robust.Shared.GameObjects.EntityUid,string,int,bool,Content.Server.Station.Components.StationJobsComponent?)"/>
     /// <param name="station">Station to adjust the job slot on.</param>
     /// <param name="jobPrototype">Job prototype to adjust.</param>

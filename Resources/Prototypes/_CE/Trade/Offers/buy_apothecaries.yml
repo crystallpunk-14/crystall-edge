@@ -58,6 +58,15 @@
     proto: CESyringe
 
 - type: tradeOffer
+  id: BuyAlchemyInjector5
+  shop: ApothecariesGuild
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjector
+    count: 5
+
+- type: tradeOffer
   id: BuyVialTiny
   shop: ApothecariesGuild
   bonus: 1

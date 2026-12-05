@@ -9,6 +9,7 @@ namespace Content.IntegrationTests.Tests.Minds;
 public sealed partial class MindTests
 {
     [Test]
+    [Ignore("CE: a character who lost their body gets a new mind, which survives the deletion")] //CrystallEdge: limbo
     public async Task DeleteAllThenGhost()
     {
         var pair = Pair;

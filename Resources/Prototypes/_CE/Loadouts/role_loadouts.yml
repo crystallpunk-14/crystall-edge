@@ -1,3 +1,18 @@
+# Governor
+
+- type: roleLoadout
+  id: JobCEGovernor
+  groups:
+  - CEGeneralBag
+  - CEGovernorHead
+  - CEGeneralEyes
+  - CEGovernorCloak
+  - CEGovernorGloves
+  - CEGovernorShirt
+  - CEGovernorPants
+  - CEGovernorShoes
+  - CEGeneralInstruments
+
 # Tavern
 
 - type: roleLoadout
@@ -33,6 +48,19 @@
   - CESheriffHead
   - CEGeneralEyes
   - CESheriffCloak
+  - CEGeneralGloves
+  - CESheriffShirt
+  - CESheriffPants
+  - CEGeneralShoes
+  - CEGeneralInstruments
+
+- type: roleLoadout
+  id: JobCEOfficer
+  groups:
+  - CEGeneralBag
+  - CESheriffHead
+  - CEGeneralEyes
+  - CEOfficerCloak
   - CEGeneralGloves
   - CESheriffShirt
   - CESheriffPants
@@ -115,19 +143,6 @@
   groups:
   - CEGeneralBag
   - CEHospitalDoctorHead
-  - CEHospitalCloak
-  - CEHospitalEyes
-  - CEHospitalGloves
-  - CEHospitalShirt
-  - CEHospitalPants
-  - CEHospitalShoes
-  - CEGeneralInstruments
-
-- type: roleLoadout
-  id: JobCEOrderly
-  groups:
-  - CEGeneralBag
-  - CEHospitalOrderlyHead
   - CEHospitalCloak
   - CEHospitalEyes
   - CEHospitalGloves

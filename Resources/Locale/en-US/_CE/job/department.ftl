@@ -15,3 +15,6 @@ department-CEGuild-desc = Mercenaries, hunters and seekers of fortune. Take cont
 
 department-CEHospital = Hospital
 department-CEHospital-desc = Heal the wounded, cure the sick and return the dead to life. Without healers, the city will not survive the murk.
+
+department-CEGuard = Guard
+department-CEGuard-desc = The Sheriff and their officers, defending the city from dark creatures.

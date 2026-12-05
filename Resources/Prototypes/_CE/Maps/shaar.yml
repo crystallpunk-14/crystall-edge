@@ -12,9 +12,14 @@
           mapNameTemplate: "Shaar"
         - type: StationJobs
           availableJobs:
+            #Command
+            CEGovernor: [ 1, 1 ]
             #Engineering
             CEBrigadier: [ 1, 1 ]
             CETechnician: [ 3, 4 ]
+            #Hospital
+            CEHospitalWarden: [ 1, 1 ]
+            CEDoctor: [ 6, 6 ]
             #Tavern
             CETavernmaster: [ 1, 1 ]
             CEChef: [ 3, 3 ]
@@ -135,6 +140,7 @@
     - id: CEWildlandsModifierOreSpidersCoal
     - id: CEWildlandsModifierOreSpidersGold
     - id: CEWildlandsModifierLumishrooms
+    - id: CEWildlandsModifierEnergyIvy
   # Flat floating islands: the autumn archipelago is flat with caves underneath; only the ice island has caves on the surface and hills above.
   layersByDepth:
   #MARK: 0 Surface

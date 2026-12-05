@@ -432,8 +432,7 @@ namespace Content.Client._CE.Lobby.UI
 
         private void UpdateSaveButton()
         {
-            SaveButton.Disabled = Profile is null || !IsDirty || !SpeciesValid;
-            SaveButton.ToolTip = SpeciesValid ? null : Loc.GetString("ce-humanoid-profile-editor-species-locked-save");
+            SaveButton.Disabled = Profile is null || !IsDirty;
             ResetButton.Disabled = Profile is null || !IsDirty;
         }
 

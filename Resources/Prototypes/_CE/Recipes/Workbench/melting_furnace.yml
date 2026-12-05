@@ -68,38 +68,6 @@
   result: CEDiamond1
   resultCount: 1
 
-#MARK: Rod
-
-- type: workbenchRecipe
-  id: IronRod1
-  parent: BaseMeltingFurnaceRecipe
-  category: Materials
-  craftTime: 2.5
-  requirements:
-  - !type:MaterialResource
-    material: CEIron
-    count: 10
-  - !type:StackResource
-    stack: CECoal
-    count: 1
-  result: CEIronRod1
-  resultCount: 5
-
-- type: workbenchRecipe
-  id: BrassRod1
-  parent: BaseMeltingFurnaceRecipe
-  category: Materials
-  craftTime: 2.5
-  requirements:
-  - !type:MaterialResource
-    material: CEBrass
-    count: 10
-  - !type:StackResource
-    stack: CECoal
-    count: 1
-  result: CEBrassRod1
-  resultCount: 5
-
 #MARK: Ash
 
 - type: workbenchRecipe

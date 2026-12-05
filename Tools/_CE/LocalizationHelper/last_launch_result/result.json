@@ -230,13 +230,6 @@
         "parent": "BaseToggleAction",
         "suffix": null
     },
-    "CEActionGhostForfeitReturn": {
-        "id": "CEActionGhostForfeitReturn",
-        "name": "Abandon return",
-        "description": "Give up any chance of returning to this round. In exchange, you will see secret roles and objectives of other players.",
-        "parent": "BaseMentalAction",
-        "suffix": null
-    },
     "CEActionMurkStartConversation": {
         "id": "CEActionMurkStartConversation",
         "name": "strike up a conversation",

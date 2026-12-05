@@ -1,0 +1,10 @@
+ce-alchemy-effect-move-to-point = Pulls the solution marker towards its point on the map.
+ce-alchemy-effect-rotate-clockwise = Rotates the marker around the center clockwise by {$degrees}° per unit.
+ce-alchemy-effect-rotate-counterclockwise = Rotates the marker around the center counterclockwise by {$degrees}° per unit.
+ce-alchemy-effect-rotate-limit = No more than {$degrees}° per pour.
+ce-alchemy-effect-scale = Marker distance from the center: {$percent}% per unit.
+ce-alchemy-effect-scale-horizontal = Horizontal marker distance from the center: {$percent}% per unit.
+ce-alchemy-effect-scale-vertical = Vertical marker distance from the center: {$percent}% per unit.
+ce-alchemy-effect-tune-extend = The larger its share in the solution, the weaker and longer the effects.
+ce-alchemy-effect-tune-concentrate = The larger its share in the solution, the stronger and shorter the effects.
+ce-alchemy-effect-power = Strengthens the effect of the potion by {$power} per unit of solution.

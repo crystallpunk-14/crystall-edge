@@ -55,10 +55,11 @@
         - id: CEIronBar10
         - id: CERubberStampApproved
         - id: CERubberStampDenied
-        - id: CERubberStampEngineering
         - id: CEThirdArm
         - id: CEThirdArmModuleManipulation
         - id: CEThirdArmModuleMining
+        - id: CEKeyRingTechnician # spare keys for hired staff
+        - id: CEKeyRingTechnician
 
 - type: entity
   id: CEBedsideTableFilledBrigadier
@@ -92,4 +93,5 @@
     - id: CEKeyEngineeringGenerator
     - id: CEKeyEngineeringTunnels
     - id: CEKeyEngineeringBrigadier
+    - id: CEKeyCouncilHall
     - id: CEKeyEngineeringStorage

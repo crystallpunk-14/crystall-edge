@@ -46,7 +46,7 @@ public sealed class GhostRoleTests : GameTest
     /// original entity without encountering errors.
     /// </summary>
     [TestCase(true)]
-    [TestCase(false)]
+    [TestCase(false, Ignore = "CE: ghosting a character leads to limbo with a new mind")] //CrystallEdge: limbo
     public async Task TakeRoleAndReturn(bool adminGhost)
     {
         var ghostCommand = adminGhost ? "aghost" : "ghost";

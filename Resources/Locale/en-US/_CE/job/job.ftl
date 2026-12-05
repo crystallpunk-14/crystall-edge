@@ -1,7 +1,14 @@
+# Governor
+
+ce-job-name-governor = Governor
+ce-job-desc-governor = Stands above the heads of departments: appoints and removes them and distributes the city funding between departments. Has no department or subordinates of their own.
+
 # Sheriff
 
 ce-job-name-sheriff = Sheriff
 ce-job-desc-sheriff = The most dangerous resident of the city, armed with heavy military weaponry, tasked with defending the city from dark creatures, and with absolutely no secret hidden identities behind their back. Die if you must, but protect this city.
+ce-job-name-officer = Officer
+ce-job-desc-officer = Serves under the Sheriff and defends the city from dark creatures. Hired by the Sheriff through the chancery.
 
 # Tavern
 
@@ -39,10 +46,7 @@ ce-job-name-hospital-warden = Hospital Warden
 ce-job-desc-hospital-warden = Run the Hospital, keep its treasury and lead the healers in their service to the city.
 
 ce-job-name-doctor = Doctor
-ce-job-desc-doctor = Diagnose and cure diseases, brew healing potions and bring the dead back to life.
-
-ce-job-name-orderly = Orderly
-ce-job-desc-orderly = Rush to the wounded, search for the fallen and carry their bodies back to the Hospital.
+ce-job-desc-doctor = Find the wounded and fallen, bring them to the Hospital, treat diseases, brew potions and bring the dead back to life.
 
 # Citizens
 

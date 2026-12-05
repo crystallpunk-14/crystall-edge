@@ -104,6 +104,14 @@
     recipe: LumishroomCreamSoup
     count: 20
 
+- type: mainQuestPrice
+  id: MainQuestEnergyIvySeeds
+  department: CETavern
+  cost:
+  - !type:StackResource
+    stack: CESeedEnergyIvy
+    count: 30
+
 #MARK: Hospital
 
 - type: mainQuestPrice

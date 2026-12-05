@@ -4,6 +4,33 @@
 
 There isn't a comprehensive guide yet, so you'll have to figure it out on your own.
 
+## Mixing reagents
+
+To mix a reagent into an alchemical mixture, either use a spoon or shake the vial with the mixture right in your hands.
+
+<Box>
+  <GuideEntityEmbed Entity="CEVialSmall"/>
+  <GuideEntityEmbed Entity="CEDropper"/>
+  <GuideEntityEmbed Entity="CESpoon"/>
+</Box>
+
+## Efficient use
+
+Alchemical reagents give only half of their effect when drunk. It is far more efficient to use injectors or alchemical bombs.
+
+<Box>
+  <GuideEntityEmbed Entity="CEAlchemyInjector"/>
+  <GuideEntityEmbed Entity="CEVialAlchemyBomb"/>
+</Box>
+
+## Solution normalizer
+
+If you have mixed solutions together, there is NO way to separate them again. You can use a solution normalizer to remove the reagents that are least present in a solution.
+
+<Box>
+  <GuideEntityEmbed Entity="CESolutionNormalizer"/>
+</Box>
+
 ## Recipe Sandbox
 
 You can experiment with recipes in this sandbox menu to figure out the perfect formula for what you need,

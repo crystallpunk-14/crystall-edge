@@ -1,5 +1,5 @@
-using Content.Shared._CE.Ghost;
 using Content.Shared.Examine;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using Content.Shared.StatusIcon.Components;
@@ -16,7 +16,6 @@ public sealed partial class CESecretRoleIconSystem : EntitySystem
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _role = default!;
-    [Dependency] private CEGhostMetaSystem _ghostMeta = default!;
 
     [SubscribeLocalEvent]
     private void OnStartup(Entity<CESecretRoleIconComponent> ent, ref ComponentStartup args)
@@ -62,10 +61,7 @@ public sealed partial class CESecretRoleIconSystem : EntitySystem
         }
     }
 
-    /// <summary>
-    /// Re-evaluates which viewers receive every role icon.
-    /// </summary>
-    public void DirtyAllRoleIcons()
+    private void DirtyAllRoleIcons()
     {
         var query = EntityQueryEnumerator<CESecretRoleIconComponent>();
         while (query.MoveNext(out var uid, out var comp))
@@ -198,7 +194,7 @@ public sealed partial class CESecretRoleIconSystem : EntitySystem
         if (viewer == target)
             return false;
 
-        if (revealed || _ghostMeta.CanSeeMeta(viewer))
+        if (revealed || HasComp<GhostComponent>(viewer))
             return true;
 
         if (!_mind.TryGetMind(viewer, out var mindId, out var mind))

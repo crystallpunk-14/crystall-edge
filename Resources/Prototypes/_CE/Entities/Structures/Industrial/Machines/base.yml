@@ -4,17 +4,6 @@
   categories: [ ForkFiltered ]
   components:
   - type: Animateable
-  - type: Machine
-  - type: ContainerContainer
-    containers:
-      machine_board: !type:Container
-      machine_parts: !type:Container
-  - type: Construction
-    graph: CEMachine
-    node: machine
-    containers:
-    - machine_parts
-    - machine_board
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable
@@ -27,8 +16,12 @@
         !type:DamageTrigger
         damage: 80
       behaviors:
-      - !type:ChangeConstructionNodeBehavior
-        node: machineFrame
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEMachineFrameDestroyed:
+            min: 1
+            max: 1
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:PlaySoundBehavior

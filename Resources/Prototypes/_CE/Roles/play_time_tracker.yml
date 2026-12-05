@@ -3,6 +3,9 @@
 - type: playTimeTracker
   id: CEJobSheriff
 
+- type: playTimeTracker
+  id: CEJobOfficer
+
 # Tavern
 
 - type: playTimeTracker
@@ -16,6 +19,11 @@
 
 - type: playTimeTracker
   id: CEJobFarmer
+
+# Command
+
+- type: playTimeTracker
+  id: CEJobGovernor
 
 # Guild
 

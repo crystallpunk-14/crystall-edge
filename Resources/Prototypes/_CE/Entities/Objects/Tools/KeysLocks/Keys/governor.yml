@@ -1,0 +1,15 @@
+- type: entity
+  parent: CEKeyIronBlank
+  id: CEKeyCouncilHall
+  suffix: Council Hall
+  components:
+  - type: CEKey
+    autoGenerateShape: CouncilHall
+
+- type: entity
+  parent: CEKeyIronBlank
+  id: CEKeyGovernorRoom
+  suffix: Governor Room
+  components:
+  - type: CEKey
+    autoGenerateShape: GovernorRoom

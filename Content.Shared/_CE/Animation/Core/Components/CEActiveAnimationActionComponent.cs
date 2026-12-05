@@ -43,6 +43,12 @@ public sealed partial class CEActiveAnimationActionComponent : Component
     [DataField, AutoNetworkedField]
     public EntityUid? Used;
 
+    /// <summary>
+    /// <see cref="TargetEntity"/> was deleted by something other than this animation, which interrupts it.
+    /// </summary>
+    [DataField]
+    public bool TargetLost;
+
     [AutoNetworkedField]
     public TimeSpan LastEvent = TimeSpan.FromSeconds(-1);
 

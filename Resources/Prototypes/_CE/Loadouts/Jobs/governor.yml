@@ -1,0 +1,130 @@
+#MARK: Cloak
+
+- type: loadoutGroup
+  id: CEGovernorCloak
+  name: ce-loadout-cloak
+  minLimit: 1
+  loadouts:
+  - CEClothingCloakGovernor
+  - CEClothingCloakJacketWhite
+
+- type: loadout
+  id: CEClothingCloakGovernor
+  equipment:
+    cloak: CEClothingCloakGovernor
+
+- type: loadout
+  id: CEClothingCloakJacketWhite
+  equipment:
+    cloak: CEClothingCloakJacketWhite
+
+#MARK: Head
+
+- type: loadoutGroup
+  id: CEGovernorHead
+  name: ce-loadout-head
+  minLimit: 1
+  loadouts:
+  - CEClothingHeadCapGovernor
+  - CEClothingHeadFedoraGovernor
+  - CEClothingHeadPlumedHatGovernor
+  - CEClothingHeadBowlerHatWhite
+  - CEClothingHeadBeretGovernor
+  - CEClothingHeadWideHatGovernor
+
+- type: loadout
+  id: CEClothingHeadCapGovernor
+  equipment:
+    head: CEClothingHeadCapGovernor
+
+- type: loadout
+  id: CEClothingHeadFedoraGovernor
+  equipment:
+    head: CEClothingHeadFedoraGovernor
+
+- type: loadout
+  id: CEClothingHeadPlumedHatGovernor
+  equipment:
+    head: CEClothingHeadPlumedHatGovernor
+
+- type: loadout
+  id: CEClothingHeadBowlerHatWhite
+  equipment:
+    head: CEClothingHeadBowlerHatWhite
+
+- type: loadout
+  id: CEClothingHeadBeretGovernor
+  equipment:
+    head: CEClothingHeadBeretGovernor
+
+- type: loadout
+  id: CEClothingHeadWideHatGovernor
+  equipment:
+    head: CEClothingHeadWideHatGovernor
+
+#MARK: Shirt
+
+- type: loadoutGroup
+  id: CEGovernorShirt
+  name: ce-loadout-shirt
+  minLimit: 1
+  loadouts:
+  - CEClothingShirtExpensive
+  - CEClothingShirtJacketWhite
+  - CEClothingShirtDressPurity
+
+- type: loadout
+  id: CEClothingShirtExpensive
+  equipment:
+    shirt: CEClothingShirtExpensive
+
+- type: loadout
+  id: CEClothingShirtJacketWhite
+  equipment:
+    shirt: CEClothingShirtJacketWhite
+
+- type: loadout
+  id: CEClothingShirtDressPurity
+  equipment:
+    shirt: CEClothingShirtDressPurity
+
+#MARK: Pants
+
+- type: loadoutGroup
+  id: CEGovernorPants
+  name: ce-loadout-pants
+  loadouts:
+  - CEClothingPantsExpensive
+
+- type: loadout
+  id: CEClothingPantsExpensive
+  equipment:
+    pants: CEClothingPantsExpensive
+
+#MARK: Shoes
+
+- type: loadoutGroup
+  id: CEGovernorShoes
+  name: ce-loadout-shoes
+  minLimit: 1
+  loadouts:
+  - CEClothingShoesGilded
+
+- type: loadout
+  id: CEClothingShoesGilded
+  equipment:
+    shoes: CEClothingShoesGilded
+
+#MARK: Gloves
+
+- type: loadoutGroup
+  id: CEGovernorGloves
+  name: ce-loadout-gloves
+  minLimit: 0
+  loadouts:
+  - CEClothingGlovesWhite
+
+- type: loadout
+  id: CEClothingGlovesWhite
+  equipment:
+    gloves: CEClothingGlovesWhite

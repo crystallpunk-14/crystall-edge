@@ -22,7 +22,7 @@ namespace Content.Server._CE.DarkVessel;
 /// <summary>
 /// Handles <see cref="CEDarkVesselActionEvent"/>: after a do-after next to a dead body that held a
 /// secret role, moves the performer's mind into it, takes over that secret role and heals the body,
-/// while the old body drops dead. The body's previous owner stays a ghost for good.
+/// while the old body drops dead. The body's previous owner goes to limbo.
 /// </summary>
 public sealed partial class CEDarkVesselSystem : EntitySystem
 {
@@ -152,8 +152,8 @@ public sealed partial class CEDarkVesselSystem : EntitySystem
         if (!_mind.TryGetMind(body, out var mindId, out var mind))
             return;
 
-        // Ghosting out of a dead body only visits the ghost - the mind still owns the body until it's
-        // moved into the ghost for good.
+        // A character leaves for limbo here. A mind that is only visiting a ghost still owns the body
+        // until it's moved into that ghost for good.
         if (mind.VisitingEntity is null)
             _ghost.OnGhostAttempt(mindId, false, viaCommand: true, forced: true, mind: mind);
 

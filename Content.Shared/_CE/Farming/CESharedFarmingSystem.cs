@@ -67,5 +67,8 @@ public abstract partial class CESharedFarmingSystem : EntitySystem
 
         ent.Comp.GrowthLevel = MathHelper.Clamp01(ent.Comp.GrowthLevel + growthDelta);
         DirtyField(ent, ent.Comp, nameof(CEPlantComponent.GrowthLevel));
+
+        var ev = new CEPlantGrowthChangedEvent();
+        RaiseLocalEvent(ent, ref ev);
     }
 }

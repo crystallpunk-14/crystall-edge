@@ -166,7 +166,8 @@ public abstract partial class CESharedActionSystem
         if (!TryComp<StaminaComponent>(args.User, out var staminaComp))
             return;
 
-        if (staminaComp.CritThreshold - staminaComp.StaminaDamage < ent.Comp.Cost)
+        // Spending the whole remainder would stamina-crit the user, so it is not allowed either.
+        if (staminaComp.StaminaDamage + ent.Comp.Cost >= staminaComp.CritThreshold)
             args.Cancelled = true;
     }
 

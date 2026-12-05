@@ -1,0 +1,21 @@
+- type: entity
+  parent: CEClothingCloakBase
+  id: CEClothingCloakGovernor
+  name: governor's cloak
+  description: A stately white cloak with gold trim, worn by the governor.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Cloak/Governor/cloak.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Cloak/Governor/cloak.rsi
+
+- type: entity
+  parent: CEClothingCloakBase
+  id: CEClothingCloakJacketWhite
+  name: white jacket
+  description: A long white jacket with gold buttons.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Cloak/Governor/jacket_white.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Cloak/Governor/jacket_white.rsi

@@ -7,11 +7,23 @@
   editorHidden: false
   primary: false
   roles:
+  - CEGovernor
   - CESheriff
   - CETavernmaster
   - CEBrigadier
   - CEGuildmaster
   - CEHospitalWarden
+
+- type: department
+  id: CEGuard
+  name: department-CEGuard
+  description: department-CEGuard-desc
+  weight: 9
+  color: "#576384"
+  editorHidden: false
+  roles:
+  - CESheriff
+  - CEOfficer
 
 - type: department
   id: CETavern
@@ -69,4 +81,3 @@
   roles:
   - CEHospitalWarden
   - CEDoctor
-  - CEOrderly

@@ -1,0 +1,31 @@
+- type: formCategory
+  id: Staff
+  name: ce-form-category-staff
+  order: 0
+  icon:
+    sprite: _CE/Objects/Bureaucracy/stamp.rsi
+    state: engineering
+
+- type: formCategory
+  id: Finance
+  name: ce-form-category-finance
+  order: 1
+  icon:
+    sprite: _CE/Objects/Bureaucracy/stamp.rsi
+    state: bank
+
+- type: formCategory
+  id: Power
+  name: ce-form-category-power
+  order: 2
+  icon:
+    sprite: _CE/Objects/Bureaucracy/stamp.rsi
+    state: chancery
+
+- type: formCategory
+  id: Medicine
+  name: ce-form-category-medicine
+  order: 3
+  icon:
+    sprite: _CE/Objects/Bureaucracy/stamp.rsi
+    state: hospital

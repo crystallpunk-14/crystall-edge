@@ -10,8 +10,8 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: Machine
-    board: CEMachineCoreDrill
+  - type: CEPackable
+    result: CEMachineCoreDrill
   - type: PlacementReplacement
     key: pipe_big
   - type: AmbientSound
@@ -80,8 +80,8 @@
   description: An industrial drill rebuilt with reinforced components, hitting twice as hard as the standard model.
   categories: [ DoNotMap ]
   components:
-  - type: Machine
-    board: CEMachineCoreDrillAdvanced
+  - type: CEPackable
+    result: CEMachineCoreDrillAdvanced
   - type: Sprite
     drawdepth: Mobs
     offset: 0, 0
@@ -98,3 +98,17 @@
         Structural: 30
     range: 1
     attackRate: 1
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEEnergyCrystalCell:
+            min: 1
+            max: 1
+          CEMachinePartEnergyLine1:
+            min: 1
+            max: 1

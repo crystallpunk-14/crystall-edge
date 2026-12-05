@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Pebbles cut from rocks_small.rsi and rocks_big.rsi created by vladimir.s",
+  "size": {
+    "x": 512,
+    "y": 512
+  },
+  "states": [
+    {
+      "name": "base"
+    }
+  ]
+}

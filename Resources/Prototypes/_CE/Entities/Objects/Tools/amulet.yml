@@ -27,6 +27,8 @@
       color: "#f9f28d"
   - type: CESafeFallClothing
     velocityThreshold: 4
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
   - type: Battery
     maxCharge: 100
     startingCharge: 100
@@ -96,6 +98,8 @@
       shader: unshaded
       map: ["glow"]
   - type: CEPulseAmulet
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
   - type: Battery
     maxCharge: 100
     startingCharge: 100

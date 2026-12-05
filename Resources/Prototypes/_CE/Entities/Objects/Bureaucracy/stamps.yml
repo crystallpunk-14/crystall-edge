@@ -58,53 +58,15 @@
     state: bank
 
 - type: entity
-  name: guildmaster's stamp
+  name: Imperial Chancery seal
   parent: CERubberStampBase
-  id: CERubberStampGuildmaster
-  description: A rubber stamp bearing the seal of the adventurers' guildmaster.
+  id: CERubberStampImperialChancery
+  suffix: Admin
+  description: The seal of the Imperial Chancery. Nobody in the city is supposed to hold it.
   components:
   - type: Stamp
-    stampedName: ce-stamp-component-stamped-name-guildmaster
-    stampedColor: "#6b3f1d"
-    stampState: "guildmaster_on_paper"
-  - type: Sprite 
-    state: guildmaster
-
-- type: entity
-  name: academy rector's stamp
-  parent: CERubberStampBase
-  id: CERubberStampAcademy
-  description: A rubber stamp bearing the seal of the academy rector.
-  components:
-  - type: Stamp
-    stampedName: ce-stamp-component-stamped-name-academy
-    stampedColor: "#8759c9"
+    stampedName: ce-stamp-component-stamped-name-chancery
+    stampedColor: "#5b2a86"
     stampState: "red_on_paper" #TODO
   - type: Sprite
-    state: academy
-
-- type: entity
-  name: brigadier's stamp
-  parent: CERubberStampBase
-  id: CERubberStampEngineering
-  description: A rubber stamp bearing the seal of the brigadier.
-  components:
-  - type: Stamp
-    stampedName: ce-stamp-component-stamped-name-engineering
-    stampedColor: "#ccaa44"
-    stampState: "red_on_paper" #TODO
-  - type: Sprite
-    state: engineering
-
-- type: entity
-  name: hospital warden's stamp
-  parent: CERubberStampBase
-  id: CERubberStampHospital
-  description: A rubber stamp bearing the seal of the hospital warden.
-  components:
-  - type: Stamp
-    stampedName: ce-stamp-component-stamped-name-hospital
-    stampedColor: "#3f8f81"
-    stampState: "red_on_paper" #TODO
-  - type: Sprite
-    state: hospital
+    state: chancery

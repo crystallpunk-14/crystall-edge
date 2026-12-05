@@ -92,6 +92,8 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
             _profileEditor.RefreshSecretRoles(); // CrystallEdge: secret role requirements
             _profileEditor.RefreshSpecies(); // CrystallEdge: species requirements
         }
+
+        CERefreshJoinRestrictions(); // CrystallEdge: join restrictions
     }
 
     private void OnProtoReload(PrototypesReloadedEventArgs obj)
@@ -173,6 +175,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         profileEditor.SetProfile(
             _preferencesManager.Preferences?.SelectedCharacter,
             _preferencesManager.Preferences?.SelectedCharacterIndex);
+        (_stateManager.CurrentState as LobbyState)?.CEUpdateJoinRefusals(); // CrystallEdge: join restrictions
     }
 
     /// <summary>

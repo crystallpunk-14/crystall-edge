@@ -1,0 +1,63 @@
+- type: entity
+  id: CEResidentRegistry
+  parent:
+  - CEConstructibleMachine
+  - CEBaseMachinePowered
+  - BaseMachine
+  name: resident registry
+  description: Projects the list of every resident of the city and the job they hold right now.
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEPackable
+    result: CEMachineCoreResidentRegistry
+  - type: PlacementReplacement
+    key: walls
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    offset: 0, 0.3
+    sprite: _CE/Structures/Industrial/resident_registry.rsi
+    layers:
+    - state: base
+    - state: holo
+      shader: unshaded
+      map: ["holo"]
+      visible: false
+    - state: bust
+      shader: unshaded
+      map: ["bust"]
+      visible: false
+  - type: Icon
+    sprite: _CE/Structures/Industrial/resident_registry.rsi
+    state: base
+  - type: CEResidentRegistry
+  - type: ActivatableUI
+    key: enum.CEResidentRegistryUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: Clickable
+  - type: InteractionOutline
+  - type: ApcPowerReceiver
+    powerLoad: 0.1
+  - type: UserInterface
+    interfaces:
+      enum.CEResidentRegistryUiKey.Key:
+        type: CEResidentRegistryBoundUserInterface
+  - type: ExtensionCableReceiver
+    receptionRange: 0
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        holo:
+          True: {visible: true}
+          False: {visible: false}
+        bust:
+          True: {visible: true}
+          False: {visible: false}
+  - type: AmbientOnPowered
+  - type: LitOnPowered
+  - type: PointLight
+    radius: 2
+    energy: 4
+    color: "#fef6c9"
+    enabled: false

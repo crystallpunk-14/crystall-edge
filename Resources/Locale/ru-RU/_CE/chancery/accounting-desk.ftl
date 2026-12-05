@@ -1,0 +1,9 @@
+ce-accounting-desk-slot-name = Бумага
+ce-accounting-desk-back = К выбору формы
+ce-accounting-desk-requires = Требования
+ce-accounting-desk-choose = Выберите форму
+ce-accounting-desk-none = —
+ce-accounting-desk-send = Отправить запрос в империю
+ce-accounting-desk-empty = Слот пуст. Вложите в него чистый лист бумаги.
+ce-accounting-desk-signed = Форма заверена подписью. Настройки закрыты, изменить их нельзя.
+ce-accounting-desk-cert-hint = Достаньте лист из стола, подпишите его пером и вложите обратно.
