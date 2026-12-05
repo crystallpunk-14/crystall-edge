@@ -25,6 +25,8 @@
     blacklist:
       tags:
       - CEPlantTree
+  - type: StaticPrice
+    price: 3
   - type: CEPlanterForwardInteract
   - type: CEPlanterVisuals
     offset: 0, 0.15
