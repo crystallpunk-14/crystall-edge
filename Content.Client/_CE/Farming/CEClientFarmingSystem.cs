@@ -7,6 +7,12 @@ using Robust.Shared.Random;
 
 namespace Content.Client._CE.Farming;
 
+/// <summary>
+/// Raised on a plant after its sprite is brought up to date.
+/// </summary>
+[ByRefEvent]
+public readonly record struct CEPlantVisualsUpdatedEvent;
+
 public sealed partial class CEClientFarmingSystem : CESharedFarmingSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
@@ -113,5 +119,8 @@ public sealed partial class CEClientFarmingSystem : CESharedFarmingSystem
                 }
             }
         }
+
+        var ev = new CEPlantVisualsUpdatedEvent();
+        RaiseLocalEvent(visuals, ref ev);
     }
 }

@@ -51,8 +51,6 @@ public sealed partial class CEPlantComponent : Component
     /// </summary>
     [DataField]
     public Dictionary<ProtoId<ContentTileDefinition>, float> SoilResourceGathering = new();
-
-    public float? CachedResource;
 }
 
 /// <summary>

@@ -1,0 +1,30 @@
+- type: workbenchRecipe
+  id: PlanterBoxSoil
+  parent: BaseWorkbenchRecipe
+  category: Decoration
+  craftTime: 3
+  requirements:
+  - !type:StackResource
+    stack: CEWood
+    count: 3
+  - !type:StackResource
+    stack: CEDirt
+    count: 2
+  result: CEPlanterBoxSoil
+
+- type: workbenchRecipe
+  id: PlanterBoxMycelium
+  parent: BaseWorkbenchRecipe
+  category: Decoration
+  craftTime: 3
+  requirements:
+  - !type:StackResource
+    stack: CEWood
+    count: 3
+  - !type:StackResource
+    stack: CEDirt
+    count: 2
+  - !type:StackResource
+    stack: CEFloorTileMycelium
+    count: 1
+  result: CEPlanterBoxMycelium

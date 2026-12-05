@@ -2,6 +2,7 @@
   id: CEPlantGarlic
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadThree
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

@@ -2,6 +2,7 @@
   id: CEPlantPotato
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadField
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

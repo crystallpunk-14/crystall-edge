@@ -3,6 +3,7 @@
   parent:
   - CEPlantBaseFungalType
   - CEPlantBase
+  - CEPlantBaseHeadScatter
   - CEPlantBaseDarknessEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseGrowingFast
@@ -26,6 +27,11 @@
       map: ["enum.PlantVisualLayers.Base"]
   - type: TileEmission
     color: "#30be81"
+  - type: CEPlantGrownComponents
+    components:
+    - type: CEPlantGrantSkills # only works on a planter that can know skills, such as a Silva
+      skills:
+      - FungalGlow
   - type: CEPlantAdditionalProduceOnInteract
     produce:
       CEFoodLumishroom: 2

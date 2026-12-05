@@ -1,4 +1,5 @@
 using Content.Shared._CE.Farming.Components;
+using Content.Shared.Maps;
 using Content.Shared.Physics;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -19,6 +20,14 @@ public abstract partial class CESharedFarmingSystem
 
         var tileRef = MapSystem.GetTileRef(grid, grid.Comp, tile);
         return plantComp.SoilResourceGathering.ContainsKey(Turf.GetContentTileDefinition(tileRef));
+    }
+
+    /// <summary>
+    /// The plant can root in this tile type, or doesn't need soil.
+    /// </summary>
+    public bool AcceptsSoil(CEPlantComponent plant, ProtoId<ContentTileDefinition> tile)
+    {
+        return plant.SoilResourceGathering.Count == 0 || plant.SoilResourceGathering.ContainsKey(tile);
     }
 
     /// <summary>

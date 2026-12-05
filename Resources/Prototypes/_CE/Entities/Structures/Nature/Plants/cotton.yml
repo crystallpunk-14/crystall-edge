@@ -2,6 +2,7 @@
   id: CEPlantCotton
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadField
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

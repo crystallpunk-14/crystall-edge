@@ -2,6 +2,7 @@
   id: CEPlantCucumber
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadField
   - CEPlantBaseSolarEnergy
   - CEPlantBaseFloralDelicateType
   - CEPlantBaseGrowingMedium

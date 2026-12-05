@@ -2,6 +2,7 @@
   id: CEPlantWheat
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadField
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

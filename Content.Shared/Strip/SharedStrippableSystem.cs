@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._CE.Farming.Planter;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CombatMode;
 using Content.Shared.Cuffs;
@@ -107,7 +108,16 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         if (_handsSystem.GetActiveItem((user, userHands)) is { } activeItem && !hasEnt)
             StartStripInsertInventory((user, userHands), strippable.Owner, activeItem, args.Slot);
         else if (hasEnt)
-            StartStripRemoveInventory(user, strippable.Owner, held!.Value, args.Slot);
+        {
+            // CrystallEdge: a worn entity may take the click with the held item instead of being stripped
+            var useEv = new CEStripSlotUseEvent(user);
+            RaiseLocalEvent(held!.Value, ref useEv);
+            if (useEv.Handled)
+                return;
+            // CrystallEdge end
+
+            StartStripRemoveInventory(user, strippable.Owner, held.Value, args.Slot);
+        }
     }
 
     private void StripHand(

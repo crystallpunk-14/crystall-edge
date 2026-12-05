@@ -1,0 +1,19 @@
+- type: skill
+  id: StableManaCircuit
+  name: ce-skill-stable-mana-circuit-name
+  desc: ce-skill-stable-mana-circuit-desc
+  icon:
+    sprite: _CE/Structures/Nature/Farm/energy_ivy.rsi
+    state: grown-1
+  effect: !type:AddStatusEffect
+    effect: CEStatusEffectStableManaCircuit
+
+- type: entity
+  parent: StatusEffectBase
+  id: CEStatusEffectStableManaCircuit
+  name: stable mana circuit
+  description: Neither the excess nor the lack of mana harms you.
+  components:
+  - type: CEEnergyDamageModifierStatusEffect
+    overchargeMultiplier: 0
+    deficitMultiplier: 0

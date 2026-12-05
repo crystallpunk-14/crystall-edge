@@ -34,6 +34,7 @@ public abstract partial class CESharedFarmingSystem
                 ent.Comp.GatherDelay,
                 new CEPlantGatherDoAfterEvent(ent.Comp.GatherKeys),
                 ent,
+                target: GetHarvestTarget(ent),
                 used: args.Used)
             {
                 BreakOnDamage = true,
@@ -64,6 +65,32 @@ public abstract partial class CESharedFarmingSystem
         args.Handled = true;
 
         HarvestPlant((ent, producing), args.GatherKeys, null, out _);
+    }
+
+    /// <summary>
+    /// Harvesting a potted plant requires staying next to its planter.
+    /// </summary>
+    private EntityUid? GetHarvestTarget(EntityUid plant)
+    {
+        return CompOrNull<CEPlantPottedComponent>(plant)?.Planter;
+    }
+
+    /// <summary>
+    /// Scatters the harvest around the plant, or around whatever holds it. Server only.
+    /// </summary>
+    private void SpawnProduce(EntityUid plant, EntProtoId proto, int count, float offset, HashSet<EntityUid>? result = null)
+    {
+        if (!_net.IsServer)
+            return;
+
+        var pos = _transform.GetMoverCoordinates(plant);
+
+        for (var i = 0; i < count; i++)
+        {
+            var spawned = SpawnAtPosition(proto, pos.Offset(_random.NextVector2(offset)));
+            _transform.SetLocalRotation(spawned, _random.NextAngle());
+            result?.Add(spawned);
+        }
     }
 
     /// <summary>
@@ -104,8 +131,6 @@ public abstract partial class CESharedFarmingSystem
         if (!Resolve(ent.Owner, ref plantComponent))
             return;
 
-        var pos = Transform(ent).Coordinates;
-
         foreach (var gatherKey in gatherKeys)
         {
             DebugTools.Assert(ent.Comp.GatherKeys.ContainsKey(gatherKey)); //Just for sure
@@ -117,17 +142,7 @@ public abstract partial class CESharedFarmingSystem
             if (produceCount == 0)
                 continue;
 
-            if (_net.IsServer)
-            {
-                for (var i = 0; i < produceCount; i++)
-                {
-                    var spawnPos = pos.Offset(_random.NextVector2(_random.NextFloat(ent.Comp.GatherOffset)));
-
-                    var spawned = SpawnAtPosition(entry.Result, spawnPos);
-                    _transform.SetLocalRotation(spawned, _random.NextAngle());
-                    result.Add(spawned);
-                }
-            }
+            SpawnProduce(ent, entry.Result, produceCount, _random.NextFloat(ent.Comp.GatherOffset), result);
 
             entry.Growth = 0;
         }

@@ -9,7 +9,7 @@ public abstract partial class CESharedFarmingSystem
 {
 
     [SubscribeLocalEvent]
-    private void OnPlantExamine(Entity<CEPlantComponent> ent, ref ExaminedEvent args)
+    private void OnPlantExamine(Entity<CEPlantRootedComponent> ent, ref ExaminedEvent args)
     {
         if (ent.Comp.CachedResource == null)
             return;

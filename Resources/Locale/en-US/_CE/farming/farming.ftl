@@ -11,3 +11,12 @@ ce-farming-producing-examine-need-dark = The plant [color=red]is getting too muc
 
 ce-farming-producing-examine-unefficient-soil = This type of soil is [color=red]ineffective[/color] for the plant.
 
+ce-farming-uproot-verb = Pull out
+ce-farming-uproot-on-you = {$user} is pulling out your plant!
+
+ce-planter-occupied = Something is already growing here!
+ce-planter-unsuitable = That won't grow here.
+ce-planter-wrong-soil = This soil doesn't suit the plant.
+ce-planter-blocked = The head has to be freed first.
+ce-planter-planting-on-you = {$user} is planting something on your head!
+ce-planter-examine = Growing here: [color=yellow]{$plant}[/color].

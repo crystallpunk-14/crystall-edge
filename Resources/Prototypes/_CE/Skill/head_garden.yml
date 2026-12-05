@@ -1,0 +1,26 @@
+- type: skill
+  id: HeadGarden
+  name: ce-skill-head-garden-name
+  desc: ce-skill-head-garden-desc
+  icon:
+    sprite: _CE/Actions/Spells/plant_growth.rsi
+    state: icon
+  effect: !type:AddComponents
+    components:
+    - type: CEPlanter
+      slot: head
+      plantDelay: 5
+      blacklist:
+        tags:
+        - CEPlantTree
+      plantComponents:
+      - type: Item
+      - type: Clothing
+        slots:
+        - head
+        quickEquip: false
+      - type: Unremoveable
+      - type: CEStripToolUsable
+      - type: CEPlantUpdateRate
+        multiplier: 2
+    - type: CEPlanterSatiation

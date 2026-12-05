@@ -1,0 +1,21 @@
+- type: skill
+  id: FungalGlow
+  name: ce-skill-fungal-glow-name
+  desc: ce-skill-fungal-glow-desc
+  icon:
+    sprite: _CE/Structures/Nature/Farm/lumishroom.rsi
+    state: grown-1
+  effect: !type:AddStatusEffect
+    effect: CEStatusEffectFungalGlow
+
+- type: entity
+  parent: StatusEffectBase
+  id: CEStatusEffectFungalGlow
+  name: fungal glow
+  description: Your body gives off a soft green light.
+  components:
+  - type: PointLight
+    color: "#30be81"
+    radius: 5
+    energy: 2
+    netsync: false

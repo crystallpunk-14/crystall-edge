@@ -3,6 +3,7 @@
   parent:
   - CEPlantBaseFungalType
   - CEPlantBase
+  - CEPlantBaseHeadScatter
   - CEPlantBaseDarknessEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseGrowingFast
@@ -24,6 +25,12 @@
       visible: false
     - state: grow-1
       map: ["enum.PlantVisualLayers.Base"]
+  - type: CEPlantGrownComponents
+    components:
+    - type: CEPlantGrantSkills # only works on a planter that can know skills, such as a Silva
+      skills:
+      - PoisonCloud
+      - PoisonImmunity
   - type: CEPlantAdditionalProduceOnInteract
     produce:
       CEFoodAgaric: 2

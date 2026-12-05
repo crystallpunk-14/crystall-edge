@@ -53,7 +53,7 @@ public sealed partial class CESkillControl : BoxContainer
             OwnerPanel.ModulateSelfOverride = descriptor.Color;
 
             var luminance = 0.2126f * descriptor.Color.R + 0.7152f * descriptor.Color.G + 0.0722f * descriptor.Color.B;
-            OwnerLabel.Text = Loc.GetString(descriptor.Name);
+            OwnerLabel.Text = _skill.GetDescriptorName(descriptor);
             OwnerLabel.FontColorOverride = luminance > 0.5f ? Color.Black : Color.White;
 
             if (descriptor.Tooltip is { } tooltipId)

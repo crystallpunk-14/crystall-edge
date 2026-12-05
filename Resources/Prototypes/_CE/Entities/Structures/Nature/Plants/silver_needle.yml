@@ -3,6 +3,7 @@
   parent:
   - CEPlantBaseFrostType
   - CEPlantBase
+  - CEPlantBaseHeadScatter
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseGrowingMedium

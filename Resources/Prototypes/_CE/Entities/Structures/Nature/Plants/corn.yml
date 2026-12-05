@@ -2,6 +2,7 @@
   id: CEPlantCorn
   parent:
   - CEPlantBase
+  - CEPlantBaseHeadTwo
   - CEPlantBaseSolarEnergy
   - CEPlantBaseSingleHarvest
   - CEPlantBaseFloralDelicateType

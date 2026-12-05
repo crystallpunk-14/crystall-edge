@@ -31,8 +31,14 @@ public sealed partial class CESkillStorageComponent : Component
 [Serializable, DataDefinition]
 public sealed partial class CESkillDescriptor
 {
-    [DataField(required: true)]
+    [DataField]
     public LocId Name;
+
+    /// <summary>
+    /// Names the source after this entity instead of <see cref="Name"/>.
+    /// </summary>
+    [DataField]
+    public EntProtoId? NameEntity;
 
     [DataField]
     public Color Color = Color.White;

@@ -60,6 +60,8 @@
     growthLevel: 0
   - type: PlacementReplacement
     key: CEPlant
+  - type: CEPlantRooted
+  - type: CEPlantUproot
   - type: Destructible
     thresholds:
       - trigger:
@@ -97,6 +99,12 @@
   id: CEPlantTreeBase
   abstract: true
   components:
+  - type: CEPlantUproot
+    enabled: false
+  - type: Tag
+    tags:
+    - Structure
+    - CEPlantTree
   - type: Physics
     canCollide: true
   - type: Fixtures

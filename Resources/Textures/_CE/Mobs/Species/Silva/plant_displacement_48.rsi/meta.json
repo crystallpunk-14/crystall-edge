@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Created By TheShuEd",
+  "size": {
+    "x": 48,
+    "y": 48
+  },
+  "load": {
+    "srgb": false
+  },
+  "states": [
+    {
+      "name": "field",
+      "directions": 4
+    },
+    {
+      "name": "two",
+      "directions": 4
+    },
+    {
+      "name": "three",
+      "directions": 4
+    },
+    {
+      "name": "single",
+      "directions": 4
+    },
+    {
+      "name": "scatter",
+      "directions": 4
+    }
+  ]
+}

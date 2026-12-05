@@ -7,6 +7,7 @@ using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Power.Components;
 using Content.Shared.Rounding;
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Analyzers;
 using Robust.Shared.Audio.Systems;
 
@@ -20,10 +21,11 @@ public abstract partial class CESharedMagicEnergySystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private AlertsSystem _alert = default!;
 
-    [SubscribeLocalEvent]
+    // After the status effects, so they can cancel the whole reaction
+    [SubscribeLocalEvent(after: [typeof(StatusEffectsSystem)])]
     private void OnOvercharge(Entity<CEEnergyOverchargeDamageComponent> ent, ref CEEnergyOverchargeEvent args)
     {
-        if (ent.Comp.Damage.GetTotal() <= 0)
+        if (args.Overcharge <= 0 || ent.Comp.Damage.GetTotal() <= 0)
             return;
 
         _damageable.TryChangeDamage(ent.Owner, ent.Comp.Damage * args.Overcharge, interruptsDoAfters: false);
@@ -35,10 +37,10 @@ public abstract partial class CESharedMagicEnergySystem : EntitySystem
         _audio.PlayPvs(ent.Comp.OverchargeSound, xform.Coordinates);
     }
 
-    [SubscribeLocalEvent]
+    [SubscribeLocalEvent(after: [typeof(StatusEffectsSystem)])]
     private void OnDeficit(Entity<CEEnergyDeficitDamageComponent> ent, ref CEEnergyDeficitEvent args)
     {
-        if (ent.Comp.Damage.GetTotal() <= 0)
+        if (args.Deficit <= 0 || ent.Comp.Damage.GetTotal() <= 0)
             return;
 
         _damageable.TryChangeDamage(ent.Owner, ent.Comp.Damage * args.Deficit, interruptsDoAfters: false);
@@ -48,6 +50,24 @@ public abstract partial class CESharedMagicEnergySystem : EntitySystem
         var xform = Transform(ent);
         SpawnAtPosition(ent.Comp.VFX, xform.Coordinates);
         _audio.PlayPvs(ent.Comp.OverchargeSound, xform.Coordinates);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnOverchargeModifier(Entity<CEEnergyDamageModifierStatusEffectComponent> ent,
+        ref StatusEffectRelayedEvent<CEEnergyOverchargeEvent> args)
+    {
+        var ev = args.Args;
+        ev.Overcharge *= ent.Comp.OverchargeMultiplier;
+        args.Args = ev;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnDeficitModifier(Entity<CEEnergyDamageModifierStatusEffectComponent> ent,
+        ref StatusEffectRelayedEvent<CEEnergyDeficitEvent> args)
+    {
+        var ev = args.Args;
+        ev.Deficit *= ent.Comp.DeficitMultiplier;
+        args.Args = ev;
     }
 
     [SubscribeLocalEvent]
@@ -67,17 +87,11 @@ public abstract partial class CESharedMagicEnergySystem : EntitySystem
 /// </summary>
 /// <param name="overcharge">The amount of energy that did not fit into the storage</param>
 [ByRefEvent]
-public sealed class CEEnergyOverchargeEvent(float overcharge) : EntityEventArgs
-{
-    public float Overcharge = overcharge;
-}
+public record struct CEEnergyOverchargeEvent(float Overcharge);
 
 /// <summary>
 /// Triggered when an entity attempts to use magic energy (mana) but does not have enough available.
 /// </summary>
 /// <param name="deficit">The amount of mana that was attempted to be used but was unavailable.</param>
 [ByRefEvent]
-public sealed class CEEnergyDeficitEvent(float deficit) : EntityEventArgs
-{
-    public float Deficit = deficit;
-}
+public record struct CEEnergyDeficitEvent(float Deficit);
