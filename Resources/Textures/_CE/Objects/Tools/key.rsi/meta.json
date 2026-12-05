@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-4.0",
-  "copyright": "Created by TheShuEd (Github), inhands by D1nazewwr",
+  "copyright": "Created by TheShuEd (Github), inhands by D1nazewwr, skeleton_key by Vojner (discord)",
   "size": {
     "x": 32,
     "y": 32
@@ -18,6 +18,9 @@
     },
     {
       "name": "key_sheriff"
+    },
+    {
+      "name": "skeleton_key"
     },
     {
       "name": "inhand-left",

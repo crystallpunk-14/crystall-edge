@@ -1,7 +1,7 @@
 ﻿namespace Content.Shared._CE.LockKey.Components;
 
 /// <summary>
-/// Makes key universal, so it changes his form to required by lock on use
+/// Makes a key fit any lock, regardless of its shape.
 /// </summary>
 [RegisterComponent]
 public sealed partial class CEKeyUniversalComponent : Component

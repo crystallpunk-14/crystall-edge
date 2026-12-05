@@ -461,6 +461,8 @@ CEMachineCoreTerminal: CEMachineCoreDispenser
 # Lock forge merged into key forge
 CELockForge: CEKeyForge
 CEMachineCoreLockForge: CEMachineCoreKeyForge
+# Omni key became the skeleton key
+CEKeyUniversal: CESkeletonKey
 
 # CrystallEdge migration zone end
 

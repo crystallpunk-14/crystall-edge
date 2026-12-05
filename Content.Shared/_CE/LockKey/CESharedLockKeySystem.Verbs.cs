@@ -1,3 +1,4 @@
+using Content.Shared._CE.InteractionParticle;
 using Content.Shared._CE.LockKey.Components;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
@@ -9,6 +10,7 @@ namespace Content.Shared._CE.LockKey;
 public abstract partial class CESharedLockKeySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private CEInteractionParticleSystem _interactionParticle = default!;
 
     private const string BeltSlot = "belt";
 
@@ -64,10 +66,16 @@ public abstract partial class CESharedLockKeySystem
             return;
 
         var user = args.User;
+        var ring = belt.Value;
         args.Verbs.Add(new AlternativeVerb
         {
-            Act = () => UseKeyRingOnLock(user, ent, storage),
-            IconEntity = GetNetEntity(belt),
+            Act = () =>
+            {
+                // Lets bystanders see that the key ring was used straight from the belt.
+                _interactionParticle.Play(user, ring);
+                UseKeyRingOnLock(user, ent, storage);
+            },
+            IconEntity = GetNetEntity(ring),
             Text = Loc.GetString(lockComp.Locked ? "toggle-lock-verb-unlock" : "toggle-lock-verb-lock"),
         });
     }

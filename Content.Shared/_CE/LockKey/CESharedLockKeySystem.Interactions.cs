@@ -1,4 +1,3 @@
-using System.Linq;
 using Robust.Shared.Analyzers;
 using Content.Shared._CE.LockKey.Components;
 using Content.Shared.DoAfter;
@@ -68,7 +67,7 @@ public abstract partial class CESharedLockKeySystem
             if (!_keyQuery.TryComp(key, out var keyComp))
                 continue;
 
-            if (!keyComp.Shape.SequenceEqual(target.Comp.Shape))
+            if (!KeyFits((key, keyComp), target))
                 continue;
 
             UseKeyOnLock(user, target, (key, keyComp));

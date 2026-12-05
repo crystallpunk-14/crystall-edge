@@ -1,9 +1,13 @@
 - type: entity
-  parent: CEKeyIronBlank
-  id: CEKeyUniversal
-  name: omni key
+  parent: CEBaseKey
+  id: CESkeletonKey
+  name: skeleton key
   suffix: Admeme Only, Do Not Map
   categories: [ ForkFiltered, DoNotMap ]
   components:
-  - type: CEKey
+  - type: Sprite
+    state: skeleton_key
   - type: CEKeyUniversal
+  - type: PhysicalComposition
+    materialComposition:
+      CEIron: 10

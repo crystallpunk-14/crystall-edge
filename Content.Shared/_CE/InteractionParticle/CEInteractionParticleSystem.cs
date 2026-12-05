@@ -9,7 +9,8 @@ using Robust.Shared.Timing;
 namespace Content.Shared._CE.InteractionParticle;
 
 /// <summary>
-/// Decides when the "item above the head" particle plays: on picking an item into a hand and on starting a DoAfter with a used item.
+/// Decides when the "item above the head" particle plays: on picking an item into a hand, on starting a DoAfter with a used item,
+/// and when other systems call <see cref="Play"/>.
 /// The performer sees it through prediction, everyone else gets it from the server.
 /// </summary>
 public sealed partial class CEInteractionParticleSystem : EntitySystem
@@ -39,7 +40,10 @@ public sealed partial class CEInteractionParticleSystem : EntitySystem
         Play(ent, used, args.DoAfter.Args.Hidden);
     }
 
-    private void Play(EntityUid performer, EntityUid item, bool hidden)
+    /// <summary>
+    /// Shows the item above the performer's head. Call from predicted code.
+    /// </summary>
+    public void Play(EntityUid performer, EntityUid item, bool hidden = false)
     {
         if (!_timing.IsFirstTimePredicted)
             return;
