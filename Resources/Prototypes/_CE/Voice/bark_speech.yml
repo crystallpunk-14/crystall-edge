@@ -515,49 +515,6 @@
     volume: 10
 
 - type: barkSpeech
-  id: phantomru_Aah
-  saySound:
-    path: /Audio/_CE/Voice/PhantomRU/aah.ogg
-  askSound:
-    path: /Audio/_CE/Voice/PhantomRU/aah_a.ogg
-  exclaimSound:
-    path: /Audio/_CE/Voice/PhantomRU/aah_e.ogg
-  syllableInterval: 0.18
-  charsPerSyllable: 2
-  wordPauseMultiplier: 1.82
-  commaPauseMultiplier: 3.12
-  audioParams:
-    volume: 3
-
-- type: barkSpeech
-  id: phantomru_Augh
-  saySound:
-    path: /Audio/_CE/Voice/PhantomRU/augh.ogg
-  askSound:
-    path: /Audio/_CE/Voice/PhantomRU/augh_a.ogg
-  exclaimSound:
-    path: /Audio/_CE/Voice/PhantomRU/augh_e.ogg
-  syllableInterval: 0.14
-  charsPerSyllable: 2
-  audioParams:
-    volume: 3
-
-- type: barkSpeech
-  id: phantomru_Beloh
-  saySound:
-    path: /Audio/_CE/Voice/PhantomRU/beloh.ogg
-  askSound:
-    path: /Audio/_CE/Voice/PhantomRU/beloh_a.ogg
-  exclaimSound:
-    path: /Audio/_CE/Voice/PhantomRU/beloh_e.ogg
-  syllableInterval: 0.22
-  charsPerSyllable: 2
-  wordPauseMultiplier: 1.31
-  commaPauseMultiplier: 2.55
-  audioParams:
-    volume: 3
-
-- type: barkSpeech
   id: phantomru_Een
   saySound:
     path: /Audio/_CE/Voice/PhantomRU/een.ogg
@@ -565,7 +522,7 @@
     path: /Audio/_CE/Voice/PhantomRU/een_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/een_e.ogg
-  syllableInterval: 0.18
+  syllableInterval: 0.1
   charsPerSyllable: 2
   wordPauseMultiplier: 1.82
   commaPauseMultiplier: 3.12
@@ -580,7 +537,7 @@
     path: /Audio/_CE/Voice/PhantomRU/eeugh_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/eeugh_e.ogg
-  syllableInterval: 0.16
+  syllableInterval: 0.13
   charsPerSyllable: 2
   audioParams:
     volume: 3
@@ -593,7 +550,7 @@
     path: /Audio/_CE/Voice/PhantomRU/eu_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/eu_e.ogg
-  syllableInterval: 0.15
+  syllableInterval: 0.12
   charsPerSyllable: 2
   audioParams:
     volume: 3
@@ -606,7 +563,7 @@
     path: /Audio/_CE/Voice/PhantomRU/eui_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/eui_e.ogg
-  syllableInterval: 0.14
+  syllableInterval: 0.11
   charsPerSyllable: 2
   audioParams:
     volume: 3
@@ -619,7 +576,7 @@
     path: /Audio/_CE/Voice/PhantomRU/goba1_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/goba1_e.ogg
-  syllableInterval: 0.14
+  syllableInterval: 0.12
   charsPerSyllable: 2
   audioParams:
     volume: 3
@@ -647,7 +604,7 @@
     path: /Audio/_CE/Voice/PhantomRU/heejh_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/heejh_e.ogg
-  syllableInterval: 0.22
+  syllableInterval: 0.14
   charsPerSyllable: 2
   wordPauseMultiplier: 1.31
   commaPauseMultiplier: 2.55
@@ -662,7 +619,7 @@
     path: /Audio/_CE/Voice/PhantomRU/hiu_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/hiu_e.ogg
-  syllableInterval: 0.14
+  syllableInterval: 0.1
   charsPerSyllable: 2
   audioParams:
     volume: 3
@@ -675,20 +632,7 @@
     path: /Audio/_CE/Voice/PhantomRU/hmm_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/hmm_e.ogg
-  syllableInterval: 0.16
-  charsPerSyllable: 2
-  audioParams:
-    volume: 3
-
-- type: barkSpeech
-  id: phantomru_Hoh
-  saySound:
-    path: /Audio/_CE/Voice/PhantomRU/hoh.ogg
-  askSound:
-    path: /Audio/_CE/Voice/PhantomRU/hoh_a.ogg
-  exclaimSound:
-    path: /Audio/_CE/Voice/PhantomRU/hoh_e.ogg
-  syllableInterval: 0.14
+  syllableInterval: 0.1
   charsPerSyllable: 2
   audioParams:
     volume: 3
@@ -701,7 +645,7 @@
     path: /Audio/_CE/Voice/PhantomRU/hoogh_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/hoogh_e.ogg
-  syllableInterval: 0.22
+  syllableInterval: 0.18
   charsPerSyllable: 2
   wordPauseMultiplier: 1.31
   commaPauseMultiplier: 2.55
@@ -716,7 +660,7 @@
     path: /Audio/_CE/Voice/PhantomRU/hu_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/hu_e.ogg
-  syllableInterval: 0.14
+  syllableInterval: 0.11
   charsPerSyllable: 2
   audioParams:
     volume: 3
@@ -729,7 +673,7 @@
     path: /Audio/_CE/Voice/PhantomRU/ke_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/ke_e.ogg
-  syllableInterval: 0.13
+  syllableInterval: 0.11
   charsPerSyllable: 2
   wordPauseMultiplier: 3.03
   commaPauseMultiplier: 4.31
@@ -750,19 +694,6 @@
     volume: 3
 
 - type: barkSpeech
-  id: phantomru_Mrza
-  saySound:
-    path: /Audio/_CE/Voice/PhantomRU/mrza.ogg
-  askSound:
-    path: /Audio/_CE/Voice/PhantomRU/mrza_a.ogg
-  exclaimSound:
-    path: /Audio/_CE/Voice/PhantomRU/mrza_e.ogg
-  syllableInterval: 0.14
-  charsPerSyllable: 2
-  audioParams:
-    volume: 3
-
-- type: barkSpeech
   id: phantomru_Pa
   saySound:
     path: /Audio/_CE/Voice/PhantomRU/pa.ogg
@@ -770,7 +701,7 @@
     path: /Audio/_CE/Voice/PhantomRU/pa_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/pa_e.ogg
-  syllableInterval: 0.13
+  syllableInterval: 0.1
   charsPerSyllable: 2
   wordPauseMultiplier: 3.03
   commaPauseMultiplier: 4.31
@@ -785,33 +716,7 @@
     path: /Audio/_CE/Voice/PhantomRU/paaah_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/paaah_e.ogg
-  syllableInterval: 0.14
-  charsPerSyllable: 2
-  audioParams:
-    volume: 3
-
-- type: barkSpeech
-  id: phantomru_Pu
-  saySound:
-    path: /Audio/_CE/Voice/PhantomRU/pu.ogg
-  askSound:
-    path: /Audio/_CE/Voice/PhantomRU/pu_a.ogg
-  exclaimSound:
-    path: /Audio/_CE/Voice/PhantomRU/pu_e.ogg
-  syllableInterval: 0.14
-  charsPerSyllable: 2
-  audioParams:
-    volume: 3
-
-- type: barkSpeech
-  id: phantomru_Si
-  saySound:
-    path: /Audio/_CE/Voice/PhantomRU/si.ogg
-  askSound:
-    path: /Audio/_CE/Voice/PhantomRU/si_a.ogg
-  exclaimSound:
-    path: /Audio/_CE/Voice/PhantomRU/si_e.ogg
-  syllableInterval: 0.14
+  syllableInterval: 0.12
   charsPerSyllable: 2
   audioParams:
     volume: 3
@@ -824,7 +729,7 @@
     path: /Audio/_CE/Voice/PhantomRU/wak_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/wak_e.ogg
-  syllableInterval: 0.13
+  syllableInterval: 0.11
   charsPerSyllable: 2
   wordPauseMultiplier: 3.03
   commaPauseMultiplier: 4.31
@@ -839,7 +744,7 @@
     path: /Audio/_CE/Voice/PhantomRU/we_a.ogg
   exclaimSound:
     path: /Audio/_CE/Voice/PhantomRU/we_e.ogg
-  syllableInterval: 0.14
+  syllableInterval: 0.11
   charsPerSyllable: 2
   audioParams:
     volume: 3
