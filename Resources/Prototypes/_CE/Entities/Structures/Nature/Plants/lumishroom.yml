@@ -25,8 +25,12 @@
       visible: false
     - state: grow-1
       map: ["enum.PlantVisualLayers.Base"]
-  - type: TileEmission
+  - type: PointLight
     color: "#30be81"
+    radius: 1.5
+    energy: 1
+    castShadows: false # spreads into big patches
+    netSync: false
   - type: CEPlantAdditionalProduceOnInteract
     produce:
       CEFoodLumishroom: 2

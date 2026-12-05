@@ -11,7 +11,6 @@ using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
-using Content.Shared.Tag;
 using Content.Shared.Verbs;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
@@ -40,6 +39,7 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
     [Dependency] private EntityQuery<CEPlantPottedComponent> _pottedQuery = default!;
 
@@ -67,38 +67,9 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
     }
 
     /// <summary>
-    /// Creates the plant straight inside the planter, as potted instead of rooted. Server only.
+    /// Checks a plant that is not yet initialized, see <see cref="CreatePlant"/>.
     /// </summary>
-    public bool TryPlant(Entity<CEPlanterComponent> ent, EntProtoId plantProto, [NotNullWhen(true)] out EntityUid? plant)
-    {
-        plant = null;
-
-        var container = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.Slot);
-        if (container.ContainedEntity != null)
-            return false;
-
-        // The plant must keep receiving the light around the planter
-        container.OccludesLight = false;
-
-        var spawned = EntityManager.CreateEntityUninitialized(plantProto, MapCoordinates.Nullspace);
-
-        // Swapped before initialization, so the plant never behaves as one growing from a tile
-        RemComp<CEPlantRootedComponent>(spawned);
-        EnsureComp<CEPlantPottedComponent>(spawned).Planter = ent;
-        EntityManager.AddComponents(spawned, ent.Comp.PlantComponents);
-        EntityManager.InitializeAndStartEntity(spawned, doMapInit: true);
-
-        if (!_container.Insert(spawned, container))
-        {
-            Del(spawned);
-            return false;
-        }
-
-        plant = spawned;
-        return true;
-    }
-
-    public bool CanPlant(Entity<CEPlanterComponent> ent, EntityUid user, EntityPrototype plantProto, out LocId reason)
+    private bool CanPlant(Entity<CEPlanterComponent> ent, EntityUid user, EntityUid plant, out LocId reason)
     {
         reason = "ce-planter-unsuitable";
 
@@ -108,13 +79,11 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
             return false;
         }
 
-        if (ent.Comp.Whitelist is { } whitelist && !MatchesPrototype(whitelist, plantProto))
+        if (!TryComp<CEPlantComponent>(plant, out var plantComp)
+            || !_whitelist.CheckBoth(plant, ent.Comp.Blacklist, ent.Comp.Whitelist))
             return false;
 
-        if (ent.Comp.Blacklist is { } blacklist && MatchesPrototype(blacklist, plantProto))
-            return false;
-
-        var attempt = new CEPlanterPlantAttemptEvent(plantProto);
+        var attempt = new CEPlanterPlantAttemptEvent((plant, plantComp));
         RaiseLocalEvent(ent, ref attempt);
         if (attempt.CancelReason is { } cancelReason)
         {
@@ -133,6 +102,37 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
         return false;
     }
 
+    /// <summary>
+    /// Not initialized yet: it can be checked like any entity and then either planted or deleted.
+    /// </summary>
+    private EntityUid CreatePlant(EntProtoId plantProto)
+    {
+        return EntityManager.CreateEntityUninitialized(plantProto, MapCoordinates.Nullspace);
+    }
+
+    /// <summary>
+    /// Initializes the plant straight inside the planter, as potted instead of rooted.
+    /// </summary>
+    private bool TryInsertPlant(Entity<CEPlanterComponent> ent, EntityUid plant)
+    {
+        var container = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.Slot);
+
+        // The plant must keep receiving the light around the planter
+        container.OccludesLight = false;
+
+        // Swapped before initialization, so the plant never behaves as one growing from a tile
+        RemComp<CEPlantRootedComponent>(plant);
+        EnsureComp<CEPlantPottedComponent>(plant).Planter = ent;
+        EntityManager.AddComponents(plant, ent.Comp.PlantComponents);
+        EntityManager.InitializeAndStartEntity(plant, doMapInit: true);
+
+        if (_container.Insert(plant, container))
+            return true;
+
+        Del(plant);
+        return false;
+    }
+
     [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<CEPlanterComponent> ent, ref InteractUsingEvent args)
     {
@@ -142,7 +142,15 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
         // Handled even on failure, so the click doesn't fall through to planting into the tile below
         args.Handled = true;
 
-        if (!CanPlant(ent, args.User, plantProto, out var reason))
+        // Server only: the checks need the plant entity
+        if (_net.IsClient)
+            return;
+
+        var probe = CreatePlant(plantProto.ID);
+        var canPlant = CanPlant(ent, args.User, probe, out var reason);
+        Del(probe);
+
+        if (!canPlant)
         {
             _popup.PopupEntity(Loc.GetString(reason), ent, args.User);
             return;
@@ -162,7 +170,7 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
             NeedHand = true,
         };
 
-        if (!_doAfter.TryStartDoAfter(doAfterArgs) || self || !_net.IsServer)
+        if (!_doAfter.TryStartDoAfter(doAfterArgs) || self)
             return;
 
         _popup.PopupEntity(
@@ -184,8 +192,11 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
         if (_net.IsClient || !TryGetSeedPlant(seed, out var plantProto))
             return;
 
-        if (!CanPlant(ent, args.User, plantProto, out var reason))
+        var plant = CreatePlant(plantProto.ID);
+
+        if (!CanPlant(ent, args.User, plant, out var reason))
         {
+            Del(plant);
             _popup.PopupEntity(Loc.GetString(reason), ent, args.User);
             return;
         }
@@ -195,14 +206,17 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
         {
             var worn = container.ContainedEntities[0];
             if (!_inventory.TryUnequip(args.User, ent, ent.Comp.Slot, silent: true))
+            {
+                Del(plant);
                 return;
+            }
 
             // Attached clothing such as hoods goes back into its owner by itself
             if (!_container.IsEntityInContainer(worn))
                 _hands.PickupOrDrop(ent, worn);
         }
 
-        if (!TryPlant(ent, plantProto.ID, out var plant))
+        if (!TryInsertPlant(ent, plant))
             return;
 
         if (TryComp<StackComponent>(seed, out var stack) && stack.Count > 1)
@@ -213,7 +227,7 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.PlantSound, ent);
         _adminLog.Add(LogType.Construction,
             args.User == ent.Owner ? LogImpact.Low : LogImpact.Medium,
-            $"{ToPrettyString(args.User):player} planted {ToPrettyString(plant.Value):entity} into {ToPrettyString(ent):target}");
+            $"{ToPrettyString(args.User):player} planted {ToPrettyString(plant):entity} into {ToPrettyString(ent):target}");
     }
 
     private bool TryGetSeedPlant(EntityUid seed, [NotNullWhen(true)] out EntityPrototype? plant)
@@ -223,33 +237,6 @@ public sealed partial class CESharedPlanterSystem : EntitySystem
         return TryComp<CEPlaceableComponent>(seed, out var placeable)
                && _proto.Resolve(placeable.Prototype, out plant)
                && plant.TryComp<CEPlantComponent>(out _, _compFactory);
-    }
-
-    /// <summary>
-    /// <see cref="EntityWhitelist"/> check against a prototype, as the plant doesn't exist yet.
-    /// Only components and tags are supported.
-    /// </summary>
-    private bool MatchesPrototype(EntityWhitelist list, EntityPrototype proto)
-    {
-        if (list.Components != null)
-        {
-            foreach (var component in list.Components)
-            {
-                if (proto.Components.ContainsKey(component))
-                    return true;
-            }
-        }
-
-        if (list.Tags != null && proto.TryComp<TagComponent>(out var tags, _compFactory))
-        {
-            foreach (var tag in tags.Tags)
-            {
-                if (list.Tags.Contains(tag))
-                    return true;
-            }
-        }
-
-        return false;
     }
 
     [SubscribeLocalEvent]

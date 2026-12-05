@@ -267,9 +267,6 @@
           64:
             sprite: _CE/Mobs/Species/Silva/plant_displacement_64.rsi
             state: scatter
-  - type: ActionGrant
-    actions:
-    - CEActionSilvaPlantBoost
 
 - type: entity
   parent: OrganBase

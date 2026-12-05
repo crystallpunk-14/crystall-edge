@@ -20,5 +20,3 @@ ce-planter-wrong-soil = Эта почва не подходит растению
 ce-planter-blocked = Сначала нужно освободить голову.
 ce-planter-planting-on-you = {$user} сажает вам на голову растение!
 ce-planter-examine = Здесь растёт: [color=yellow]{$plant}[/color].
-ce-planter-boost-no-plant = У вас на голове ничего не растёт.
-ce-planter-boost-hungry = Вы слишком голодны или хотите пить.

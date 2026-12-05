@@ -57,7 +57,7 @@ public sealed partial class CEFarmingSystem : CESharedFarmingSystem
             if (_timing.CurTime <= plant.NextUpdateTime)
                 continue;
 
-            plant.NextUpdateTime = _timing.CurTime + GetUpdateInterval((uid, plant));
+            plant.NextUpdateTime = _timing.CurTime + TimeSpan.FromSeconds(plant.UpdateFrequency);
 
             var ev = new CEPlantUpdateEvent((uid, plant));
             RaiseLocalEvent(uid, ev);
@@ -65,34 +65,5 @@ public sealed partial class CEFarmingSystem : CESharedFarmingSystem
             var ev2 = new CEAfterPlantUpdateEvent((uid, plant));
             RaiseLocalEvent(uid, ev2);
         }
-    }
-
-    /// <summary>
-    /// Makes the plant update <paramref name="multiplier"/> times more often for a while.
-    /// </summary>
-    public void BoostPlant(Entity<CEPlantComponent> plant, float multiplier, TimeSpan duration)
-    {
-        var boost = EnsureComp<CEPlantTickBoostComponent>(plant);
-        boost.Multiplier = multiplier;
-        boost.EndTime = _timing.CurTime + duration;
-
-        var next = _timing.CurTime + GetUpdateInterval(plant);
-        if (next < plant.Comp.NextUpdateTime)
-            plant.Comp.NextUpdateTime = next;
-    }
-
-    private TimeSpan GetUpdateInterval(Entity<CEPlantComponent> plant)
-    {
-        var seconds = plant.Comp.UpdateFrequency;
-
-        if (TryComp<CEPlantTickBoostComponent>(plant, out var boost))
-        {
-            if (_timing.CurTime < boost.EndTime)
-                seconds /= MathF.Max(boost.Multiplier, 1f);
-            else
-                RemCompDeferred<CEPlantTickBoostComponent>(plant);
-        }
-
-        return TimeSpan.FromSeconds(seconds);
     }
 }

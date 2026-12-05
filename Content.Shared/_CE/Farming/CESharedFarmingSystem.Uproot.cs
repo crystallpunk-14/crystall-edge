@@ -10,7 +10,7 @@ namespace Content.Shared._CE.Farming;
 
 public abstract partial class CESharedFarmingSystem
 {
-    [Dependency] private SharedPopupSystem _uprootPopup = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     /// <summary>
     /// The "pull out" verb, shown both on the plant itself and on the planter holding it.
@@ -64,7 +64,7 @@ public abstract partial class CESharedFarmingSystem
         if (target == ent.Owner || target == user)
             return;
 
-        _uprootPopup.PopupEntity(
+        _popup.PopupEntity(
             Loc.GetString("ce-farming-uproot-on-you", ("user", Identity.Entity(user, EntityManager))),
             target,
             target,

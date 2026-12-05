@@ -1,10 +1,13 @@
 {
   "version": 1,
   "license": "CC-BY-SA-4.0",
-  "copyright": "Generated for CrystallEdge",
+  "copyright": "Created By TheShuEd",
   "size": {
     "x": 64,
     "y": 64
+  },
+  "load": {
+    "srgb": false
   },
   "states": [
     {
