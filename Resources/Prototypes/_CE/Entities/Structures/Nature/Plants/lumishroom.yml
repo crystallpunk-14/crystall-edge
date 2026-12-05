@@ -25,12 +25,13 @@
       visible: false
     - state: grow-1
       map: ["enum.PlantVisualLayers.Base"]
-  - type: PointLight
+  - type: TileEmission
     color: "#30be81"
-    radius: 1.5
-    energy: 1
-    castShadows: false # spreads into big patches
-    netSync: false
+  - type: CEPlantGrownComponents
+    components:
+    - type: CEPlantGrantSkills # only works on a planter that can know skills, such as a Silva
+      skills:
+      - FungalGlow
   - type: CEPlantAdditionalProduceOnInteract
     produce:
       CEFoodLumishroom: 2
