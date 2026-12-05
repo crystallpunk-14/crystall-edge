@@ -2114,3 +2114,11 @@
   id: 1174
   time: '2026-12-05T19:53:47.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/627
+- author: TheShuEd
+  changes:
+  - message: Silvas can now grow plants on their heads! And when they grow certain
+      special plants, they gain special abilities.
+    type: Add
+  id: 1175
+  time: '2026-12-05T23:22:49.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/628
