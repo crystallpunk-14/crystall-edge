@@ -1,0 +1,19 @@
+# Each ore core has its own tag so a waypointer of its own color can pick it out.
+
+- type: Tag
+  id: CEOreVeinIron
+
+- type: Tag
+  id: CEOreVeinCoal
+
+- type: Tag
+  id: CEOreVeinCrystal
+
+- type: Tag
+  id: CEOreVeinDiamond
+
+- type: Tag
+  id: CEOreVeinGold
+
+- type: Tag
+  id: CEOreVeinBrass
