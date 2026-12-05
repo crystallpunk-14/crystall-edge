@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/04/2026 11:56:04
-  entityCount: 215
+  time: 12/05/2026 10:34:04
+  entityCount: 216
 maps:
 - 1
 grids:
@@ -182,6 +182,21 @@ entities:
       pos: -0.5,3.5
     - type: CEZPhysics
       currentZLevel: 2
+  - uid: 72
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 15.5,-7.5
+    - type: CEZPhysics
+      currentZLevel: 2
+  - uid: 85
+    components:
+    - type: Transform
+      parent: 1
+      pos: 16.5,-8.5
+    - type: CEZPhysics
+      currentZLevel: 2
   - uid: 147
     components:
     - type: Transform
@@ -310,14 +325,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -4.5,-7.5
-    - type: CEZPhysics
-      currentZLevel: 2
-  - uid: 164
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -3.5,-8.5
     - type: CEZPhysics
       currentZLevel: 2
   - uid: 166

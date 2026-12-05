@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/04/2026 21:18:16
-  entityCount: 1120
+  time: 12/05/2026 10:36:03
+  entityCount: 1131
 maps:
 - 1
 grids:
@@ -1071,9 +1071,12 @@ entities:
       containers:
         entity_storage: !type:Container
           ents:
-          - 139
+          - 538
           - 149
           - 157
+          - 139
+          - 539
+          - 540
           showEnts: False
           occludes: True
         paper_label: !type:ContainerSlot
@@ -1091,9 +1094,12 @@ entities:
       containers:
         entity_storage: !type:Container
           ents:
-          - 489
+          - 541
           - 490
           - 491
+          - 489
+          - 542
+          - 543
           showEnts: False
           occludes: True
         paper_label: !type:ContainerSlot
@@ -1823,6 +1829,43 @@ entities:
     - type: Transform
       parent: 1
       pos: -12.5,7.5
+- proto: CEFoodSilverNeedle
+  entities:
+  - uid: 544
+    components:
+    - type: Transform
+      parent: 1
+      pos: -28.323664,-16.2898
+    - type: CEZPhysics
+      currentZLevel: 1
+  - uid: 545
+    components:
+    - type: Transform
+      parent: 1
+      pos: -28.60864,-16.484703
+    - type: CEZPhysics
+      currentZLevel: 1
+  - uid: 546
+    components:
+    - type: Transform
+      parent: 1
+      pos: -28.623638,-16.20734
+    - type: CEZPhysics
+      currentZLevel: 1
+  - uid: 547
+    components:
+    - type: Transform
+      parent: 1
+      pos: -28.35366,-16.259815
+    - type: CEZPhysics
+      currentZLevel: 1
+  - uid: 548
+    components:
+    - type: Transform
+      parent: 1
+      pos: -28.421156,-16.379755
+    - type: CEZPhysics
+      currentZLevel: 1
 - proto: CEGoldChest
   entities:
   - uid: 910
@@ -4398,6 +4441,68 @@ entities:
     - type: Transform
       parent: 1
       pos: -8.5,17.5
+- proto: CEVialMedium
+  entities:
+  - uid: 538
+    components:
+    - type: Transform
+      parent: 133
+    - type: Physics
+      canCollide: False
+    - type: CEZPhysics
+      currentZLevel: 1
+    - type: InsideEntityStorage
+      storage: 133
+  - uid: 539
+    components:
+    - type: Transform
+      parent: 133
+    - type: Physics
+      canCollide: False
+    - type: CEZPhysics
+      currentZLevel: 1
+    - type: InsideEntityStorage
+      storage: 133
+  - uid: 540
+    components:
+    - type: Transform
+      parent: 133
+    - type: Physics
+      canCollide: False
+    - type: CEZPhysics
+      currentZLevel: 1
+    - type: InsideEntityStorage
+      storage: 133
+  - uid: 541
+    components:
+    - type: Transform
+      parent: 488
+    - type: Physics
+      canCollide: False
+    - type: CEZPhysics
+      currentZLevel: 1
+    - type: InsideEntityStorage
+      storage: 488
+  - uid: 542
+    components:
+    - type: Transform
+      parent: 488
+    - type: Physics
+      canCollide: False
+    - type: CEZPhysics
+      currentZLevel: 1
+    - type: InsideEntityStorage
+      storage: 488
+  - uid: 543
+    components:
+    - type: Transform
+      parent: 488
+    - type: Physics
+      canCollide: False
+    - type: CEZPhysics
+      currentZLevel: 1
+    - type: InsideEntityStorage
+      storage: 488
 - proto: CEVialMediumAlchemyMixture
   entities:
   - uid: 97

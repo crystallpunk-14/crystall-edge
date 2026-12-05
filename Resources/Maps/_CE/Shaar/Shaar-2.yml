@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/04/2026 21:18:16
-  entityCount: 1857
+  time: 12/05/2026 10:36:02
+  entityCount: 1855
 maps:
 - 1
 grids:
@@ -2751,6 +2751,13 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,8.5
+  - uid: 1567
+    components:
+    - type: Transform
+      parent: 1
+      pos: -12.5,-33.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEFloorMurkTorchAlwaysPowered
   entities:
   - uid: 15
@@ -7638,11 +7645,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -18.5,-29.5
-  - uid: 1597
-    components:
-    - type: Transform
-      parent: 1
-      pos: -10.5,-33.5
   - uid: 1603
     components:
     - type: Transform
@@ -7753,11 +7755,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -16.5,-32.5
-  - uid: 1693
-    components:
-    - type: Transform
-      parent: 1
-      pos: -9.5,-32.5
   - uid: 1696
     components:
     - type: Transform
@@ -7922,11 +7919,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -19.5,-24.5
-  - uid: 1763
-    components:
-    - type: Transform
-      parent: 1
-      pos: -11.5,-33.5
   - uid: 1770
     components:
     - type: Transform
