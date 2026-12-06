@@ -474,6 +474,7 @@ CEChestFilledDoctor: null
 CEChestFilledBrigadier: null
 CEChestFilledHospitalWarden: null
 CEChestFilledTavernmaster: null
+CEChestFilledGuildmaster: null
 
 # CrystallEdge migration zone end
 

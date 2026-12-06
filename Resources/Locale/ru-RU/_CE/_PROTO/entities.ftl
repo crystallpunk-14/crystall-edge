@@ -5036,10 +5036,6 @@ ent-CEWalletFilledGuildmaster = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
-    .desc = { ent-CEGoldChest.desc }
-    .suffix = Filled, Guildmaster
-
 ent-CEBedsideTableFilledGuildmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Guildmaster

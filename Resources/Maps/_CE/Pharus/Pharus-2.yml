@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/06/2026 12:29:49
-  entityCount: 1690
+  time: 12/06/2026 12:38:31
+  entityCount: 1676
 maps:
 - 1
 grids:
@@ -3694,6 +3694,58 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,-22.5
+- proto: CELootMarkerGuildArmory
+  entities:
+  - uid: 1401
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-37.5
+  - uid: 1402
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-33.5
+  - uid: 1403
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-37.5
+  - uid: 1404
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-37.5
+  - uid: 1405
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-36.5
+  - uid: 1406
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-37.5
+  - uid: 1407
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,-35.5
+  - uid: 1408
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-34.5
+  - uid: 1409
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,-35.5
+  - uid: 1410
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-35.5
 - proto: CELootMarkerHospital
   entities:
   - uid: 115
@@ -4154,6 +4206,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 30.5,-35.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1411
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-35.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEPaper
@@ -5368,6 +5427,13 @@ entities:
       pos: 20.5,-34.5
     - type: Fixtures
       fixtures: {}
+  - uid: 1345
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-35.5
+    - type: Fixtures
+      fixtures: {}
   - uid: 1388
     components:
     - type: Transform
@@ -5394,6 +5460,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 25.5,-35.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1395
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,-35.5
     - type: Fixtures
       fixtures: {}
   - uid: 1447
@@ -5555,13 +5628,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 29.5,-36.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 1476
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-35.5
     - type: Fixtures
       fixtures: {}
   - uid: 1510
@@ -6198,21 +6264,16 @@ entities:
       currentZLevel: -2
 - proto: CESpawnPointAdventurer
   entities:
-  - uid: 1345
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-36.5
   - uid: 1394
     components:
     - type: Transform
       parent: 1
-      pos: 31.5,-35.5
-  - uid: 1395
+      pos: 27.5,-33.5
+  - uid: 1400
     components:
     - type: Transform
       parent: 1
-      pos: 30.5,-34.5
+      pos: 27.5,-36.5
 - proto: CESpawnPointDoctor
   entities:
   - uid: 1019
@@ -11030,25 +11091,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,-28.5
-- proto: CEWeaponBowCombat
-  entities:
-  - uid: 1405
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.452415,-35.327393
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponClubWooden
-  entities:
-  - uid: 1406
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 35.96987,-35.364876
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEWeaponDaggerIron
   entities:
   - uid: 1220
@@ -11056,164 +11098,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.8161976,-33.212894
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1407
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 36.19485,-35.59726
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1408
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 36.344837,-35.57477
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1409
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 36.46483,-35.57477
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponHammerIron
-  entities:
-  - uid: 1410
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.344837,-35.267426
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponPickaxeIron
-  entities:
-  - uid: 1411
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 36.8098,-35.43984
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1412
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 37.04228,-35.387363
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1413
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 37.289757,-35.447334
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponShovelIron
-  entities:
-  - uid: 1414
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 37.552235,-35.282417
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1415
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 37.799713,-35.41735
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1416
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 37.71722,-35.469822
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponSkimitarIron
-  entities:
-  - uid: 1417
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.492237,-34.712704
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1418
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 37.537235,-34.622746
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponSpearIron
-  entities:
-  - uid: 1419
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 37.14727,-33.85063
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1420
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 37.34225,-33.79816
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponSwordIron
-  entities:
-  - uid: 1421
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 37.544735,-33.49831
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1422
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 37.762215,-33.490814
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponTwoHandedSwordIron
-  entities:
-  - uid: 1423
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 37.9047,-33.888115
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponWarAxeIron
-  entities:
-  - uid: 1424
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 37.58223,-34.405357
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEWindowStone
@@ -11403,45 +11287,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 28.5,-36.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWoodenLadderItem10
-  entities:
-  - uid: 1402
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.321045,-37.272495
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1403
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.403538,-37.48239
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1404
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.68851,-37.42242
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWoodenPlanks20
-  entities:
-  - uid: 1400
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.436123,-37.250004
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1401
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.616104,-37.489887
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEZLevelStairsStone

@@ -70,6 +70,8 @@
       amount: 2
     - id: CEDirtBlock10
       amount: 2
+    - id: CEGuidebookFarmingGuide
+      amount: 2
     # Random seeds, different every round
     - !type:GroupSelector
       rolls: !type:RangeNumberSelector

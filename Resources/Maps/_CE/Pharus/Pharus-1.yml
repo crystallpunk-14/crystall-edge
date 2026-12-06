@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/06/2026 12:29:50
-  entityCount: 1704
+  time: 12/06/2026 12:38:31
+  entityCount: 1708
 maps:
 - 1
 grids:
@@ -337,11 +337,11 @@ entities:
     - type: LightTree
 - proto: CEAccountingDesk
   entities:
-  - uid: 709
+  - uid: 1185
     components:
     - type: Transform
       parent: 1
-      pos: 36.5,-37.5
+      pos: 34.5,-34.5
     - type: CEZPhysics
       currentZLevel: -1
   - uid: 1461
@@ -399,6 +399,16 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 5.5,-34.5
+- proto: CEArmchairWoodPillowRed
+  entities:
+  - uid: 1218
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 35.5,-35.5
+    - type: CEZPhysics
+      currentZLevel: -1
 - proto: CEBedFrameWooden
   entities:
   - uid: 661
@@ -2014,15 +2024,6 @@ entities:
       pos: 7.5,-20.5
     - type: CEZPhysics
       currentZLevel: -1
-- proto: CEChestFilledGuildmaster
-  entities:
-  - uid: 1451
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-34.5
-    - type: CEZPhysics
-      currentZLevel: -1
 - proto: CEClockBig
   entities:
   - uid: 646
@@ -2060,15 +2061,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 3.4412832,-22.364342
-    - type: CEZPhysics
-      currentZLevel: -1
-- proto: CEClothingBeltQuiverBolts
-  entities:
-  - uid: 1167
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.7627364,-37.33912
     - type: CEZPhysics
       currentZLevel: -1
 - proto: CEConveyorBelt
@@ -3799,6 +3791,18 @@ entities:
     - type: Transform
       parent: 1
       pos: 28.5,-14.5
+- proto: CELootMarkerGuildArmory
+  entities:
+  - uid: 709
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,-37.5
+  - uid: 1167
+    components:
+    - type: Transform
+      parent: 1
+      pos: -0.5,-37.5
 - proto: CELootMarkerHospital
   entities:
   - uid: 1318
@@ -4061,6 +4065,22 @@ entities:
       pos: 31.245995,-25.475569
     - type: CEZPhysics
       currentZLevel: -1
+- proto: CEPaperFolderRed
+  entities:
+  - uid: 1184
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.181866,-35.243477
+    - type: CEZPhysics
+      currentZLevel: -1
+  - uid: 1186
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.311855,-35.37341
+    - type: CEZPhysics
+      currentZLevel: -1
 - proto: CEPenFeather
   entities:
   - uid: 455
@@ -4082,6 +4102,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 26.337122,-23.567467
+    - type: CEZPhysics
+      currentZLevel: -1
+  - uid: 1187
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.661823,-35.248474
     - type: CEZPhysics
       currentZLevel: -1
   - uid: 1251
@@ -6790,6 +6817,13 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.5,-20.5
+    - type: CEZPhysics
+      currentZLevel: -1
+  - uid: 109
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-35.5
     - type: CEZPhysics
       currentZLevel: -1
   - uid: 131
@@ -11745,15 +11779,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 36.5,-10.5
-- proto: CEWeaponLightCrossbow
-  entities:
-  - uid: 109
-    components:
-    - type: Transform
-      parent: 1
-      pos: -0.043370195,-37.319614
-    - type: CEZPhysics
-      currentZLevel: -1
 - proto: CEWindowStone
   entities:
   - uid: 5

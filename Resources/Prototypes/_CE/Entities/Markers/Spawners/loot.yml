@@ -125,3 +125,18 @@
     weights:
       Garden: 10
       CityGeneral: 1
+
+# Only for the guild armory: no leaks, so guaranteed items of this group land exactly here.
+- type: entity
+  id: CELootMarkerGuildArmory
+  parent: CELootMarkerBase
+  suffix: Guild armory
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Tools/Weapons/Melee/Sword/iron.rsi
+      state: icon
+  - type: CELootReceiver
+    weights:
+      GuildArmory: 1
