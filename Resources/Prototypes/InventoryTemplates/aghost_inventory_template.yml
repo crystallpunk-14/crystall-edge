@@ -1,6 +1,15 @@
 - type: inventoryTemplate
   id: aghost
   slots:
+    # CrystallEdge: belt and neck slots like CE species, no ID slot
+    - name: belt
+      slotTexture: belt
+      slotFlags: BELT
+      slotGroup: SecondHotbar
+      uiWindowPos: 2,2
+      strippingWindowPos: 2,3
+      displayName: Belt
+    # CrystallEdge end
     - name: back
       slotTexture: back
       slotFlags: BACK
@@ -9,15 +18,22 @@
       uiWindowPos: 2,1
       strippingWindowPos: 2,4
       displayName: Back
-    - name: id
-      slotTexture: id
-      fullTextureName: template_small
-      slotFlags: IDCARD
+    # CrystallEdge: belt and neck slots like CE species
+    - name: neck
+      slotTexture: neck
+      slotFlags: NECK
       slotGroup: SecondHotbar
-      stripTime: 6
-      uiWindowPos: 2,2
-      strippingWindowPos: 2,3
-      displayName: ID
+      uiWindowPos: 1,2
+      strippingWindowPos: 2,2
+      displayName: Neck
+    - name: belt2
+      slotTexture: belt
+      slotFlags: BELT
+      slotGroup: MainHotbar
+      uiWindowPos: 0,0
+      strippingWindowPos: 2,5
+      displayName: Belt
+    # CrystallEdge end
 
     # For drip reasons.
     - name: head

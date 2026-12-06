@@ -16,8 +16,7 @@
 - type: startingGear
   id: MobAghostGear
   equipment:
-    back: ClothingBackpackSatchelAdmin
-    id: AdminPDA
+    back: ClothingBackpackSatchelAdmin # CrystallEdge: no AdminPDA, the aghost has no ID slot
   storage:
     back:
     - GasAnalyzer

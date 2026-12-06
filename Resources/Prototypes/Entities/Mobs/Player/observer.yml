@@ -35,7 +35,6 @@
   - type: CEInnateSkills
     skills:
     - TimeSense
-    - MagicVision
     - MedicalVision
     - ManaVision
 
