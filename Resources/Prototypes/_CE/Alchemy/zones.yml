@@ -210,3 +210,38 @@
     cleanCost: 0.25
   - !type:CEFootprintCleanTileReaction
     cleanCost: 0.25
+
+- type: alchemyZone
+  id: Fertilizing
+  name: ce-alchemy-zone-fertilizing
+  color: "#7cc45a"
+  weight: 1.25
+  effects:
+  # Plants: feed and heal. Resource and energy do nothing to anything but plants
+  - !type:AffectPlantResource
+    amount: 3
+  - !type:AffectPlantEnergy
+    amount: 3
+  - !type:ConditionalEffectGroup
+    conditions:
+    - !type:HasComponents
+      components:
+      - type: CEPlant
+    effects:
+    - !type:Heal
+      groups:
+        Brute: 5
+        Burn: 5
+  # Silva are plants too: they heal and restore mana
+  - !type:ConditionalEffectGroup
+    conditions:
+    - !type:IsSpecies
+      species: CESilva
+    effects:
+    - !type:Heal
+      groups:
+        Brute: 5
+        Burn: 5
+    - !type:ChangeMana
+      amount: 5
+

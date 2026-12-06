@@ -16,3 +16,4 @@ ce-alchemy-zone-adrenaline = Адреналин
 ce-alchemy-zone-murk-resistance = Стойкость к мраку
 ce-alchemy-zone-seeing-rainbow = Галлюцинации
 ce-alchemy-zone-cleansing = Очищение
+ce-alchemy-zone-fertilizing = Удобрение

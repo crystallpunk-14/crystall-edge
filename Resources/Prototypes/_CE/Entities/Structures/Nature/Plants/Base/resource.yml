@@ -59,3 +59,6 @@
       Water:
         - !type:AffectPlantResource
           amount: 1
+      # The alchemy mixture acts by the zones of its recipe (fertilizing zone feeds and heals plants)
+      CEAlchemyMixture:
+        - !type:CEAlchemyApply

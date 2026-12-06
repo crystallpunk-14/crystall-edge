@@ -69,7 +69,8 @@ public sealed partial class CEFarmingSystem
                 Speed: 0f,
                 Target: args.Plant.Owner,
                 Position: null,
-                Power: reagentPercentage);
+                Power: reagentPercentage,
+                Data: reagent.Reagent.Data);
 
             foreach (var effect in effects)
             {
