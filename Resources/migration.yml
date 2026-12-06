@@ -450,7 +450,7 @@ CEAlchemyTuner: CESolutionNormalizer
 
 # 2026-12-03
 CESpawnPointOrderly: CESpawnPointDoctor
-CEChestFilledOrderly: CEChestFilledDoctor
+CEChestFilledOrderly: null
 CEBedsideTableFilledOrderly: CEBedsideTableFilledDoctor
 CEWalletFilledOrderly: CEWalletFilledDoctor
 
