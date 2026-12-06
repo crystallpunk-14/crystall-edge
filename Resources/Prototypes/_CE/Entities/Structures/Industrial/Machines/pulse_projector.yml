@@ -5,7 +5,7 @@
   - CEBaseMachinePowered
   - BaseMachine
   name: pulse projector
-  description: Projects the island and every charged pulse amulet on it. Flashes when one of the wearers is dying or dead.
+  description: Projects the island and every pulse amulet on it. Flashes when one of the wearers is dying or dead.
   categories: [ ForkFiltered ]
   components:
   - type: CEPackable

@@ -71,14 +71,6 @@
       matchSkin: true
     enum.HumanoidVisualLayers.HeadTop:
       matchSkin: true
-    enum.HumanoidVisualLayers.LArm:
-      matchSkin: true
-    enum.HumanoidVisualLayers.RArm:
-      matchSkin: true
-    enum.HumanoidVisualLayers.LLeg:
-      matchSkin: true
-    enum.HumanoidVisualLayers.RLeg:
-      matchSkin: true
 
 - type: entity
   id: CEMobCarcatInventoryTemplate

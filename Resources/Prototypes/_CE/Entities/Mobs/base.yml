@@ -136,10 +136,17 @@
       components:
       - type: NpcFactionMember
       - type: CEMurkedSoulSpeech
+    - type: CEGOAPSteering
+      climb: false
+      smash: false
+      interact: false
+      escapeStorage: false
     - type: ActiveListener
       range: 12
     - type: CEMurkedSoulSpeech
     - type: CEMurkedSoulSpeechAccent
+    - type: FootstepModifier
+      footstepSoundCollection: null # Silent footstep
 
 - type: entity
   id: CEMobCombat
