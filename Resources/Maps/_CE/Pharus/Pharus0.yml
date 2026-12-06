@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/03/2026 19:45:28
-  entityCount: 1280
+  time: 12/06/2026 11:42:17
+  entityCount: 1277
 maps:
 - 1
 grids:
@@ -1610,23 +1610,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 12.5,-16.5
-- proto: CEChestFilledTechnician
-  entities:
-  - uid: 209
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,-21.5
-  - uid: 2754
-    components:
-    - type: Transform
-      parent: 1
-      pos: -0.5,-21.5
-  - uid: 2759
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,-21.5
 - proto: CEClockBig
   entities:
   - uid: 166
@@ -1688,41 +1671,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 27.867924,-10.596283
-- proto: CEClothingPantsEngineering
-  entities:
-  - uid: 2816
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 2.5801086,-20.411512
-- proto: CEClothingShirtEngineeringShirt
-  entities:
-  - uid: 2815
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.2301385,-20.211613
-- proto: CECoinCopper1
-  entities:
-  - uid: 2817
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 2.2501366,-20.59642
-  - uid: 2818
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 2.6701014,-20.746346
-  - uid: 2819
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 2.225139,-21.306065
 - proto: CECookingPot
   entities:
   - uid: 368
@@ -2557,6 +2505,18 @@ entities:
     - type: Transform
       parent: 1
       pos: -3.5,-25.5
+- proto: CELootMarkerEngineering
+  entities:
+  - uid: 1202
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-21.5
+  - uid: 1203
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-20.5
 - proto: CEMailbox
   entities:
   - uid: 237
@@ -4185,6 +4145,23 @@ entities:
     - type: Transform
       parent: 1
       pos: 13.392714,-37.168095
+- proto: CESmallBrassCrateLootEngineering
+  entities:
+  - uid: 1200
+    components:
+    - type: Transform
+      parent: 1
+      pos: -0.5,-21.5
+  - uid: 1201
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-21.5
+  - uid: 1204
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,-21.5
 - proto: CESmallWoodenCrateFilled
   entities:
   - uid: 398
@@ -5695,6 +5672,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.5,-17.5
+  - uid: 209
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,-22.5
   - uid: 212
     components:
     - type: Transform
@@ -7049,11 +7031,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -3.5,-22.5
-  - uid: 2749
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,-22.5
   - uid: 2752
     components:
     - type: Transform

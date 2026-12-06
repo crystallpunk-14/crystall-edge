@@ -1,0 +1,40 @@
+# Chests that receive loot from the loot distribution system
+
+- type: entity
+  id: CEWoodenChestLootEngineering
+  parent: CEWoodenChest
+  suffix: Loot, Engineering
+  components:
+  - type: CELootReceiver
+    fill: !type:RangeNumberSelector
+      range: 5, 9
+    capacity: 14
+    weights:
+      Engineering: 10
+      CityGeneral: 1
+
+# Receives guaranteed items of the engineering warehouse group and tops up with its endless loot
+- type: entity
+  id: CEWoodenChestLootEngineeringWarehouse
+  parent: CEWoodenChest
+  suffix: Loot, Engineering warehouse
+  components:
+  - type: CELootReceiver
+    fill: !type:RangeNumberSelector
+      range: 6, 10
+    capacity: 30
+    weights:
+      EngineeringWarehouse: 1
+
+- type: entity
+  id: CESmallBrassCrateLootEngineering
+  parent: CESmallBrassCrate
+  suffix: Loot, Engineering
+  components:
+  - type: CELootReceiver
+    fill: !type:RangeNumberSelector
+      range: 3, 5
+    capacity: 8
+    weights:
+      Engineering: 10
+      CityGeneral: 1

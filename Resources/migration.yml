@@ -464,6 +464,10 @@ CEMachineCoreLockForge: CEMachineCoreKeyForge
 # Omni key became the skeleton key
 CEKeyUniversal: CESkeletonKey
 
+# 2026-12-06
+CESmallWoodenCrateLootEngineering: CEWoodenChestLootEngineering
+CESmallWoodenCrateLootEngineeringWarehouse: CEWoodenChestLootEngineeringWarehouse
+
 # CrystallEdge migration zone end
 
 

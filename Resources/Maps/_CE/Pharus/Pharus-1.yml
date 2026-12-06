@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/03/2026 19:45:31
-  entityCount: 1721
+  time: 12/06/2026 11:42:19
+  entityCount: 1720
 maps:
 - 1
 grids:
@@ -528,13 +528,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 11.5,-36.5
-- proto: CEBigBrassPipe30
-  entities:
-  - uid: 2168
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5762002,-22.229216
 - proto: CEBiomeSpawnerCaves
   entities:
   - uid: 61
@@ -2168,22 +2161,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 9.5,-9.5
-- proto: CEConveyorBeltItem20
-  entities:
-  - uid: 1286
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5124362,-20.526907
-    - type: CEZPhysics
-      currentZLevel: -1
-  - uid: 1287
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.4561911,-23.225557
-    - type: CEZPhysics
-      currentZLevel: -1
 - proto: CECookingPot
   entities:
   - uid: 1230
@@ -2229,13 +2206,6 @@ entities:
       pos: 25.5,-10.5
     - type: CEZPhysics
       currentZLevel: -1
-- proto: CECrowbar
-  entities:
-  - uid: 184
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.4461703,-21.199203
 - proto: CECurtainsBlueGoldenline2
   entities:
   - uid: 1054
@@ -3804,11 +3774,6 @@ entities:
       currentZLevel: -1
 - proto: CELargeWoodenCrateFilled
   entities:
-  - uid: 70
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-23.5
   - uid: 322
     components:
     - type: Transform
@@ -3852,6 +3817,13 @@ entities:
       pos: -4.5,-33.5
     - type: CEZPhysics
       currentZLevel: -1
+  - uid: 1292
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-7.5
+    - type: CEZPhysics
+      currentZLevel: -1
   - uid: 1404
     components:
     - type: Transform
@@ -3865,6 +3837,33 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.5,-15.5
+- proto: CELootMarkerEngineering
+  entities:
+  - uid: 70
+    components:
+    - type: Transform
+      parent: 1
+      pos: 3.5,-23.5
+  - uid: 134
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-20.5
+  - uid: 184
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-22.5
+  - uid: 1250
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-23.5
+  - uid: 1300
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-21.5
 - proto: CEMailbox
   entities:
   - uid: 165
@@ -3918,13 +3917,6 @@ entities:
       pos: 5.5,-33.5
     - type: CEZPhysics
       currentZLevel: -1
-- proto: CEMediumBrassPipe30
-  entities:
-  - uid: 2365
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.4412127,-21.704477
 - proto: CEMoss
   entities:
   - uid: 1459
@@ -6371,13 +6363,31 @@ entities:
       pos: 25.571072,-14.220988
     - type: CEZPhysics
       currentZLevel: -1
-- proto: CESmallWoodenCrateFilled
+- proto: CESmallBrassCrateLootEngineering
   entities:
-  - uid: 134
+  - uid: 825
     components:
     - type: Transform
       parent: 1
-      pos: 1.5,-23.5
+      pos: 2.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -1
+  - uid: 1286
+    components:
+    - type: Transform
+      parent: 1
+      pos: -0.5,-23.5
+    - type: CEZPhysics
+      currentZLevel: -1
+  - uid: 1287
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-11.5
+    - type: CEZPhysics
+      currentZLevel: -1
+- proto: CESmallWoodenCrateFilled
+  entities:
   - uid: 323
     components:
     - type: Transform
@@ -6397,13 +6407,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 28.5,-24.5
-    - type: CEZPhysics
-      currentZLevel: -1
-  - uid: 825
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-7.5
     - type: CEZPhysics
       currentZLevel: -1
   - uid: 906
@@ -6516,11 +6519,6 @@ entities:
       pos: 24.5,-21.5
     - type: CEZPhysics
       currentZLevel: -1
-  - uid: 7577
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-11.5
   - uid: 7578
     components:
     - type: Transform
@@ -12313,13 +12311,6 @@ entities:
       pos: 17.5,-12.5
     - type: CEZPhysics
       currentZLevel: -1
-- proto: CEWrench
-  entities:
-  - uid: 2400
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5611604,-21.399105
 - proto: CEZLevelStairsRoofBlue
   entities:
   - uid: 426

@@ -1,0 +1,55 @@
+- type: entity
+  id: CELootMarkerBase
+  parent: MarkerBase
+  abstract: true
+  name: loot marker
+  categories: [ ForkFiltered, Spawner ]
+  components:
+  - type: Sprite
+    sprite: _CE/Markers/jobs.rsi
+    snapCardinals: true
+    layers:
+    - state: green
+  # Markers usually stand on tables: they only place guaranteed items, containers carry the random loot
+  - type: CELootReceiver
+    weights: {}
+    fill: !type:ConstantNumberSelector
+      value: 0
+
+# Leaks: every marker accepts other groups with a low weight, so loot sometimes ends up outside its department.
+
+- type: entity
+  id: CELootMarkerCityGeneral
+  parent: CELootMarkerBase
+  suffix: City
+  components:
+  - type: Sprite
+    color: Gray
+  - type: CELootReceiver
+    weights:
+      CityGeneral: 10
+      Engineering: 1
+
+- type: entity
+  id: CELootMarkerEngineering
+  parent: CELootMarkerBase
+  suffix: Engineering
+  components:
+  - type: Sprite
+    color: Orange
+  - type: CELootReceiver
+    weights:
+      Engineering: 10
+      CityGeneral: 1
+
+# Only for the engineering warehouse: no leaks, so guaranteed items of this group land exactly here.
+- type: entity
+  id: CELootMarkerEngineeringWarehouse
+  parent: CELootMarkerBase
+  suffix: Engineering warehouse
+  components:
+  - type: Sprite
+    color: Red
+  - type: CELootReceiver
+    weights:
+      EngineeringWarehouse: 1

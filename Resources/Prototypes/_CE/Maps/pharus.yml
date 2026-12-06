@@ -32,6 +32,7 @@
             CETownfolk: [ -1, -1 ]
         - type: CEStationWildlands
           config: Pharus
+        - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:
             clear:
