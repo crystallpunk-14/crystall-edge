@@ -40,21 +40,46 @@ public abstract partial class CESharedZLevelsSystem
 
         foreach (var change in args.Changes)
         {
-            var mapCoords = _map.GridTileToWorld(args.Entity, grid, change.GridIndices);
-            var half = grid.TileSizeHalfVector;
-            var min = mapCoords.Position - half;
-            var max = mapCoords.Position + half;
-            var aabb = new Box2(min, max);
+            RefreshBodiesOnTile(_map.GridTileToWorld(args.Entity, grid, change.GridIndices), grid.TileSizeHalfVector);
+        }
+    }
 
-            var entities = _lookup.GetEntitiesIntersecting(mapCoords.MapId, aabb, LookupFlags.Uncontained);
-            foreach (var uid in entities)
-            {
-                if (!ZPhysicsQuery.TryComp(uid, out var zComp))
-                    continue;
+    /// <summary>
+    /// Broken high ground drops what stood on it: the bodies over its tile, on its level and on the one above that
+    /// walks on its top, look for the ground again instead of hanging in the air. Done while it terminates: it is still
+    /// on its tile then, and the ground lookup already passes over it.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnHighGroundTerminating(Entity<CEZLevelHighGroundComponent> ent, ref EntityTerminatingEvent args)
+    {
+        var xform = Transform(ent);
+        if (!xform.Anchored ||
+            xform.MapUid is not { } mapUid ||
+            xform.GridUid is not { } gridUid ||
+            TerminatingOrDeleted(gridUid) || // the whole level goes: nothing to drop
+            TerminatingOrDeleted(mapUid) ||
+            !TryComp<MapGridComponent>(gridUid, out var grid))
+        {
+            return;
+        }
 
-                RequestCacheMovement((uid, zComp));
-                RefreshBody((uid, zComp));
-            }
+        var tile = _map.GridTileToWorld(gridUid, grid, _map.LocalToTile(gridUid, grid, xform.Coordinates));
+        RefreshBodiesOnTile(tile, grid.TileSizeHalfVector);
+
+        if (TryMapUp(mapUid, out var above) && TryComp<MapComponent>(above, out var aboveMap))
+            RefreshBodiesOnTile(new MapCoordinates(tile.Position, aboveMap.MapId), grid.TileSizeHalfVector);
+    }
+
+    private void RefreshBodiesOnTile(MapCoordinates tileCenter, Vector2 halfTile)
+    {
+        var aabb = new Box2(tileCenter.Position - halfTile, tileCenter.Position + halfTile);
+        foreach (var uid in _lookup.GetEntitiesIntersecting(tileCenter.MapId, aabb, LookupFlags.Uncontained))
+        {
+            if (!ZPhysicsQuery.TryComp(uid, out var zComp))
+                continue;
+
+            RequestCacheMovement((uid, zComp));
+            RefreshBody((uid, zComp));
         }
     }
 
@@ -130,7 +155,13 @@ public abstract partial class CESharedZLevelsSystem
                     continue;
 
                 // Destroyed high ground lingers until the end of the tick: what it drops lands on the floor, not on it.
-                if (EntityManager.IsQueuedForDeletion(uid.Value))
+                if (EntityManager.IsQueuedForDeletion(uid.Value) || TerminatingOrDeleted(uid.Value))
+                    continue;
+
+                // A block filling the whole level (a wall) is ground only for the level above, which walks on its top.
+                // Whatever is on its own level is inside or beside it, on the floor: lifted onto it, it would pop up a
+                // level. Only ramps (stairs) lift a body on their own level.
+                if (floor == 0 && FillsLevel(heightComp))
                     continue;
 
                 var dir = Transform(uid.Value).LocalRotation.GetCardinalDir();
@@ -182,6 +213,23 @@ public abstract partial class CESharedZLevelsSystem
         }
 
         return -maxFloors;
+    }
+
+    /// <summary>
+    /// The high ground is at least a level tall everywhere: a block, not a ramp.
+    /// </summary>
+    private static bool FillsLevel(CEZLevelHighGroundComponent highGround)
+    {
+        if (highGround.HeightCurve.Count == 0)
+            return false;
+
+        foreach (var height in highGround.HeightCurve)
+        {
+            if (height < 1f)
+                return false;
+        }
+
+        return true;
     }
 
     /// <summary>

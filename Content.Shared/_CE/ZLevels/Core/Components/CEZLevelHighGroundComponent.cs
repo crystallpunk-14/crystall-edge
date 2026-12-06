@@ -16,6 +16,9 @@ public sealed partial class CEZLevelHighGroundComponent : Component
 {
     /// <summary>
     /// Height profile points, forming a simple curve (0..1 by X, height by Y).
+    /// A curve at least 1 high everywhere is a block filling the level, like a wall: it holds up only the level above,
+    /// and things on its own level stay on the floor beside it. A curve going lower is a ramp, like stairs: it lifts
+    /// whatever comes onto it.
     /// </summary>
     [DataField, AutoNetworkedField]
     public List<float> HeightCurve = new()
