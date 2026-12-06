@@ -39,28 +39,6 @@
     - id: CEKeyHospitalStaff
 
 - type: entity
-  id: CEChestFilledDoctor
-  parent: CEWoodenChest
-  suffix: Filled, Doctor
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage: !type:AllSelector
-        children:
-        - id: CEClothingEyesMedicalGlasses
-        - id: CEClothingEyesAlchemyGlasses
-        - id: CEGauze
-        - id: CEGauze
-        - id: CEGauze
-        - id: CEHerbalOintment
-        - id: CEHerbalOintment
-        - id: CEHandLabeler
-        - id: CEAlchemyInjector
-        - id: CEAlchemyInjector
-        - id: CEAlchemyInjector
-        - id: CEGuidebookAlchemy
-
-- type: entity
   id: CEBedsideTableFilledDoctor
   parent: CEBedsideTableWooden
   suffix: Filled, Doctor

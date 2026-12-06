@@ -22,6 +22,8 @@
   storage:
     back:
     - CEWeaponGunJustice
+    - CERubberStampApproved
+    - CERubberStampDenied
 
 - type: entity
   id: CEWalletFilledSheriff
@@ -68,17 +70,3 @@
         - id: CEClothingShirtSheriff
         - id: CEClothingShirtSyurkoSheriff
         - id: CEClothingPantsSheriff
-
-- type: entity
-  id: CEChestFilledSheriff
-  parent: CEWoodenChest
-  suffix: Filled, Sheriff
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage: !type:AllSelector
-        children:
-        - id: CEWeaponGunJustice
-        - id: CERope
-        - id: CERope
-        - id: CERope

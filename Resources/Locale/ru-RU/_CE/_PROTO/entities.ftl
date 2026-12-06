@@ -5008,10 +5008,6 @@ ent-CEWalletFilledBrigadier = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEChestFilledBrigadier = { ent-CEGoldChest }
-    .desc = { ent-CEGoldChest.desc }
-    .suffix = Filled, Brigadier
-
 ent-CEBedsideTableFilledBrigadier = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Brigadier
@@ -5023,10 +5019,6 @@ ent-CEKeyRingBrigadier = { ent-CEBaseKeyRing }
 ent-CEWalletFilledTechnician = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
-
-ent-CEChestFilledTechnician = { ent-CEWoodenChest }
-    .desc = { ent-CEWoodenChest.desc }
-    .suffix = Filled, Technician
 
 ent-CEBedsideTableFilledTechnician = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
@@ -5044,10 +5036,6 @@ ent-CEWalletFilledGuildmaster = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEChestFilledGuildmaster = { ent-CEGoldChest }
-    .desc = { ent-CEGoldChest.desc }
-    .suffix = Filled, Guildmaster
-
 ent-CEBedsideTableFilledGuildmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Guildmaster
@@ -5064,10 +5052,6 @@ ent-CEKeyRingHospital = { ent-CEBaseKeyRing }
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
-ent-CEChestFilledDoctor = { ent-CEWoodenChest }
-    .desc = { ent-CEWoodenChest.desc }
-    .suffix = Filled, Doctor
-
 ent-CEBedsideTableFilledDoctor = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Doctor
@@ -5075,10 +5059,6 @@ ent-CEBedsideTableFilledDoctor = { ent-CEBedsideTableWooden }
 ent-CEWalletFilledHospitalWarden = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
-
-ent-CEChestFilledHospitalWarden = { ent-CEGoldChest }
-    .desc = { ent-CEGoldChest.desc }
-    .suffix = Filled, Hospital Warden
 
 ent-CEBedsideTableFilledHospitalWarden = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
@@ -5106,10 +5086,6 @@ ent-CEKeyRingSheriff = { ent-CEBaseKeyRing }
 
 ent-CEBedsideTableFilledSheriff = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
-    .suffix = Filled, Sheriff
-
-ent-CEChestFilledSheriff = { ent-CEWoodenChest }
-    .desc = { ent-CEWoodenChest.desc }
     .suffix = Filled, Sheriff
 
 ent-CEWalletFilledBartender = { ent-CEWallet }
@@ -5163,10 +5139,6 @@ ent-CEKeyRingFarmer = { ent-CEBaseKeyRing }
 ent-CEWalletFilledTavernmaster = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
-
-ent-CEChestFilledTavernmaster = { ent-CEGoldChest }
-    .desc = { ent-CEGoldChest.desc }
-    .suffix = Filled, Tavernmaster
 
 ent-CEBedsideTableFilledTavernmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }

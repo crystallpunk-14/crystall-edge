@@ -314,7 +314,7 @@ CESpawnPointGuardCommander: null
 
 # Investigator renamed to Sheriff
 CEBedsideTableFilledInvestigator: CEBedsideTableFilledSheriff
-CEChestFilledInvestigator: CEChestFilledSheriff
+CEChestFilledInvestigator: null
 CEClothingCloakMantleInvestigator: CEClothingCloakSheriff
 CEClothingMaskInvestigator: null
 CEIronDoorInvestigatorHall: CEIronDoorSheriffHall
@@ -450,7 +450,7 @@ CEAlchemyTuner: CESolutionNormalizer
 
 # 2026-12-03
 CESpawnPointOrderly: CESpawnPointDoctor
-CEChestFilledOrderly: CEChestFilledDoctor
+CEChestFilledOrderly: null
 CEBedsideTableFilledOrderly: CEBedsideTableFilledDoctor
 CEWalletFilledOrderly: CEWalletFilledDoctor
 
@@ -463,6 +463,18 @@ CELockForge: CEKeyForge
 CEMachineCoreLockForge: CEMachineCoreKeyForge
 # Omni key became the skeleton key
 CEKeyUniversal: CESkeletonKey
+
+# 2026-12-06
+CESmallWoodenCrateLootEngineering: CEWoodenChestLootEngineering
+CESmallWoodenCrateLootEngineeringWarehouse: CEWoodenChestLootEngineeringWarehouse
+
+CEChestFilledTechnician: null
+CEChestFilledSheriff: null
+CEChestFilledDoctor: null
+CEChestFilledBrigadier: null
+CEChestFilledHospitalWarden: null
+CEChestFilledTavernmaster: null
+CEChestFilledGuildmaster: null
 
 # CrystallEdge migration zone end
 

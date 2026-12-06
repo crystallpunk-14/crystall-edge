@@ -20,6 +20,10 @@
   equipment:
     belt: CEKeyRingGovernor
     pocket1: CEWalletFilledGovernor
+  storage:
+    back:
+    - CERubberStampApproved
+    - CERubberStampDenied
 
 - type: entity
   id: CEKeyRingGovernor

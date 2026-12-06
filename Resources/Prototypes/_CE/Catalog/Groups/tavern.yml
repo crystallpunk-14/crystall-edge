@@ -1,0 +1,106 @@
+# Tableware and kitchen supplies of the tavern.
+- type: lootGroup
+  id: Tavern
+  endless: !type:GroupSelector
+    children:
+    - id: CEWoodenBeerMug
+    - id: CEMetalBeerMug
+    - id: CEPlateWooden
+    - id: CEPlateIron
+    - id: CEBowlWooden
+    - id: CEBowlIron
+    - id: CEFork
+    - id: CESpoon
+  guaranteed: !type:AllSelector
+    children:
+    # Mugs of random kinds
+    - !type:GroupSelector
+      rolls: !type:RangeNumberSelector
+        range: 5, 8
+      children:
+      - id: CEWoodenBeerMug
+      - id: CEMetalBeerMug
+      - id: CESteelBeerMug
+      - id: CESteelWoodBeerMug
+    # Plates
+    - !type:GroupSelector
+      rolls: !type:RangeNumberSelector
+        range: 5, 7
+      children:
+      - id: CEPlateWooden
+      - id: CEPlateIron
+    # Soup bowls
+    - !type:GroupSelector
+      rolls: !type:RangeNumberSelector
+        range: 5, 7
+      children:
+      - id: CEBowlWooden
+      - id: CEBowlIron
+    - id: CECookingPot
+      amount: 2
+    - id: CEFryingPan
+      amount: 2
+    - id: CEFork
+      amount: 5
+    - id: CESpoon
+      amount: 5
+    - id: CEGuidebookCookingRecipes
+      amount: 3
+    - id: CESack
+      amount: 3
+    - id: CEFoodDoughLarge
+    - id: CEFoodCheeseWheel
+
+# Tools and planting material of the kitchen garden.
+- type: lootGroup
+  id: Garden
+  endless: !type:GroupSelector
+    children:
+    - id: CESeedWheat
+    - id: CESeedCabbage
+    - id: CESeedCarrot
+    - id: CESeedTomato
+    - id: CEFoodPotato
+      weight: 0.5
+  guaranteed: !type:AllSelector
+    children:
+    - id: CEWeaponDaggerSickle
+      amount: 2
+    - id: CEWeaponShovelIron
+      amount: 2
+    - id: CEDirtBlock10
+      amount: 2
+    - id: CEGuidebookFarmingGuide
+      amount: 2
+    # Random seeds, different every round
+    - !type:GroupSelector
+      rolls: !type:RangeNumberSelector
+        range: 6, 8
+      children:
+      - id: CESeedWheat10
+      - id: CESeedPumpkin10
+      - id: CESeedCabbage10
+      - id: CESeedCucumber10
+      - id: CESeedTomato10
+      - id: CESeedPepper10
+      - id: CESeedCotton10
+      - id: CESeedSunflower10
+      - id: CESeedCorn10
+      - id: CESeedCarrot10
+      - id: CESeedSilverNeedle10
+        weight: 0.3
+      - id: CESeedEnergyIvy
+        weight: 0.1
+    # Produce that is planted as is
+    - !type:GroupSelector
+      rolls: !type:RangeNumberSelector
+        range: 4, 6
+      children:
+      - id: CEFoodPotato
+      - id: CEFoodGarlicClove
+      - id: CEFoodOnion
+      - id: CEFoodChanterelle
+      - id: CEFoodAgaric
+        weight: 0.5
+      - id: CEFoodLumishroom
+        weight: 0.5

@@ -1,0 +1,106 @@
+- type: lootGroup
+  id: CityGeneral
+  endless: !type:NestedSelector
+    tableId: CEStationCrateLoot
+
+- type: lootGroup
+  id: Engineering
+  endless: !type:GroupSelector
+    children:
+    - id: CEScrewdriver
+    - id: CEWrench
+    - id: CECrowbar
+    - id: CELantern
+    - id: CEWeaponPickaxeIron
+    - id: CEMachinePartEnergyLine1
+    - id: CEMachinePartCoalDiffuser1
+    - id: CEBigBrassPipe1
+  guaranteed: !type:AllSelector
+    children:
+    # Tools
+    - id: CEScrewdriver
+      amount: 5
+    - id: CEClothingEyesEnergyScanner
+      amount: 5
+    - id: CEClothingEyesMiningGlasses
+      amount: 5
+    - id: CEWrench
+      amount: 5
+    - id: CECrowbar
+      amount: 5
+    - id: CEWeaponPickaxeIron
+      amount: 5
+    - id: CEThirdArm
+      amount: 2
+    - id: CEThirdArmModuleManipulation
+      amount: 2
+    - id: CEClothingHeadHelmetBrassInsulator
+    - id: CEClothingOuterClothingBrassInsulator
+    # Materials
+    - id: CEMachinePartEnergyLine5
+      amount: 3
+    - id: CEMachinePartCoalDiffuser5
+      amount: 3
+    - id: CEBrassBar10
+    - id: CEBrassSheet20
+    - id: CEBrassRod30
+    - id: CEIronBar10
+    - id: CEIronSheet20
+    - id: CEIronRod30
+    - id: CEIsolatorItem10
+    - id: CEMediumBrassPipe30
+      amount: 5
+    - id: CEBigBrassPipe30
+      amount: 5
+    - id: CEConveyorBeltItem20
+      amount: 5
+    - id: CEFunnelItem5
+      amount: 5
+
+- type: lootGroup
+  id: EngineeringWarehouse
+  endless: !type:GroupSelector
+    children:
+    # Common scrap and fasteners
+    - id: CEScrapIron1
+      weight: 3
+    - id: CEScrapBrass1
+      weight: 2
+    - id: CENail10
+      weight: 3
+    - id: CEWoodenPlanks10
+      weight: 2
+    # Raw materials, rarer
+    - id: CEIronBar5
+      weight: 0.5
+    - id: CEBrassBar5
+      weight: 0.5
+    - id: CEMachinePartEnergyLine1
+      weight: 0.2
+  guaranteed: !type:AllSelector
+    children:
+    - id: CEBrassBar10
+    - id: CEBrassSheet20
+    - id: CEBrassRod30
+    - id: CEBrassRod30
+    - id: CEIronBar10
+    - id: CEIronSheet20
+    - id: CEIronRod30
+    - id: CEIronRod30
+    - id: CEThirdArm
+    - id: CEThirdArm
+    - id: CEThirdArm
+    - id: CEClothingHeadHelmetBrassInsulator
+    - id: CEClothingHeadHelmetBrassInsulator
+    - id: CEClothingOuterClothingBrassInsulator
+    - id: CEClothingOuterClothingBrassInsulator
+    - !type:GroupSelector
+      rolls: !type:ConstantNumberSelector
+        value: 5
+      children:
+      - id: CEMachineCoreDrill
+      - id: CEMachineCoreDrillAdvanced
+        weight: 0.1
+      - id: CEMachineCoreRecycler
+      - id: CEMachineCoreMeltingFurnace
+

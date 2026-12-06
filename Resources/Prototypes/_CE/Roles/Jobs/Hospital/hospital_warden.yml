@@ -18,6 +18,10 @@
   equipment:
     belt: CEKeyRingHospitalWarden
     pocket1: CEWalletFilledHospitalWarden
+  storage:
+    back:
+    - CERubberStampApproved
+    - CERubberStampDenied
 
 - type: entity
   id: CEWalletFilledHospitalWarden
@@ -33,21 +37,6 @@
     - id: CECoinSilver1
     - id: CECoinSilver1
     - id: CECoinCopper10
-
-- type: entity
-  id: CEChestFilledHospitalWarden
-  parent: CEGoldChest
-  suffix: Filled, Hospital Warden
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage: !type:AllSelector
-        children:
-        - id: CERubberStampApproved
-        - id: CERubberStampDenied
-        - id: CEGuidebookAlchemy
-        - id: CEKeyRingHospital # spare keys for hired staff
-        - id: CEKeyRingHospital
 
 - type: entity
   id: CEBedsideTableFilledHospitalWarden

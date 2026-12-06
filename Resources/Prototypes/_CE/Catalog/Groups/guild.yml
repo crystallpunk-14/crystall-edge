@@ -1,0 +1,50 @@
+# Guild armory: melee weapons, ranged weapons and building supplies.
+- type: lootGroup
+  id: GuildArmory
+  endless: !type:GroupSelector
+    children:
+    - id: CEWeaponDaggerIron
+    - id: CEWeaponClubWooden
+    - id: CEWeaponSpearIron
+    - id: CEWeaponSwordIron
+    - id: CEArrowIron
+      weight: 2
+    - id: CECrossboltIron
+      weight: 2
+    - id: CEWoodenPlanks10
+  guaranteed: !type:AllSelector
+    children:
+    # Melee weapons, one of each kind
+    - id: CEWeaponDaggerIron
+      amount: 2
+    - id: CEWeaponDaggerHatchet
+    - id: CEWeaponClubWooden
+    - id: CEWeaponHammerIron
+    - id: CEWeaponRapierIron
+    - id: CEWeaponSkimitarIron
+    - id: CEWeaponSpearIron
+      amount: 3
+    - id: CEWeaponStaffWooden
+    - id: CEWeaponSwordIron
+      amount: 2
+    - id: CEWeaponTwoHandedSwordIron
+    - id: CEWeaponWarAxeIron
+    # Tools that double as weapons
+    - id: CEWeaponPickaxeIron
+      amount: 3
+    - id: CEWeaponShovelIron
+      amount: 2
+    # Ranged weapons and ammunition
+    - id: CEWeaponBowCombat
+      amount: 2
+    - id: CEWeaponLightCrossbow
+      amount: 2
+    - id: CEClothingBeltQuiverArrows
+      amount: 2
+    - id: CEClothingBeltQuiverBolts
+      amount: 2
+    # Building supplies
+    - id: CEWoodenLadderItem5
+      amount: 2
+    - id: CEWoodenPlanks10
+      amount: 3

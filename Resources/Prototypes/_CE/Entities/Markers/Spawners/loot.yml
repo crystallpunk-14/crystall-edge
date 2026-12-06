@@ -1,0 +1,142 @@
+- type: entity
+  id: CELootMarkerBase
+  parent: MarkerBase
+  abstract: true
+  name: loot marker
+  categories: [ ForkFiltered, Spawner ]
+  components:
+  - type: Sprite
+    sprite: _CE/Markers/loot.rsi
+    snapCardinals: true
+    layers:
+    - state: green
+  # Markers usually stand on tables: they only place guaranteed items, containers carry the random loot
+  - type: CELootReceiver
+    weights: {}
+    fill: !type:ConstantNumberSelector
+      value: 0
+
+# Every marker shows an icon of an item that represents its group on top of the frame.
+# Leaks: markers of department groups accept other groups with a low weight, so loot sometimes ends up outside its department.
+
+- type: entity
+  id: CELootMarkerCityGeneral
+  parent: CELootMarkerBase
+  suffix: City
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Materials/Currency/coin_gp.rsi
+      state: coin10
+  - type: CELootReceiver
+    weights:
+      CityGeneral: 10
+      Engineering: 1
+
+- type: entity
+  id: CELootMarkerEngineering
+  parent: CELootMarkerBase
+  suffix: Engineering
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Tools/wrench.rsi
+      state: icon
+  - type: CELootReceiver
+    weights:
+      Engineering: 10
+      CityGeneral: 1
+
+# Only for the engineering warehouse: no leaks, so guaranteed items of this group land exactly here.
+- type: entity
+  id: CELootMarkerEngineeringWarehouse
+  parent: CELootMarkerBase
+  suffix: Engineering warehouse
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Materials/Metals/brass_bar.rsi
+      state: bar
+  - type: CELootReceiver
+    weights:
+      EngineeringWarehouse: 1
+
+# Only for the sheriff armory: no leaks, so guaranteed items of this group land exactly here.
+- type: entity
+  id: CELootMarkerSheriff
+  parent: CELootMarkerBase
+  suffix: Sheriff armory
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Tools/Weapons/Guns/peacekeeper.rsi
+      state: icon
+      scale: 0.75, 0.75
+  - type: CELootReceiver
+    weights:
+      Sheriff: 1
+
+# Hospital tables: alchemy tools, and vials with a lower weight
+- type: entity
+  id: CELootMarkerHospital
+  parent: CELootMarkerBase
+  suffix: Hospital
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Specific/Alchemy/vial_small.rsi
+      state: vial
+  - type: CELootReceiver
+    weights:
+      Hospital: 10
+      HospitalVials: 3
+
+- type: entity
+  id: CELootMarkerTavern
+  parent: CELootMarkerBase
+  suffix: Tavern
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Consumable/Drinks/beer_mug_1.rsi
+      state: icon-0
+  - type: CELootReceiver
+    weights:
+      Tavern: 10
+      CityGeneral: 1
+
+- type: entity
+  id: CELootMarkerGarden
+  parent: CELootMarkerBase
+  suffix: Garden
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Consumable/Food/wheat.rsi
+      state: seeds
+  - type: CELootReceiver
+    weights:
+      Garden: 10
+      CityGeneral: 1
+
+# Only for the guild armory: no leaks, so guaranteed items of this group land exactly here.
+- type: entity
+  id: CELootMarkerGuildArmory
+  parent: CELootMarkerBase
+  suffix: Guild armory
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Tools/Weapons/Melee/Sword/iron.rsi
+      state: icon
+  - type: CELootReceiver
+    weights:
+      GuildArmory: 1

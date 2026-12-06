@@ -18,6 +18,10 @@
   equipment:
     belt: CEKeyRingTavernmaster
     pocket1: CEWalletFilledTavernmaster
+  storage:
+    back:
+    - CERubberStampApproved
+    - CERubberStampDenied
 
 
 - type: entity
@@ -34,20 +38,6 @@
     - id: CECoinSilver1
     - id: CECoinSilver1
     - id: CECoinCopper10
-
-- type: entity
-  id: CEChestFilledTavernmaster
-  parent: CEGoldChest
-  suffix: Filled, Tavernmaster
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage: !type:AllSelector
-        children:
-        - id: CERubberStampApproved
-        - id: CERubberStampDenied
-        - id: CEKeyRingBartender # spare keys for hired staff
-        - id: CEKeyRingBartender
 
 - type: entity
   id: CEBedsideTableFilledTavernmaster

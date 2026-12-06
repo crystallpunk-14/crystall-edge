@@ -1,0 +1,26 @@
+
+- type: lootGroup
+  id: Sheriff
+  endless: !type:GroupSelector
+    children:
+    - id: CEScrewdriver
+    - id: CEWrench
+    - id: CECrowbar
+    - id: CELantern
+    - id: CEWeaponPickaxeIron
+    - id: CEMachinePartEnergyLine1
+    - id: CEMachinePartCoalDiffuser1
+    - id: CEBigBrassPipe1
+  guaranteed: !type:AllSelector
+    children:
+    # Tools
+    - id: CEWeaponGunPeacekeeper
+    - id: CEWeaponGunArbiter
+      prob: 0.5
+    - id: CEWeaponGunJustice
+      amount: 3
+    - id: CERope
+      amount: 4
+    - id: CEBola
+      amount: 4
+    - id: CEWeaponMaceTwoHandedSheriff

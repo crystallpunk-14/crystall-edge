@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/05/2026 10:36:02
-  entityCount: 1855
+  time: 12/06/2026 12:50:23
+  entityCount: 1831
 maps:
 - 1
 grids:
@@ -530,13 +530,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -13.5,13.5
-- proto: CEBigBrassPipe30
-  entities:
-  - uid: 889
-    components:
-    - type: Transform
-      parent: 1
-      pos: -17.781958,4.055306
 - proto: CEBiomeSpawnerCaves
   entities:
   - uid: 25
@@ -1324,42 +1317,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -28.5,0.5
-- proto: CEBrassBar10
-  entities:
-  - uid: 938
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.415895,-1.7266722
-  - uid: 939
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.680847,-1.376847
-- proto: CEBrassRod30
-  entities:
-  - uid: 946
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.520876,-2.0415146
-  - uid: 947
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.505878,-2.3913398
-- proto: CEBrassSheet20
-  entities:
-  - uid: 948
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.700844,-2.7761474
-  - uid: 949
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.355906,-3.1559577
 - proto: CECabinetWooden
   entities:
   - uid: 674
@@ -1533,37 +1490,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -14.388999,19.75788
-- proto: CEChestFilledBrigadier
-  entities:
-  - uid: 968
-    components:
-    - type: Transform
-      parent: 1
-      pos: -22.5,4.5
-- proto: CEChestFilledTechnician
-  entities:
-  - uid: 179
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.5,11.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 718
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.5,8.5
-  - uid: 719
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.5,9.5
-  - uid: 721
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.5,10.5
 - proto: CEClockBig
   entities:
   - uid: 1841
@@ -1580,20 +1506,6 @@ entities:
       pos: -39.477737,-9.249526
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEClothingEyesMiningGlasses
-  entities:
-  - uid: 1416
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -12.544412,-2.4078119
-  - uid: 1417
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -12.791867,-2.2616353
 - proto: CEClothingHeadHelmetBrassInsulator
   entities:
   - uid: 919
@@ -1614,11 +1526,6 @@ entities:
       inSlot: head
     - type: Physics
       canCollide: False
-  - uid: 1031
-    components:
-    - type: Transform
-      parent: 1
-      pos: -21.125074,-2.420024
 - proto: CEClothingOuterClothingBrassInsulator
   entities:
   - uid: 918
@@ -1639,11 +1546,6 @@ entities:
       inSlot: outerClothing
     - type: Physics
       canCollide: False
-  - uid: 1030
-    components:
-    - type: Transform
-      parent: 1
-      pos: -21.522503,-2.30758
 - proto: CEConveyorBelt
   entities:
   - uid: 140
@@ -1887,22 +1789,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 6.5,8.5
-- proto: CEConveyorBeltItem20
-  entities:
-  - uid: 1505
-    components:
-    - type: Transform
-      parent: 1
-      pos: -6.078905,-2.2152014
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1506
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.6401935,-2.507556
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEConveyorStairs
   entities:
   - uid: 370
@@ -1925,11 +1811,6 @@ entities:
       pos: -8.5,1.5
 - proto: CECrowbar
   entities:
-  - uid: 967
-    components:
-    - type: Transform
-      parent: 1
-      pos: -17.456734,4.8506455
   - uid: 1343
     components:
     - type: Transform
@@ -2099,24 +1980,6 @@ entities:
       pos: -39.482693,-8.54081
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEEnergyCrystalCell
-  entities:
-  - uid: 923
-    components:
-    - type: Transform
-      parent: 920
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 920
-  - uid: 925
-    components:
-    - type: Transform
-      parent: 920
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 920
 - proto: CEEnergyExtractor
   entities:
   - uid: 443
@@ -2798,21 +2661,8 @@ entities:
     - type: Transform
       parent: 1
       pos: -15.705014,20.769873
-- proto: CEFoodBread
-  entities:
-  - uid: 570
-    components:
-    - type: Transform
-      parent: 1
-      pos: -18.130001,5.058172
 - proto: CEFoodCarrot
   entities:
-  - uid: 623
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -17.45377,5.5261106
   - uid: 957
     components:
     - type: Transform
@@ -2856,22 +2706,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 2.5,12.5
-- proto: CEFunnelItem5
-  entities:
-  - uid: 1501
-    components:
-    - type: Transform
-      parent: 1
-      pos: -6.405128,-1.4618278
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1504
-    components:
-    - type: Transform
-      parent: 1
-      pos: -6.5738635,-1.6979601
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEGeneratorMagicCapacitor
   entities:
   - uid: 174
@@ -2964,18 +2798,6 @@ entities:
       pos: -15.5,7.5
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEIronBar10
-  entities:
-  - uid: 940
-    components:
-    - type: Transform
-      parent: 1
-      pos: -23.701202,-1.376847
-  - uid: 941
-    components:
-    - type: Transform
-      parent: 1
-      pos: -23.346264,-1.7216747
 - proto: CEIronDoorEngineeringBrigadier
   entities:
   - uid: 635
@@ -3092,30 +2914,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -22.5,2.5
-- proto: CEIronRod30
-  entities:
-  - uid: 942
-    components:
-    - type: Transform
-      parent: 1
-      pos: -23.496239,-2.0814948
-  - uid: 943
-    components:
-    - type: Transform
-      parent: 1
-      pos: -23.521233,-2.3613548
-- proto: CEIronSheet20
-  entities:
-  - uid: 944
-    components:
-    - type: Transform
-      parent: 1
-      pos: -23.7062,-2.7711499
-  - uid: 945
-    components:
-    - type: Transform
-      parent: 1
-      pos: -23.36626,-3.1059825
 - proto: CEIsolator
   entities:
   - uid: 732
@@ -3504,84 +3302,135 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -30.5,-14.5
-- proto: CEMachineCoreAccumulatorVessel
+- proto: CELootMarkerEngineering
   entities:
-  - uid: 951
+  - uid: 179
     components:
     - type: Transform
       parent: 1
-      pos: -25.675154,-3.9609294
-- proto: CEMachineCoreDrill
+      pos: -13.5,-1.5
+  - uid: 570
+    components:
+    - type: Transform
+      parent: 1
+      pos: -13.5,-2.5
+  - uid: 623
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,3.5
+  - uid: 718
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,4.5
+  - uid: 719
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,5.5
+  - uid: 721
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,3.5
+  - uid: 900
+    components:
+    - type: Transform
+      parent: 1
+      pos: -4.5,-2.5
+  - uid: 908
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,-2.5
+  - uid: 920
+    components:
+    - type: Transform
+      parent: 1
+      pos: -12.5,-2.5
+  - uid: 921
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,-2.5
+  - uid: 922
+    components:
+    - type: Transform
+      parent: 1
+      pos: -6.5,-2.5
+  - uid: 940
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,4.5
+  - uid: 941
+    components:
+    - type: Transform
+      parent: 1
+      pos: -19.5,9.5
+  - uid: 943
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,5.5
+  - uid: 945
+    components:
+    - type: Transform
+      parent: 1
+      pos: -6.5,-1.5
+- proto: CELootMarkerEngineeringWarehouse
   entities:
   - uid: 882
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
-      pos: -13.6975975,-1.3930092
-  - uid: 883
+      pos: -21.5,-2.5
+  - uid: 889
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
-      pos: -13.371407,-1.7415848
-- proto: CEMachineCoreMeltingFurnace
-  entities:
-  - uid: 950
+      pos: -20.5,-2.5
+  - uid: 896
     components:
     - type: Transform
       parent: 1
-      pos: -23.388592,-4.410704
-- proto: CEMachineCoreRecycler
-  entities:
-  - uid: 952
+      pos: -25.5,-1.5
+  - uid: 923
     components:
     - type: Transform
       parent: 1
-      pos: -23.63641,-4.0283957
-- proto: CEMachineCoreTerminal
-  entities:
-  - uid: 955
-    components:
-    - type: Transform
-      parent: 1
-      pos: -25.3686,-4.4556823
-- proto: CEMachinePartCoalDiffuser5
-  entities:
-  - uid: 921
-    components:
-    - type: Transform
-      parent: 920
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 920
-  - uid: 926
-    components:
-    - type: Transform
-      parent: 920
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 920
-- proto: CEMachinePartEnergyLine5
-  entities:
-  - uid: 922
-    components:
-    - type: Transform
-      parent: 920
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 920
+      pos: -25.5,-3.5
   - uid: 924
     components:
     - type: Transform
-      parent: 920
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 920
+      parent: 1
+      pos: -25.5,-2.5
+  - uid: 925
+    components:
+    - type: Transform
+      parent: 1
+      pos: -25.5,-4.5
+  - uid: 926
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,-1.5
+  - uid: 938
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,-2.5
+  - uid: 939
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,-3.5
+  - uid: 942
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,-4.5
 - proto: CEMailbox
   entities:
   - uid: 555
@@ -3750,13 +3599,6 @@ entities:
       pos: -39.529766,-8.862976
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEMediumBrassPipe30
-  entities:
-  - uid: 900
-    components:
-    - type: Transform
-      parent: 1
-      pos: -18.40842,4.5906796
 - proto: CEMeltingFurnace
   entities:
   - uid: 302
@@ -6117,14 +5959,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -27.302309,5.4864626
-- proto: CEScrewdriver
-  entities:
-  - uid: 953
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -17.575928,5.7584496
 - proto: CESmallWoodenCrateFilled
   entities:
   - uid: 458
@@ -12856,38 +12690,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -3.5,-7.5
-- proto: CEWeaponHammerIron
-  entities:
-  - uid: 1093
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -17.325653,4.5151806
-  - uid: 1094
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -18.716278,3.8589306
-  - uid: 1219
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -18.466278,3.8589306
-- proto: CEWeaponPickaxeIron
-  entities:
-  - uid: 896
-    components:
-    - type: Transform
-      parent: 1
-      pos: -18.278376,5.6305413
-  - uid: 1420
-    components:
-    - type: Transform
-      parent: 1
-      pos: -12.488172,-2.2391465
 - proto: CEWindowFrameStone
   entities:
   - uid: 419
@@ -12988,37 +12790,27 @@ entities:
       pos: -22.5,6.5
 - proto: CEWoodenChest
   entities:
-  - uid: 908
-    components:
-    - type: Transform
-      parent: 1
-      pos: -22.5,0.5
-  - uid: 920
-    components:
-    - type: Transform
-      parent: 1
-      pos: -24.5,0.5
-    - type: ContainerContainer
-      containers:
-        entity_storage: !type:Container
-          ents:
-          - 923
-          - 922
-          - 921
-          - 924
-          - 925
-          - 926
-          showEnts: False
-          occludes: True
-        paper_label: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
   - uid: 964
     components:
     - type: Transform
       parent: 1
       pos: -35.5,-8.5
+- proto: CEWoodenChestLootEngineeringWarehouse
+  entities:
+  - uid: 883
+    components:
+    - type: Transform
+      parent: 1
+      pos: -24.5,0.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 944
+    components:
+    - type: Transform
+      parent: 1
+      pos: -22.5,0.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEWoodenDoorFrameMirrored
   entities:
   - uid: 965
@@ -13107,11 +12899,6 @@ entities:
       pos: -6.3221116,-9.71023
 - proto: CEWrench
   entities:
-  - uid: 956
-    components:
-    - type: Transform
-      parent: 1
-      pos: -17.452202,5.2412076
   - uid: 1336
     components:
     - type: Transform

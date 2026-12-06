@@ -42,6 +42,12 @@ public sealed partial class CEWildlandsSystem : EntitySystem
     [SubscribeLocalEvent(after: [typeof(CEZLevelsSystem)])]
     private void OnStationPostInit(Entity<CEStationWildlandsComponent> ent, ref StationPostInitEvent args)
     {
+        if (!_cfg.GetCVar(CCVars.CEWildlandsEnabled))
+        {
+            Log.Info($"Wildlands generation disabled by {CCVars.CEWildlandsEnabled.Name}, skipping {ToPrettyString(ent)}.");
+            return;
+        }
+
         var config = _proto.Index(ent.Comp.Config);
         var levels = GetLevels(ent);
         if (levels.Count == 0)

@@ -1,0 +1,119 @@
+# Alchemy tools and consumables of the hospital, placed on tables.
+- type: lootGroup
+  id: Hospital
+  endless: !type:GroupSelector
+    children:
+    - id: CESpoon
+    - id: CEPestle
+    - id: CEDropper
+      weight: 2
+    - id: CESyringe
+      weight: 2
+    - id: CEAlchemyInjector
+  guaranteed: !type:AllSelector
+    children:
+    - id: CESpoon
+      amount: 3
+    - id: CEPaperFolderBlue
+      amount: 5
+    - id: CEPenFeather
+      amount: 5
+    - id: CEMortar
+      amount: 2
+    - id: CEPestle
+      amount: 2
+    - id: CEHandLabeler
+      amount: 2
+    - id: CEGuidebookAlchemy
+      amount: 2
+    - id: CEVialAlchemyBomb
+      amount: 2
+    - id: CEDropper
+      amount: 4
+    - id: CEAlchemyInjector
+      amount: 3
+    - id: CESyringe
+      amount: 3
+    - id: CEPulseAmulet
+      amount: 2
+    # Brad mixture injectors, one of each kind
+    - id: CEAlchemyInjectorBradHealing
+    - id: CEAlchemyInjectorBradBurn
+    - id: CEAlchemyInjectorBradBlood
+    - id: CEAlchemyInjectorBradStamina
+    - id: CEAlchemyInjectorBradHaste
+    - id: CEAlchemyInjectorBradMana
+    - id: CEGauze
+      amount: 2
+    - id: CEHerbalOintment
+      amount: 2
+
+# Empty vials. Shelves accept only this group, because their storage whitelist allows vials only.
+- type: lootGroup
+  id: HospitalVials
+  endless: !type:GroupSelector
+    children:
+    - id: CEVialTiny
+    - id: CEVialSmall
+    - id: CEVialMedium
+    - id: CEVialStar
+    - id: CEVialSkull
+    - id: CEVialTinyReinforced
+      weight: 0.3
+    - id: CEVialSmallReinforced
+      weight: 0.3
+    - id: CEVialMediumReinforced
+      weight: 0.3
+    - id: CEVialStarReinforced
+      weight: 0.3
+    - id: CEVialSkullReinforced
+      weight: 0.3
+  guaranteed: !type:AllSelector
+    children:
+    - id: CEVialTiny
+      amount: 3
+    - id: CEVialSmall
+      amount: 3
+    - id: CEVialMedium
+      amount: 3
+    - id: CEVialStar
+      amount: 2
+    - id: CEVialSkull
+      amount: 2
+    # Reinforced ones are rare
+    - id: CEVialTinyReinforced
+      prob: 0.4
+    - id: CEVialSmallReinforced
+      prob: 0.4
+    - id: CEVialMediumReinforced
+      prob: 0.4
+    - id: CEVialStarReinforced
+      prob: 0.2
+    - id: CEVialSkullReinforced
+      prob: 0.2
+
+# Starting stock of every alchemy reagent, it goes to the hospital laboratory chest.
+- type: lootGroup
+  id: HospitalLab
+  guaranteed: !type:AllSelector
+    children:
+    # Big stock of the blank mixture
+    - id: CEVialMediumAlchemyMixture
+      amount: 8
+    - id: CEVialMediumSilverNeedle
+      amount: 2
+    - id: CEVialMediumAmanitaJuice
+      amount: 2
+    - id: CEVialSmallStoneHeart
+      amount: 2
+    - id: CEVialSmallChromiumSlime
+      amount: 2
+    - id: CEVialSmallLumishroomSap
+      amount: 2
+    # Blood of every race
+    - id: CEVialSkullBloodHuman
+    - id: CEVialSkullBloodInfernal
+    - id: CEVialSkullBloodElf
+    - id: CEVialSkullBloodGoblin
+    - id: CEVialSkullBloodCarcat
+    - id: CEVialSkullBloodSilva
