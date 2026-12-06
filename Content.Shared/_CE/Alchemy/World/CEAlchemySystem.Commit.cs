@@ -3,9 +3,7 @@ using Content.Shared._CE.Alchemy.Effects;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
-using Content.Shared.Chemistry.Reaction;
 using Content.Shared.FixedPoint;
-using Content.Shared.Nutrition.EntitySystems;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
@@ -131,33 +129,12 @@ public sealed partial class CEAlchemySystem
     }
 
     /// <summary>
-    /// Commits the mixable solution of a vessel.
+    /// Every change of the solution of a vessel commits the raw reagents that were just added.
     /// </summary>
-    public CEAlchemyCommitResult TryCommitVessel(EntityUid vessel, EntityUid? user)
-    {
-        if (!HasComp<CEAlchemyVesselComponent>(vessel))
-            return CEAlchemyCommitResult.Nothing;
-
-        if (!_solution.TryGetMixableSolution(vessel, out var soln, out _))
-            return CEAlchemyCommitResult.Nothing;
-
-        return TryCommit(soln.Value, user);
-    }
-
     [SubscribeLocalEvent]
-    private void OnVesselShake(Entity<CEAlchemyVesselComponent> ent, ref ShakeEvent args)
+    private void OnVesselSolutionChanged(Entity<CEAlchemyVesselComponent> ent, ref SolutionChangedEvent args)
     {
-        TryCommitVessel(ent, args.Shaker);
-    }
-
-    // The mixer event names are swapped upstream: the first field is the mixing item, the second one the mixed container.
-    [SubscribeLocalEvent]
-    private void OnMixerStirred(Entity<ReactionMixerComponent> ent, ref AfterMixingEvent args)
-    {
-        if (args.Mixer == ent.Owner)
-            return;
-
-        TryCommitVessel(args.Mixer, null);
+        TryCommit(args.Solution);
     }
 
     /// <summary>

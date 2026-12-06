@@ -36,8 +36,6 @@
         weight: 0.25
       - role: BountyHunter
         max: 1
-      - role: Priest
-        max: 2
       - role: Immortal
         max: 1
       - role: Civilian
