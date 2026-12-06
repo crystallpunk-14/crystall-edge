@@ -1,8 +1,6 @@
 using Content.Shared._CE.Murk.Components;
 using Content.Shared._CE.PulseAmulet;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Power.Components;
-using Content.Shared.Power.EntitySystems;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Timing;
@@ -14,7 +12,6 @@ public sealed partial class CEPulseProjectorSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private EntityQuery<CEMurkDissolvingComponent> _dissolvingQuery = default!;
@@ -60,13 +57,9 @@ public sealed partial class CEPulseProjectorSystem : EntitySystem
     {
         var markers = new List<CEPulseMarker>();
 
-        var query = EntityQueryEnumerator<CEPulseAmuletComponent, BatteryComponent>();
-        while (query.MoveNext(out var uid, out var amulet, out var battery))
+        var query = EntityQueryEnumerator<CEPulseAmuletComponent>();
+        while (query.MoveNext(out var uid, out var amulet))
         {
-            // An empty amulet transmits nothing.
-            if (_battery.GetCharge((uid, battery)) <= 0f)
-                continue;
-
             var mapCoords = _transform.GetMapCoordinates(uid);
             if (mapCoords.MapId == MapId.Nullspace)
                 continue;

@@ -96,23 +96,7 @@
     - state: icon
     - state: unshaded
       shader: unshaded
-      map: ["glow"]
   - type: CEPulseAmulet
-  - type: RadiationReceiver
-  - type: CEEnergyRadiationRegeneration
-  - type: Battery
-    maxCharge: 100
-    startingCharge: 100
-  - type: ExaminableBattery
-  - type: BatteryVisuals
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.BatteryVisuals.State:
-        glow:
-          Empty: {visible: false}
-          Neither: {visible: true}
-          Full: {visible: true}
   - type: Clothing
     equipDelay: 0.25
     unequipDelay: 0.25
