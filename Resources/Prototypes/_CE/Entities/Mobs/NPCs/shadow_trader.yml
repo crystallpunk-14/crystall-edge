@@ -76,7 +76,8 @@
   - type: CEGOAPSteering
     climb: false
     smash: false
-    interact: true
+    interact: false
+    escapeStorage: false
   - type: Speech
     speechSounds: Alto
   - type: CEBarkSpeech
