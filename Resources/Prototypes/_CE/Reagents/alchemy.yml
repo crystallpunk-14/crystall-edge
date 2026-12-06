@@ -13,6 +13,8 @@
       metabolismRate: 0.5
       ceEffects:
       - !type:CEAlchemyApply
+  tileReactions:
+  - !type:CEAlchemyTileReaction
 
 - type: reagent
   id: CEAlchemySludge

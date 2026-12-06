@@ -42,6 +42,7 @@ public sealed partial class CEAlchemyData : ReagentData
     /// <summary>
     /// Appends a pour to the end of the recipe. If the solution was partly drunk, the poured amount is
     /// converted to recipe units: the recipe volume stays the reference, old steps are not touched.
+    /// A pour of the same reagent as the last step is merged into it, so dripping does not eat the step limit.
     /// </summary>
     /// <param name="poured">Amount poured into the container.</param>
     /// <param name="currentQuantity">Amount of this solution in the container before the pour.</param>
@@ -51,6 +52,12 @@ public sealed partial class CEAlchemyData : ReagentData
         var total = TotalAmount;
         if (total > FixedPoint2.Zero && currentQuantity > FixedPoint2.Zero)
             amount = FixedPoint2.New(poured.Float() * total.Float() / currentQuantity.Float());
+
+        if (Steps.Count > 0 && Steps[^1] is CEAlchemyMixStep last && last.Reagent == reagent)
+        {
+            last.Amount += amount;
+            return;
+        }
 
         Steps.Add(new CEAlchemyMixStep { Reagent = reagent, Amount = amount });
     }

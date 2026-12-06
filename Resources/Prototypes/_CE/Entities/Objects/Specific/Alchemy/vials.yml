@@ -40,9 +40,7 @@
     solution: vial
   - type: MixableSolution
     solution: vial
-  - type: CEAlchemyVessel # raw reagents are absorbed into an alchemy mixture when shaken or stirred
-  - type: Shakeable
-    requireInHand: true
+  - type: CEAlchemyVessel # raw reagents are absorbed into an alchemy mixture as soon as they are added
   - type: FitsInDispenser
     solution: vial
   - type: RefillableSolution

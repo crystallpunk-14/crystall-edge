@@ -1,4 +1,5 @@
 using Content.Shared._CE.EntityEffect;
+using Content.Shared.Chemistry.Reaction;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._CE.Alchemy.Prototypes;
@@ -53,4 +54,11 @@ public sealed partial class CEAlchemyZonePrototype : IPrototype
 
     [DataField]
     public List<CEEntityEffect> Effects = new();
+
+    /// <summary>
+    /// Reactions with the tile when the mixture lands on it: spilled or as a cloud.
+    /// They receive the volume multiplied by the zone strength. Server only, the reactions are server types.
+    /// </summary>
+    [DataField(serverOnly: true)]
+    public List<ITileReaction> TileEffects = new();
 }

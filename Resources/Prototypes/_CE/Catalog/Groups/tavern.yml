@@ -50,6 +50,8 @@
       amount: 3
     - id: CEFoodDoughLarge
     - id: CEFoodCheeseWheel
+    - id: CEVialAlchemyBombBradCleansing
+      amount: 2
 
 # Tools and planting material of the kitchen garden.
 - type: lootGroup

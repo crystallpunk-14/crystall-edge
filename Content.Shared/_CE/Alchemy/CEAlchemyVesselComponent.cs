@@ -3,8 +3,8 @@ using Robust.Shared.GameStates;
 namespace Content.Shared._CE.Alchemy;
 
 /// <summary>
-/// A container whose mixable solution can be committed into an alchemy mixture: by shaking it
-/// (needs <c>Shakeable</c>) or by stirring it with a <c>ReactionMixer</c> such as a spoon.
+/// A container whose raw reagents are absorbed into the recipe of its alchemy mixture
+/// right when they are added.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class CEAlchemyVesselComponent : Component;

@@ -3,7 +3,6 @@
   id: Hospital
   endless: !type:GroupSelector
     children:
-    - id: CESpoon
     - id: CEPestle
     - id: CEDropper
       weight: 2
@@ -12,8 +11,6 @@
     - id: CEAlchemyInjector
   guaranteed: !type:AllSelector
     children:
-    - id: CESpoon
-      amount: 3
     - id: CEPaperFolderBlue
       amount: 5
     - id: CEPenFeather

@@ -71,3 +71,5 @@ ce-modify-bleeding-stopped = Кровотечение остановлено.
 ce-entity-effect-guidebook-knockdown = Сбивает с ног на [color=#1fa383]{ $amount }[/color] сек.
 ce-entity-effect-guidebook-modify-stealth-visibility = Меняет заметность скрытой цели на [color=#1fa383]{ $amount }[/color]
 ce-entity-effect-guidebook-murk-dissolve = Рассеивает [color=#1fa383]{ $amount }[/color] мглы
+ce-entity-effect-guidebook-cleanse-status-effects = Сокращает вредные алхимические статус-эффекты на [color=#1fa383]{ $seconds }[/color] сек.
+ce-entity-effect-guidebook-purge-bloodstream = Выводит из крови всё, кроме самой крови

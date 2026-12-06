@@ -71,3 +71,5 @@ ce-modify-bleeding-stopped = The bleeding has stopped.
 ce-entity-effect-guidebook-knockdown = Knocks down for [color=#1fa383]{ $amount }[/color] sec.
 ce-entity-effect-guidebook-modify-stealth-visibility = Changes the visibility of a cloaked target by [color=#1fa383]{ $amount }[/color]
 ce-entity-effect-guidebook-murk-dissolve = Dissolves [color=#1fa383]{ $amount }[/color] of murk
+ce-entity-effect-guidebook-cleanse-status-effects = Shortens harmful alchemy status effects by [color=#1fa383]{ $seconds }[/color] sec.
+ce-entity-effect-guidebook-purge-bloodstream = Flushes everything except blood out of the bloodstream

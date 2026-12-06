@@ -12,6 +12,7 @@
   id: CEStatusEffectAlchemySlowdown
   name: slowdown
   components:
+  - type: CECleansable
   - type: CESpeedModifyStatusEffect
     walk: 0.7
     sprint: 0.6
@@ -22,6 +23,7 @@
   id: CEStatusEffectAlchemyShake
   name: tremor
   components:
+  - type: CECleansable
   - type: StutteringAccent
   - type: DrunkStatusEffect
   # Periodic jitter on top of the shaking drunk walk
@@ -39,6 +41,7 @@
   id: CEStatusEffectAlchemyNausea
   name: nausea
   components:
+  - type: CECleansable
   - type: CEStatusEffectApplyEntityEffect
     frequency: 15
     effects:
@@ -51,6 +54,7 @@
   id: CEStatusEffectAlchemyWeakHands
   name: weak hands
   components:
+  - type: CECleansable
   - type: CEStatusEffectApplyEntityEffect
     frequency: 25
     effects:
@@ -62,6 +66,7 @@
   id: CEStatusEffectAlchemyFatigue
   name: fatigue
   components:
+  - type: CECleansable
   - type: CEStatusEffectApplyEntityEffect
     frequency: 2
     effects:
@@ -77,3 +82,17 @@
   - type: CESpeedModifyStatusEffect
     walk: 1.2
     sprint: 1.3
+
+# Drowsiness of the alchemy zone, upstream status marked as cleansable
+- type: entity
+  parent: StatusEffectDrowsiness
+  id: CEStatusEffectAlchemyDrowsiness
+  components:
+  - type: CECleansable
+
+# Hallucinations of the alchemy zone, upstream status marked as cleansable
+- type: entity
+  parent: StatusEffectSeeingRainbow
+  id: CEStatusEffectAlchemyRainbow
+  components:
+  - type: CECleansable
