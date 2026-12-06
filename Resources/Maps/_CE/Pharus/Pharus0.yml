@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/06/2026 12:12:50
-  entityCount: 1278
+  time: 12/06/2026 12:29:48
+  entityCount: 1260
 maps:
 - 1
 grids:
@@ -979,28 +979,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 34.5,-14.5
-- proto: CEBowlIron
-  entities:
-  - uid: 373
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.791672,-13.168773
-  - uid: 374
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.420454,-13.213751
-  - uid: 375
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.58919,-13.404905
-  - uid: 376
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.420454,-13.607304
 - proto: CEBucket
   entities:
   - uid: 954
@@ -1539,50 +1517,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 26.5,-10.5
-- proto: CEChestFilledHospitalWarden
-  entities:
-  - uid: 1095
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.5,-34.5
-    - type: EntityTableContainerFill
-      containers:
-        entity_storage: !type:AllSelector
-          children:
-          - !type:EntSelector
-            id: CERubberStampApproved
-            amount: !type:ConstantNumberSelector
-              value: 1
-            weight: 1
-            rolls: !type:ConstantNumberSelector
-              value: 1
-            requireAll: True
-            prob: 1
-            conditions: []
-          - !type:EntSelector
-            id: CERubberStampDenied
-            amount: !type:ConstantNumberSelector
-              value: 1
-            weight: 1
-            rolls: !type:ConstantNumberSelector
-              value: 1
-            requireAll: True
-            prob: 1
-            conditions: []
-          weight: 1
-          rolls: !type:ConstantNumberSelector
-            value: 1
-          requireAll: True
-          prob: 1
-          conditions: []
-- proto: CEChestFilledTavernmaster
-  entities:
-  - uid: 966
-    components:
-    - type: Transform
-      parent: 1
-      pos: 12.5,-16.5
 - proto: CEClockBig
   entities:
   - uid: 166
@@ -1644,13 +1578,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 27.867924,-10.596283
-- proto: CECookingPot
-  entities:
-  - uid: 368
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.434435,-14.85953
 - proto: CECraneBarrelSmallRum
   entities:
   - uid: 248
@@ -2196,13 +2123,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 7.5,-36.5
-- proto: CEFoodAgedCheeseWheel
-  entities:
-  - uid: 642
-    components:
-    - type: Transform
-      parent: 1
-      pos: 21.692339,-13.353297
 - proto: CEFoodApple
   entities:
   - uid: 388
@@ -2210,13 +2130,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 21.609093,-15.325594
-- proto: CEFoodBreadBun
-  entities:
-  - uid: 643
-    components:
-    - type: Transform
-      parent: 1
-      pos: 27.316975,-17.356295
 - proto: CEFoodCarrot
   entities:
   - uid: 644
@@ -2224,18 +2137,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 32.232296,-14.266877
-- proto: CEFoodDoughLarge
-  entities:
-  - uid: 618
-    components:
-    - type: Transform
-      parent: 1
-      pos: 22.314785,-13.240853
-  - uid: 641
-    components:
-    - type: Transform
-      parent: 1
-      pos: 22.464773,-13.450748
 - proto: CEFoodPotato
   entities:
   - uid: 389
@@ -2253,52 +2154,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 21.694084,-15.104038
-- proto: CEFork
-  entities:
-  - uid: 377
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 22.52675,-16.237026
-  - uid: 378
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 22.53175,-16.396946
-  - uid: 379
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 22.551748,-16.306992
-  - uid: 383
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 25.32068,-16.306992
-  - uid: 384
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 34.587505,-18.451393
-- proto: CEFryingPan
-  entities:
-  - uid: 359
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.574972,-15.329295
-- proto: CEGuidebookCookingRecipes
-  entities:
-  - uid: 211
-    components:
-    - type: Transform
-      parent: 1
-      pos: 21.238935,-15.366116
 - proto: CEHeater
   entities:
   - uid: 235
@@ -2515,6 +2370,78 @@ entities:
     - type: Transform
       parent: 1
       pos: 12.5,-37.5
+- proto: CELootMarkerTavern
+  entities:
+  - uid: 112
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-14.5
+  - uid: 123
+    components:
+    - type: Transform
+      parent: 1
+      pos: 21.5,-15.5
+  - uid: 154
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-15.5
+  - uid: 211
+    components:
+    - type: Transform
+      parent: 1
+      pos: 22.5,-13.5
+  - uid: 359
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-13.5
+  - uid: 368
+    components:
+    - type: Transform
+      parent: 1
+      pos: 27.5,-17.5
+  - uid: 369
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-10.5
+  - uid: 371
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,-18.5
+  - uid: 373
+    components:
+    - type: Transform
+      parent: 1
+      pos: 21.5,-13.5
+  - uid: 374
+    components:
+    - type: Transform
+      parent: 1
+      pos: 22.5,-17.5
+  - uid: 375
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-18.5
+  - uid: 376
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-17.5
+  - uid: 377
+    components:
+    - type: Transform
+      parent: 1
+      pos: 25.5,-16.5
+  - uid: 378
+    components:
+    - type: Transform
+      parent: 1
+      pos: 22.5,-16.5
 - proto: CEMailbox
   entities:
   - uid: 237
@@ -2522,11 +2449,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 11.5,-36.5
-  - uid: 698
+  - uid: 370
     components:
     - type: Transform
       parent: 1
-      pos: 18.5,-10.5
+      pos: 19.5,-11.5
   - uid: 1097
     components:
     - type: Transform
@@ -2606,13 +2533,6 @@ entities:
           ent: null
           showEnts: False
           occludes: False
-- proto: CEMetalBeerMug
-  entities:
-  - uid: 123
-    components:
-    - type: Transform
-      parent: 1
-      pos: 22.65009,-17.400265
 - proto: CEPaper
   entities:
   - uid: 1096
@@ -4053,28 +3973,6 @@ entities:
       pos: 37.5,-26.5
     - type: Fixtures
       fixtures: {}
-- proto: CEPlateIron
-  entities:
-  - uid: 369
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.397955,-13.843436
-  - uid: 370
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.420454,-14.236989
-  - uid: 371
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.600437,-14.045835
-  - uid: 372
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.780422,-13.820947
 - proto: CEPottedPlant1
   entities:
   - uid: 646
@@ -4387,65 +4285,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.5,-20.5
-- proto: CESpoon
-  entities:
-  - uid: 380
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 22.19253,-15.512388
-  - uid: 381
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 22.162533,-15.442423
-  - uid: 382
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 22.05754,-15.2875
-  - uid: 385
-    components:
-    - type: Transform
-      parent: 1
-      pos: 27.6404,-17.327034
-- proto: CESteelBeerMug
-  entities:
-  - uid: 112
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.600437,-14.49561
-  - uid: 154
-    components:
-    - type: Transform
-      parent: 1
-      pos: 22.312618,-17.658886
-  - uid: 858
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.836668,-14.338188
-- proto: CESteelWoodBeerMug
-  entities:
-  - uid: 699
-    components:
-    - type: Transform
-      parent: 1
-      pos: 22.380112,-16.736609
-  - uid: 856
-    components:
-    - type: Transform
-      parent: 1
-      pos: 22.62759,-16.905512
-  - uid: 906
-    components:
-    - type: Transform
-      parent: 1
-      pos: 22.346365,-17.197865
 - proto: CETableWoodenCounter
   entities:
   - uid: 3
@@ -4608,6 +4447,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 22.5,-13.5
+  - uid: 372
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-10.5
   - uid: 972
     components:
     - type: Transform

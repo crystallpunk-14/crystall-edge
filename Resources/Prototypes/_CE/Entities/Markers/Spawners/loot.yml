@@ -95,3 +95,33 @@
     weights:
       Hospital: 10
       HospitalVials: 3
+
+- type: entity
+  id: CELootMarkerTavern
+  parent: CELootMarkerBase
+  suffix: Tavern
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Consumable/Drinks/beer_mug_1.rsi
+      state: icon-0
+  - type: CELootReceiver
+    weights:
+      Tavern: 10
+      CityGeneral: 1
+
+- type: entity
+  id: CELootMarkerGarden
+  parent: CELootMarkerBase
+  suffix: Garden
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Consumable/Food/wheat.rsi
+      state: seeds
+  - type: CELootReceiver
+    weights:
+      Garden: 10
+      CityGeneral: 1
