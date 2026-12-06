@@ -2122,3 +2122,16 @@
   id: 1175
   time: '2026-12-05T23:22:49.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/628
+- author: TheShuEd
+  changes:
+  - message: A cleansing mixture has been added that removes other reagents from the
+      blood, clears status effects, and cleans up puddles and footsteps from the floor.
+    type: Add
+  - message: Removed priest secret role!
+    type: Remove
+  - message: Stirring with a spoon is no longer required for alchemy, which effectively
+      cuts the number of required steps in half.
+    type: Tweak
+  id: 1176
+  time: '2026-12-06T14:28:40.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/630
