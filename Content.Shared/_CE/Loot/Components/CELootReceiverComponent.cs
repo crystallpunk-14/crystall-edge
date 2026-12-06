@@ -30,10 +30,10 @@ public sealed partial class CELootReceiverComponent : Component
     public int? Capacity;
 
     /// <summary>
-    /// Random scatter radius for items spawned on the floor. Not used for containers.
+    /// Random scatter radius per axis for items spawned on the floor. Not used for containers.
     /// </summary>
     [DataField]
-    public float ScatterRadius = 0.2f;
+    public Vector2 Scatter = new(0.4f, 0.2f);
 
     /// <summary>
     /// Constant offset for items spawned on the floor. Markers usually sit on tables, whose sprites are shifted up by perspective.

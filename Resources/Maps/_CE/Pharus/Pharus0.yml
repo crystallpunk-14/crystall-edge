@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/06/2026 11:42:17
-  entityCount: 1277
+  time: 12/06/2026 12:12:50
+  entityCount: 1278
 maps:
 - 1
 grids:
@@ -1539,33 +1539,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 26.5,-10.5
-- proto: CEChestFilledDoctor
-  entities:
-  - uid: 1037
-    components:
-    - type: Transform
-      parent: 1
-      pos: 17.5,-34.5
-  - uid: 1039
-    components:
-    - type: Transform
-      parent: 1
-      pos: 16.5,-34.5
-  - uid: 1058
-    components:
-    - type: Transform
-      parent: 1
-      pos: 15.5,-34.5
-  - uid: 1063
-    components:
-    - type: Transform
-      parent: 1
-      pos: 20.5,-40.5
-  - uid: 1064
-    components:
-    - type: Transform
-      parent: 1
-      pos: 16.5,-40.5
 - proto: CEChestFilledHospitalWarden
   entities:
   - uid: 1095
@@ -2319,13 +2292,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 18.574972,-15.329295
-- proto: CEGuidebookAlchemy
-  entities:
-  - uid: 1179
-    components:
-    - type: Transform
-      parent: 1
-      pos: 21.273039,-38.92969
 - proto: CEGuidebookCookingRecipes
   entities:
   - uid: 211
@@ -2517,6 +2483,38 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,-20.5
+- proto: CELootMarkerHospital
+  entities:
+  - uid: 1051
+    components:
+    - type: Transform
+      parent: 1
+      pos: 16.5,-34.5
+  - uid: 1052
+    components:
+    - type: Transform
+      parent: 1
+      pos: 17.5,-34.5
+  - uid: 1058
+    components:
+    - type: Transform
+      parent: 1
+      pos: 15.5,-34.5
+  - uid: 1063
+    components:
+    - type: Transform
+      parent: 1
+      pos: 21.5,-38.5
+  - uid: 1064
+    components:
+    - type: Transform
+      parent: 1
+      pos: 21.5,-39.5
+  - uid: 1205
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.5,-37.5
 - proto: CEMailbox
   entities:
   - uid: 237
@@ -4105,18 +4103,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 30.5,-15.5
-- proto: CEPulseAmulet
-  entities:
-  - uid: 1051
-    components:
-    - type: Transform
-      parent: 1
-      pos: 21.521496,-38.36902
-  - uid: 1052
-    components:
-    - type: Transform
-      parent: 1
-      pos: 21.690231,-38.58266
 - proto: CEPulseProjector
   entities:
   - uid: 1034
@@ -4699,6 +4685,16 @@ entities:
       pos: 2.5,-21.5
 - proto: CETableWoodenMetallicCounter
   entities:
+  - uid: 1037
+    components:
+    - type: Transform
+      parent: 1
+      pos: 16.5,-34.5
+  - uid: 1039
+    components:
+    - type: Transform
+      parent: 1
+      pos: 15.5,-34.5
   - uid: 1048
     components:
     - type: Transform
@@ -4709,6 +4705,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 21.5,-39.5
+  - uid: 1179
+    components:
+    - type: Transform
+      parent: 1
+      pos: 17.5,-34.5
 - proto: CETableWoodenRound
   entities:
   - uid: 155

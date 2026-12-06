@@ -18,6 +18,10 @@
   equipment:
     belt: CEKeyRingBrigadier
     pocket1: CEWalletFilledBrigadier
+  storage:
+    back:
+    - CERubberStampApproved
+    - CERubberStampDenied
 
 - type: entity
   id: CEWalletFilledBrigadier
@@ -33,33 +37,6 @@
     - id: CECoinSilver1
     - id: CECoinSilver1
     - id: CECoinCopper10
-
-- type: entity
-  id: CEChestFilledBrigadier
-  parent: CEGoldChest
-  suffix: Filled, Brigadier
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage: !type:AllSelector
-        children:
-        - id: CEClothingEyesMiningGlasses
-        - id: CEClothingEyesEnergyScanner
-        - id: CECrowbar
-        - id: CEWrench
-        - id: CEScrewdriver
-        - id: CEBigBrassPipe30
-        - id: CEMediumBrassPipe30
-        - id: CEWeaponPickaxeIron
-        - id: CEBrassBar10
-        - id: CEIronBar10
-        - id: CERubberStampApproved
-        - id: CERubberStampDenied
-        - id: CEThirdArm
-        - id: CEThirdArmModuleManipulation
-        - id: CEThirdArmModuleMining
-        - id: CEKeyRingTechnician # spare keys for hired staff
-        - id: CEKeyRingTechnician
 
 - type: entity
   id: CEBedsideTableFilledBrigadier

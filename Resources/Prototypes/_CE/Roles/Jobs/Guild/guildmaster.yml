@@ -18,6 +18,10 @@
   equipment:
     belt: CEKeyRingGuildmaster
     pocket1: CEWalletFilledGuildmaster
+  storage:
+    back:
+    - CERubberStampApproved
+    - CERubberStampDenied
 
 - type: entity
   id: CEWalletFilledGuildmaster

@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/06/2026 11:42:18
-  entityCount: 1727
+  time: 12/06/2026 12:12:51
+  entityCount: 1690
 maps:
 - 1
 grids:
@@ -214,29 +214,6 @@ entities:
       pos: 33.5,-27.5
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEAlchemyInjector
-  entities:
-  - uid: 1530
-    components:
-    - type: Transform
-      parent: 1
-      pos: 16.490261,-40.229298
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1540
-    components:
-    - type: Transform
-      parent: 1
-      pos: 16.580254,-40.330498
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1541
-    components:
-    - type: Transform
-      parent: 1
-      pos: 16.681496,-40.476673
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEArmchairDarkPillowGreen
   entities:
   - uid: 274
@@ -412,14 +389,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 12.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1586
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 12.5,-39.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEBaseKeyRing
@@ -2066,23 +2035,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 8.5,-22.5
-- proto: CEBola
-  entities:
-  - uid: 1082
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 8.809884,-36.01319
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1083
-    components:
-    - type: Transform
-      parent: 1
-      pos: 8.533241,-35.919903
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEBrassPot
   entities:
   - uid: 1495
@@ -2629,15 +2581,6 @@ entities:
       pos: 6.5,-37.5
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEChestFilledSheriff
-  entities:
-  - uid: 115
-    components:
-    - type: Transform
-      parent: 1
-      pos: 6.5,-36.5
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEClockBig
   entities:
   - uid: 1384
@@ -2917,22 +2860,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,-9.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEDropper
-  entities:
-  - uid: 1534
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.597663,-34.28972
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1535
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.665157,-34.492115
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEEngineeringTable
@@ -3286,20 +3213,6 @@ entities:
       pos: -2.8903108,-32.77713
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 1561
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.311289,-39.267433
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1562
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.699765,-35.489323
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEFoodAppleSlice
   entities:
   - uid: 857
@@ -3377,39 +3290,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 37.5,-29.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEGuidebookAlchemy
-  entities:
-  - uid: 1536
-    components:
-    - type: Transform
-      parent: 1
-      rot: -2.220446049250313E-16 rad
-      pos: 19.283092,-40.319363
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1537
-    components:
-    - type: Transform
-      parent: 1
-      pos: 19.043114,-40.499344
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1538
-    components:
-    - type: Transform
-      parent: 1
-      pos: 15.151602,-37.347744
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEHandLabeler
-  entities:
-  - uid: 1579
-    components:
-    - type: Transform
-      parent: 1
-      pos: 15.496669,-37.29641
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEIndustrialPress
@@ -3814,6 +3694,95 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,-22.5
+- proto: CELootMarkerHospital
+  entities:
+  - uid: 115
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,-37.5
+  - uid: 1047
+    components:
+    - type: Transform
+      parent: 1
+      pos: 18.5,-40.5
+  - uid: 1067
+    components:
+    - type: Transform
+      parent: 1
+      pos: 19.5,-40.5
+  - uid: 1081
+    components:
+    - type: Transform
+      parent: 1
+      pos: 15.5,-36.5
+  - uid: 1082
+    components:
+    - type: Transform
+      parent: 1
+      pos: 20.5,-40.5
+  - uid: 1083
+    components:
+    - type: Transform
+      parent: 1
+      pos: 17.5,-40.5
+  - uid: 1094
+    components:
+    - type: Transform
+      parent: 1
+      pos: 15.5,-37.5
+  - uid: 1136
+    components:
+    - type: Transform
+      parent: 1
+      pos: 13.5,-34.5
+  - uid: 1137
+    components:
+    - type: Transform
+      parent: 1
+      pos: 20.5,-39.5
+  - uid: 1534
+    components:
+    - type: Transform
+      parent: 1
+      pos: 16.5,-40.5
+  - uid: 1536
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-35.5
+  - uid: 1537
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-34.5
+  - uid: 1541
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,-36.5
+- proto: CELootMarkerSheriff
+  entities:
+  - uid: 943
+    components:
+    - type: Transform
+      parent: 1
+      pos: 8.5,-36.5
+  - uid: 983
+    components:
+    - type: Transform
+      parent: 1
+      pos: 7.5,-37.5
+  - uid: 1093
+    components:
+    - type: Transform
+      parent: 1
+      pos: 8.5,-35.5
+  - uid: 1540
+    components:
+    - type: Transform
+      parent: 1
+      pos: 8.5,-37.5
 - proto: CEMailbox
   entities:
   - uid: 1602
@@ -4019,22 +3988,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 15.5,-20.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEMortar
-  entities:
-  - uid: 983
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.179164,-34.490986
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1589
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.353938,-36.79711
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEMoss
@@ -4247,27 +4200,6 @@ entities:
       pos: 29.878311,-28.350584
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 1544
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.425095,-40.274273
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1545
-    components:
-    - type: Transform
-      parent: 1
-      pos: 17.480175,-40.476673
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1546
-    components:
-    - type: Transform
-      parent: 1
-      pos: 17.10896,-40.38672
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 1580
     components:
     - type: Transform
@@ -4277,20 +4209,6 @@ entities:
       currentZLevel: -2
 - proto: CEPaperFolderBlue
   entities:
-  - uid: 1542
-    components:
-    - type: Transform
-      parent: 1
-      pos: 17.952637,-40.229298
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1543
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.098873,-40.420452
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 1581
     components:
     - type: Transform
@@ -4372,41 +4290,11 @@ entities:
       pos: 31.52067,-25.472023
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 1547
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.762566,-40.251785
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1548
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.863808,-40.420452
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 1582
     components:
     - type: Transform
       parent: 1
       pos: 17.641483,-35.012608
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEPestle
-  entities:
-  - uid: 1578
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.021677,-34.29608
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1590
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.590168,-37.03324
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEPipeBrassBig
@@ -6130,31 +6018,6 @@ entities:
       pos: 6.5,-27.5
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CERope
-  entities:
-  - uid: 1067
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 8.679895,-35.500114
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1081
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 8.673229,-35.613388
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1094
-    components:
-    - type: Transform
-      parent: 1
-      pos: 8.646565,-35.3202
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CERoundPortal
   entities:
   - uid: 214
@@ -6376,33 +6239,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 25.5,-17.5
-- proto: CESpoon
-  entities:
-  - uid: 1583
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 14.546502,-37.3579
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1584
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 14.366518,-37.222965
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CESyringe
-  entities:
-  - uid: 1557
-    components:
-    - type: Transform
-      parent: 1
-      pos: 19.520876,-40.336624
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CETableWooden
   entities:
   - uid: 434
@@ -6801,15 +6637,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -3.5,-20.5
-- proto: CETableWoodenRound
-  entities:
-  - uid: 1560
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.5,-39.5
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CETradeTableAlcohol
   entities:
   - uid: 872
@@ -7190,168 +7017,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 8.5,-31.5
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialAlchemyBomb
-  entities:
-  - uid: 1563
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.246793,-34.863434
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1564
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.456775,-35.07333
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialMedium
-  entities:
-  - uid: 1565
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.794246,-34.37618
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialMediumAlchemyMixture
-  entities:
-  - uid: 1549
-    components:
-    - type: Transform
-      parent: 1
-      pos: 20.731756,-39.308025
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1550
-    components:
-    - type: Transform
-      parent: 1
-      pos: 20.356789,-39.31552
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialMediumAmanitaJuice
-  entities:
-  - uid: 1551
-    components:
-    - type: Transform
-      parent: 1
-      pos: 20.731756,-39.690334
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialMediumSilverNeedle
-  entities:
-  - uid: 1552
-    components:
-    - type: Transform
-      parent: 1
-      pos: 20.349289,-39.667843
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialSkull
-  entities:
-  - uid: 1566
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.471774,-34.421158
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialSkullBloodGoblin
-  entities:
-  - uid: 1585
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 13.714766,-39.202183
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialSmall
-  entities:
-  - uid: 1567
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.134303,-34.346195
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1568
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.456775,-34.7285
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialSmallChromiumSlime
-  entities:
-  - uid: 1553
-    components:
-    - type: Transform
-      parent: 1
-      pos: 20.326792,-40.057648
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialSmallLumishroomSap
-  entities:
-  - uid: 1554
-    components:
-    - type: Transform
-      parent: 1
-      pos: 20.56677,-40.05015
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialSmallStoneHeart
-  entities:
-  - uid: 1555
-    components:
-    - type: Transform
-      parent: 1
-      pos: 20.799252,-40.042656
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialStar
-  entities:
-  - uid: 1556
-    components:
-    - type: Transform
-      parent: 1
-      pos: 19.910843,-40.216686
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1569
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.809244,-34.9309
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEVialTiny
-  entities:
-  - uid: 1570
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 11.411779,-35.41816
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1571
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.516769,-35.545593
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1572
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 11.351784,-35.500618
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEWallBrass
@@ -8049,13 +7714,6 @@ entities:
       pos: 17.5,-41.5
     - type: CEZPhysics
       currentZLevel: -2
-  - uid: 943
-    components:
-    - type: Transform
-      parent: 1
-      pos: 21.5,-40.5
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 948
     components:
     - type: Transform
@@ -8245,6 +7903,13 @@ entities:
       pos: 38.5,-27.5
     - type: CEZPhysics
       currentZLevel: -2
+  - uid: 1518
+    components:
+    - type: Transform
+      parent: 1
+      pos: 21.5,-40.5
+    - type: CEZPhysics
+      currentZLevel: -2
   - uid: 1558
     components:
     - type: Transform
@@ -8259,16 +7924,24 @@ entities:
       pos: 11.5,-40.5
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEWallmountBarShelf
+- proto: CEWallmountBarShelfLootHospital
   entities:
-  - uid: 1047
+  - uid: 1530
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 16.5,-36.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 1538
     components:
     - type: Transform
       parent: 1
       pos: 11.5,-34.5
     - type: Fixtures
       fixtures: {}
-  - uid: 1518
+  - uid: 1539
     components:
     - type: Transform
       parent: 1
@@ -11409,33 +11082,6 @@ entities:
       pos: 36.46483,-35.57477
     - type: CEZPhysics
       currentZLevel: -2
-- proto: CEWeaponGunJustice
-  entities:
-  - uid: 1093
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 8.282762,-36.617054
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 1136
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 8.665228,-36.504612
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponGunPeacekeeper
-  entities:
-  - uid: 1137
-    components:
-    - type: Transform
-      parent: 1
-      pos: 7.9527893,-37.291718
-    - type: CEZPhysics
-      currentZLevel: -2
 - proto: CEWeaponHammerIron
   entities:
   - uid: 1410
@@ -11443,16 +11089,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 36.344837,-35.267426
-    - type: CEZPhysics
-      currentZLevel: -2
-- proto: CEWeaponMaceTwoHandedSheriff
-  entities:
-  - uid: 1102
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 8.267762,-35.582573
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEWeaponPickaxeIron
@@ -11677,13 +11313,6 @@ entities:
       currentZLevel: -2
 - proto: CEWoodenBedLight
   entities:
-  - uid: 1539
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.5,-38.5
-    - type: CEZPhysics
-      currentZLevel: -2
   - uid: 1608
     components:
     - type: Transform
@@ -11713,6 +11342,22 @@ entities:
     - type: Transform
       parent: 1
       pos: -3.5,-17.5
+    - type: CEZPhysics
+      currentZLevel: -2
+- proto: CEWoodenChestLootHospitalLab
+  entities:
+  - uid: 1102
+    components:
+    - type: Transform
+      parent: 1
+      pos: 13.5,-39.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 1535
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.5,-39.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CEWoodenDoor

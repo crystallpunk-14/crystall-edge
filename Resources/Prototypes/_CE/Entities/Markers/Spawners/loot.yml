@@ -6,7 +6,7 @@
   categories: [ ForkFiltered, Spawner ]
   components:
   - type: Sprite
-    sprite: _CE/Markers/jobs.rsi
+    sprite: _CE/Markers/loot.rsi
     snapCardinals: true
     layers:
     - state: green
@@ -16,7 +16,8 @@
     fill: !type:ConstantNumberSelector
       value: 0
 
-# Leaks: every marker accepts other groups with a low weight, so loot sometimes ends up outside its department.
+# Every marker shows an icon of an item that represents its group on top of the frame.
+# Leaks: markers of department groups accept other groups with a low weight, so loot sometimes ends up outside its department.
 
 - type: entity
   id: CELootMarkerCityGeneral
@@ -24,7 +25,10 @@
   suffix: City
   components:
   - type: Sprite
-    color: Gray
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Materials/Currency/coin_gp.rsi
+      state: coin10
   - type: CELootReceiver
     weights:
       CityGeneral: 10
@@ -36,7 +40,10 @@
   suffix: Engineering
   components:
   - type: Sprite
-    color: Orange
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Tools/wrench.rsi
+      state: icon
   - type: CELootReceiver
     weights:
       Engineering: 10
@@ -49,7 +56,42 @@
   suffix: Engineering warehouse
   components:
   - type: Sprite
-    color: Red
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Materials/Metals/brass_bar.rsi
+      state: bar
   - type: CELootReceiver
     weights:
       EngineeringWarehouse: 1
+
+# Only for the sheriff armory: no leaks, so guaranteed items of this group land exactly here.
+- type: entity
+  id: CELootMarkerSheriff
+  parent: CELootMarkerBase
+  suffix: Sheriff armory
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Tools/Weapons/Guns/peacekeeper.rsi
+      state: icon
+      scale: 0.75, 0.75
+  - type: CELootReceiver
+    weights:
+      Sheriff: 1
+
+# Hospital tables: alchemy tools, and vials with a lower weight
+- type: entity
+  id: CELootMarkerHospital
+  parent: CELootMarkerBase
+  suffix: Hospital
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _CE/Objects/Specific/Alchemy/vial_small.rsi
+      state: vial
+  - type: CELootReceiver
+    weights:
+      Hospital: 10
+      HospitalVials: 3

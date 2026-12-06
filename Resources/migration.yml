@@ -314,7 +314,7 @@ CESpawnPointGuardCommander: null
 
 # Investigator renamed to Sheriff
 CEBedsideTableFilledInvestigator: CEBedsideTableFilledSheriff
-CEChestFilledInvestigator: CEChestFilledSheriff
+CEChestFilledInvestigator: null
 CEClothingCloakMantleInvestigator: CEClothingCloakSheriff
 CEClothingMaskInvestigator: null
 CEIronDoorInvestigatorHall: CEIronDoorSheriffHall
@@ -467,6 +467,13 @@ CEKeyUniversal: CESkeletonKey
 # 2026-12-06
 CESmallWoodenCrateLootEngineering: CEWoodenChestLootEngineering
 CESmallWoodenCrateLootEngineeringWarehouse: CEWoodenChestLootEngineeringWarehouse
+
+CEChestFilledTechnician: null
+CEChestFilledSheriff: null
+CEChestFilledDoctor: null
+CEChestFilledBrigadier: null
+CEChestFilledHospitalWarden: null
+CEChestFilledTavernmaster: null
 
 # CrystallEdge migration zone end
 

@@ -38,3 +38,35 @@
     weights:
       Engineering: 10
       CityGeneral: 1
+
+# Hospital laboratory: holds the starting stock of alchemy reagents
+- type: entity
+  id: CEWoodenChestLootHospitalLab
+  parent: CEWoodenChest
+  suffix: Loot, Hospital laboratory
+  components:
+  - type: EntityStorage
+    capacity: 40
+  - type: CELootReceiver
+    fill: !type:ConstantNumberSelector
+      value: 0
+    capacity: 40
+    weights:
+      HospitalLab: 1
+
+# Shelf for vials: the whitelist keeps everything except vials out, loot distribution just skips what does not fit.
+- type: entity
+  id: CEWallmountBarShelfLootHospital
+  parent: CEWallmountBarShelf
+  suffix: Loot, Hospital vials
+  components:
+  - type: Storage
+    whitelist:
+      tags:
+      - CEVial
+  - type: CELootReceiver
+    fill: !type:RangeNumberSelector
+      range: 2, 4
+    capacity: 10
+    weights:
+      HospitalVials: 1

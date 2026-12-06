@@ -176,8 +176,8 @@ public sealed partial class CELootDistributionSystem : EntitySystem
         // Only loose items are scattered, items inside containers stay at the container
         if (!isStorage && !isEntityStorage)
         {
-            var radius = receiver.Comp.ScatterRadius;
-            var offset = receiver.Comp.Offset + new Vector2(_random.NextFloat(-radius, radius), _random.NextFloat(-radius, radius));
+            var scatter = receiver.Comp.Scatter;
+            var offset = receiver.Comp.Offset + new Vector2(_random.NextFloat(-scatter.X, scatter.X), _random.NextFloat(-scatter.Y, scatter.Y));
             coords = coords.Offset(offset);
         }
 

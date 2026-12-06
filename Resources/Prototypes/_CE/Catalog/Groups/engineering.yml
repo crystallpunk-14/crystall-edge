@@ -1,6 +1,3 @@
-# Loot groups. Guaranteed items are placed exactly once per round on a receiver accepting the group.
-# Endless is the random background loot used to fill receivers up to their fill amount.
-
 - type: lootGroup
   id: CityGeneral
   endless: !type:NestedSelector
