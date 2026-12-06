@@ -129,6 +129,10 @@ public abstract partial class CESharedZLevelsSystem
                 if (!_zHighGroundQuery.TryComp(uid, out var heightComp))
                     continue;
 
+                // Destroyed high ground lingers until the end of the tick: what it drops lands on the floor, not on it.
+                if (EntityManager.IsQueuedForDeletion(uid.Value))
+                    continue;
+
                 var dir = Transform(uid.Value).LocalRotation.GetCardinalDir();
 
                 var gridLocal = _map.WorldToLocal(gridUid, grid, worldPos);
