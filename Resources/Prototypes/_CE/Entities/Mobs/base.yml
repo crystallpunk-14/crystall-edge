@@ -145,6 +145,8 @@
       range: 12
     - type: CEMurkedSoulSpeech
     - type: CEMurkedSoulSpeechAccent
+    - type: FootstepModifier
+      footstepSoundCollection: null # Silent footstep
 
 - type: entity
   id: CEMobCombat

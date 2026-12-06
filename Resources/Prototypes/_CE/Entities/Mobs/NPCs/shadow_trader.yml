@@ -50,6 +50,8 @@
   - type: MobMover
   - type: LagCompensation
   - type: CEZPhysics
+  - type: FootstepModifier
+    footstepSoundCollection: null # Silent footstep
   - type: MovementSpeedModifier
     baseSprintSpeed: 1
     baseAcceleration: 5

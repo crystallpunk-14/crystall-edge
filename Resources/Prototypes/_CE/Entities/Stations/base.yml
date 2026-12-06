@@ -60,3 +60,5 @@
       dissolved: 1
       overlayEnabled: false
       soundEnabled: false
+    - type: FootstepModifier
+      footstepSoundCollection: null # Silent footstep
