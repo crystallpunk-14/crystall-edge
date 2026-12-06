@@ -154,6 +154,14 @@
   - !type:CETradeSpawnReward
     proto: CEVialAlchemyBomb
 
+- type: tradeOffer
+  id: BuyBradCleansingBomb
+  shop: ApothecariesGuild
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialAlchemyBombBradCleansing
+
 # Brad's mixtures
 
 - type: tradeOffer

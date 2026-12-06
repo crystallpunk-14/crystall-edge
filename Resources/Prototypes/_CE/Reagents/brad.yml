@@ -122,3 +122,30 @@
       - !type:ApplyStatusEffect
         statusEffect: CEStatusEffectAlchemySlowdown
         duration: 10
+
+# Cleansing solution for Brad's bomb: the cleansing zone of alchemy at about half strength, as a single reagent.
+- type: reagent
+  id: CEBradCleansingSolution
+  name: ce-reagent-name-brad-cleansing
+  group: Medicine
+  desc: ce-reagent-desc-brad-cleansing
+  physicalDesc: reagent-physical-desc-opaque
+  color: "#f4f4f0"
+  pricePerUnit: 0.325
+  worksOnTheDead: true
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      ceEffects:
+      - !type:CleanseStatusEffects
+        seconds: 1.5
+      - !type:PurgeBloodstream
+        rate: 0.5
+        excluded: CEBradCleansingSolution
+  tileReactions:
+  - !type:CleanTileReaction
+    cleanCost: 0.1
+  - !type:CleanDecalsReaction
+    cleanCost: 0.25
+  - !type:CEFootprintCleanTileReaction
+    cleanCost: 0.25

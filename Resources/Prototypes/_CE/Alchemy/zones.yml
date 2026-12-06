@@ -156,7 +156,7 @@
   dangerous: true
   effects:
   - !type:ApplyStatusEffect
-    statusEffect: StatusEffectDrowsiness
+    statusEffect: CEStatusEffectAlchemyDrowsiness
     duration: 20
 
 - type: alchemyZone
@@ -178,7 +178,7 @@
   dangerous: true
   effects:
   - !type:ApplyStatusEffect
-    statusEffect: StatusEffectSeeingRainbow
+    statusEffect: CEStatusEffectAlchemyRainbow
     duration: 150 # the overlay strength grows with the time left and is invisible under 10 seconds
 
 - type: alchemyZone
@@ -191,3 +191,22 @@
   - !type:ApplyStatusEffect
     statusEffect: CEStatusEffectAlchemyFatigue
     duration: 40
+
+- type: alchemyZone
+  id: Cleansing
+  name: ce-alchemy-zone-cleansing
+  color: "#9fd8f0"
+  weight: 1.25
+  effects:
+  - !type:CleanseStatusEffects
+    seconds: 3
+  - !type:PurgeBloodstream
+    rate: 1
+    excluded: CEAlchemyMixture
+  tileEffects:
+  - !type:CleanTileReaction
+    cleanCost: 0.1
+  - !type:CleanDecalsReaction
+    cleanCost: 0.25
+  - !type:CEFootprintCleanTileReaction
+    cleanCost: 0.25

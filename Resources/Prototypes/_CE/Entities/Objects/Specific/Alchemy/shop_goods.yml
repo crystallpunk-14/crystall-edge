@@ -167,3 +167,19 @@
       reagents:
       - ReagentId: CEBloodSilva
         Quantity: 20
+
+# Bomb with Brad's cleansing solution, thrown to wash an area with a cloud
+- type: entity
+  id: CEVialAlchemyBombBradCleansing
+  parent: CEVialAlchemyBomb
+  name: Brad's cleansing bomb
+  description: A vial of white solution that bursts into a cleansing cloud when thrown.
+  suffix: Brad cleansing
+  components:
+  - type: Solution
+    id: vial
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: CEBradCleansingSolution
+        Quantity: 20
