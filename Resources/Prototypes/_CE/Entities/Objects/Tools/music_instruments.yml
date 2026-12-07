@@ -5,6 +5,8 @@
   description: A compact musical wind instrument, popular in villages as well as with large musical troupes.
   categories: [ ForkFiltered ]
   components:
+  - type: StaticPrice
+    price: 5
   - type: Instrument
     program: 75
   - type: Sprite
@@ -27,6 +29,8 @@
   description: A common stringed instrument throughout Sylate, popular with various bards and musical troupes.
   categories: [ ForkFiltered ]
   components:
+  - type: StaticPrice
+    price: 5
   - type: Instrument
     program: 46
   - type: Sprite
@@ -58,6 +62,8 @@
   description: A legend among bards.
   categories: [ ForkFiltered ]
   components:
+  - type: StaticPrice
+    price: 5
   - type: Instrument
     program: 24
   - type: Sprite
@@ -117,6 +123,8 @@
   description: A true weapon for brutal rock skeletons. What does "rock" mean?
   categories: [ ForkFiltered ]
   components:
+  - type: StaticPrice
+    price: 20
   - type: Instrument
     program: 27
   - type: Sprite

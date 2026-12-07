@@ -1,0 +1,77 @@
+- type: tradeOffer
+  id: BuyGauze
+  list: General
+  category: TradeMedicine
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEGauze1
+
+- type: tradeOffer
+  id: BuyHerbalOintment
+  list: General
+  category: TradeMedicine
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEHerbalOintment1
+
+- type: tradeOffer
+  id: BuyBradCleansingBomb
+  list: General
+  category: TradeMedicine
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialAlchemyBombBradCleansing
+
+- type: tradeOffer
+  id: BuyBradHealingMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-healing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradHealing
+
+- type: tradeOffer
+  id: BuyBradBurnMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-burn
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradBurn
+
+- type: tradeOffer
+  id: BuyBradBloodMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-blood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradBlood
+
+- type: tradeOffer
+  id: BuyBradStaminaMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-stamina
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradStamina
+
+- type: tradeOffer
+  id: BuyBradHasteMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-haste
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradHaste
+
+- type: tradeOffer
+  id: BuyBradManaMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-mana
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradMana

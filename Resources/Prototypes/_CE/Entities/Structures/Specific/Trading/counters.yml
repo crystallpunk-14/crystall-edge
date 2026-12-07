@@ -1,0 +1,61 @@
+- type: entity
+  id: CETradeCounter
+  name: shadow counter
+  description: Shadows trade across it until dawn.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Fixtures
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+    sprite: _CE/Structures/Furniture/trade_counter.rsi
+    layers:
+    - state: base
+  - type: Icon
+    sprite: _CE/Structures/Furniture/trade_counter.rsi
+    state: base
+  - type: CEMurkDissolvingStatus
+    dissolved: 0.75
+    overlayEnabled: false
+    soundEnabled: false
+  - type: CETradeCounter
+  - type: ActivatableUI
+    key: enum.CETradeCounterUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CETradeCounterUiKey.Key:
+        type: CETradeCounterBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - CETradeGuideEN
+    - CETradeGuideRU
+
+- type: entity
+  parent: MarkerBase
+  id: CETradeCounterMarker
+  name: shop counter marker
+  description: A shop counter appears here for the night.
+  categories: [ ForkFiltered, Spawner ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+    layers:
+    - sprite: _CE/Structures/Furniture/trade_counter.rsi
+      state: base
+    - sprite: _CE/Mobs/ghost.rsi
+      state: base
+      color: "#1a1a1acc"
+  - type: CETradeCounterMarker

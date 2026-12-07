@@ -1,0 +1,121 @@
+- type: tradeOffer
+  id: BuySeedWheat
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedWheat
+
+- type: tradeOffer
+  id: BuySeedPumpkin
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedPumpkin
+
+- type: tradeOffer
+  id: BuySeedCabbage
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedCabbage
+
+- type: tradeOffer
+  id: BuySeedCucumber
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedCucumber
+
+- type: tradeOffer
+  id: BuySeedTomato
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedTomato
+
+- type: tradeOffer
+  id: BuySeedPepper
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedPepper
+
+- type: tradeOffer
+  id: BuySeedCarrot
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedCarrot
+
+- type: tradeOffer
+  id: BuySeedCotton
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedCotton
+
+- type: tradeOffer
+  id: BuySeedSunflower
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedSunflower
+
+- type: tradeOffer
+  id: BuySeedCorn
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedCorn
+
+- type: tradeOffer
+  id: BuySeedAppleTree
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedAppleTree
+
+- type: tradeOffer
+  id: BuyFloorTileGrass
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFloorTileGrass
+
+- type: tradeOffer
+  id: BuyFloorTileGrassAutumn
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFloorTileGrassAutumn
+
+- type: tradeOffer
+  id: BuyFloorTileMycelium
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFloorTileMycelium
+
+- type: tradeOffer
+  id: BuySeedEnergyIvy
+  list: General
+  category: TradeGarden
+  chance: 0.3
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedEnergyIvy

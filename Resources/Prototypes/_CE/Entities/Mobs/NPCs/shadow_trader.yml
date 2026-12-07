@@ -31,7 +31,7 @@
   id: CEMobShadowTrader
   abstract: true
   name: shadow trader
-  description: A silent shade that keeps the shop shelves stocked.
+  description: A shade from the rift. It lays out goods and minds the shop counters until dawn.
   components:
   - type: Fixtures
     fixtures:
@@ -71,6 +71,7 @@
     memoryDuration: 600
     components:
     - type: CEShadowRift
+    - type: CETradeCounter
     - type: CETradeTable
       slots: [] # required field, only the component type matters here
     - type: NpcFactionMember

@@ -221,17 +221,17 @@ ent-CEClothingHeadBandanaAlchemist = платок алхимика
 ent-CEClothingHeadBeretAlchemist = берет алхимика
     .desc = Учёный берет, носимый практикующими магами алхимии. Ткань, кажется, мерцает следами древних знаний.
 
-ent-CEClothingHeadBeretGuild = берет гильдии приключенцев
-    .desc = Отличительный берет, носимый членами гильдии приключенцев.
+ent-CEClothingHeadBeretGuild = зелёный берет
+    .desc = Зелёный берет.
 
-ent-CEClothingHeadBeretGuildBlue = синий берет рабочего гильдии
-    .desc = Синий берет, носимый рабочими гильдии приключенцев.
+ent-CEClothingHeadBeretGuildBlue = синий берет
+    .desc = Синий берет.
 
-ent-CEClothingHeadBeretGuildRed = красный берет рабочего гильдии
-    .desc = Красный берет, носимый боевыми специалистами гильдии приключенцев.
+ent-CEClothingHeadBeretGuildRed = красный берет
+    .desc = Красный берет.
 
-ent-CEClothingHeadBeretGuildYellow = жёлтый берет рабочего гильдии
-    .desc = Жёлтый берет, носимый учёными и исследователями гильдии приключенцев.
+ent-CEClothingHeadBeretGuildYellow = жёлтый берет
+    .desc = Жёлтый берет.
 
 ent-CEClothingHeadBeretMercenary = берет наёмника
     .desc = Потёртый берет, носимый свободными наёмниками. Его изношенный вид говорит о бесчисленных битвах и контрактах.
@@ -5024,7 +5024,7 @@ ent-CEBedsideTableFilledTechnician = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Technician
 
-ent-CEKeyRingTechnician = { ent-CEBaseKeyRing }
+ent-CEKeyRingTechnician = набор ключей техника
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5048,7 +5048,7 @@ ent-CEWalletFilledDoctor = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEKeyRingHospital = { ent-CEBaseKeyRing }
+ent-CEKeyRingHospital = набор ключей доктора
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5072,7 +5072,7 @@ ent-CEWalletFilledOfficer = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEKeyRingOfficer = { ent-CEBaseKeyRing }
+ent-CEKeyRingOfficer = набор ключей офицера
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5116,7 +5116,7 @@ ent-CEBedsideTableFilledChef = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Chef
 
-ent-CEKeyRingChef = { ent-CEBaseKeyRing }
+ent-CEKeyRingChef = набор ключей повара
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 

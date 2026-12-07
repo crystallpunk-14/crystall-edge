@@ -31,6 +31,7 @@
 - type: entity
   id: CEKeyRingHospital
   parent: CEBaseKeyRing
+  name: doctor's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

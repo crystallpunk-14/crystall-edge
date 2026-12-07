@@ -1,0 +1,58 @@
+- type: tradeOffer
+  id: BuyClothingShoesBlack
+  list: General
+  category: TradeShoes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesBlack
+
+- type: tradeOffer
+  id: BuyClothingShoesAristocraticBlack
+  list: General
+  category: TradeShoes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesAristocraticBlack
+
+- type: tradeOffer
+  id: BuyClothingShoesSandals
+  list: General
+  category: TradeShoes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesSandals
+
+- type: tradeOffer
+  id: BuyClothingShoesLongLeatherBoots
+  list: General
+  category: TradeShoes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesLongLeatherBoots
+
+- type: tradeOffer
+  id: BuyClothingShoesJestersRingers
+  list: General
+  category: TradeShoes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesJestersRingers
+
+- type: tradeOffer
+  id: BuyClothingShoesPinkSlippers
+  list: General
+  category: TradeShoes
+  bonus: 20
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesPinkSlippers
+
+- type: tradeOffer
+  id: BuyClothingShoesHeels
+  list: General
+  category: TradeShoes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesHeels

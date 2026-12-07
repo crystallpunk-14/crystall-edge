@@ -1,0 +1,68 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      SetSize="900 600"
+                      MinSize="780 460">
+    <BoxContainer Orientation="Vertical">
+        <!-- Search and balance -->
+        <BoxContainer Orientation="Horizontal" Margin="8 6">
+            <LineEdit Name="SearchBar" PlaceHolder="{Loc 'ce-trade-window-search'}" HorizontalExpand="True" />
+            <Label Text="{Loc 'ce-trade-window-balance'}" Margin="10 0 6 0" />
+            <BoxContainer Name="BalanceBox" VerticalAlignment="Center" />
+        </BoxContainer>
+
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True">
+            <!-- Lists and categories -->
+            <PanelContainer StyleClasses="PanelDeep" SetWidth="180">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="TabsBox" Orientation="Vertical" />
+                </ScrollContainer>
+            </PanelContainer>
+
+            <!-- Showcase -->
+            <ScrollContainer HorizontalExpand="True" HScrollEnabled="False" Margin="8 0">
+                <BoxContainer Name="ShowcaseBox" Orientation="Vertical" />
+            </ScrollContainer>
+
+            <!-- Selected offer -->
+            <PanelContainer StyleClasses="PanelDeep" SetWidth="230">
+                <BoxContainer Name="DetailBox" Orientation="Vertical" Margin="10" Visible="False">
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                            <BoxContainer Name="DetailIcon" HorizontalAlignment="Center" />
+                            <RichTextLabel Name="DetailName" HorizontalAlignment="Center" />
+                            <Label Name="DetailRare" Text="{Loc 'ce-trade-window-rare'}"
+                                   FontColorOverride="#c79bff" HorizontalAlignment="Center" />
+                            <Label Name="DetailStock" StyleClasses="LabelSubText" HorizontalAlignment="Center" />
+                            <PanelContainer StyleClasses="PanelDark">
+                                <BoxContainer Orientation="Vertical" Margin="7">
+                                    <Label Text="{Loc 'ce-trade-window-give'}" StyleClasses="LabelSubText"
+                                           HorizontalAlignment="Center" />
+                                    <BoxContainer Name="GiveBox" Orientation="Vertical" />
+                                </BoxContainer>
+                            </PanelContainer>
+                            <Label Text="▼" HorizontalAlignment="Center" />
+                            <PanelContainer StyleClasses="PanelDark">
+                                <BoxContainer Orientation="Vertical" Margin="7">
+                                    <Label Text="{Loc 'ce-trade-window-get'}" StyleClasses="LabelSubText"
+                                           HorizontalAlignment="Center" />
+                                    <BoxContainer Name="GetBox" Orientation="Vertical" />
+                                </BoxContainer>
+                            </PanelContainer>
+                        </BoxContainer>
+                    </ScrollContainer>
+
+                    <BoxContainer Name="Stepper" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 8 0 0">
+                        <Button Name="LessButton" Text="−" StyleClasses="OpenRight" MinWidth="32" />
+                        <Label Name="CountLabel" MinWidth="30" Align="Center" />
+                        <Button Name="MoreButton" Text="+" StyleClasses="OpenBoth" MinWidth="32" />
+                        <Button Name="AllButton" Text="{Loc 'ce-trade-window-all'}" StyleClasses="OpenLeft" />
+                    </BoxContainer>
+
+                    <BoxContainer Name="MissingBox" Orientation="Vertical" Margin="0 6 0 0" />
+
+                    <Button Name="DealButton" StyleClasses="ButtonBig" MinHeight="40" Margin="0 6 0 0" />
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

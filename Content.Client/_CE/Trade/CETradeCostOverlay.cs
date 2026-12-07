@@ -20,7 +20,7 @@ using Robust.Shared.Utility;
 namespace Content.Client._CE.Trade;
 
 /// <summary>
-/// Draws what the hovered trade offer costs next to the cursor: icon + amount per item and coin denomination.
+/// Draws what the hovered trade offer or showcase item costs next to the cursor: icon + amount per item and coin denomination.
 /// Entries the local player can't afford are tinted red.
 /// </summary>
 public sealed partial class CETradeCostOverlay : Overlay
@@ -98,7 +98,7 @@ public sealed partial class CETradeCostOverlay : Overlay
         if (args.ViewportControl == null)
             return;
 
-        if (GetHoveredOffer(args) is not { } offer || _player.LocalEntity is not { } player)
+        if (GetHovered(args) is not { } hovered || _player.LocalEntity is not { } player)
         {
             if (_cachedOffer is not null)
                 ClearCostIcons();
@@ -107,17 +107,20 @@ public sealed partial class CETradeCostOverlay : Overlay
             return;
         }
 
-        if (_cachedOffer != offer.Owner)
+        if (_cachedOffer != hovered)
         {
-            _cachedOffer = offer.Owner;
-            BuildCostIcons(offer);
-            BuildEntries(offer, player);
+            _cachedOffer = hovered;
+            ClearCostIcons();
+            if (_entityManager.TryGetComponent<CETradeOfferComponent>(hovered, out var newOffer))
+                BuildCostIcons((hovered, newOffer));
+
+            BuildEntries(hovered, player);
             _nextRefresh = _timing.RealTime + RefreshInterval;
         }
         else if (_timing.RealTime >= _nextRefresh)
         {
             _nextRefresh = _timing.RealTime + RefreshInterval;
-            BuildEntries(offer, player);
+            BuildEntries(hovered, player);
         }
 
         if (_entries.Count == 0)
@@ -169,10 +172,29 @@ public sealed partial class CETradeCostOverlay : Overlay
         }
     }
 
-    private void BuildEntries(Entity<CETradeOfferComponent> offer, EntityUid player)
+    private void BuildEntries(EntityUid hovered, EntityUid player)
     {
         _entries.Clear();
 
+        if (_entityManager.TryGetComponent<CETradeOfferComponent>(hovered, out var offer))
+            BuildOfferEntries((hovered, offer), player);
+        else if (_entityManager.TryGetComponent<CEShowcaseDisplayComponent>(hovered, out var display))
+            BuildShowcaseEntries(display.Price, player);
+    }
+
+    private void BuildShowcaseEntries(int price, EntityUid player)
+    {
+        if (price <= 0)
+        {
+            _entries.Add(new Entry(null, null, CoinIconSize, Color.White, Loc.GetString("ce-showcase-free"), ReceiveColor));
+            return;
+        }
+
+        AddCoins(price, _currency.GetPriceTotal(player) >= price ? EnoughColor : NotEnoughColor);
+    }
+
+    private void BuildOfferEntries(Entity<CETradeOfferComponent> offer, EntityUid player)
+    {
         var items = _trade.CollectTradeableItems(player);
         for (var i = 0; i < offer.Comp.Cost.Count; i++)
         {
@@ -210,8 +232,6 @@ public sealed partial class CETradeCostOverlay : Overlay
 
     private void BuildCostIcons(Entity<CETradeOfferComponent> offer)
     {
-        ClearCostIcons();
-
         foreach (var cost in offer.Comp.Cost)
         {
             var renderer = new CEResourceIconRenderer();
@@ -236,7 +256,7 @@ public sealed partial class CETradeCostOverlay : Overlay
         ClearCostIcons();
     }
 
-    private Entity<CETradeOfferComponent>? GetHoveredOffer(in OverlayDrawArgs args)
+    private EntityUid? GetHovered(in OverlayDrawArgs args)
     {
         if (_stateManager.CurrentState is not GameplayStateBase screen)
             return null;
@@ -248,12 +268,13 @@ public sealed partial class CETradeCostOverlay : Overlay
         if (screen.GetClickedEntity(mouseMapPos) is not { } target)
             return null;
 
-        if (!_entityManager.TryGetComponent<CETradeOfferComponent>(target, out var offer))
+        if (!_entityManager.HasComponent<CETradeOfferComponent>(target)
+            && !_entityManager.HasComponent<CEShowcaseDisplayComponent>(target))
             return null;
 
         if (_player.LocalEntity is not { } player || !_interaction.InRangeUnobstructed(player, target))
             return null;
 
-        return (target, offer);
+        return target;
     }
 }

@@ -1,0 +1,32 @@
+- type: tradeOffer
+  id: BuyClothingHeadBowlerTavernmaster
+  list: Tavernmaster
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBowlerTavernmaster
+
+- type: tradeOffer
+  id: BuyClothingCloakTavernmasterJacket1
+  list: Tavernmaster
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakTavernmasterJacket1
+
+- type: tradeOffer
+  id: BuyClothingCloakTavernmasterJacket2
+  list: Tavernmaster
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakTavernmasterJacket2
+
+- type: tradeOffer
+  id: BuyKeyRingChef
+  list: Tavernmaster
+  category: Tools
+  bonus: 20
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEKeyRingChef

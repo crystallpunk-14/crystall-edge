@@ -90,7 +90,7 @@ public abstract partial class CESharedLockKeySystem
         if (!ent.Comp.CanEmbedded)
             return;
 
-        if (!_lockQuery.TryComp(args.Target, out _))
+        if (!_lockQuery.TryComp(args.Target, out _) || HasComp<CECodeLockComponent>(args.Target))
             return;
 
         args.Handled = true;

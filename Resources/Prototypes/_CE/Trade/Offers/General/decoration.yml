@@ -1,0 +1,341 @@
+- type: tradeOffer
+  id: BuyCandle
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECandle
+
+- type: tradeOffer
+  id: BuyCandelabra
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECandelabra
+
+- type: tradeOffer
+  id: BuyMannequinHumanMale
+  list: General
+  category: Decoration
+  stock: 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEMannequinHumanMale
+
+- type: tradeOffer
+  id: BuyMannequinCarcat
+  list: General
+  category: Decoration
+  stock: 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEMannequinCarcat
+
+- type: tradeOffer
+  id: BuyOpenSign
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEOpenSign
+
+- type: tradeOffer
+  id: BuyBell
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBell
+
+- type: tradeOffer
+  id: BuyPottedPlant1
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPottedPlant1
+
+- type: tradeOffer
+  id: BuyPottedPlant2
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPottedPlant2
+
+- type: tradeOffer
+  id: BuyPottedPlant3
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPottedPlant3
+
+- type: tradeOffer
+  id: BuyPottedPlant4
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPottedPlant4
+
+- type: tradeOffer
+  id: BuyPaintingSkull
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingSkullItem
+
+- type: tradeOffer
+  id: BuyPaintingCandle
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingCandleItem
+
+- type: tradeOffer
+  id: BuyPaintingWoman
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingWomanItem
+
+- type: tradeOffer
+  id: BuyPaintingSaint
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingSaintItem
+
+- type: tradeOffer
+  id: BuyPaintingAelyta
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingAelytaItem
+
+- type: tradeOffer
+  id: BuyPaintingCarcat
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingCarcatItem
+
+- type: tradeOffer
+  id: BuyPaintingFire
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingFireItem
+
+- type: tradeOffer
+  id: BuyPaintingFishing
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingFishingItem
+
+- type: tradeOffer
+  id: BuyPaintingFlem
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingFlemItem
+
+- type: tradeOffer
+  id: BuyPaintingFroze
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingFrozeItem
+
+- type: tradeOffer
+  id: BuyPaintingLootgob
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingLootgobItem
+
+- type: tradeOffer
+  id: BuyPaintingLumera
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingLumeraItem
+
+- type: tradeOffer
+  id: BuyPaintingArmorratus
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingArmorratusItem
+
+- type: tradeOffer
+  id: BuyPaintingHedgehog
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingHedgehogItem
+
+- type: tradeOffer
+  id: BuyPaintingFight
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingFightItem
+
+- type: tradeOffer
+  id: BuyPaintingGnome
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingGnomeItem
+
+- type: tradeOffer
+  id: BuyPaintingGoblin
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingGoblinItem
+
+- type: tradeOffer
+  id: BuyPaintingLurker
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingLurkerItem
+
+- type: tradeOffer
+  id: BuyPaintingOmsoyk
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingOmsoykItem
+
+- type: tradeOffer
+  id: BuyPaintingRain
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingRainItem
+
+- type: tradeOffer
+  id: BuyPaintingRich
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingRichItem
+
+- type: tradeOffer
+  id: BuyPaintingViator
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingViatorItem
+
+- type: tradeOffer
+  id: BuyPaintingPitchforks
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingPitchforksItem
+
+- type: tradeOffer
+  id: BuyPaintingPot
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingPotItem
+
+- type: tradeOffer
+  id: BuyPaintingSquid
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingSquidItem
+
+- type: tradeOffer
+  id: BuyPaintingSunset
+  list: General
+  category: Decoration
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaintingSunsetItem

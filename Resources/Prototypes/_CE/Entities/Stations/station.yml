@@ -6,5 +6,3 @@
     - BaseStationJobsSpawning
     - BaseStationRecords
     - CEBaseStationLimbo
-  components:
-  - type: CETradeShopDecks

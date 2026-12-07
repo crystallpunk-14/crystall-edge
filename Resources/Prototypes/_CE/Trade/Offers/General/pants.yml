@@ -1,0 +1,71 @@
+- type: tradeOffer
+  id: BuyClothingPantsAristocratic
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsAristocratic
+
+- type: tradeOffer
+  id: BuyClothingPantsBrown
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsBrown
+
+- type: tradeOffer
+  id: BuyClothingPantsGreen
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsGreen
+
+- type: tradeOffer
+  id: BuyClothingPantsHakama
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsHakama
+
+- type: tradeOffer
+  id: BuyClothingPantsHunter
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsHunter
+
+- type: tradeOffer
+  id: BuyClothingPantsJesters
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsJesters
+
+- type: tradeOffer
+  id: BuyClothingPantsLoincloth
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsLoincloth
+
+- type: tradeOffer
+  id: BuyClothingPantsMercenary
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsMercenary
+
+- type: tradeOffer
+  id: BuyClothingPantsMerchantsPantaloons
+  list: General
+  category: TradePants
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsMerchantsPantaloons

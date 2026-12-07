@@ -38,5 +38,10 @@ public sealed partial class CEPriceControl : Control
 
         GoldView.Texture = sprite.Frame0(new SpriteSpecifier.Rsi(rsiPath, "g"));
         GoldText.Text = gp.ToString();
+
+        GoldView.Visible = GoldText.Visible = gp > 0;
+        SilverView.Visible = SilverText.Visible = sp > 0;
+        // An empty price still has to show something.
+        CopperView.Visible = CopperText.Visible = cp > 0 || price == 0;
     }
 }

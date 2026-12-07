@@ -1,0 +1,96 @@
+- type: tradeOffer
+  id: BuyWeaponGunJustice
+  list: Guard
+  category: Weapon
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponGunJustice
+
+- type: tradeOffer
+  id: BuyBola
+  list: Guard
+  category: Weapon
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBola
+
+- type: tradeOffer
+  id: BuyClothingHeadCapSheriff
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadCapSheriff
+
+- type: tradeOffer
+  id: BuyClothingHeadFedoraSheriff
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraSheriff
+
+- type: tradeOffer
+  id: BuyClothingHeadTriangularSheriff
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadTriangularSheriff
+
+- type: tradeOffer
+  id: BuyClothingHeadHelmetSheriff
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadHelmetSheriff
+
+- type: tradeOffer
+  id: BuyClothingHeadHelmetSheriffCorinthian
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadHelmetSheriffCorinthian
+
+- type: tradeOffer
+  id: BuyClothingShirtSheriff
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtSheriff
+
+- type: tradeOffer
+  id: BuyClothingShirtSyurkoSheriff
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtSyurkoSheriff
+
+- type: tradeOffer
+  id: BuyClothingPantsSheriff
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsSheriff
+
+- type: tradeOffer
+  id: BuyClothingCloakRaincoatSheriff
+  list: Guard
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakRaincoatSheriff

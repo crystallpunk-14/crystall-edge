@@ -22,6 +22,18 @@ public sealed partial class ProtoIdResource : CEResourceRequirement
         return indexedIngredients.TryGetValue(ProtoId, out var availableQuantity) && availableQuantity >= Count;
     }
 
+    public override bool TryGetPieces(IPrototypeManager protoManager, out string name, out int count)
+    {
+        name = protoManager.TryIndex(ProtoId, out var indexedProto) ? indexedProto.Name : ProtoId;
+        count = Count;
+        return true;
+    }
+
+    public override int CountPieces(IEntityManager entManager, HashSet<EntityUid> placedEntities)
+    {
+        return IndexIngredients(entManager, placedEntities).GetValueOrDefault(ProtoId);
+    }
+
     public override void PostCraft(IEntityManager entManager, IPrototypeManager protoManager, HashSet<EntityUid> placedEntities)
     {
         var requiredCount = Count;

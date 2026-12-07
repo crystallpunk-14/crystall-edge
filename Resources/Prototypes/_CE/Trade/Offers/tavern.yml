@@ -1,0 +1,160 @@
+- type: tradeOffer
+  id: BuyClothingEyesBarGlasses
+  list: Tavern
+  category: Tools
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesBarGlasses
+
+- type: tradeOffer
+  id: BuyClothingHeadChefHat1
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadChefHat1
+
+- type: tradeOffer
+  id: BuyClothingHeadChefHat2
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadChefHat2
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretChef
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretChef
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretBartender
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretBartender
+
+- type: tradeOffer
+  id: BuyClothingCloakChefApron1
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakChefApron1
+
+- type: tradeOffer
+  id: BuyClothingCloakChefApron2
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakChefApron2
+
+- type: tradeOffer
+  id: BuyClothingCloakChefApron3
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakChefApron3
+
+- type: tradeOffer
+  id: BuyClothingCloakBartenderVest1
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakBartenderVest1
+
+- type: tradeOffer
+  id: BuyClothingCloakBartenderVest2
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakBartenderVest2
+
+- type: tradeOffer
+  id: BuyClothingCloakFarmerOveralls1
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakFarmerOveralls1
+
+- type: tradeOffer
+  id: BuyClothingCloakFarmerOveralls2
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakFarmerOveralls2
+
+- type: tradeOffer
+  id: BuyClothingShirtChef1
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtChef1
+
+- type: tradeOffer
+  id: BuyClothingShirtChef2
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtChef2
+
+- type: tradeOffer
+  id: BuyClothingShirtChef3
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtChef3
+
+- type: tradeOffer
+  id: BuyClothingShirtBartender
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtBartender
+
+- type: tradeOffer
+  id: BuyClothingShirtFarmer1
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtFarmer1
+
+- type: tradeOffer
+  id: BuyClothingShirtFarmer2
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtFarmer2
+
+- type: tradeOffer
+  id: BuyClothingPantsTavern
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsTavern
+
+- type: tradeOffer
+  id: BuyClothingPantsTavernSkirt
+  list: Tavern
+  category: Clothing
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsTavernSkirt

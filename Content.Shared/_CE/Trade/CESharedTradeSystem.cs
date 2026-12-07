@@ -7,7 +7,6 @@ using Content.Shared.Examine;
 using Content.Shared.Guidebook;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
-using Content.Shared.Station;
 using Content.Shared.Storage;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -25,10 +24,15 @@ public abstract partial class CESharedTradeSystem : EntitySystem
     [Dependency] private CEEconomySystem _economy = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private SharedStationSystem _station = default!;
 
     [Dependency] private EntityQuery<StorageComponent> _storageQuery = default!;
     [Dependency] private EntityQuery<CETradeOfferComponent> _offerQuery = default!;
+    [Dependency] private EntityQuery<CETradeDiscountTableComponent> _discountQuery = default!;
+
+    /// <summary>
+    /// Most deals one <see cref="CETradeDealMessage"/> can make, bounds the work it causes.
+    /// </summary>
+    public const int MaxDealCount = 100;
 
     private static readonly (EntProtoId Proto, int Value)[] Coins =
     [
@@ -37,9 +41,6 @@ public abstract partial class CESharedTradeSystem : EntitySystem
         ("CECoinGold1", 100),
         ("CECoinPlatinum1", 1000),
     ];
-
-    // Offer prices placed on trade tables are rolled within +-this fraction.
-    private const float PriceVariation = 0.1f;
 
     private readonly List<int> _freeSlots = new();
     private readonly List<EntityUid> _offers = new();
@@ -52,12 +53,17 @@ public abstract partial class CESharedTradeSystem : EntitySystem
         return Proto.TryIndex(proto, out var indexed) ? _economy.GetEstimatedPrice(indexed) : 0;
     }
 
+    /// <summary>
+    /// Slots a new offer can be put into: empty and, on discount tables, not sold from tonight.
+    /// </summary>
     public void GetFreeSlots(Entity<CETradeTableComponent> table, List<int> result)
     {
         result.Clear();
+        _discountQuery.TryComp(table, out var discount);
         for (var i = 0; i < table.Comp.Slots.Count; i++)
         {
-            result.Add(i);
+            if (discount == null || !discount.SoldSlots.Contains(i))
+                result.Add(i);
         }
 
         var children = Transform(table).ChildEnumerator;
@@ -82,15 +88,8 @@ public abstract partial class CESharedTradeSystem : EntitySystem
 
     public bool HasFreeSlot(Entity<CETradeTableComponent> table)
     {
-        var occupied = 0;
-        var children = Transform(table).ChildEnumerator;
-        while (children.MoveNext(out var child))
-        {
-            if (_offerQuery.HasComp(child))
-                occupied++;
-        }
-
-        return occupied < table.Comp.Slots.Count;
+        GetFreeSlots(table, _freeSlots);
+        return _freeSlots.Count > 0;
     }
 
     /// <summary>
@@ -153,15 +152,15 @@ public abstract partial class CESharedTradeSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnShopTableFill(Entity<CETradeShopTableComponent> ent, ref CETradeTableFillOfferEvent args)
+    private void OnDiscountTableFill(Entity<CETradeDiscountTableComponent> ent, ref CETradeTableFillOfferEvent args)
     {
         if (args.Handled)
             return;
 
-        if (PickOffer(ent, ent.Comp.Shop) is not { } offer)
+        if (PickDiscountOffer(ent) is not { } offer)
             return;
 
-        var (pay, receive) = GetPrices(offer, 1 + _random.NextFloat(-PriceVariation, PriceVariation));
+        var (pay, receive) = GetPrices(offer, ent.Comp.PriceMultiplier);
         FillOffer(args.Offer,
             offer.Cost,
             offer.Reward,
@@ -171,6 +170,25 @@ public abstract partial class CESharedTradeSystem : EntitySystem
             GetOfferName(offer));
 
         args.Handled = true;
+    }
+
+    /// <summary>
+    /// Keeps a discount table from restocking the offer's slot until the next night.
+    /// </summary>
+    protected void MarkSlotSold(Entity<CETradeOfferComponent> offer)
+    {
+        if (_discountQuery.TryComp(Transform(offer).ParentUid, out var discount))
+            discount.SoldSlots.Add(offer.Comp.Slot);
+    }
+
+    protected void ResetSoldSlots(EntityUid map)
+    {
+        var query = EntityQueryEnumerator<CETradeDiscountTableComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var discount, out var xform))
+        {
+            if (xform.MapUid == map)
+                discount.SoldSlots.Clear();
+        }
     }
 
     /// <summary>
@@ -194,92 +212,25 @@ public abstract partial class CESharedTradeSystem : EntitySystem
     }
 
     /// <summary>
-    /// Draws the next offer from the station's shop deck so offers rotate; falls back to a weighted
-    /// random pick when the table is not on a station.
+    /// A random purchase of the table's lists: no orders and no barter. Offer chance and stock don't matter here.
     /// </summary>
-    private CETradeOfferPrototype? PickOffer(EntityUid table, ProtoId<CETradeShopPrototype> shop)
+    private CETradeOfferPrototype? PickDiscountOffer(Entity<CETradeDiscountTableComponent> table)
     {
-        if (_station.GetOwningStation(table) is not { } station)
-            return PickRandomOffer(shop);
-
-        var decks = EnsureComp<CETradeShopDecksComponent>(station);
-        if (!decks.Decks.TryGetValue(shop, out var deck))
-        {
-            deck = new List<ProtoId<CETradeOfferPrototype>>();
-            decks.Decks[shop] = deck;
-        }
-
-        // A rebuilt deck may still be empty if the shop has no offers, so try at most twice.
-        for (var attempt = 0; attempt < 2; attempt++)
-        {
-            while (deck.Count > 0)
-            {
-                var id = deck[^1];
-                deck.RemoveAt(deck.Count - 1);
-
-                // Stale entries (removed prototype or another shop) are skipped.
-                if (Proto.TryIndex(id, out var offer) && offer.Shop == shop)
-                    return offer;
-            }
-
-            RefillDeck(shop, deck);
-        }
-
-        return null;
-    }
-
-    private void RefillDeck(ProtoId<CETradeShopPrototype> shop, List<ProtoId<CETradeOfferPrototype>> deck)
-    {
-        deck.Clear();
+        var pool = new List<CETradeOfferPrototype>();
         foreach (var offer in Proto.EnumeratePrototypes<CETradeOfferPrototype>())
         {
-            if (offer.Shop != shop)
-                continue;
-
-            // Weight is the number of copies in the deck.
-            var copies = Math.Max(1, (int) MathF.Ceiling(offer.Weight));
-            for (var i = 0; i < copies; i++)
-            {
-                deck.Add(offer.ID);
-            }
+            if (offer.Reward.Count > 0 && offer.Cost.Count == 0 && table.Comp.Lists.Contains(offer.List))
+                pool.Add(offer);
         }
 
-        _random.Shuffle(deck);
-    }
-
-    private CETradeOfferPrototype? PickRandomOffer(ProtoId<CETradeShopPrototype> shop)
-    {
-        var total = 0f;
-        foreach (var offer in Proto.EnumeratePrototypes<CETradeOfferPrototype>())
-        {
-            if (offer.Shop == shop)
-                total += offer.Weight;
-        }
-
-        if (total <= 0)
-            return null;
-
-        var roll = _random.NextFloat() * total;
-        CETradeOfferPrototype? last = null;
-        foreach (var offer in Proto.EnumeratePrototypes<CETradeOfferPrototype>())
-        {
-            if (offer.Shop != shop)
-                continue;
-
-            last = offer;
-            roll -= offer.Weight;
-            if (roll <= 0)
-                return offer;
-        }
-
-        return last;
+        return pool.Count > 0 ? _random.Pick(pool) : null;
     }
 
     /// <summary>
-    /// Coins the player pays and receives for the offer. At most one of the two is non-zero,
-    /// see <see cref="CETradeOfferPrototype"/>.
+    /// Unrounded value of one deal: coins the player pays and receives. At most one of the two is non-zero,
+    /// see <see cref="CETradeOfferPrototype"/>. Turn it into coins with <see cref="GetTotal"/>.
     /// </summary>
-    public (int Pay, int Receive) GetPrices(CETradeOfferPrototype offer, float multiplier = 1f)
+    public (double Pay, double Receive) GetUnitPrices(CETradeOfferPrototype offer, float multiplier = 1f)
     {
         var sells = offer.Reward.Count > 0;
         if (sells == offer.Cost.Count > 0)
@@ -296,8 +247,46 @@ public abstract partial class CESharedTradeSystem : EntitySystem
             price += cost.GetPrice(EntityManager, Proto);
         }
 
-        var coins = Math.Max(1, (int) Math.Round(price * multiplier));
-        return sells ? (coins, 0) : (0, coins);
+        var unit = price * multiplier;
+        // Even a worthless offer costs a coin.
+        if (unit <= 0)
+            unit = 1;
+
+        return sells ? (unit, 0) : (0, unit);
+    }
+
+    /// <summary>
+    /// Coins for one deal of the offer.
+    /// </summary>
+    public (int Pay, int Receive) GetPrices(CETradeOfferPrototype offer, float multiplier = 1f)
+    {
+        var (pay, receive) = GetUnitPrices(offer, multiplier);
+        return (GetTotal(pay, 1), GetTotal(receive, 1));
+    }
+
+    /// <summary>
+    /// Coins for <paramref name="count"/> deals at once. Rounded after multiplying, so cheap goods
+    /// bought in bulk don't cost a whole coin each.
+    /// </summary>
+    public static int GetTotal(double unit, int count)
+    {
+        if (unit <= 0 || count <= 0)
+            return 0;
+
+        return Math.Max(1, (int) Math.Round(unit * count, MidpointRounding.AwayFromZero));
+    }
+
+    /// <summary>
+    /// The most deals, up to <paramref name="max"/>, that <paramref name="coins"/> pay for.
+    /// </summary>
+    public static int GetAffordableCount(double unit, int coins, int max)
+    {
+        while (max > 0 && GetTotal(unit, max) > coins)
+        {
+            max--;
+        }
+
+        return max;
     }
 
     /// <summary>

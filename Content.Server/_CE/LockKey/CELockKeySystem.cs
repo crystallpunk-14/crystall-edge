@@ -48,6 +48,24 @@ public sealed partial class CELockKeySystem : CESharedLockKeySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnCodeLockInit(Entity<CECodeLockComponent> ent, ref MapInitEvent args)
+    {
+        _ui.SetUi(ent.Owner, CECodeLockUiKey.Key, new InterfaceData("CECodeLockBoundUserInterface"));
+
+        // A code saved with the map stays.
+        if (!TryComp<CELockComponent>(ent, out var lockComp) || lockComp.Shape.Count == ent.Comp.Length)
+            return;
+
+        var code = new List<int>();
+        for (var i = 0; i < ent.Comp.Length; i++)
+        {
+            code.Add(RandomHeight());
+        }
+
+        TrySetShape((ent, lockComp), code);
+    }
+
+    [SubscribeLocalEvent]
     private void OnLockRandomInit(Entity<CELockRandomShapeComponent> ent, ref MapInitEvent args)
     {
         if (!TryComp<CELockComponent>(ent, out var lockComp))

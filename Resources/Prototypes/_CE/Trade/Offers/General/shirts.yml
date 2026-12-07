@@ -1,0 +1,180 @@
+- type: tradeOffer
+  id: BuyClothingShirtWarriorGarb
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtWarriorGarb
+
+- type: tradeOffer
+  id: BuyClothingShirtBlack
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtBlack
+
+- type: tradeOffer
+  id: BuyClothingShirtBlue
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtBlue
+
+- type: tradeOffer
+  id: BuyClothingShirtBlueCollar
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtBlueCollar
+
+- type: tradeOffer
+  id: BuyClothingShirtBlueGreen
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtBlueGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtGray
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtGray
+
+- type: tradeOffer
+  id: BuyClothingShirtGreenYellow
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtGreenYellow
+
+- type: tradeOffer
+  id: BuyClothingShirtJestersAttire
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtJestersAttire
+
+- type: tradeOffer
+  id: BuyClothingShirtMercenary
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtMercenary
+
+- type: tradeOffer
+  id: BuyClothingShirtOpenBlue
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtOpenBlue
+
+- type: tradeOffer
+  id: BuyClothingShirtOpenRed
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtOpenRed
+
+- type: tradeOffer
+  id: BuyClothingShirtOpenYellow
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtOpenYellow
+
+- type: tradeOffer
+  id: BuyClothingShirtPurple
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtPurple
+
+- type: tradeOffer
+  id: BuyClothingShirtRed
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtRed
+
+- type: tradeOffer
+  id: BuyClothingShirtWhite
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtWhite
+
+- type: tradeOffer
+  id: BuyClothingShirtWhiteBrown
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtWhiteBrown
+
+- type: tradeOffer
+  id: BuyClothingShirtWhiteCollar
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtWhiteCollar
+
+- type: tradeOffer
+  id: BuyClothingShirtYellow
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtYellow
+
+- type: tradeOffer
+  id: BuyClothingShirtYellowCollar
+  list: General
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtYellowCollar
+
+- type: tradeOffer
+  id: BuyClothingShirtMerchant
+  list: General
+  category: TradeShirts
+  bonus: 50
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtMerchant
+
+- type: tradeOffer
+  id: BuyClothingShirtAcademyRobe
+  list: General
+  category: TradeShirts
+  chance: 0.25
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtAcademyRobe
+
+- type: tradeOffer
+  id: BuyClothingShirtAcademyRobe2
+  list: General
+  category: TradeShirts
+  chance: 0.25
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtAcademyRobe2

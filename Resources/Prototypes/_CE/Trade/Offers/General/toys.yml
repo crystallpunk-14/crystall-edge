@@ -1,0 +1,311 @@
+- type: tradeOffer
+  id: BuyPlushieHuman
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieHuman
+
+- type: tradeOffer
+  id: BuyPlushieDwarf
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieDwarf
+
+- type: tradeOffer
+  id: BuyPlushieElf
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieElf
+
+- type: tradeOffer
+  id: BuyPlushieGoblin
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoblin
+
+- type: tradeOffer
+  id: BuyPlushieSilva
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieSilva
+
+- type: tradeOffer
+  id: BuyPlushieInfernal
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieInfernal
+
+- type: tradeOffer
+  id: BuyPlushieCarcat
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieCarcat
+
+- type: tradeOffer
+  id: BuyPlushieFrog
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieFrog
+
+- type: tradeOffer
+  id: BuyPlushieSkeleton
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieSkeleton
+
+- type: tradeOffer
+  id: BuyPlushieAgaric
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieAgaric
+
+- type: tradeOffer
+  id: BuyPlushieZombie
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieZombie
+
+- type: tradeOffer
+  id: BuyPlushieLumi
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieLumi
+
+- type: tradeOffer
+  id: BuyPlushieFlem
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieFlem
+
+- type: tradeOffer
+  id: BuyPlushieCarrin
+  list: General
+  category: TradeToys
+  chance: 0.5
+  stock: 1, 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieCarrin
+
+- type: tradeOffer
+  id: Buyd20Dice
+  list: General
+  category: TradeToys
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEd20Dice
+
+- type: tradeOffer
+  id: Buyd6Dice
+  list: General
+  category: TradeToys
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEd6Dice
+
+- type: tradeOffer
+  id: BuyPlushieGoldenHuman
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenHuman
+
+- type: tradeOffer
+  id: BuyPlushieGoldenDwarf
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenDwarf
+
+- type: tradeOffer
+  id: BuyPlushieGoldenElf
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenElf
+
+- type: tradeOffer
+  id: BuyPlushieGoldenGoblin
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenGoblin
+
+- type: tradeOffer
+  id: BuyPlushieGoldenSilva
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenSilva
+
+- type: tradeOffer
+  id: BuyPlushieGoldenInfernal
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenInfernal
+
+- type: tradeOffer
+  id: BuyPlushieGoldenCarcat
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenCarcat
+
+- type: tradeOffer
+  id: BuyPlushieGoldenFrog
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenFrog
+
+- type: tradeOffer
+  id: BuyPlushieGoldenSkeleton
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenSkeleton
+
+- type: tradeOffer
+  id: BuyPlushieGoldenLumi
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenLumi
+
+- type: tradeOffer
+  id: BuyPlushieGoldenFlem
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenFlem
+
+- type: tradeOffer
+  id: BuyPlushieGoldenAgaric
+  list: General
+  category: TradeToys
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlushieGoldenAgaric
+
+- type: tradeOffer
+  id: BuyInstrumentFlute
+  list: General
+  category: TradeToys
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEInstrumentFlute
+
+- type: tradeOffer
+  id: BuyInstrumentLute
+  list: General
+  category: TradeToys
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEInstrumentLute
+
+- type: tradeOffer
+  id: BuyInstrumentLyra
+  list: General
+  category: TradeToys
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEInstrumentLyra
+
+- type: tradeOffer
+  id: BuyInstrumentGuitarSkeleton
+  list: General
+  category: TradeToys
+  chance: 0.15
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEInstrumentGuitarSkeleton

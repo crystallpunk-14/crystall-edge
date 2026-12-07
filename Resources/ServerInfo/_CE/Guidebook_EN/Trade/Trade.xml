@@ -1,21 +1,79 @@
 <Document>
 
-# Traders
+# Trade
 
 <Box>
   <GuideEntityEmbed Entity="CEGuidebookTradingDummy"/>
 </Box>
 
-Every city has a camp of shadow traders, where they offer their goods.
+In CrystallEdge you can trade with the shadow traders as well as with other players.
 
 ## Day and night cycle
 
-Traders work according to the time of day: at sunset they emerge from the rift and lay out their goods. At dawn they pack up the shop and leave until the next sunset.
-This rotates the goods on sale, even if players don't buy anything.
+Shadows work according to the time of day: at sunset they emerge from the rift, and their [color=yellow]counters[/color] appear around the city. At dawn the counters dissolve, and the shadows leave until the next sunset.
+You won't be able to buy anything from them before the first night.
+
+<Box>
+  <GuideEntityEmbed Entity="CEShadowRift" Caption="Rift"/>
+  <GuideEntityEmbed Entity="CETradeCounter" Caption="Counter"/>
+</Box>
+
+## Counters
+
+Every night the shadows bring a [color=yellow]new batch[/color] of goods:
+- The stock of some goods is limited, and it is [color=yellow]shared by the whole city[/color]. First come, first served.
+- Some goods don't show up every night. They are marked as [color=#c79bff]"✦ tonight's treasure"[/color].
+
+## Goods lists
+
+The goods lists are on the left side of the counter window.
+Everyone sees the [color=yellow]public goods[/color], but many jobs and some secret roles also have lists of their own.
+
+The lists depend on the job you hold right now. If you get fired, the access is gone along with the job.
 
 ## Orders
 
-Besides selling goods, traders give you a way to earn money: they have a special area where they post requests for resources and pay coins in return.
+Besides selling goods, shadows give you a way to earn money: in the [color=yellow]"Orders"[/color] category they buy up resources and pay coins in return. Orders change every night, and the shadows won't buy everything from you forever.
+
+## Discount carpets
+
+Shadows also lay out goods on special carpets, [color=yellow]at half price[/color]. Anyone can buy them by clicking an item with an empty hand.
+Each item on a carpet is sold only once, and the shadows take everything unsold with them in the morning.
+
+<Box>
+  <GuideEntityEmbed Entity="CETradeDiscountCarpet" Caption=""/>
+</Box>
+
+## Trade showcase
+
+Want to sell your things, but don't want to stand around all day waiting for buyers? That's what the [color=yellow]trade showcase[/color] is for.
+You can build one at the engineering table, or buy one from the shadows.
+
+<Box>
+  <GuideEntityEmbed Entity="CETradeShowcase" Caption="Trade showcase"/>
+</Box>
+
+How to open your own shop:
+- [color=yellow]Anchor[/color] the showcase to the floor. An unanchored showcase can't be locked.
+- Open its window and lay out your goods in the four slots.
+- Set a price for each item, in copper coins. A [color=yellow]price of 0[/color] means the item is free.
+- Remember the [color=yellow]code[/color] or set your own.
+- [color=yellow]Lock[/color] the showcase.
+
+Only a locked showcase trades. The buyer clicks an item with an empty hand and gets all of it. Coins are taken from hands, pockets and bags, and the showcase gives change on its own.
+
+To collect your earnings or change the goods, click the showcase and enter the code.
+
+Keep in mind that the lock can be [color=yellow]picked[/color], and the showcase itself can be [color=red]smashed[/color]. Then both the goods and the earnings end up on the floor.
+
+## Light shards
+
+On separate postaments the shadows sell the [color=yellow]light shards[/color] and the book needed to restore the Lucson Sphere. You can read more about it in the city objective section.
+
+<Box>
+  <GuideEntityEmbed Entity="CELightShard1" Caption=""/>
+  <GuideEntityEmbed Entity="CERestorationRitualBook" Caption=""/>
+</Box>
 
 ## Currency
 There are 4 types of coins in the game, each of a different denomination.

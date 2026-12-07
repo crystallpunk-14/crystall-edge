@@ -1,0 +1,121 @@
+- type: tradeOffer
+  id: BuyFryingPan
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFryingPan
+
+- type: tradeOffer
+  id: BuyCookingPot
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECookingPot
+
+- type: tradeOffer
+  id: BuyFork
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFork
+
+- type: tradeOffer
+  id: BuySpoon
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESpoon
+
+- type: tradeOffer
+  id: BuyBowlWooden
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBowlWooden
+
+- type: tradeOffer
+  id: BuyBowlIron
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBowlIron
+
+- type: tradeOffer
+  id: BuyPlateWooden
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlateWooden
+
+- type: tradeOffer
+  id: BuyPlateIron
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlateIron
+
+- type: tradeOffer
+  id: BuyWoodenBeerMug
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWoodenBeerMug
+
+- type: tradeOffer
+  id: BuySteelBeerMug
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelBeerMug
+
+- type: tradeOffer
+  id: BuySteelWoodBeerMug
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelWoodBeerMug
+
+- type: tradeOffer
+  id: BuyMetalBeerMug
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEMetalBeerMug
+
+- type: tradeOffer
+  id: BuySteelGobletIron
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelGobletIron
+
+- type: tradeOffer
+  id: BuySteelGobletCopper
+  list: General
+  category: TradeDishes
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelGobletCopper
+
+- type: tradeOffer
+  id: BuySteelGobletGold
+  list: General
+  category: TradeDishes
+  chance: 0.25
+  stock: 1, 4
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelGobletGold

@@ -1,0 +1,103 @@
+- type: tradeOffer
+  id: BuyCloth
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECloth1
+
+- type: tradeOffer
+  id: BuyCotton
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECotton
+
+- type: tradeOffer
+  id: BuyFloraMaterial
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFloraMaterial1
+
+- type: tradeOffer
+  id: BuyBrassBar
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBrassBar1
+
+- type: tradeOffer
+  id: BuyIronBar
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEIronBar1
+
+- type: tradeOffer
+  id: BuyCoal
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECoal1
+
+- type: tradeOffer
+  id: BuyStoneBlock
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEStoneBlock1
+
+- type: tradeOffer
+  id: BuyDirtBlock
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEDirtBlock1
+
+- type: tradeOffer
+  id: BuySnowBlock
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESnowBlock1
+
+- type: tradeOffer
+  id: BuyWoodenPlanks
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWoodenPlanks1
+
+- type: tradeOffer
+  id: BuyNail
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CENail1
+
+- type: tradeOffer
+  id: BuyGlassSheet
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEGlassSheet1
+
+- type: tradeOffer
+  id: BuyWoodLog
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWoodLog

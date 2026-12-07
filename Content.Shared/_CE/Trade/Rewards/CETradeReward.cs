@@ -21,7 +21,8 @@ public abstract partial class CETradeReward
     /// </summary>
     public abstract double GetPrice(IEntityManager entMan);
 
-    public abstract string GetName(IPrototypeManager protoMan);
+    /// <param name="times">How many deals the reward is taken from.</param>
+    public abstract string GetName(IPrototypeManager protoMan, int times = 1);
 
     public abstract EntProtoId? GetPreview();
 }

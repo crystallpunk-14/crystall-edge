@@ -1,0 +1,17 @@
+- type: tradeOffer
+  id: BuyClothingCloakBrigadier
+  list: Brigadier
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakBrigadier
+
+- type: tradeOffer
+  id: BuyKeyRingTechnician
+  list: Brigadier
+  category: Tools
+  bonus: 20
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEKeyRingTechnician

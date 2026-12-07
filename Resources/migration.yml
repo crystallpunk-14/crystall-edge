@@ -476,6 +476,18 @@ CEChestFilledHospitalWarden: null
 CEChestFilledTavernmaster: null
 CEChestFilledGuildmaster: null
 
+# 2026-12-07
+CETradeTableHorticulture: null
+CETradeTableHomeDecor: null
+CETradeTableTailors: null
+CETradeTableDwarfMiners: null
+CETradeTableAlcohol: null
+CETradeTableHelsinWarHouse: null
+CETradeTableApothecariesGuild: null
+CETradeTableImperialChancellery: null
+CETradeTableOrders: null
+CEActionShopEmpireSheriff: null
+
 # CrystallEdge migration zone end
 
 

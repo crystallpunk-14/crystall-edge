@@ -68,6 +68,23 @@
   result: CEDiamond1
   resultCount: 1
 
+#MARK: Glass
+
+- type: workbenchRecipe
+  id: GlassSheet1
+  parent: BaseMeltingFurnaceRecipe
+  category: Materials
+  craftTime: 2.5
+  requirements:
+  - !type:MaterialResource
+    material: CEGlass
+    count: 50
+  - !type:StackResource
+    stack: CECoal
+    count: 1
+  result: CEGlassSheet10
+  resultCount: 1
+
 #MARK: Ash
 
 - type: workbenchRecipe

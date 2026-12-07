@@ -1,0 +1,128 @@
+- type: tradeOffer
+  id: BuyAlchemyMixture
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-alchemy-mixture
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialMediumAlchemyMixture
+
+- type: tradeOffer
+  id: BuySilverNeedle
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-silver-needle
+  chance: 0.5
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialMediumSilverNeedle
+
+- type: tradeOffer
+  id: BuyAmanitaJuice
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-amanita-juice
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialMediumAmanitaJuice
+
+- type: tradeOffer
+  id: BuyLumishroomSap
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-lumishroom-sap
+  chance: 0.3
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSmallLumishroomSap
+
+- type: tradeOffer
+  id: BuyStoneHeartReagent
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-stone-heart
+  chance: 0.3
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSmallStoneHeart
+
+- type: tradeOffer
+  id: BuyChromiumSlime
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-chromium-slime
+  chance: 0.3
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSmallChromiumSlime
+
+- type: tradeOffer
+  id: BuyBloodHuman
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood
+  chance: 0.5
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodHuman
+
+- type: tradeOffer
+  id: BuyBloodInfernal
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-infernal
+  chance: 0.5
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodInfernal
+
+- type: tradeOffer
+  id: BuyBloodElf
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-elf
+  chance: 0.5
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodElf
+
+- type: tradeOffer
+  id: BuyBloodGoblin
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-goblin
+  chance: 0.5
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodGoblin
+
+- type: tradeOffer
+  id: BuyBloodCarcat
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-carcat
+  chance: 0.5
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodCarcat
+
+- type: tradeOffer
+  id: BuyBloodSilva
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-silva
+  chance: 0.5
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodSilva

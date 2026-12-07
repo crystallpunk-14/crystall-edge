@@ -1,0 +1,24 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:lockKey="clr-namespace:Content.Client._CE.LockKey.UI"
+                      MinSize="360 520">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+        <!-- Slots, laid out like the goods on the showcase itself -->
+        <GridContainer Name="SlotsGrid" Columns="2" HorizontalAlignment="Center" />
+        <Label Text="{Loc 'ce-showcase-price-hint'}" StyleClasses="LabelSubText" HorizontalAlignment="Center" />
+
+        <PanelContainer StyleClasses="HLine" MinHeight="2" />
+
+        <Label Text="{Loc 'ce-showcase-code'}" HorizontalAlignment="Center" />
+        <lockKey:CECodeLockControl Name="Keypad" Access="Public" />
+        <Button Name="LockButton" Access="Public" Text="{Loc 'ce-code-lock-lock'}" />
+
+        <PanelContainer StyleClasses="HLine" MinHeight="2" />
+
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'ce-showcase-money'}" />
+            <BoxContainer Name="MoneyBox" Margin="6 0" HorizontalExpand="True" />
+        </BoxContainer>
+        <Button Name="WithdrawButton" Access="Public" Text="{Loc 'ce-showcase-withdraw'}" />
+    </BoxContainer>
+</controls:FancyWindow>

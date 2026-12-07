@@ -51,6 +51,7 @@
 - type: entity
   id: CEKeyRingTechnician
   parent: CEBaseKeyRing
+  name: technician's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

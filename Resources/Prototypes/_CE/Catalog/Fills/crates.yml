@@ -137,8 +137,6 @@
         weight: 0.01
       - id: CECompassLucson
         weight: 0.3
-      - id: CELockIron
-        weight: 0.3
       - !type:GroupSelector
         children:
         - id: CEInstrumentFlute

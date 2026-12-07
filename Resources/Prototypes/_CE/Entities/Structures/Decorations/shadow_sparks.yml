@@ -23,7 +23,6 @@
         basalt4: ""
         basalt5: ""
   - type: SyncSprite
-  - type: RequiresTile
   - type: Transform
     anchored: true
   - type: Tag

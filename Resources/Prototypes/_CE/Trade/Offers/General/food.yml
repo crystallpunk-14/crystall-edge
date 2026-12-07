@@ -1,0 +1,198 @@
+- type: tradeOffer
+  id: BuyWheat
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWheat
+
+- type: tradeOffer
+  id: BuyFoodPotato
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodPotato
+
+- type: tradeOffer
+  id: BuyFoodApple
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodApple
+
+- type: tradeOffer
+  id: BuyFoodGarlic
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodGarlic
+
+- type: tradeOffer
+  id: BuyFoodOnion
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodOnion
+
+- type: tradeOffer
+  id: BuyFoodChanterelle
+  list: General
+  category: TradeFood
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodChanterelle
+
+- type: tradeOffer
+  id: BuyFoodSunflowerHead
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodSunflowerHead
+
+- type: tradeOffer
+  id: BuyFoodMeatLamb
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatLamb
+
+- type: tradeOffer
+  id: BuyFoodMeatFrogLeg
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatFrogLeg
+
+- type: tradeOffer
+  id: BuyFoodMeatDino
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatDino
+
+- type: tradeOffer
+  id: BuyFoodMeatHydra
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatHydra
+
+- type: tradeOffer
+  id: BuyFoodMeatRabbit
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatRabbit
+
+- type: tradeOffer
+  id: BuyFoodMeatPig
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatPig
+
+- type: tradeOffer
+  id: BuyFoodMeatPigLeg
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatPigLeg
+
+- type: tradeOffer
+  id: BuyFoodMeatBoar
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatBoar
+
+- type: tradeOffer
+  id: BuyFoodMeatMonster
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatMonster
+
+- type: tradeOffer
+  id: BuyFoodMeatMonsterLeg
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodMeatMonsterLeg
+
+- type: tradeOffer
+  id: BuyFoodCheeseWheel
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodCheeseWheel
+
+- type: tradeOffer
+  id: BuyFoodBlueCheeseWheel
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodBlueCheeseWheel
+
+- type: tradeOffer
+  id: BuyFoodAgedCheeseWheel
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodAgedCheeseWheel
+
+- type: tradeOffer
+  id: BuyFoodDoughLarge
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodDoughLarge
+
+- type: tradeOffer
+  id: BuyFoodEgg
+  list: General
+  category: TradeFood
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodEgg
+
+- type: tradeOffer
+  id: BuyFoodSilverNeedle
+  list: General
+  category: TradeFood
+  chance: 0.5
+  stock: 1, 5
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodSilverNeedle
+
+- type: tradeOffer
+  id: BuyFoodAgaric
+  list: General
+  category: TradeFood
+  chance: 0.5
+  stock: 1, 5
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodAgaric

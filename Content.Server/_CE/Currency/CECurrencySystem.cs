@@ -70,6 +70,7 @@ public sealed partial class CECurrencySystem : CESharedCurrencySystem
         if (coins.Sum(c => c.UnitPrice * c.Count) < amount)
             return false;
 
+        // Spent coins are deleted at once: the next payment of the same tick must not find them.
         // Greedy: highest denomination first
         coins.Sort((a, b) => b.UnitPrice.CompareTo(a.UnitPrice));
 
@@ -85,7 +86,7 @@ public sealed partial class CECurrencySystem : CESharedCurrencySystem
             if (totalValue <= remaining)
             {
                 remaining -= totalValue;
-                QueueDel(uid);
+                Del(uid);
             }
             else
             {
@@ -94,7 +95,7 @@ public sealed partial class CECurrencySystem : CESharedCurrencySystem
                 remaining = 0;
 
                 if (coinsNeeded >= count)
-                    QueueDel(uid);
+                    Del(uid);
                 else
                     _stack.SetCount(uid, count - coinsNeeded);
             }

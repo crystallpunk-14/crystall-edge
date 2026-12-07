@@ -3,6 +3,7 @@ using System.Numerics;
 using Content.Server._CE.Currency;
 using Content.Server.Cargo.Systems;
 using Content.Server.Stack;
+using Content.Shared._CE.DayCycle;
 using Content.Shared._CE.ResourceManager;
 using Content.Shared._CE.Trade;
 using Content.Shared._CE.Trade.Components;
@@ -59,6 +60,13 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
     }
 
     [SubscribeLocalEvent]
+    private void OnStartNight(CEStartNightEvent args)
+    {
+        ResetSoldSlots(args.MapUid);
+        SpawnCounters(args.MapUid);
+    }
+
+    [SubscribeLocalEvent]
     private void OnRestockEvent(Entity<CETradeTableComponent> ent, ref CERestockTradeTableEvent args)
     {
         if (args.Handled)
@@ -93,61 +101,86 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
     public bool TryTrade(Entity<CETradeOfferComponent> ent, EntityUid user)
     {
         var offer = ent.Comp;
-        if (!TryExchange(user, ent, ent, offer.Cost, offer.Reward, offer.PayPrice, offer.ReceivePrice, offer.TradeSound))
+        if (TryExchange(user, ent, ent, offer.Cost, offer.Reward, offer.PayPrice, offer.ReceivePrice, offer.TradeSound) == 0)
             return false;
 
+        MarkSlotSold(ent);
         QueueDel(ent);
         return true;
     }
 
     /// <summary>
-    /// Takes the cost from the user and gives them the reward. Fails without taking anything if the user can't pay in full.
+    /// Takes the cost from the user and gives them the reward, up to <paramref name="count"/> times at once,
+    /// as many as their coins and items cover. Takes nothing if they can't pay for even one.
     /// </summary>
     /// <param name="source">Entity the exchange is made with, reported in <see cref="CETradeCompletedEvent"/>.</param>
     /// <param name="origin">Where the reward appears and the popups and sound come from.</param>
-    public bool TryExchange(EntityUid user,
+    /// <param name="count">Above one, the exchange must not have both items and coins to pay.</param>
+    /// <returns>Number of exchanges made.</returns>
+    public int TryExchange(EntityUid user,
         EntityUid source,
         EntityUid origin,
         List<CEResourceRequirement> cost,
         List<CETradeReward> reward,
-        int payPrice,
-        int receivePrice,
-        SoundSpecifier sound)
+        double payPrice,
+        double receivePrice,
+        SoundSpecifier sound,
+        int count = 1)
     {
         var items = CollectTradeableItems(user);
 
-        if (GetMissing(user, items, cost, payPrice) is { } missing)
+        if (GetMissing(user, items, cost, GetTotal(payPrice, 1)) is { } missing)
         {
             _popup.PopupEntity(Loc.GetString("ce-trade-missing", ("items", missing)), origin, user, PopupType.SmallCaution);
-            return false;
+            return 0;
         }
 
-        if (!_currency.TryTakeCurrency(user, payPrice, out var change))
-            return false;
+        if (payPrice > 0)
+            count = GetAffordableCount(payPrice, Currency.GetPriceTotal(user), count);
 
-        foreach (var req in cost)
+        // Paid in one go, so the buyer gets their change once.
+        if (!_currency.TryTakeCurrency(user, GetTotal(payPrice, count), out var change))
+            return 0;
+
+        var done = 0;
+        while (done < count)
         {
-            req.PostCraft(EntityManager, Proto, items);
+            if (done > 0 && cost.Count > 0)
+            {
+                items = CollectTradeableItems(user);
+                if (GetMissing(user, items, cost, 0) != null)
+                    break;
+            }
+
+            foreach (var req in cost)
+            {
+                req.PostCraft(EntityManager, Proto, items);
+            }
+
+            done++;
         }
 
         var mapCoords = _transform.GetMapCoordinates(origin);
         var given = new List<EntityUid>();
-        foreach (var entry in reward)
+        for (var i = 0; i < done; i++)
         {
-            entry.Give(EntityManager, mapCoords, given);
+            foreach (var entry in reward)
+            {
+                entry.Give(EntityManager, mapCoords, given);
+            }
         }
 
         var coords = Transform(origin).Coordinates;
         _audio.PlayPvs(sound, coords);
         Deliver(given, user, mapCoords, coords, handsFirst: true);
 
-        var money = receivePrice + change;
+        var money = GetTotal(receivePrice, done) + change;
         if (money > 0)
             Deliver(_currency.GenerateMoney(money, _transform.ToCoordinates(mapCoords)).ToList(), user, mapCoords, coords);
 
-        var ev = new CETradeCompletedEvent(user, source, payPrice, receivePrice);
+        var ev = new CETradeCompletedEvent(user, source, GetTotal(payPrice, done), GetTotal(receivePrice, done));
         RaiseLocalEvent(ref ev);
-        return true;
+        return done;
     }
 
     /// <summary>
@@ -285,6 +318,8 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
     private void Scatter(EntityUid item, MapCoordinates from)
     {
         var offset = new Vector2(_random.NextFloat(-ScatterOffset, ScatterOffset), _random.NextFloat(-ScatterOffset, ScatterOffset));
+        // Structures anchor themselves where they appear: a bought one has to be free to drag away.
+        _transform.Unanchor(item);
         _transform.SetMapCoordinates(item, from.Offset(offset));
         _transform.SetLocalRotation(item, _random.NextAngle());
 

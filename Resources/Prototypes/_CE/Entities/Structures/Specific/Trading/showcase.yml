@@ -1,0 +1,110 @@
+- type: entity
+  parent: BaseStructure
+  id: CETradeShowcase
+  name: trade showcase
+  description: An iron case with four compartments under glass. Lay out your goods, name the prices and close the code lock - it will do the selling without you.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    noRot: true
+    offset: 0, 0.25
+    sprite: _CE/Structures/Specific/Trading/showcase.rsi
+    layers:
+    - state: open
+      map: [ "base" ]
+  - type: Icon
+    sprite: _CE/Structures/Specific/Trading/showcase.rsi
+    state: icon
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.LockVisuals.Locked:
+        base:
+          True: { state: closed }
+          False: { state: open }
+  - type: InteractionOutline
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 100
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Anchorable
+    delay: 1
+  - type: LockedAnchorable
+  - type: Lock
+    locked: false
+    useAccess: false
+    breakOnAccessBreaker: false
+  - type: CELock
+  - type: CECodeLock
+    length: 4
+  - type: CEShowcase
+    slots:
+    - -0.22, 0.34
+    - 0.22, 0.34
+    - -0.22, 0
+    - 0.22, 0
+    prices: [ 0, 0, 0, 0 ]
+  - type: ContainerContainer
+    containers:
+      ce-showcase-0: !type:ContainerSlot
+      ce-showcase-1: !type:ContainerSlot
+      ce-showcase-2: !type:ContainerSlot
+      ce-showcase-3: !type:ContainerSlot
+  - type: UserInterface
+    interfaces:
+      enum.CEShowcaseUiKey.Key:
+        type: CEShowcaseBoundUserInterface
+      enum.CECodeLockUiKey.Key:
+        type: CECodeLockBoundUserInterface
+      enum.CELockpickUiKey.Key:
+        type: CELockpickBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - CETradeGuideEN
+    - CETradeGuideRU
+  - type: StaticPrice
+    price: 33
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEIronSheet1:
+            min: 1
+            max: 3
+
+- type: entity
+  id: CEShowcaseDisplay
+  name: showcase goods
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: CEShowcaseDisplay

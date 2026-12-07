@@ -1,0 +1,132 @@
+- type: tradeList
+  id: General
+  name: ce-trade-list-general
+  icon:
+    sprite: /Textures/_CE/Interface/coins.rsi
+    state: g
+  order: 100
+
+- type: tradeList
+  id: Guard
+  name: ce-trade-list-guard
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/sheriff.rsi
+    state: officer
+  order: 20
+  conditions:
+  - !type:HasJob
+    departments: [ CEGuard ]
+    jobs: [ CEGovernor ]
+
+- type: tradeList
+  id: Engineering
+  name: ce-trade-list-engineering
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/engineering.rsi
+    state: technician
+  order: 21
+  conditions:
+  - !type:HasJob
+    departments: [ CEEngineering ]
+    jobs: [ CEGovernor ]
+
+- type: tradeList
+  id: Hospital
+  name: ce-trade-list-hospital
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/hospital.rsi
+    state: doctor
+  order: 22
+  conditions:
+  - !type:HasJob
+    departments: [ CEHospital ]
+    jobs: [ CEGovernor ]
+
+- type: tradeList
+  id: Tavern
+  name: ce-trade-list-tavern
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/tavern.rsi
+    state: bartender
+  order: 23
+  conditions:
+  - !type:HasJob
+    departments: [ CETavern ]
+    jobs: [ CEGovernor ]
+
+- type: tradeList
+  id: Sheriff
+  name: ce-trade-list-sheriff
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/sheriff.rsi
+    state: sheriff
+  order: 10
+  conditions:
+  - !type:HasJob
+    jobs: [ CESheriff ]
+
+- type: tradeList
+  id: Brigadier
+  name: ce-trade-list-brigadier
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/engineering.rsi
+    state: brigadier
+  order: 11
+  conditions:
+  - !type:HasJob
+    jobs: [ CEBrigadier ]
+
+- type: tradeList
+  id: HospitalWarden
+  name: ce-trade-list-hospital-warden
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/hospital.rsi
+    state: hospital_warden
+  order: 12
+  conditions:
+  - !type:HasJob
+    jobs: [ CEHospitalWarden ]
+
+- type: tradeList
+  id: Tavernmaster
+  name: ce-trade-list-tavernmaster
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/tavern.rsi
+    state: tavernmaster
+  order: 13
+  conditions:
+  - !type:HasJob
+    jobs: [ CETavernmaster ]
+
+- type: tradeList
+  id: Guildmaster
+  name: ce-trade-list-guildmaster
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/guild.rsi
+    state: guildmaster
+  order: 14
+  conditions:
+  - !type:HasJob
+    jobs: [ CEGuildmaster ]
+
+- type: tradeList
+  id: Governor
+  name: ce-trade-list-governor
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/governor.rsi
+    state: governor
+  order: 15
+  conditions:
+  - !type:HasJob
+    jobs: [ CEGovernor ]
+
+- type: tradeList
+  id: Brotherhood
+  name: ce-trade-list-brotherhood
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/SecretRoles/brotherhood.rsi
+    state: recruit
+  order: 30
+  conditions:
+  - !type:InSecretDepartment
+    department: Brotherhood

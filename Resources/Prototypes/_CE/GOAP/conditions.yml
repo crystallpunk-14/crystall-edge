@@ -46,6 +46,9 @@
 - type: GOAPCondition
   id: WalkingAround
 
+- type: GOAPCondition
+  id: CounterAttended
+
 # Coward
 - type: GOAPCondition
   id: Safe

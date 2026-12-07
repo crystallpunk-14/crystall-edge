@@ -12,8 +12,8 @@
 - type: entity
   parent: CEClothingHeadBaseButcherable
   id: CEClothingHeadBeretGuild
-  name: adventurer's guild beret
-  description: A distinctive beret worn by members of the adventurer's guild.
+  name: green beret
+  description: A green beret.
   components:
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/Berets/guild.rsi
@@ -23,8 +23,8 @@
 - type: entity
   parent: CEClothingHeadBaseButcherable
   id: CEClothingHeadBeretGuildBlue
-  name: blue guild worker's beret
-  description: A blue beret worn by workers of the adventurer's guild.
+  name: blue beret
+  description: A blue beret.
   components:
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/Berets/guild_blue.rsi
@@ -34,8 +34,8 @@
 - type: entity
   parent: CEClothingHeadBaseButcherable
   id: CEClothingHeadBeretGuildRed
-  name: red guild worker's beret
-  description: A red beret worn by combat specialists of the adventurer's guild.
+  name: red beret
+  description: A red beret.
   components:
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/Berets/guild_red.rsi
@@ -45,8 +45,8 @@
 - type: entity
   parent: CEClothingHeadBaseButcherable
   id: CEClothingHeadBeretGuildYellow
-  name: yellow guild worker's beret
-  description: A yellow beret worn by scholars and researchers of the adventurer's guild.
+  name: yellow beret
+  description: A yellow beret.
   components:
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/Berets/guild_yellow.rsi

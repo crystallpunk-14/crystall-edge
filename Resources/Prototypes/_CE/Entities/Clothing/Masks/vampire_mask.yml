@@ -1,16 +1,14 @@
 - type: entity
   abstract: true
   parent: 
-  - CEClothingMaskBase
+  - CEClothingMaskIdentityBlockerBase
 #  - CEBaseMajorContraband
   id: CEClothingMaskVampireVoiceBase
   description: This mask reeks of blood. Effectively conceals the identity of the wearer.
-  suffix: Voice mask
   components:
   - type: HideLayerClothing
     slots:
     - Snout
-  - type: IdentityBlocker
   - type: PhysicalComposition
     materialComposition:
       CELeather: 10

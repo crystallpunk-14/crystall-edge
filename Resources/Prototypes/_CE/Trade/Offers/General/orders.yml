@@ -1,0 +1,422 @@
+- type: tradeOffer
+  id: SellFoodZellasianBreakfast
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: ZellasianBreakfast
+    count: 20
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodCornPepperMeat
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: CornPepperMeat
+    count: 20
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodStuffedPotato
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: StuffedPotato
+    count: 20
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodPorkRoulade
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: PorkRoulade
+    count: 20
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodStuffedBellPepper
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: StuffedBellPepper
+    count: 20
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodHamInCheese
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: HamInCheese
+    count: 20
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodMeatCheeseSoup
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: MeatCheeseSoup
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodMeatSaladSoup
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: MeatSaladSoup
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodMonsterBrew
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: MonsterBrew
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodPorridgeApple
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: PorridgeApple
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodPorridgeMeat
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: PorridgeMeat
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodPorridgePumpkin
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: PorridgePumpkin
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodVegCarrotSoup
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: VegCarrotSoup
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodVegSoup
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: VegSoup
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellFoodCornPorridge
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 3
+  cost:
+  - !type:FoodResource
+    recipe: CornPorridge
+    count: 30
+  bonus: 10
+
+- type: tradeOffer
+  id: SellIron
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 3, 10
+  cost:
+  - !type:StackResource
+    stack: CEIronBar
+    count: 1
+
+- type: tradeOffer
+  id: SellCoal
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 3, 10
+  cost:
+  - !type:StackResource
+    stack: CECoal
+    count: 1
+
+- type: tradeOffer
+  id: SellDiamond
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 2
+  cost:
+  - !type:StackResource
+    stack: CEDiamond
+    count: 1
+
+- type: tradeOffer
+  id: SellEnergyCrystalShard
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 5, 15
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEEnergyCrystalShard
+    count: 1
+
+- type: tradeOffer
+  id: SellEnergyCrystalCell
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 15
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEEnergyCrystalCell
+    count: 1
+
+- type: tradeOffer
+  id: SellBone
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 5, 15
+  cost:
+  - !type:StackResource
+    stack: CEBone
+    count: 1
+
+- type: tradeOffer
+  id: SellStoneHeart
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 2
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEStoneHeart
+    count: 1
+  bonus: 5
+
+- type: tradeOffer
+  id: SellCabbage
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodCabbage
+    count: 1
+
+- type: tradeOffer
+  id: SellPumpkin
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodPumpkin
+    count: 1
+
+- type: tradeOffer
+  id: SellCucumber
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodCucumber
+    count: 1
+
+- type: tradeOffer
+  id: SellTomatoes
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodTomatoes
+    count: 1
+
+- type: tradeOffer
+  id: SellPepper
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodPepper
+    count: 1
+
+- type: tradeOffer
+  id: SellCorn
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodCorn
+    count: 1
+
+- type: tradeOffer
+  id: SellCarrot
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodCarrot
+    count: 1
+
+- type: tradeOffer
+  id: SellAgaric
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodAgaric
+    count: 1
+
+- type: tradeOffer
+  id: SellChanterelle
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 1, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodChanterelle
+    count: 1
+
+- type: tradeOffer
+  id: SellIronSheet
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 50
+  cost:
+  - !type:StackResource
+    stack: CEIronSheet
+    count: 1
+
+- type: tradeOffer
+  id: SellBrassSheet
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 50
+  cost:
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 1
+
+- type: tradeOffer
+  id: SellIronRod
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 50
+  cost:
+  - !type:StackResource
+    stack: CEIronRod
+    count: 1
+
+- type: tradeOffer
+  id: SellBrassRod
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 50
+  cost:
+  - !type:StackResource
+    stack: CEBrassRod
+    count: 1
+
+- type: tradeOffer
+  id: SellEnergyLine
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 5, 10
+  cost:
+  - !type:StackResource
+    stack: CEMachinePartEnergyLine
+    count: 1
+
+- type: tradeOffer
+  id: SellCoalDiffuser
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 5, 10
+  cost:
+  - !type:StackResource
+    stack: CEMachinePartCoalDiffuser
+    count: 1

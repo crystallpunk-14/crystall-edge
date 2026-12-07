@@ -126,7 +126,9 @@ public abstract partial class CESharedLockKeySystem : EntitySystem
 
     private bool KeyFits(Entity<CEKeyComponent> key, Entity<CELockComponent> target)
     {
-        return HasComp<CEKeyUniversalComponent>(key) || key.Comp.Shape.SequenceEqual(target.Comp.Shape);
+        // A code lock has no keyhole of its own: only a universal key gets around that.
+        return HasComp<CEKeyUniversalComponent>(key)
+               || !HasComp<CECodeLockComponent>(target) && key.Comp.Shape.SequenceEqual(target.Comp.Shape);
     }
 
     [SubscribeLocalEvent]
