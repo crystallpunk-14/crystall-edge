@@ -21,3 +21,12 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakTavernmasterJacket2
+
+- type: tradeOffer
+  id: BuyKeyRingChef
+  list: Tavernmaster
+  category: Tools
+  bonus: 20
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEKeyRingChef

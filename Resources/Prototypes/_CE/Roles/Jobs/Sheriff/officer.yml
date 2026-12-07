@@ -38,6 +38,7 @@
 - type: entity
   id: CEKeyRingOfficer
   parent: CEBaseKeyRing
+  name: officer's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

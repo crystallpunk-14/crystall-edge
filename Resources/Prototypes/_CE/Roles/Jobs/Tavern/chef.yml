@@ -67,6 +67,7 @@
 - type: entity
   id: CEKeyRingChef
   parent: CEBaseKeyRing
+  name: chef's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

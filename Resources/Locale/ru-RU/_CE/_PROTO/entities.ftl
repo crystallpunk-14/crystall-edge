@@ -5024,7 +5024,7 @@ ent-CEBedsideTableFilledTechnician = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Technician
 
-ent-CEKeyRingTechnician = { ent-CEBaseKeyRing }
+ent-CEKeyRingTechnician = набор ключей техника
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5048,7 +5048,7 @@ ent-CEWalletFilledDoctor = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEKeyRingHospital = { ent-CEBaseKeyRing }
+ent-CEKeyRingHospital = набор ключей доктора
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5072,7 +5072,7 @@ ent-CEWalletFilledOfficer = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEKeyRingOfficer = { ent-CEBaseKeyRing }
+ent-CEKeyRingOfficer = набор ключей офицера
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5116,7 +5116,7 @@ ent-CEBedsideTableFilledChef = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Chef
 
-ent-CEKeyRingChef = { ent-CEBaseKeyRing }
+ent-CEKeyRingChef = набор ключей повара
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 

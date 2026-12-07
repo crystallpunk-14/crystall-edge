@@ -30,3 +30,12 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakSheriff
+
+- type: tradeOffer
+  id: BuyKeyRingOfficer
+  list: Sheriff
+  category: Tools
+  bonus: 20
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEKeyRingOfficer

@@ -138,3 +138,12 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEManaTransferGlove
+
+- type: tradeOffer
+  id: BuyTradeShowcase
+  list: General
+  category: Tools
+  stock: 3
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CETradeShowcase

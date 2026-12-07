@@ -927,6 +927,24 @@
   resultCount: 1
 
 - type: workbenchRecipe
+  id: TradeShowcase
+  parent: BaseAssemblyShopRecipe
+  category: Tools
+  craftTime: 2.0
+  requirements:
+  - !type:StackResource
+    stack: CEIronSheet
+    count: 5
+  - !type:StackResource
+    stack: CEBrassRod
+    count: 2
+  - !type:StackResource
+    stack: CEGlass
+    count: 4
+  result: CETradeShowcase
+  resultCount: 1
+
+- type: workbenchRecipe
   id: SolutionNormalizer
   parent: BaseAssemblyShopRecipe
   category: Tools

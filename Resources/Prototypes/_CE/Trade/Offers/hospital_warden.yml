@@ -29,3 +29,12 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressNurse
+
+- type: tradeOffer
+  id: BuyKeyRingHospital
+  list: HospitalWarden
+  category: Tools
+  bonus: 20
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEKeyRingHospital
