@@ -1,7 +1,7 @@
 #MARK: Ore crab
 
 # Small and skittish: runs from any enemy, bites only when cornered.
-# A stone body: the pickaxe is the right tool both to kill it and to mine its corpse.
+# A stone body: the pickaxe is the right tool to kill it. Breaks into ore on death, leaving no corpse.
 - type: entity
   parent:
   - CEMobSimple
@@ -15,7 +15,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      80: Dead
+      50: Dead
   - type: Damageable
     damageModifierSet: CERock
   - type: Injurable
@@ -63,13 +63,10 @@
     states:
       Alive:
         Base: gold
-      Dead:
-        Base: dead_gold
   - type: Destructible
     thresholds:
     - trigger:
-        !type:DamageTrigger
-        damage: 50
+        !type:CEMobDeadTrigger
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -95,7 +92,7 @@
 
 #MARK: Ore spider
 
-# Big and aggressive: hunts every enemy it sees.
+# Big and aggressive: hunts every enemy it sees. Leaves a corpse that has to be mined for ore.
 - type: entity
   parent:
   - CEMobSimple
@@ -286,7 +283,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150
+        damage: 250
       behaviors:
       - !type:PlaySoundBehavior
         sound:
