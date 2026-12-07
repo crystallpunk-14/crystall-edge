@@ -13,7 +13,7 @@ public sealed partial class CEBarkSpeechComponent : Component
     /// The bark voice profile to use.
     /// </summary>
     [DataField(required: true)]
-    public ProtoId<CEBarkSpeechPrototype> BarkSpeech;
+    public ProtoId<CEBarkSpeechPrototype> BarkSpeech = string.Empty;
 
     /// <summary>
     /// Per-entity pitch override (multiplied with character-derived pitch).

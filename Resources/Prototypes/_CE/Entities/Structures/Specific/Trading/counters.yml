@@ -3,7 +3,7 @@
   id: CETradeCounter
   name: shadow counter
   description: Shadows trade across it until dawn.
-  categories: [ ForkFiltered ]
+  categories: [ HideSpawnMenu ]
   placement:
     mode: SnapgridCenter
   components:
@@ -18,12 +18,12 @@
   - type: Sprite
     noRot: true
     drawdepth: Objects
-    sprite: _CE/Structures/Furniture/Tables/wood_counter.rsi
+    sprite: _CE/Structures/Furniture/trade_counter.rsi
     layers:
-    - state: full
+    - state: base
   - type: Icon
-    sprite: _CE/Structures/Furniture/Tables/wood_counter.rsi
-    state: full
+    sprite: _CE/Structures/Furniture/trade_counter.rsi
+    state: base
   - type: CEMurkDissolvingStatus
     dissolved: 0.75
     overlayEnabled: false
@@ -50,9 +50,11 @@
   - type: Tag
     tags: [] # the rotation matters, so it must survive rotation fixing
   - type: Sprite
+    noRot: true
+    drawdepth: Objects
     layers:
-    - sprite: _CE/Structures/Furniture/Tables/wood_counter.rsi
-      state: full
+    - sprite: _CE/Structures/Furniture/trade_counter.rsi
+      state: base
     - sprite: _CE/Mobs/ghost.rsi
       state: base
       color: "#1a1a1acc"
