@@ -71,6 +71,7 @@
     memoryDuration: 600
     components:
     - type: CEShadowRift
+    - type: CETradeCounter
     - type: CETradeTable
       slots: [] # required field, only the component type matters here
     - type: NpcFactionMember

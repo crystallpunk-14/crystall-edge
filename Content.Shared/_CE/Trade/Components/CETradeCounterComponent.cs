@@ -21,4 +21,22 @@ public sealed partial class CETradeCounterComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId DissolveEffect = "CELurkerShadowStepEffect";
+
+    /// <summary>
+    /// How long the counter still counts as busy after a trade window is closed.
+    /// </summary>
+    [DataField]
+    public TimeSpan Linger = TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    /// End of the <see cref="Linger"/> after the last closed window. Server only.
+    /// </summary>
+    [DataField]
+    public TimeSpan ServedUntil;
+
+    /// <summary>
+    /// The shadow that took this counter. Server only.
+    /// </summary>
+    [DataField]
+    public EntityUid? Attendant;
 }

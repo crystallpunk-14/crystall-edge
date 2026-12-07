@@ -1,4 +1,3 @@
-# The sprite's direction on the marker points at the customer; shadows stand on the opposite side.
 - type: entity
   id: CETradeCounter
   name: shadow counter
@@ -9,6 +8,7 @@
   components:
   - type: Transform
     anchored: true
+    noRot: true
   - type: Physics
     bodyType: Static
     canCollide: false
@@ -47,8 +47,8 @@
   description: A shop counter appears here for the night.
   categories: [ ForkFiltered ]
   components:
-  - type: Tag
-    tags: [] # the rotation matters, so it must survive rotation fixing
+  - type: Transform
+    noRot: true
   - type: Sprite
     noRot: true
     drawdepth: Objects

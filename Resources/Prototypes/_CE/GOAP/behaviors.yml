@@ -100,10 +100,17 @@
           reward: CELightShard1 # YML Linter require that
           priceIndex: 1 # YML Linter require that
         inverted: true
+    BusyCounter: !type:CEGOAPSelectorNearestKnown
+      conditions:
+      - !type:TradeCounterAwaitsShadow
   sensors:
   - !type:CEGOAPIsNightSensorEntry
     conditionKey: IsNight
   goals:
+  # Never satisfied: lasts as long as there is a busy counter to stand at.
+  - desiredState:
+      CounterAttended: true
+    priority: 1.2
   - desiredState:
       TradeTablesStocked: true
     preconditions:
@@ -123,6 +130,11 @@
       WalkingAround: true
     priority: 0.1
   actions:
+  - !type:CEGOAPAttendCounterAction
+    target: BusyCounter
+    effects:
+      CounterAttended: true
+    cost: 1
   - !type:CEGOAPUseAction
     actionPrototype: CEActionRestockTradeTable
     target: EmptyTradeTable

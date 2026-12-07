@@ -7,6 +7,8 @@ using Content.Shared._CE.Trade.Components;
 using Content.Shared._CE.Trade.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
+using System.Linq;
 
 namespace Content.Server._CE.Trade;
 
@@ -14,6 +16,7 @@ public sealed partial class CETradeSystem
 {
     [Dependency] private CEDayCycleSystem _dayCycle = default!;
     [Dependency] private StationSystem _station = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     [Dependency] private EntityQuery<CETradeCounterComponent> _counterQuery = default!;
 
@@ -44,8 +47,18 @@ public sealed partial class CETradeSystem
     [SubscribeLocalEvent]
     private void OnCounterUiOpened(Entity<CETradeCounterComponent> ent, ref BoundUIOpenedEvent args)
     {
+        // A new customer at an idle counter: whoever attended it last has no claim anymore.
+        if (_timing.CurTime >= ent.Comp.ServedUntil && Ui.GetActors(ent.Owner, CETradeCounterUiKey.Key).Count() == 1)
+            ent.Comp.Attendant = null;
+
         if (TryGetParty(ent, out var party))
             UpdateCounterState(ent, party);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCounterUiClosed(Entity<CETradeCounterComponent> ent, ref BoundUIClosedEvent args)
+    {
+        ent.Comp.ServedUntil = _timing.CurTime + ent.Comp.Linger;
     }
 
     [SubscribeLocalEvent]
@@ -76,8 +89,7 @@ public sealed partial class CETradeSystem
         if (marker.Comp.Spawned is { } old && !TerminatingOrDeleted(old))
             return;
 
-        var xform = Transform(marker);
-        marker.Comp.Spawned = SpawnAttachedTo(marker.Comp.Counter, xform.Coordinates, rotation: xform.LocalRotation);
+        marker.Comp.Spawned = SpawnAttachedTo(marker.Comp.Counter, Transform(marker).Coordinates);
     }
 
     private EntityUid? GetPartyHost(EntityUid counter)

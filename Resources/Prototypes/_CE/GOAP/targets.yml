@@ -24,3 +24,6 @@
 
 - type: GOAPTarget
   id: LucsonSphere
+
+- type: GOAPTarget
+  id: BusyCounter

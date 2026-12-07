@@ -185,12 +185,11 @@ public sealed class CETradeTest
         var map = await pair.CreateTestMap();
         var marker = EntityUid.Invalid;
         var counter = EntityUid.Invalid;
-        var rotation = Angle.FromDegrees(90);
 
         // A test map has no day cycle and counts as night.
         await server.WaitPost(() =>
         {
-            marker = entMan.SpawnAttachedTo(Marker, new EntityCoordinates(map.Grid.Owner, new Vector2(0.5f, 0.5f)), rotation: rotation);
+            marker = entMan.SpawnAttachedTo(Marker, new EntityCoordinates(map.Grid.Owner, new Vector2(0.5f, 0.5f)), rotation: Angle.FromDegrees(90));
         });
 
         await server.WaitAssertion(() =>
@@ -201,7 +200,7 @@ public sealed class CETradeTest
             var spawned = entMan.GetComponent<CETradeCounterMarkerComponent>(marker).Spawned;
             Assert.That(spawned, Is.Not.Null, "The marker spawns a counter at night");
             counter = spawned.Value;
-            Assert.That(entMan.GetComponent<TransformComponent>(counter).LocalRotation.Theta, Is.EqualTo(rotation.Theta).Within(0.01));
+            Assert.That(entMan.GetComponent<TransformComponent>(counter).LocalRotation, Is.EqualTo(Angle.Zero), "A counter always faces down");
 
             Assert.That(trade.TryGetParty(counter, out var party));
             foreach (var offer in protoMan.EnumeratePrototypes<CETradeOfferPrototype>())
