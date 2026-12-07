@@ -12,19 +12,22 @@ namespace Content.Server._CE.Statistics;
 public static class CEStatistics
 {
     /// <summary>
-    /// Rounds the player's lobby character survived until the round end.
+    /// Rounds the player played a lobby character in and was still connected at the end of, dead or alive.
+    /// The keys say "alive" because only survived rounds were counted before.
     /// </summary>
-    public static readonly CEStatisticDef RoundsFinishedAlive = new("rounds_finished_alive");
+    public static readonly CEStatisticDef RoundsFinished = new("rounds_finished_alive", countsAfterLeaving: true);
 
     /// <summary>
-    /// <see cref="RoundsFinishedAlive"/> split by the job the character spawned with.
+    /// <see cref="RoundsFinished"/> split by the job of the player's last character.
     /// </summary>
-    public static readonly CEStatisticDef<ProtoId<JobPrototype>> RoundsFinishedAliveJob = new("rounds_finished_alive.job");
+    public static readonly CEStatisticDef<ProtoId<JobPrototype>> RoundsFinishedJob =
+        new("rounds_finished_alive.job", countsAfterLeaving: true);
 
     /// <summary>
-    /// <see cref="RoundsFinishedAlive"/> split by every department of the job the character spawned with.
+    /// <see cref="RoundsFinished"/> split by every department of the job of the player's last character.
     /// </summary>
-    public static readonly CEStatisticDef<ProtoId<DepartmentPrototype>> RoundsFinishedAliveDepartment = new("rounds_finished_alive.department");
+    public static readonly CEStatisticDef<ProtoId<DepartmentPrototype>> RoundsFinishedDepartment =
+        new("rounds_finished_alive.department", countsAfterLeaving: true);
 
     private static readonly Dictionary<string, CEStatisticDef> ByName = typeof(CEStatistics)
         .GetFields(BindingFlags.Public | BindingFlags.Static)

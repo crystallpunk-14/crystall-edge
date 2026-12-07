@@ -125,7 +125,7 @@ public sealed partial class CELimboSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnStatisticAttempt(ref CEStatisticAttemptEvent args)
     {
-        if (HasLeftLastCharacter(args.Player))
+        if (!args.CountsAfterLeaving && HasLeftLastCharacter(args.Player))
             args.Cancelled = true;
     }
 

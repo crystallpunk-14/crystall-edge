@@ -5,7 +5,7 @@
   icon: CESecretRoleIconThief
   requirements:
   - !type:CEAchievementRequirement
-    achievement: RoundsFinishedAlive1
+    achievement: RoundsFinishedAlive4
   skills:
   - Pickpocketing
   objectives: !type:EntSelector
