@@ -1,0 +1,215 @@
+- type: tradeOffer
+  id: BuyWallpaperItemPurple
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPurple
+
+- type: tradeOffer
+  id: BuyWallpaperItemYellowVerticalLines
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemYellowVerticalLines
+
+- type: tradeOffer
+  id: BuyWallpaperItemBlack
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemBlack
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainCrimsonWood
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainCrimsonWood
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainWineWood
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainWineWood
+
+- type: tradeOffer
+  id: BuyWallpaperItemOrnateRoseTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemOrnateRoseTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainTerracottaTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainTerracottaTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainOchreWood
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainOchreWood
+
+- type: tradeOffer
+  id: BuyWallpaperItemOrnateOliveTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemOrnateOliveTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainSageTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainSageTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemOrnateMossTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemOrnateMossTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainEmeraldWood
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainEmeraldWood
+
+- type: tradeOffer
+  id: BuyWallpaperItemOrnatePineGold
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemOrnatePineGold
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainSeaWood
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainSeaWood
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainPowderTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainPowderTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainAzureWood
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainAzureWood
+
+- type: tradeOffer
+  id: BuyWallpaperItemOrnateRoyalTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemOrnateRoyalTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemOrnateIndigoTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemOrnateIndigoTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainChocolateTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainChocolateTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainSandWood
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainSandWood
+
+- type: tradeOffer
+  id: BuyWallpaperItemOrnateIvoryTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemOrnateIvoryTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemPlainAshTonal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemPlainAshTonal
+
+- type: tradeOffer
+  id: BuyWallpaperItemStripesSandTerracotta
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemStripesSandTerracotta
+
+- type: tradeOffer
+  id: BuyWallpaperItemStripesAshTeal
+  list: General
+  category: Wallpaper
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallpaperItemStripesAshTeal

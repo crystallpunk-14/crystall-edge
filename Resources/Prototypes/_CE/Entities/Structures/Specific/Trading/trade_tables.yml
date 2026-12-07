@@ -22,29 +22,6 @@
 
 - type: entity
   parent: CETradeStandBase
-  id: CETradeCarpetBase
-  abstract: true
-  name: murk trade carpet
-  description: Traders post their items for sale here
-  components:
-  - type: Icon
-    sprite: _CE/Structures/Furniture/Carpets/murk.rsi
-    state: full
-  - type: IconSmooth
-    base: carpet_
-  - type: Tag
-    tags:
-    - Carpet
-    - ForceFixRotations
-  - type: CETradeTable
-    slots:
-    - -0.22, 0.22
-    - 0.22, 0.22
-    - -0.22, -0.22
-    - 0.22, -0.22
-
-- type: entity
-  parent: CETradeStandBase
   id: CETradePostamentBase
   abstract: true
   name: murk trade postament
@@ -64,103 +41,22 @@
     - 0, 0
 
 - type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableHorticulture
-  suffix: horticulture
+  parent: CETradePostamentBase
+  id: CETradeDiscountPostament
+  name: murk discount postament
+  description: Traders give away their goods for next to nothing here
+  suffix: discount
   categories: [ ForkFiltered ]
   components:
-  - type: IconSmooth
-    key: trade_Horticulture
-  - type: CETradeShopTable
-    shop: Horticulture
-
-- type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableHomeDecor
-  suffix: home decor
-  categories: [ ForkFiltered ]
-  components:
-  - type: IconSmooth
-    key: trade_HomeDecor
-  - type: CETradeShopTable
-    shop: HomeDecor
-
-- type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableTailors
-  suffix: tailors
-  categories: [ ForkFiltered ]
-  components:
-  - type: IconSmooth
-    key: trade_Tailors
-  - type: CETradeShopTable
-    shop: Tailors
-
-- type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableDwarfMiners
-  suffix: dwarf miners
-  categories: [ ForkFiltered ]
-  components:
-  - type: IconSmooth
-    key: trade_DwarfMiners
-  - type: CETradeShopTable
-    shop: DwarfMiners
-
-- type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableAlcohol
-  suffix: alcohol
-  categories: [ ForkFiltered ]
-  components:
-  - type: IconSmooth
-    key: trade_Alcohol
-  - type: CETradeShopTable
-    shop: Alcohol
-
-- type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableHelsinWarHouse
-  suffix: Helsin War House
-  categories: [ ForkFiltered ]
-  components:
-  - type: IconSmooth
-    key: trade_HelsinWarHouse
-  - type: CETradeShopTable
-    shop: HelsinWarHouse
-
-- type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableApothecariesGuild
-  suffix: apothecaries guild
-  categories: [ ForkFiltered ]
-  components:
-  - type: IconSmooth
-    key: trade_ApothecariesGuild
-  - type: CETradeShopTable
-    shop: ApothecariesGuild
-
-- type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableImperialChancellery
-  suffix: imperial chancellery
-  categories: [ ForkFiltered ]
-  components:
-  - type: IconSmooth
-    key: trade_ImperialChancellery
-  - type: CETradeShopTable
-    shop: ImperialChancellery
-
-- type: entity
-  parent: CETradeCarpetBase
-  id: CETradeTableOrders
-  suffix: orders
-  categories: [ ForkFiltered ]
-  components:
-  - type: IconSmooth
-    key: trade_Orders
-  - type: CETradeShopTable
-    shop: Orders
+  - type: CETradeTable
+    slots:
+    - -0.22, 0.22
+    - 0.22, 0.22
+    - -0.22, -0.22
+    - 0.22, -0.22
+  - type: CETradeDiscountTable
+    lists:
+    - General
 
 # Main quest
 

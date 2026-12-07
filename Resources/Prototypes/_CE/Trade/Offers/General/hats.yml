@@ -1,0 +1,98 @@
+- type: tradeOffer
+  id: BuyClothingHeadBeretMercenary
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretMercenary
+
+- type: tradeOffer
+  id: BuyClothingHeadFedoraBlack
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraBlack
+
+- type: tradeOffer
+  id: BuyClothingHeadFedoraBlue
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraBlue
+
+- type: tradeOffer
+  id: BuyClothingHeadFedoraGreen
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraGreen
+
+- type: tradeOffer
+  id: BuyClothingHeadFedoraRed
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraRed
+
+- type: tradeOffer
+  id: BuyClothingHeadFedoraBrown
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraBrown
+
+- type: tradeOffer
+  id: BuyClothingHeadBowlerHat
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBowlerHat
+
+- type: tradeOffer
+  id: BuyClothingHeadBowlerGoldenHat
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBowlerGoldenHat
+
+- type: tradeOffer
+  id: BuyClothingHeadJestersCap
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadJestersCap
+
+- type: tradeOffer
+  id: BuyClothingHeadKasaHat
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadKasaHat
+
+- type: tradeOffer
+  id: BuyClothingHeadStrawHat
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadStrawHat

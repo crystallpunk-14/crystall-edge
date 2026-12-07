@@ -1,0 +1,35 @@
+- type: tradeOffer
+  id: BuyWeaponGunPeacekeeper
+  list: Sheriff
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponGunPeacekeeper
+
+- type: tradeOffer
+  id: BuyWeaponGunArbiter
+  list: Sheriff
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponGunArbiter
+
+- type: tradeOffer
+  id: BuyWeaponMaceTwoHandedSheriff
+  list: Sheriff
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponMaceTwoHandedSheriff
+
+- type: tradeOffer
+  id: BuyClothingCloakSheriff
+  list: Sheriff
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakSheriff

@@ -1,0 +1,147 @@
+- type: tradeOffer
+  id: BuyFryingPan
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFryingPan
+
+- type: tradeOffer
+  id: BuyCookingPot
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECookingPot
+
+- type: tradeOffer
+  id: BuyFork
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFork
+    count: 3
+
+- type: tradeOffer
+  id: BuySpoon
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESpoon
+    count: 3
+
+- type: tradeOffer
+  id: BuyBowlWooden
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBowlWooden
+    count: 5
+
+- type: tradeOffer
+  id: BuyBowlIron
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBowlIron
+    count: 5
+
+- type: tradeOffer
+  id: BuyPlateWooden
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlateWooden
+    count: 5
+
+- type: tradeOffer
+  id: BuyPlateIron
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPlateIron
+    count: 5
+
+- type: tradeOffer
+  id: BuyWoodenBeerMug
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWoodenBeerMug
+    count: 5
+
+- type: tradeOffer
+  id: BuySteelBeerMug
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelBeerMug
+    count: 5
+
+- type: tradeOffer
+  id: BuySteelWoodBeerMug
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelWoodBeerMug
+    count: 5
+
+- type: tradeOffer
+  id: BuyMetalBeerMug
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEMetalBeerMug
+    count: 5
+
+- type: tradeOffer
+  id: BuySteelGobletIron
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelGobletIron
+    count: 5
+
+- type: tradeOffer
+  id: BuySteelGobletCopper
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelGobletCopper
+    count: 5
+
+- type: tradeOffer
+  id: BuySteelGobletGold
+  list: General
+  category: TradeDishes
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESteelGobletGold
+    count: 5

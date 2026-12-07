@@ -1,0 +1,161 @@
+- type: tradeOffer
+  id: BuyClothingCloakCapeFur
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakCapeFur
+
+- type: tradeOffer
+  id: BuyClothingCloakCapeFur2
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakCapeFur2
+
+- type: tradeOffer
+  id: BuyClothingCloakCapeBarbarian
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakCapeBarbarian
+
+- type: tradeOffer
+  id: BuyClothingCloakBlue
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakBlue
+
+- type: tradeOffer
+  id: BuyClothingCloakInsulatedMantle
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakInsulatedMantle
+
+- type: tradeOffer
+  id: BuyClothingCloakCoatFur
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakCoatFur
+
+- type: tradeOffer
+  id: BuyClothingCloakCoatFurBrown
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakCoatFurBrown
+
+- type: tradeOffer
+  id: BuyClothingCloakCheetahSkin
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakCheetahSkin
+
+- type: tradeOffer
+  id: BuyClothingCloakHaori
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakHaori
+
+- type: tradeOffer
+  id: BuyClothingCloakMaidApron
+  list: General
+  category: TradeCloaks
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakMaidApron
+
+- type: tradeOffer
+  id: BuyClothingCloakRaincoatGreen
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakRaincoatGreen
+
+- type: tradeOffer
+  id: BuyClothingCloakRaincoatWhite
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakRaincoatWhite
+
+- type: tradeOffer
+  id: BuyClothingShirtSyurkoBlack
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtSyurkoBlack
+
+- type: tradeOffer
+  id: BuyClothingShirtSyurkoBlue
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtSyurkoBlue
+
+- type: tradeOffer
+  id: BuyClothingShirtSyurkoGreen
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtSyurkoGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtSyurkoRed
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtSyurkoRed
+
+- type: tradeOffer
+  id: BuyClothingShirtSyurkoWhite
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtSyurkoWhite
+
+- type: tradeOffer
+  id: BuyClothingShirtSyurkoYellow
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtSyurkoYellow

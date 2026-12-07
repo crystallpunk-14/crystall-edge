@@ -1,0 +1,89 @@
+- type: tradeOffer
+  id: BuyCandle
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECandle
+
+- type: tradeOffer
+  id: BuyCandelabra
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECandelabra
+
+- type: tradeOffer
+  id: BuyMannequinHumanMale
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEMannequinHumanMale
+
+- type: tradeOffer
+  id: BuyMannequinCarcat
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEMannequinCarcat
+
+- type: tradeOffer
+  id: BuyOpenSign
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEOpenSign
+
+- type: tradeOffer
+  id: BuyBell
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBell
+
+- type: tradeOffer
+  id: BuyPottedPlant1
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPottedPlant1
+
+- type: tradeOffer
+  id: BuyPottedPlant2
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPottedPlant2
+
+- type: tradeOffer
+  id: BuyPottedPlant3
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPottedPlant3
+
+- type: tradeOffer
+  id: BuyPottedPlant4
+  list: General
+  category: Decoration
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPottedPlant4

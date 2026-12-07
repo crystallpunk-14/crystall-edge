@@ -1,0 +1,143 @@
+- type: tradeOffer
+  id: BuyBottleWine
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleWineFull
+
+- type: tradeOffer
+  id: BuyBottleWhiskey
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleWhiskeyFull
+
+- type: tradeOffer
+  id: BuyBottleVodka
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleVodkaFull
+
+- type: tradeOffer
+  id: BuyBottleRum
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleRumFull
+
+- type: tradeOffer
+  id: BuyBottleSyrupGrenadineine
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleSyrupGrenadineineFull
+
+- type: tradeOffer
+  id: BuyBottleSyrupSugar
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleSyrupSugarFull
+
+- type: tradeOffer
+  id: BuyBottleGin
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleGinFull
+
+- type: tradeOffer
+  id: BuyBottleAbsinthe
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleAbsintheFull
+
+- type: tradeOffer
+  id: BuyBottleBrandy
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleBrandyFull
+
+- type: tradeOffer
+  id: BuyBottleBlueCuracao
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleBlueCuracaoFull
+
+- type: tradeOffer
+  id: BuyBottleCherryLiqueur
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleCherryLiqueurFull
+
+- type: tradeOffer
+  id: BuyBottleCitrusJuice
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottleCitrusJuiceFull
+
+- type: tradeOffer
+  id: BuyBottlePineBitter
+  list: General
+  category: TradeAlcohol
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBottlePineBitterFull
+
+- type: tradeOffer
+  id: BuySmokingPipe
+  list: General
+  category: TradeAlcohol
+  bonus: 15
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESmokingPipe
+
+- type: tradeOffer
+  id: BuyGroundTobacco
+  list: General
+  category: TradeAlcohol
+  bonus: 12
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEGroundTobacco
+
+- type: tradeOffer
+  id: BuyFlippoLighter #TODO delete vanilla lighter
+  list: General
+  category: TradeAlcohol
+  bonus: 40
+  reward:
+  - !type:CETradeSpawnReward
+    proto: FlippoLighter

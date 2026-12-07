@@ -1,0 +1,118 @@
+- type: tradeOffer
+  id: BuyAlchemyMixture
+  list: General
+  category: TradeReagents
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialMediumAlchemyMixture
+
+- type: tradeOffer
+  id: BuySilverNeedle
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-silver-needle
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialMediumSilverNeedle
+
+- type: tradeOffer
+  id: BuyAmanitaJuice
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-amanita-juice
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialMediumAmanitaJuice
+
+- type: tradeOffer
+  id: BuyLumishroomSap
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-lumishroom-sap
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSmallLumishroomSap
+
+- type: tradeOffer
+  id: BuyStoneHeartReagent
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-stone-heart
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSmallStoneHeart
+
+- type: tradeOffer
+  id: BuyChromiumSlime
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-chromium-slime
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSmallChromiumSlime
+
+- type: tradeOffer
+  id: BuyBloodHuman
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodHuman
+
+- type: tradeOffer
+  id: BuyBloodInfernal
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-infernal
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodInfernal
+
+- type: tradeOffer
+  id: BuyBloodElf
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-elf
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodElf
+
+- type: tradeOffer
+  id: BuyBloodGoblin
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-goblin
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodGoblin
+
+- type: tradeOffer
+  id: BuyBloodCarcat
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-carcat
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodCarcat
+
+- type: tradeOffer
+  id: BuyBloodSilva
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-blood-silva
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSkullBloodSilva

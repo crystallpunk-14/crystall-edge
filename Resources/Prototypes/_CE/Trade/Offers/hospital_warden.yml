@@ -1,0 +1,35 @@
+- type: tradeOffer
+  id: BuyClothingCloakHospitalWarden
+  list: HospitalWarden
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakHospitalWarden
+
+- type: tradeOffer
+  id: BuyClothingHeadNurseHat
+  list: HospitalWarden
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadNurseHat
+
+- type: tradeOffer
+  id: BuyClothingHeadMirrorHat
+  list: HospitalWarden
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadMirrorHat
+
+- type: tradeOffer
+  id: BuyClothingShirtDressNurse
+  list: HospitalWarden
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressNurse

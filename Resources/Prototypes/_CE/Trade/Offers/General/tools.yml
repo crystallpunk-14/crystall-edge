@@ -1,0 +1,134 @@
+- type: tradeOffer
+  id: BuyCompassLucson
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECompassLucson
+
+- type: tradeOffer
+  id: BuyScissors
+  list: General
+  category: Tools
+  bonus: 25
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEScissors
+
+- type: tradeOffer
+  id: BuySack
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESack
+
+- type: tradeOffer
+  id: BuyBucket
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBucket
+
+- type: tradeOffer
+  id: BuyWeaponDaggerHatchet
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponDaggerHatchet
+
+- type: tradeOffer
+  id: BuyWeaponDaggerSickle
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponDaggerSickle
+
+- type: tradeOffer
+  id: BuyWeaponShovelIron
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponShovelIron
+
+- type: tradeOffer
+  id: BuyMop
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponMop
+
+- type: tradeOffer
+  id: BuyCrowbar
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECrowbar
+
+- type: tradeOffer
+  id: BuyWeaponHammerIron
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponHammerIron
+
+- type: tradeOffer
+  id: BuyWrench
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWrench
+
+- type: tradeOffer
+  id: BuyWeaponPickaxeIron
+  list: General
+  category: Tools
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponPickaxeIron
+
+- type: tradeOffer
+  id: BuyLantern
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CELantern
+
+- type: tradeOffer
+  id: BuyScrewdriver
+  list: General
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEScrewdriver
+
+- type: tradeOffer
+  id: BuyRope
+  list: General
+  category: Tools
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CERope

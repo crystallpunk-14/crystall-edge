@@ -1,0 +1,8 @@
+- type: tradeOffer
+  id: BuyBaseLockpick
+  list: Brotherhood
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBaseLockpick

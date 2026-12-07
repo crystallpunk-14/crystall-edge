@@ -1,0 +1,109 @@
+- type: tradeOffer
+  id: BuyWeaponSkimitarIron
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponSkimitarIron
+
+- type: tradeOffer
+  id: BuyWeaponRapierIron
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponRapierIron
+
+- type: tradeOffer
+  id: BuyWeaponSpearIron
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponSpearIron
+
+- type: tradeOffer
+  id: BuyWeaponStaffWooden
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponStaffWooden
+
+- type: tradeOffer
+  id: BuyWeaponSwordIron
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponSwordIron
+
+- type: tradeOffer
+  id: BuyWeaponTwoHandedSwordIron
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponTwoHandedSwordIron
+
+- type: tradeOffer
+  id: BuyWeaponWarAxeIron
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponWarAxeIron
+
+- type: tradeOffer
+  id: BuyWeaponBowCombat
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponBowCombat
+
+- type: tradeOffer
+  id: BuyWeaponLightCrossbow
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWeaponLightCrossbow
+
+- type: tradeOffer
+  id: BuyArrowIron
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEArrowIron
+    count: 8
+
+- type: tradeOffer
+  id: BuyCrossboltIron
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECrossboltIron
+    count: 8
+
+- type: tradeOffer
+  id: BuyClothingBeltQuiver
+  list: General
+  category: Weapon
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingBeltQuiver

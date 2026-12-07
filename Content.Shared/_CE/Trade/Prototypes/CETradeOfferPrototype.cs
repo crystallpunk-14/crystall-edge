@@ -1,6 +1,7 @@
 using Content.Shared._CE.ResourceManager;
 using Content.Shared._CE.Trade.Rewards;
 using Content.Shared._CE.Workbench.Prototypes;
+using Content.Shared.EntityTable.ValueSelector;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._CE.Trade.Prototypes;
@@ -16,10 +17,19 @@ public sealed partial class CETradeOfferPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     [DataField(required: true)]
-    public ProtoId<CETradeShopPrototype> Shop;
+    public ProtoId<CETradeListPrototype> List;
 
+    /// <summary>
+    /// Probability of the offer being available on a given night.
+    /// </summary>
     [DataField]
-    public float Weight = 1f;
+    public float Chance = 1f;
+
+    /// <summary>
+    /// How many times the offer can be used per night, rolled every night. Unlimited when null.
+    /// </summary>
+    [DataField]
+    public NumberSelector? Stock;
 
     /// <summary>
     /// Items the player hands over.

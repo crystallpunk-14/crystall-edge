@@ -1,0 +1,95 @@
+- type: tradeOffer
+  id: BuyGauze5
+  list: General
+  category: TradeMedicine
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEGauze
+
+- type: tradeOffer
+  id: BuyHerbalOintment5
+  list: General
+  category: TradeMedicine
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEHerbalOintment
+
+- type: tradeOffer
+  id: BuyClothingEyesMedicalGlasses
+  list: General
+  category: TradeMedicine
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesMedicalGlasses
+
+- type: tradeOffer
+  id: BuyBradCleansingBomb
+  list: General
+  category: TradeMedicine
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialAlchemyBombBradCleansing
+
+- type: tradeOffer
+  id: BuyBradHealingMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-healing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradHealing
+
+- type: tradeOffer
+  id: BuyBradBurnMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-burn
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradBurn
+
+- type: tradeOffer
+  id: BuyBradBloodMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-blood
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradBlood
+
+- type: tradeOffer
+  id: BuyBradStaminaMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-stamina
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradStamina
+
+- type: tradeOffer
+  id: BuyBradHasteMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-haste
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradHaste
+
+- type: tradeOffer
+  id: BuyBradManaMixture
+  list: General
+  category: TradeMedicine
+  name: ce-reagent-name-brad-mana
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradMana

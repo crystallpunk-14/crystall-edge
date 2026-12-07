@@ -6,7 +6,7 @@ namespace Content.Shared._CE.Trade.Components;
 /// <summary>
 /// Holds up to one offer entity per slot, parented to the table at the slot offset. What goes into
 /// a new offer is decided by whoever handles <see cref="CETradeTableFillOfferEvent"/> on the table,
-/// e.g. <see cref="CETradeShopTableComponent"/>.
+/// e.g. <see cref="CETradeDiscountTableComponent"/>.
 /// </summary>
 [RegisterComponent, Access(typeof(CESharedTradeSystem))]
 public sealed partial class CETradeTableComponent : Component

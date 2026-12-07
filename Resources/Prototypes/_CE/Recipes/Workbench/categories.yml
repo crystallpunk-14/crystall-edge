@@ -42,3 +42,73 @@
 - type: workbenchRecipeCategory
   id: Decoration
   name: ce-recipe-category-decoration
+
+# Trade
+
+- type: workbenchRecipeCategory
+  id: TradeFood
+  name: ce-trade-category-food
+
+- type: workbenchRecipeCategory
+  id: TradeGarden
+  name: ce-trade-category-garden
+
+- type: workbenchRecipeCategory
+  id: TradeDishes
+  name: ce-trade-category-dishes
+
+- type: workbenchRecipeCategory
+  id: TradeAlcohol
+  name: ce-trade-category-alcohol
+
+- type: workbenchRecipeCategory
+  id: TradeMedicine
+  name: ce-trade-category-medicine
+
+- type: workbenchRecipeCategory
+  id: TradeReagents
+  name: ce-trade-category-reagents
+
+- type: workbenchRecipeCategory
+  id: TradeGlassware
+  name: ce-trade-category-glassware
+
+- type: workbenchRecipeCategory
+  id: TradeHats
+  name: ce-trade-category-hats
+
+- type: workbenchRecipeCategory
+  id: TradeCloaks
+  name: ce-trade-category-cloaks
+
+- type: workbenchRecipeCategory
+  id: TradeShirts
+  name: ce-trade-category-shirts
+
+- type: workbenchRecipeCategory
+  id: TradeDresses
+  name: ce-trade-category-dresses
+
+- type: workbenchRecipeCategory
+  id: TradePants
+  name: ce-trade-category-pants
+
+- type: workbenchRecipeCategory
+  id: TradeShoes
+  name: ce-trade-category-shoes
+
+- type: workbenchRecipeCategory
+  id: TradeAccessories
+  name: ce-trade-category-accessories
+
+- type: workbenchRecipeCategory
+  id: TradeToys
+  name: ce-trade-category-toys
+
+- type: workbenchRecipeCategory
+  id: TradeChancellery
+  name: ce-trade-category-chancellery
+
+- type: workbenchRecipeCategory
+  id: TradeOrders
+  name: ce-trade-category-orders

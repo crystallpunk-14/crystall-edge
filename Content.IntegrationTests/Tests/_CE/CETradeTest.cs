@@ -1,14 +1,21 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Server._CE.Trade;
+using Content.Shared._CE.DayCycle;
+using Content.Shared._CE.EntityEffect;
 using Content.Shared._CE.Trade;
 using Content.Shared._CE.Trade.Components;
 using Content.Shared._CE.Trade.Prototypes;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mind;
+using Content.Shared.Roles;
+using Content.Shared.Roles.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._CE;
@@ -16,12 +23,12 @@ namespace Content.IntegrationTests.Tests._CE;
 [TestFixture]
 public sealed class CETradeTest
 {
-    private static readonly EntProtoId Table = "CETradeTableHorticulture";
+    private static readonly EntProtoId Table = "CETradeDiscountPostament";
     private static readonly EntProtoId Human = "CEMobHuman";
     private static readonly EntProtoId Money = "CECoinPlatinum10";
 
     [Test]
-    public async Task RestockTradeAndClear()
+    public async Task DiscountPostament()
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -29,11 +36,14 @@ public sealed class CETradeTest
         var protoMan = server.ResolveDependency<IPrototypeManager>();
 
         var map = await pair.CreateTestMap();
+        var table = EntityUid.Invalid;
+        var buyer = EntityUid.Invalid;
+        var soldSlot = 0;
 
         await server.WaitAssertion(() =>
         {
             var trade = entMan.System<CETradeSystem>();
-            var table = entMan.SpawnEntity(Table, new EntityCoordinates(map.Grid.Owner, new Vector2(0.5f, 0.5f)));
+            table = entMan.SpawnEntity(Table, new EntityCoordinates(map.Grid.Owner, new Vector2(0.5f, 0.5f)));
             var tableEnt = (table, entMan.GetComponent<CETradeTableComponent>(table));
 
             for (var i = 0; i < tableEnt.Item2.Slots.Count; i++)
@@ -50,15 +60,26 @@ public sealed class CETradeTest
             foreach (var offer in offers)
             {
                 Assert.That(trade.GetPreview(offer.Comp), Is.Not.Null, $"{entMan.ToPrettyString(offer)} must have something to show");
+                Assert.That(offer.Comp.PayPrice, Is.GreaterThan(0), "Only purchases are discounted");
+                Assert.That(offer.Comp.Cost, Is.Empty);
+                Assert.That(offer.Comp.ReceivePrice, Is.Zero);
+
+                var proto = protoMan.EnumeratePrototypes<CETradeOfferPrototype>()
+                    .First(p => p.List == "General"
+                        && p.Cost.Count == 0
+                        && trade.GetOfferName(p) == entMan.GetComponent<MetaDataComponent>(offer).EntityName);
+                Assert.That(offer.Comp.PayPrice, Is.LessThanOrEqualTo(trade.GetPrices(proto).Pay));
             }
 
-            // Selling offers show coins.
-            foreach (var sell in protoMan.EnumeratePrototypes<CETradeOfferPrototype>().Where(o => o.Reward.Count == 0 && o.Preview == null))
-            {
-                Assert.That(trade.GetPreview(sell, 25), Is.EqualTo(new EntProtoId("CECoinSilver1")), $"{sell.ID} should look like coins");
-            }
+            buyer = entMan.SpawnEntity(Human, new EntityCoordinates(map.Grid.Owner, new Vector2(1.5f, 0.5f)));
+            var buy = offers[0];
+            Assert.That(trade.TryTrade(buy, buyer), Is.False, "Can't buy without money");
 
-            Assert.That(trade.TryClearOne(tableEnt), "Clearing a stocked table should remove an offer");
+            var coins = entMan.SpawnEntity(Money, entMan.GetComponent<TransformComponent>(buyer).Coordinates);
+            entMan.System<SharedHandsSystem>().TryPickupAnyHand(buyer, coins);
+
+            soldSlot = buy.Comp.Slot;
+            Assert.That(trade.TryTrade(buy, buyer), "Should buy with enough money");
         });
 
         await server.WaitRunTicks(1);
@@ -66,32 +87,84 @@ public sealed class CETradeTest
         await server.WaitAssertion(() =>
         {
             var trade = entMan.System<CETradeSystem>();
-            var table = entMan.EntityQuery<CETradeTableComponent>().Select(t => t.Owner).Single();
-            Assert.That(Offers(entMan, table), Has.Count.EqualTo(3));
+            var tableEnt = (table, entMan.GetComponent<CETradeTableComponent>(table));
 
-            // Fill the freed slot until it holds a pure money-for-goods offer to buy.
-            var buyer = entMan.SpawnEntity(Human, new EntityCoordinates(map.Grid.Owner, new Vector2(1.5f, 0.5f)));
-            Entity<CETradeOfferComponent>? buy = null;
-            for (var attempt = 0; attempt < 200 && buy == null; attempt++)
+            Assert.That(trade.HasFreeSlot(tableEnt), Is.False, "A sold slot isn't refilled the same night");
+            Assert.That(trade.TryRestock(tableEnt), Is.False);
+
+            entMan.EventBus.RaiseEvent(EventSource.Local, new CEStartNightEvent(map.MapUid));
+
+            Assert.That(trade.TryRestock(tableEnt), "The next night the slot is free again");
+            Assert.That(Offers(entMan, table).Select(o => o.Comp.Slot), Does.Contain(soldSlot));
+            Assert.That(trade.TryClearOne(tableEnt), "Clearing a stocked table should remove an offer");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task OfferPrototypes()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
+
+        await server.WaitAssertion(() =>
+        {
+            var trade = server.EntMan.System<CETradeSystem>();
+
+            foreach (var offer in protoMan.EnumeratePrototypes<CETradeOfferPrototype>())
             {
-                buy = Offers(entMan, table).FirstOrDefault(o =>
-                    o.Comp.PayPrice > 0 && o.Comp.Cost.Count == 0);
+                if (offer.Reward.Count > 0)
+                    continue;
 
-                if (buy != null)
-                    break;
+                // An order without a stock pays out coins forever.
+                Assert.That(offer.Stock, Is.Not.Null, $"{offer.ID} has unlimited stock");
 
-                entMan.DeleteEntity(Offers(entMan, table)[0]);
-                trade.TryRestock((table, entMan.GetComponent<CETradeTableComponent>(table)));
+                if (offer.Preview == null)
+                    Assert.That(trade.GetPreview(offer, 25), Is.EqualTo(new EntProtoId("CECoinSilver1")), $"{offer.ID} should look like coins");
             }
+        });
 
-            Assert.That(buy, Is.Not.Null, "Horticulture should roll a coins-for-goods offer");
+        await pair.CleanReturnAsync();
+    }
 
-            Assert.That(trade.TryTrade(buy!.Value, buyer), Is.False, "Can't buy without money");
+    [Test]
+    public async Task ListAccessFollowsJob()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
 
-            var coins = entMan.SpawnEntity(Money, entMan.GetComponent<TransformComponent>(buyer).Coordinates);
-            entMan.System<SharedHandsSystem>().TryPickupAnyHand(buyer, coins);
+        var map = await pair.CreateTestMap();
 
-            Assert.That(trade.TryTrade(buy.Value, buyer), "Should buy with enough money");
+        await server.WaitAssertion(() =>
+        {
+            var mind = entMan.System<SharedMindSystem>();
+            var role = entMan.System<SharedRoleSystem>();
+
+            var user = entMan.SpawnEntity(Human, new EntityCoordinates(map.Grid.Owner, new Vector2(0.5f, 0.5f)));
+            var mindId = mind.CreateMind(null);
+            mind.TransferTo(mindId, user);
+
+            Assert.That(Available(), Is.EquivalentTo(new[] { "General" }));
+
+            role.MindAddJobRole(mindId, jobPrototype: "CESheriff");
+            Assert.That(Available(), Is.EquivalentTo(new[] { "General", "Guard", "Sheriff" }));
+
+            role.MindRemoveRole<JobRoleComponent>(mindId.Owner);
+            role.MindAddJobRole(mindId, jobPrototype: "CEGovernor");
+            Assert.That(Available(), Is.EquivalentTo(new[] { "General", "Governor", "Guard", "Engineering", "Hospital", "Tavern" }));
+
+            List<string> Available()
+            {
+                var args = new CEEntityEffectArgs(entMan, user, null, Angle.Zero, 1f, user, null);
+                return protoMan.EnumeratePrototypes<CETradeListPrototype>()
+                    .Where(list => list.Conditions.All(condition => condition.Passes(args)))
+                    .Select(list => list.ID)
+                    .ToList();
+            }
         });
 
         await pair.CleanReturnAsync();

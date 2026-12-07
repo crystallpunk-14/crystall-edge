@@ -1,0 +1,63 @@
+- type: tradeOffer
+  id: BuyPenFeather
+  list: General
+  category: TradeChancellery
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPenFeather
+
+- type: tradeOffer
+  id: BuyPaper
+  list: General
+  category: TradeChancellery
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaper
+    count: 5
+
+- type: tradeOffer
+  id: BuyPaperFolderBlue
+  list: General
+  category: TradeChancellery
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaperFolderBlue
+
+- type: tradeOffer
+  id: BuyPaperFolderRed
+  list: General
+  category: TradeChancellery
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaperFolderRed
+
+- type: tradeOffer
+  id: BuyPaperFolderGreen
+  list: General
+  category: TradeChancellery
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaperFolderGreen
+
+- type: tradeOffer
+  id: BuyPaperFolderPurple
+  list: General
+  category: TradeChancellery
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEPaperFolderPurple
+
+- type: tradeOffer
+  id: BuyBookEmpty
+  list: General
+  category: TradeChancellery
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBookEmpty

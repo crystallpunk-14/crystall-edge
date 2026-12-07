@@ -1,0 +1,107 @@
+- type: tradeOffer
+  id: BuyThirdArm
+  list: Engineering
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEThirdArm
+
+- type: tradeOffer
+  id: BuyThirdArmModuleLight
+  list: Engineering
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEThirdArmModuleLight
+
+- type: tradeOffer
+  id: BuyThirdArmModuleManipulation
+  list: Engineering
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEThirdArmModuleManipulation
+
+- type: tradeOffer
+  id: BuyClothingEyesMiningGlasses
+  list: Engineering
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesMiningGlasses
+
+- type: tradeOffer
+  id: BuyClothingEyesEnergyScanner
+  list: Engineering
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesEnergyScanner
+
+- type: tradeOffer
+  id: BuyClothingHeadHelmetBrassInsulator
+  list: Engineering
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadHelmetBrassInsulator
+
+- type: tradeOffer
+  id: BuyClothingOuterClothingBrassInsulator
+  list: Engineering
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingOuterClothingBrassInsulator
+
+- type: tradeOffer
+  id: BuyClothingHeadBowlerLeather
+  list: Engineering
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBowlerLeather
+
+- type: tradeOffer
+  id: BuyClothingShirtEngineeringShirt
+  list: Engineering
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtEngineeringShirt
+
+- type: tradeOffer
+  id: BuyClothingShirtEngineeringJacket
+  list: Engineering
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtEngineeringJacket
+
+- type: tradeOffer
+  id: BuyClothingShirtEngineeringDress
+  list: Engineering
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtEngineeringDress
+
+- type: tradeOffer
+  id: BuyClothingPantsEngineering
+  list: Engineering
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsEngineering

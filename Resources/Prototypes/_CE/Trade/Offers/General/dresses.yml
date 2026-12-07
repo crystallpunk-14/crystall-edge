@@ -1,0 +1,215 @@
+- type: tradeOffer
+  id: BuyClothingShirtDressBlack
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressBlack
+
+- type: tradeOffer
+  id: BuyClothingShirtDressBlue
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressBlue
+
+- type: tradeOffer
+  id: BuyClothingShirtDressBlueOpen
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressBlueOpen
+
+- type: tradeOffer
+  id: BuyClothingShirtDressBlueYellow
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressBlueYellow
+
+- type: tradeOffer
+  id: BuyClothingShirtDressGreenBelt
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressGreenBelt
+
+- type: tradeOffer
+  id: BuyClothingShirtDressGreenBelt2
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressGreenBelt2
+
+- type: tradeOffer
+  id: BuyClothingShirtDressLightGreen
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressLightGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtDressMaid
+  list: General
+  category: TradeDresses
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressMaid
+
+- type: tradeOffer
+  id: BuyClothingShirtDressOpenRed
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressOpenRed
+
+- type: tradeOffer
+  id: BuyClothingShirtDressOpenYellow
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressOpenYellow
+
+- type: tradeOffer
+  id: BuyClothingShirtDressRed
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressRed
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteBlue
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteBlue
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteBlue2
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteBlue2
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteBrown
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteBrown
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteBrown2
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteBrown2
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteBrown3
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteBrown3
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteCollar
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteCollar
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteGreen
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteGreenYellow
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteGreenYellow
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteRedBlue
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteRedBlue
+
+- type: tradeOffer
+  id: BuyClothingShirtDressYellowBlue
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressYellowBlue
+
+- type: tradeOffer
+  id: BuyClothingShirtDressYellowCollar
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressYellowCollar
+
+- type: tradeOffer
+  id: BuyClothingShirtDressYellowWizard
+  list: General
+  category: TradeDresses
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressYellowWizard
+
+- type: tradeOffer
+  id: BuyClothingShirtDressMerchant
+  list: General
+  category: TradeDresses
+  bonus: 50
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressMerchant

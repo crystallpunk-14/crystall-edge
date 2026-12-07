@@ -3,6 +3,7 @@ using System.Numerics;
 using Content.Server._CE.Currency;
 using Content.Server.Cargo.Systems;
 using Content.Server.Stack;
+using Content.Shared._CE.DayCycle;
 using Content.Shared._CE.ResourceManager;
 using Content.Shared._CE.Trade;
 using Content.Shared._CE.Trade.Components;
@@ -59,6 +60,12 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
     }
 
     [SubscribeLocalEvent]
+    private void OnStartNight(CEStartNightEvent args)
+    {
+        ResetSoldSlots(args.MapUid);
+    }
+
+    [SubscribeLocalEvent]
     private void OnRestockEvent(Entity<CETradeTableComponent> ent, ref CERestockTradeTableEvent args)
     {
         if (args.Handled)
@@ -96,6 +103,7 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
         if (!TryExchange(user, ent, ent, offer.Cost, offer.Reward, offer.PayPrice, offer.ReceivePrice, offer.TradeSound))
             return false;
 
+        MarkSlotSold(ent);
         QueueDel(ent);
         return true;
     }

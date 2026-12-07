@@ -1,0 +1,161 @@
+- type: tradeOffer
+  id: BuyClothingEyesAlchemyGlasses
+  list: Hospital
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesAlchemyGlasses
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretDoctor
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretDoctor
+
+- type: tradeOffer
+  id: BuyClothingHeadCapOrderly
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadCapOrderly
+
+- type: tradeOffer
+  id: BuyClothingCloakRaincoatAlchemist
+  list: Hospital
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakRaincoatAlchemist
+
+- type: tradeOffer
+  id: BuyClothingCloakMantleAlchemist
+  list: Hospital
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakMantleAlchemist
+
+- type: tradeOffer
+  id: BuyClothingShirtMedicalWhite
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtMedicalWhite
+
+- type: tradeOffer
+  id: BuyClothingShirtMedicalGreenCollar
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtMedicalGreenCollar
+
+- type: tradeOffer
+  id: BuyClothingShirtMedicalOpenTeal
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtMedicalOpenTeal
+
+- type: tradeOffer
+  id: BuyClothingShirtMedicalOpenGreen
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtMedicalOpenGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtMedicalWhiteTeal
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtMedicalWhiteTeal
+
+- type: tradeOffer
+  id: BuyClothingShirtDressWhiteTeal
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressWhiteTeal
+
+- type: tradeOffer
+  id: BuyClothingShirtDressOpenGreen
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressOpenGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtDressTealPanel
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressTealPanel
+
+- type: tradeOffer
+  id: BuyClothingShirtDressMedicalGreenBelt
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressMedicalGreenBelt
+
+- type: tradeOffer
+  id: BuyClothingShirtDressTealCollar
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressTealCollar
+
+- type: tradeOffer
+  id: BuyClothingPantsMedicalSkirt
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsMedicalSkirt
+
+- type: tradeOffer
+  id: BuyClothingShoesMedicalHeels
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesMedicalHeels
+
+- type: tradeOffer
+  id: BuyClothingGlovesMedical
+  list: Hospital
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingGlovesMedical

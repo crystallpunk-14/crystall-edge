@@ -1,0 +1,117 @@
+- type: tradeOffer
+  id: BuyCloth5
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECloth5
+
+- type: tradeOffer
+  id: BuyCotton
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECotton
+    count: 5
+
+- type: tradeOffer
+  id: BuyFloraMaterial10
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFloraMaterial10
+
+- type: tradeOffer
+  id: BuyBrassBar10
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBrassBar10
+
+- type: tradeOffer
+  id: BuyIronBar10
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEIronBar10
+
+- type: tradeOffer
+  id: BuyCoal10
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECoal10
+
+- type: tradeOffer
+  id: BuyStoneBlock10
+  list: General
+  category: Materials
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEStoneBlock10
+
+- type: tradeOffer
+  id: BuyDirtBlock10
+  list: General
+  category: Materials
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEDirtBlock10
+
+- type: tradeOffer
+  id: BuySnowBlock10
+  list: General
+  category: Materials
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESnowBlock10
+
+- type: tradeOffer
+  id: BuyWoodenPlanks10
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWoodenPlanks20
+
+- type: tradeOffer
+  id: BuyNail10
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CENail10
+
+- type: tradeOffer
+  id: BuyGlassSheet10
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEGlassSheet10
+
+- type: tradeOffer
+  id: BuyWoodLog
+  list: General
+  category: Materials
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWoodLog

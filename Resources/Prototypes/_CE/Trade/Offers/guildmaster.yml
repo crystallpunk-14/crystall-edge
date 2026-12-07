@@ -1,0 +1,17 @@
+- type: tradeOffer
+  id: BuyClothingHeadFedoraGuildmaster
+  list: Guildmaster
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraGuildmaster
+
+- type: tradeOffer
+  id: BuyClothingCloakGuildmaster
+  list: Guildmaster
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakGuildmaster

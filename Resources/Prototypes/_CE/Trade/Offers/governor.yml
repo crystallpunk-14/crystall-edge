@@ -1,0 +1,125 @@
+- type: tradeOffer
+  id: BuyClothingHeadCapGovernor
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadCapGovernor
+
+- type: tradeOffer
+  id: BuyClothingHeadFedoraGovernor
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraGovernor
+
+- type: tradeOffer
+  id: BuyClothingHeadPlumedHatGovernor
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadPlumedHatGovernor
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretGovernor
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretGovernor
+
+- type: tradeOffer
+  id: BuyClothingHeadWideHatGovernor
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadWideHatGovernor
+
+- type: tradeOffer
+  id: BuyClothingHeadBowlerHatWhite
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBowlerHatWhite
+
+- type: tradeOffer
+  id: BuyClothingCloakGovernor
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakGovernor
+
+- type: tradeOffer
+  id: BuyClothingCloakJacketWhite
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakJacketWhite
+
+- type: tradeOffer
+  id: BuyClothingShirtExpensive
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtExpensive
+
+- type: tradeOffer
+  id: BuyClothingShirtJacketWhite
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtJacketWhite
+
+- type: tradeOffer
+  id: BuyClothingShirtDressPurity
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressPurity
+
+- type: tradeOffer
+  id: BuyClothingPantsExpensive
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsExpensive
+
+- type: tradeOffer
+  id: BuyClothingShoesGilded
+  list: Governor
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShoesGilded
+
+- type: tradeOffer
+  id: BuyClothingGlovesWhite
+  list: Governor
+  category: Clothing
+  bonus: 10
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingGlovesWhite
