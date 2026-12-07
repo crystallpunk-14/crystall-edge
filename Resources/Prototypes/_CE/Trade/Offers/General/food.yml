@@ -2,71 +2,57 @@
   id: BuyWheat
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWheat
-    count: 5
 
 - type: tradeOffer
   id: BuyFoodPotato
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodPotato
-    count: 5
 
 - type: tradeOffer
   id: BuyFoodApple
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodApple
-    count: 5
 
 - type: tradeOffer
   id: BuyFoodGarlic
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodGarlic
-    count: 5
 
 - type: tradeOffer
   id: BuyFoodOnion
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodOnion
-    count: 5
 
 - type: tradeOffer
   id: BuyFoodChanterelle
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodChanterelle
-    count: 5
 
 - type: tradeOffer
   id: BuyFoodSunflowerHead
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodSunflowerHead
-    count: 5
 
 - type: tradeOffer
   id: BuyFoodMeatLamb
@@ -198,8 +184,6 @@
   id: BuyFoodEgg
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodEgg
-    count: 5

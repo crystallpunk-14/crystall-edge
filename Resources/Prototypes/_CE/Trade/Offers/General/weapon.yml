@@ -83,21 +83,17 @@
   id: BuyArrowIron
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEArrowIron
-    count: 8
 
 - type: tradeOffer
   id: BuyCrossboltIron
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CECrossboltIron
-    count: 8
 
 - type: tradeOffer
   id: BuyClothingBeltQuiver

@@ -1,92 +1,82 @@
 - type: tradeOffer
-  id: BuySeedWheat10
+  id: BuySeedWheat
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedWheat10
+    proto: CESeedWheat
 
 - type: tradeOffer
-  id: BuySeedPumpkin10
+  id: BuySeedPumpkin
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedPumpkin10
+    proto: CESeedPumpkin
 
 - type: tradeOffer
-  id: BuySeedCabbage10
+  id: BuySeedCabbage
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedCabbage10
+    proto: CESeedCabbage
 
 - type: tradeOffer
-  id: BuySeedCucumber10
+  id: BuySeedCucumber
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedCucumber10
+    proto: CESeedCucumber
 
 - type: tradeOffer
-  id: BuySeedTomato10
+  id: BuySeedTomato
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedTomato10
+    proto: CESeedTomato
 
 - type: tradeOffer
-  id: BuySeedPepper10
+  id: BuySeedPepper
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedPepper10
+    proto: CESeedPepper
 
 - type: tradeOffer
-  id: BuySeedCarrot10
+  id: BuySeedCarrot
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedCarrot10
+    proto: CESeedCarrot
 
 - type: tradeOffer
-  id: BuySeedCotton10
+  id: BuySeedCotton
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedCotton10
+    proto: CESeedCotton
 
 - type: tradeOffer
-  id: BuySeedSunflower10
+  id: BuySeedSunflower
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedSunflower10
+    proto: CESeedSunflower
 
 - type: tradeOffer
-  id: BuySeedCorn10
+  id: BuySeedCorn
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CESeedCorn10
+    proto: CESeedCorn
 
 - type: tradeOffer
   id: BuySeedAppleTree
@@ -98,13 +88,12 @@
     proto: CESeedAppleTree
 
 - type: tradeOffer
-  id: BuyFloorTileMycelium30
+  id: BuyFloorTileMycelium
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorTileMycelium30
+    proto: CEFloorTileMycelium
 
 - type: tradeOffer
   id: BuySeedEnergyIvy

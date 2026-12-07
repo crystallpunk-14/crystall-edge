@@ -1,111 +1,101 @@
 - type: tradeOffer
-  id: BuyCloth5
+  id: BuyCloth
   list: General
   category: Materials
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CECloth5
+    proto: CECloth1
 
 - type: tradeOffer
   id: BuyCotton
   list: General
   category: Materials
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CECotton
-    count: 5
 
 - type: tradeOffer
-  id: BuyFloraMaterial10
+  id: BuyFloraMaterial
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFloraMaterial1
+
+- type: tradeOffer
+  id: BuyBrassBar
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEBrassBar1
+
+- type: tradeOffer
+  id: BuyIronBar
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEIronBar1
+
+- type: tradeOffer
+  id: BuyCoal
+  list: General
+  category: Materials
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CECoal1
+
+- type: tradeOffer
+  id: BuyStoneBlock
   list: General
   category: Materials
   bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloraMaterial10
+    proto: CEStoneBlock1
 
 - type: tradeOffer
-  id: BuyBrassBar10
+  id: BuyDirtBlock
   list: General
   category: Materials
   bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEBrassBar10
+    proto: CEDirtBlock1
 
 - type: tradeOffer
-  id: BuyIronBar10
+  id: BuySnowBlock
   list: General
   category: Materials
   bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEIronBar10
+    proto: CESnowBlock1
 
 - type: tradeOffer
-  id: BuyCoal10
+  id: BuyWoodenPlanks
   list: General
   category: Materials
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CECoal10
+    proto: CEWoodenPlanks1
 
 - type: tradeOffer
-  id: BuyStoneBlock10
+  id: BuyNail
   list: General
   category: Materials
-  bonus: 10
   reward:
   - !type:CETradeSpawnReward
-    proto: CEStoneBlock10
+    proto: CENail1
 
 - type: tradeOffer
-  id: BuyDirtBlock10
+  id: BuyGlassSheet
   list: General
   category: Materials
-  bonus: 10
   reward:
   - !type:CETradeSpawnReward
-    proto: CEDirtBlock10
-
-- type: tradeOffer
-  id: BuySnowBlock10
-  list: General
-  category: Materials
-  bonus: 5
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CESnowBlock10
-
-- type: tradeOffer
-  id: BuyWoodenPlanks10
-  list: General
-  category: Materials
-  bonus: 1
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEWoodenPlanks20
-
-- type: tradeOffer
-  id: BuyNail10
-  list: General
-  category: Materials
-  bonus: 1
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CENail10
-
-- type: tradeOffer
-  id: BuyGlassSheet10
-  list: General
-  category: Materials
-  bonus: 1
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEGlassSheet10
+    proto: CEGlassSheet1
 
 - type: tradeOffer
   id: BuyWoodLog

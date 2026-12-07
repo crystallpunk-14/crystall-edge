@@ -11,11 +11,9 @@
   id: BuyPaper
   list: General
   category: TradeChancellery
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPaper
-    count: 5
 
 - type: tradeOffer
   id: BuyPaperFolderBlue

@@ -1,7 +1,7 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      SetSize="850 560"
-                      MinSize="720 460">
+                      SetSize="900 600"
+                      MinSize="780 460">
     <BoxContainer Orientation="Vertical">
         <!-- Search and balance -->
         <BoxContainer Orientation="Horizontal" Margin="8 6">
@@ -12,7 +12,7 @@
 
         <BoxContainer Orientation="Horizontal" VerticalExpand="True">
             <!-- Lists and categories -->
-            <PanelContainer StyleClasses="PanelDeep" SetWidth="150">
+            <PanelContainer StyleClasses="PanelDeep" SetWidth="180">
                 <ScrollContainer HScrollEnabled="False">
                     <BoxContainer Name="TabsBox" Orientation="Vertical" />
                 </ScrollContainer>

@@ -14,9 +14,9 @@ namespace Content.Client._CE.Trade;
 /// </summary>
 public sealed class CETradeCounterTile : ContainerButton
 {
-    // Wide enough for three coins with two digits of gold.
+    // A tile grows if its price needs more.
     public const int TileWidth = 84;
-    private const int TileHeight = 78;
+    private const int TileHeight = 92;
 
     private static readonly Color AccentColor = Color.FromHex("#e9c27b");
     private static readonly Color BadgeColor = Color.FromHex("#333333");
@@ -35,7 +35,7 @@ public sealed class CETradeCounterTile : ContainerButton
     /// <param name="edge">Color of the lower edge, marks the kind of the offer.</param>
     public CETradeCounterTile(Control icon, CETradePartyEntry entry, bool barter, bool rare, Color edge)
     {
-        SetSize = new Vector2(TileWidth, TileHeight);
+        MinSize = new Vector2(TileWidth, TileHeight);
         AddStyleClass(ListContainer.StyleClassListContainerButton);
 
         AddChild(new PanelContainer
@@ -49,7 +49,7 @@ public sealed class CETradeCounterTile : ContainerButton
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
             VerticalAlignment = VAlignment.Center,
-            Margin = new Thickness(0, 0, 0, 4),
+            Margin = new Thickness(4, 0, 4, 4),
         };
 
         icon.HorizontalAlignment = HAlignment.Center;
@@ -70,6 +70,8 @@ public sealed class CETradeCounterTile : ContainerButton
             {
                 Orientation = BoxContainer.LayoutOrientation.Horizontal,
                 HorizontalAlignment = HAlignment.Center,
+                // Evens out the margin the price control leaves after its last coin.
+                Margin = new Thickness(5, 0, 0, 0),
             };
 
             if (entry.Receive > 0)

@@ -1,20 +1,18 @@
 - type: tradeOffer
-  id: BuyGauze5
+  id: BuyGauze
   list: General
   category: TradeMedicine
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEGauze
+    proto: CEGauze1
 
 - type: tradeOffer
-  id: BuyHerbalOintment5
+  id: BuyHerbalOintment
   list: General
   category: TradeMedicine
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEHerbalOintment
+    proto: CEHerbalOintment1
 
 - type: tradeOffer
   id: BuyClothingEyesMedicalGlasses

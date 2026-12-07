@@ -2,6 +2,8 @@
   id: BuyVoiceDistortionAmulet
   list: General
   category: TradeAccessories
+  chance: 0.25
+  stock: 1, 3
   bonus: 20
   reward:
   - !type:CETradeSpawnReward

@@ -164,7 +164,8 @@ public sealed partial class CETradeCounterWindow : FancyWindow
                     continue;
 
                 var button = SideButton(Loc.GetString(category.Name), category == _category);
-                button.Margin = new Thickness(14, 0, 0, 0);
+                button.Margin = new Thickness(10, 0, 0, 0);
+                button.GetChild(0).AddStyleClass(StyleClass.FontSmall);
                 button.OnPressed += _ =>
                 {
                     _category = category == _category ? null : category;
@@ -262,7 +263,7 @@ public sealed partial class CETradeCounterWindow : FancyWindow
             {
                 var barter = offer.Cost.Count > 0 && offer.Reward.Count > 0;
                 var edge = barter ? BarterColor : offer.Cost.Count > 0 ? SellColor : BuyColor;
-                var tile = new CETradeCounterTile(OfferIcon(offer, entry, 1), entry, barter, offer.Chance < 1f, edge)
+                var tile = new CETradeCounterTile(OfferIcon(offer, entry, 2), entry, barter, offer.Chance < 1f, edge)
                 {
                     ToolTip = name,
                     Selected = offer == _selected,
@@ -430,7 +431,7 @@ public sealed partial class CETradeCounterWindow : FancyWindow
         var sells = offer.Reward.Count == 0;
 
         DetailIcon.RemoveAllChildren();
-        DetailIcon.AddChild(OfferIcon(offer, entry, 2));
+        DetailIcon.AddChild(OfferIcon(offer, entry, 3));
 
         var name = new FormattedMessage();
         name.PushTag(new MarkupNode("bold", null, null));

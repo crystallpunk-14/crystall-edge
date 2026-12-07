@@ -16,7 +16,7 @@ ce-trade-list-guildmaster = Guildmaster
 ce-trade-list-governor = Governor
 ce-trade-list-brotherhood = Brotherhood
 
-ce-trade-window-search = Search all tabs
+ce-trade-window-search = Search
 ce-trade-window-balance = You have:
 ce-trade-window-stock-badge = {$count} left
 ce-trade-window-stock-badge-out = none

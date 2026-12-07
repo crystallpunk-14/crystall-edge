@@ -16,7 +16,9 @@ public sealed class CETradeCounterBoundUserInterface(EntityUid owner, Enum uiKey
         _window.OnDeal += (offer, count) => SendMessage(new CETradeDealMessage(offer, count));
 
         // The tabs depend on the player, so they are not in the state shared by everyone at the counter.
-        SendMessage(new CETradeListsRequestMessage());
+        // Sent as predicted to stay behind the predicted opening of the UI: a plain message can overtake it
+        // within a tick, and the server drops messages for a UI that is not open yet.
+        SendPredictedMessage(new CETradeListsRequestMessage());
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

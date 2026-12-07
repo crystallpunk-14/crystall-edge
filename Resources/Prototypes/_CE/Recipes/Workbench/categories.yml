@@ -1,114 +1,136 @@
 - type: workbenchRecipeCategory
   id: MachineCore
   name: ce-recipe-category-machine-core
-  priority: 3
+  priority: 180
 
 - type: workbenchRecipeCategory
   id: Tools
   name: ce-recipe-category-tool
-  priority: 2
+  priority: 170
 
 - type: workbenchRecipeCategory
   id: Weapon
   name: ce-recipe-category-weapon
-  priority: 2
+  priority: 160
 
 - type: workbenchRecipeCategory
   id: Armor
   name: ce-recipe-category-armor
-  priority: 2
+  priority: 155
 
 - type: workbenchRecipeCategory
   id: Materials
   name: ce-recipe-category-materials
-  priority: 1
+  priority: 150
 
 - type: workbenchRecipeCategory
   id: FloorTile
   name: ce-recipe-category-tile
+  priority: 10
 
 - type: workbenchRecipeCategory
   id: Carpet
   name: ce-recipe-category-carpet
+  priority: 30
 
 - type: workbenchRecipeCategory
   id: Wallpaper
   name: ce-recipe-category-wallpaper
+  priority: 20
 
 - type: workbenchRecipeCategory
   id: Clothing
   name: ce-recipe-category-clothing
+  priority: 90
 
 - type: workbenchRecipeCategory
   id: Decoration
   name: ce-recipe-category-decoration
+  priority: 40
 
 # Trade
 
 - type: workbenchRecipeCategory
   id: TradeFood
   name: ce-trade-category-food
+  priority: 200
 
 - type: workbenchRecipeCategory
   id: TradeGarden
   name: ce-trade-category-garden
+  priority: 190
 
 - type: workbenchRecipeCategory
   id: TradeDishes
   name: ce-trade-category-dishes
+  priority: 110
 
 - type: workbenchRecipeCategory
   id: TradeAlcohol
   name: ce-trade-category-alcohol
+  priority: 100
 
 - type: workbenchRecipeCategory
   id: TradeMedicine
   name: ce-trade-category-medicine
+  priority: 140
 
 - type: workbenchRecipeCategory
   id: TradeReagents
   name: ce-trade-category-reagents
+  priority: 130
 
 - type: workbenchRecipeCategory
   id: TradeGlassware
   name: ce-trade-category-glassware
+  priority: 120
 
 - type: workbenchRecipeCategory
   id: TradeHats
   name: ce-trade-category-hats
+  priority: 89
 
 - type: workbenchRecipeCategory
   id: TradeCloaks
   name: ce-trade-category-cloaks
+  priority: 88
 
 - type: workbenchRecipeCategory
   id: TradeShirts
   name: ce-trade-category-shirts
+  priority: 87
 
 - type: workbenchRecipeCategory
   id: TradeDresses
   name: ce-trade-category-dresses
+  priority: 86
 
 - type: workbenchRecipeCategory
   id: TradePants
   name: ce-trade-category-pants
+  priority: 85
 
 - type: workbenchRecipeCategory
   id: TradeShoes
   name: ce-trade-category-shoes
+  priority: 84
 
 - type: workbenchRecipeCategory
   id: TradeAccessories
   name: ce-trade-category-accessories
+  priority: 83
 
 - type: workbenchRecipeCategory
   id: TradeToys
   name: ce-trade-category-toys
+  priority: 50
 
 - type: workbenchRecipeCategory
   id: TradeChancellery
   name: ce-trade-category-chancellery
+  priority: 60
 
 - type: workbenchRecipeCategory
   id: TradeOrders
   name: ce-trade-category-orders
+  priority: 300

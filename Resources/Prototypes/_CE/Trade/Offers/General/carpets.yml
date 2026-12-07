@@ -1,287 +1,255 @@
 - type: tradeOffer
-  id: BuyFloorCarpetItemBlue10
+  id: BuyFloorCarpetItemBlue
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemBlue10
+    proto: CEFloorCarpetItemBlue1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemRed10
+  id: BuyFloorCarpetItemRed
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemRed10
+    proto: CEFloorCarpetItemRed1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemPurple10
+  id: BuyFloorCarpetItemPurple
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemPurple10
+    proto: CEFloorCarpetItemPurple1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemBlack10
+  id: BuyFloorCarpetItemBlack
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemBlack10
+    proto: CEFloorCarpetItemBlack1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselScarletGold10
+  id: BuyFloorCarpetItemTasselScarletGold
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselScarletGold10
+    proto: CEFloorCarpetItemTasselScarletGold1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemCrimsonCopper10
+  id: BuyFloorCarpetItemCrimsonCopper
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemCrimsonCopper10
+    proto: CEFloorCarpetItemCrimsonCopper1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselWineTonal10
+  id: BuyFloorCarpetItemTasselWineTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselWineTonal10
+    proto: CEFloorCarpetItemTasselWineTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselTerracottaTonal10
+  id: BuyFloorCarpetItemTasselTerracottaTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselTerracottaTonal10
+    proto: CEFloorCarpetItemTasselTerracottaTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemOchreTonal10
+  id: BuyFloorCarpetItemOchreTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemOchreTonal10
+    proto: CEFloorCarpetItemOchreTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselOliveTonal10
+  id: BuyFloorCarpetItemTasselOliveTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselOliveTonal10
+    proto: CEFloorCarpetItemTasselOliveTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemMossCopper10
+  id: BuyFloorCarpetItemMossCopper
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemMossCopper10
+    proto: CEFloorCarpetItemMossCopper1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemMossTonal10
+  id: BuyFloorCarpetItemMossTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemMossTonal10
+    proto: CEFloorCarpetItemMossTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemEmeraldTonal10
+  id: BuyFloorCarpetItemEmeraldTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemEmeraldTonal10
+    proto: CEFloorCarpetItemEmeraldTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselEmeraldGold10
+  id: BuyFloorCarpetItemTasselEmeraldGold
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselEmeraldGold10
+    proto: CEFloorCarpetItemTasselEmeraldGold1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemPineCopper10
+  id: BuyFloorCarpetItemPineCopper
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemPineCopper10
+    proto: CEFloorCarpetItemPineCopper1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselPineTonal10
+  id: BuyFloorCarpetItemTasselPineTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselPineTonal10
+    proto: CEFloorCarpetItemTasselPineTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTealTonal10
+  id: BuyFloorCarpetItemTealTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTealTonal10
+    proto: CEFloorCarpetItemTealTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselTealGold10
+  id: BuyFloorCarpetItemTasselTealGold
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselTealGold10
+    proto: CEFloorCarpetItemTasselTealGold1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemSeaSilver10
+  id: BuyFloorCarpetItemSeaSilver
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemSeaSilver10
+    proto: CEFloorCarpetItemSeaSilver1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselSeaContrast10
+  id: BuyFloorCarpetItemTasselSeaContrast
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselSeaContrast10
+    proto: CEFloorCarpetItemTasselSeaContrast1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselAzureTonal10
+  id: BuyFloorCarpetItemTasselAzureTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselAzureTonal10
+    proto: CEFloorCarpetItemTasselAzureTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselAzureGold10
+  id: BuyFloorCarpetItemTasselAzureGold
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselAzureGold10
+    proto: CEFloorCarpetItemTasselAzureGold1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselRoyalBlueTonal10
+  id: BuyFloorCarpetItemTasselRoyalBlueTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselRoyalBlueTonal10
+    proto: CEFloorCarpetItemTasselRoyalBlueTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselIndigoTonal10
+  id: BuyFloorCarpetItemTasselIndigoTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselIndigoTonal10
+    proto: CEFloorCarpetItemTasselIndigoTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselIndigoGold10
+  id: BuyFloorCarpetItemTasselIndigoGold
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselIndigoGold10
+    proto: CEFloorCarpetItemTasselIndigoGold1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemPlumCopper10
+  id: BuyFloorCarpetItemPlumCopper
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemPlumCopper10
+    proto: CEFloorCarpetItemPlumCopper1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselPlumTonal10
+  id: BuyFloorCarpetItemTasselPlumTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselPlumTonal10
+    proto: CEFloorCarpetItemTasselPlumTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemChocolateGold10
+  id: BuyFloorCarpetItemChocolateGold
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemChocolateGold10
+    proto: CEFloorCarpetItemChocolateGold1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselIvoryTonal10
+  id: BuyFloorCarpetItemTasselIvoryTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselIvoryTonal10
+    proto: CEFloorCarpetItemTasselIvoryTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselAshTonal10
+  id: BuyFloorCarpetItemTasselAshTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselAshTonal10
+    proto: CEFloorCarpetItemTasselAshTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemCoalTonal10
+  id: BuyFloorCarpetItemCoalTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemCoalTonal10
+    proto: CEFloorCarpetItemCoalTonal1
 
 - type: tradeOffer
-  id: BuyFloorCarpetItemTasselCoalTonal10
+  id: BuyFloorCarpetItemTasselCoalTonal
   list: General
   category: Carpet
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
-    proto: CEFloorCarpetItemTasselCoalTonal10
+    proto: CEFloorCarpetItemTasselCoalTonal1

@@ -1,5 +1,5 @@
 <Control xmlns="https://spacestation14.io">
-        <GridContainer Columns="6">
+        <BoxContainer Orientation="Horizontal">
 
             <TextureRect Name="GoldView"
                          MinSize="10 10"
@@ -18,5 +18,5 @@
                          Stretch="KeepAspectCentered"/>
             <Label Name="CopperText"
                    Margin="0,0,5,0"/>
-        </GridContainer>
+        </BoxContainer>
 </Control>

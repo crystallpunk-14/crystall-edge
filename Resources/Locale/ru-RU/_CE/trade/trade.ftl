@@ -16,7 +16,7 @@ ce-trade-list-guildmaster = Мастер гильдии
 ce-trade-list-governor = Губернатор
 ce-trade-list-brotherhood = Братство
 
-ce-trade-window-search = Поиск по всем вкладкам
+ce-trade-window-search = Поиск
 ce-trade-window-balance = У вас:
 ce-trade-window-stock-badge = {$count} шт
 ce-trade-window-stock-badge-out = нет

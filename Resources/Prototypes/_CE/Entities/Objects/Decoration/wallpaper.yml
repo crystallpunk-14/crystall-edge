@@ -306,3 +306,197 @@
     stackType: CEWallpaperStripesAshTeal
   - type: CEWallpaper
     proto: StripesAshTeal
+
+# Single pieces, sold at the shop counters
+
+- type: entity
+  parent: CEWallpaperItemPurple
+  id: CEWallpaperItemPurple1
+  suffix: Purple, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemYellowVerticalLines
+  id: CEWallpaperItemYellowVerticalLines1
+  suffix: Yellow Vertical Lines, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemBlack
+  id: CEWallpaperItemBlack1
+  suffix: Black, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainCrimsonWood
+  id: CEWallpaperItemPlainCrimsonWood1
+  suffix: Plain, Crimson, Wood, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainWineWood
+  id: CEWallpaperItemPlainWineWood1
+  suffix: Plain, Wine, Wood, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemOrnateRoseTonal
+  id: CEWallpaperItemOrnateRoseTonal1
+  suffix: Ornate, Rose, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainTerracottaTonal
+  id: CEWallpaperItemPlainTerracottaTonal1
+  suffix: Plain, Terracotta, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainOchreWood
+  id: CEWallpaperItemPlainOchreWood1
+  suffix: Plain, Ochre, Wood, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemOrnateOliveTonal
+  id: CEWallpaperItemOrnateOliveTonal1
+  suffix: Ornate, Olive, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainSageTonal
+  id: CEWallpaperItemPlainSageTonal1
+  suffix: Plain, Sage, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemOrnateMossTonal
+  id: CEWallpaperItemOrnateMossTonal1
+  suffix: Ornate, Moss, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainEmeraldWood
+  id: CEWallpaperItemPlainEmeraldWood1
+  suffix: Plain, Emerald, Wood, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemOrnatePineGold
+  id: CEWallpaperItemOrnatePineGold1
+  suffix: Ornate, Pine, Gold, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainSeaWood
+  id: CEWallpaperItemPlainSeaWood1
+  suffix: Plain, Sea, Wood, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainPowderTonal
+  id: CEWallpaperItemPlainPowderTonal1
+  suffix: Plain, Powder, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainAzureWood
+  id: CEWallpaperItemPlainAzureWood1
+  suffix: Plain, Azure, Wood, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemOrnateRoyalTonal
+  id: CEWallpaperItemOrnateRoyalTonal1
+  suffix: Ornate, Royal, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemOrnateIndigoTonal
+  id: CEWallpaperItemOrnateIndigoTonal1
+  suffix: Ornate, Indigo, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainChocolateTonal
+  id: CEWallpaperItemPlainChocolateTonal1
+  suffix: Plain, Chocolate, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainSandWood
+  id: CEWallpaperItemPlainSandWood1
+  suffix: Plain, Sand, Wood, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemOrnateIvoryTonal
+  id: CEWallpaperItemOrnateIvoryTonal1
+  suffix: Ornate, Ivory, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemPlainAshTonal
+  id: CEWallpaperItemPlainAshTonal1
+  suffix: Plain, Ash, Tonal, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemStripesSandTerracotta
+  id: CEWallpaperItemStripesSandTerracotta1
+  suffix: Stripes, Sand, Terracotta, 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: CEWallpaperItemStripesAshTeal
+  id: CEWallpaperItemStripesAshTeal1
+  suffix: Stripes, Ash, Teal, 1
+  components:
+  - type: Stack
+    count: 1
