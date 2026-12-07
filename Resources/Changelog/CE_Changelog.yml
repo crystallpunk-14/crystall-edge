@@ -2171,3 +2171,12 @@
   id: 1178
   time: '2026-12-07T11:57:26.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/633
+- author: TheShuEd
+  changes:
+  - message: Completely refactored shadow trading.
+    type: Add
+  - message: Added trading showcase, to automate trading between players.
+    type: Add
+  id: 1179
+  time: '2026-12-07T22:57:38.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/634
