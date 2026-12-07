@@ -2146,3 +2146,28 @@
   id: 1177
   time: '2026-12-06T22:51:10.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/632
+- author: TheShuEd
+  changes:
+  - message: The health of the Lucson Sphere during the ritual has been doubled.
+    type: Tweak
+  - message: The number of doctor roles has been reduced.
+    type: Tweak
+  - message: All professions except Sheriff are now unlocked as before, based on time
+      played rather than achievements. The Governor profession now requires time played
+      in all departments.
+    type: Tweak
+  - message: Achievements that unlock content and hidden roles have been reworked
+      to be more newbies-friendly.
+    type: Tweak
+  - message: "Fixed a bug that caused the health bar to display the Shadow Eater and\
+      \ Spider Crab\u2019s health incorrectly."
+    type: Fix
+  - message: Fixed a bug that prevented you from closing gates and wickets if you
+      were standing on the same tile as them.
+    type: Fix
+  - message: The Brigadier has gotten his mining module and third arm back. Sorry,
+      Brigadiers, for accidentally taking your favorite toy.
+    type: Fix
+  id: 1178
+  time: '2026-12-07T11:57:26.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/633
