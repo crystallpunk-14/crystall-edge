@@ -2,7 +2,7 @@
   parent: BaseStructure
   id: CETradeShowcase
   name: trade showcase
-  description: An iron case with four compartments under glass. Lay out your goods, name the prices and lock it with a pin code - it will do the selling without you.
+  description: An iron case with four compartments under glass. Lay out your goods, name the prices and close the code lock - it will do the selling without you.
   categories: [ ForkFiltered ]
   components:
   - type: Transform
@@ -73,7 +73,7 @@
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable
-    damageContainer: Inorganic
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
