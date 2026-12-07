@@ -2,7 +2,7 @@
   id: BuyAlchemyMixture
   list: General
   category: TradeReagents
-  bonus: 1
+  name: ce-reagent-name-alchemy-mixture
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialMediumAlchemyMixture
@@ -12,7 +12,8 @@
   list: General
   category: TradeReagents
   name: ce-reagent-name-silver-needle
-  bonus: 1
+  chance: 0.5
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialMediumSilverNeedle
@@ -22,7 +23,7 @@
   list: General
   category: TradeReagents
   name: ce-reagent-name-amanita-juice
-  bonus: 1
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialMediumAmanitaJuice
@@ -32,7 +33,8 @@
   list: General
   category: TradeReagents
   name: ce-reagent-name-lumishroom-sap
-  bonus: 1
+  chance: 0.3
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSmallLumishroomSap
@@ -42,7 +44,8 @@
   list: General
   category: TradeReagents
   name: ce-reagent-name-stone-heart
-  bonus: 1
+  chance: 0.3
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSmallStoneHeart
@@ -52,7 +55,8 @@
   list: General
   category: TradeReagents
   name: ce-reagent-name-chromium-slime
-  bonus: 1
+  chance: 0.3
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSmallChromiumSlime
@@ -61,10 +65,9 @@
   id: BuyBloodHuman
   list: General
   category: TradeReagents
-  chance: 0.5
   name: ce-reagent-name-blood
-  bonus: 1
-  stock: 1, 5
+  chance: 0.5
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSkullBloodHuman
@@ -73,10 +76,9 @@
   id: BuyBloodInfernal
   list: General
   category: TradeReagents
-  chance: 0.5
   name: ce-reagent-name-blood-infernal
-  bonus: 1
-  stock: 1, 5
+  chance: 0.5
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSkullBloodInfernal
@@ -85,10 +87,9 @@
   id: BuyBloodElf
   list: General
   category: TradeReagents
-  chance: 0.5
   name: ce-reagent-name-blood-elf
-  bonus: 1
-  stock: 1, 5
+  chance: 0.5
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSkullBloodElf
@@ -97,10 +98,9 @@
   id: BuyBloodGoblin
   list: General
   category: TradeReagents
-  chance: 0.5
   name: ce-reagent-name-blood-goblin
-  bonus: 1
-  stock: 1, 5
+  chance: 0.5
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSkullBloodGoblin
@@ -109,10 +109,9 @@
   id: BuyBloodCarcat
   list: General
   category: TradeReagents
-  chance: 0.5
   name: ce-reagent-name-blood-carcat
-  bonus: 1
-  stock: 1, 5
+  chance: 0.5
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSkullBloodCarcat
@@ -121,10 +120,9 @@
   id: BuyBloodSilva
   list: General
   category: TradeReagents
-  chance: 0.5
   name: ce-reagent-name-blood-silva
-  bonus: 1
-  stock: 1, 5
+  chance: 0.5
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSkullBloodSilva

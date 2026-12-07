@@ -1,5 +1,6 @@
 using Content.Shared._CE.EntityEffect;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._CE.Trade.Prototypes;
 
@@ -14,6 +15,12 @@ public sealed partial class CETradeListPrototype : IPrototype
 
     [DataField(required: true)]
     public LocId Name;
+
+    /// <summary>
+    /// Small icon next to the name in the shop window's side menu.
+    /// </summary>
+    [DataField(required: true)]
+    public SpriteSpecifier Icon = default!;
 
     /// <summary>
     /// Position of the list's tab, ascending.

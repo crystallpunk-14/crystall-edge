@@ -2,7 +2,6 @@
   id: BuyFryingPan
   list: General
   category: TradeDishes
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFryingPan
@@ -11,7 +10,6 @@
   id: BuyCookingPot
   list: General
   category: TradeDishes
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CECookingPot

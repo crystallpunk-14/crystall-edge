@@ -2,7 +2,6 @@
   id: BuyWeaponSkimitarIron
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponSkimitarIron
@@ -11,7 +10,6 @@
   id: BuyWeaponRapierIron
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponRapierIron
@@ -20,7 +18,6 @@
   id: BuyWeaponSpearIron
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponSpearIron
@@ -29,7 +26,6 @@
   id: BuyWeaponStaffWooden
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponStaffWooden
@@ -38,7 +34,6 @@
   id: BuyWeaponSwordIron
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponSwordIron
@@ -47,7 +42,6 @@
   id: BuyWeaponTwoHandedSwordIron
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponTwoHandedSwordIron
@@ -56,7 +50,6 @@
   id: BuyWeaponWarAxeIron
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponWarAxeIron
@@ -65,7 +58,6 @@
   id: BuyWeaponBowCombat
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponBowCombat
@@ -74,7 +66,6 @@
   id: BuyWeaponLightCrossbow
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponLightCrossbow
@@ -99,7 +90,6 @@
   id: BuyClothingBeltQuiver
   list: General
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingBeltQuiver

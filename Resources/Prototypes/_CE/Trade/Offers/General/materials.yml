@@ -50,7 +50,6 @@
   id: BuyStoneBlock
   list: General
   category: Materials
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEStoneBlock1
@@ -59,7 +58,6 @@
   id: BuyDirtBlock
   list: General
   category: Materials
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEDirtBlock1
@@ -68,7 +66,6 @@
   id: BuySnowBlock
   list: General
   category: Materials
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CESnowBlock1
@@ -101,7 +98,6 @@
   id: BuyWoodLog
   list: General
   category: Materials
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWoodLog

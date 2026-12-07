@@ -14,6 +14,8 @@
     - !type:TileNotBlocked
     - !type:WallBehind
     - !type:NoWallmount
+  - type: StaticPrice
+    price: 10
 
 - type: entity
   id: CEPaintingSkullItem

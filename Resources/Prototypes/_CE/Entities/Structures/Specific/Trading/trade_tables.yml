@@ -41,13 +41,23 @@
     - 0, 0
 
 - type: entity
-  parent: CETradePostamentBase
-  id: CETradeDiscountPostament
-  name: murk discount postament
-  description: Traders give away their goods for next to nothing here
+  parent: CETradeStandBase
+  id: CETradeDiscountCarpet
+  name: murk discount carpet
+  description: Traders sell their goods at half price here
   suffix: discount
   categories: [ ForkFiltered ]
   components:
+  - type: Icon
+    sprite: _CE/Structures/Furniture/Carpets/murk.rsi
+    state: full
+  - type: IconSmooth
+    key: trade_Discount
+    base: carpet_
+  - type: Tag
+    tags:
+    - Carpet
+    - ForceFixRotations
   - type: CETradeTable
     slots:
     - -0.22, 0.22

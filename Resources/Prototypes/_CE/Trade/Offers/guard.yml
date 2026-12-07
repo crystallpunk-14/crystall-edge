@@ -2,7 +2,6 @@
   id: BuyWeaponGunJustice
   list: Guard
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponGunJustice
@@ -11,7 +10,6 @@
   id: BuyBola
   list: Guard
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBola

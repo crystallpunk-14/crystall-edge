@@ -2,7 +2,6 @@
   id: BuyClothingShirtDressBlack
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressBlack
@@ -11,7 +10,6 @@
   id: BuyClothingShirtDressBlue
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressBlue
@@ -20,7 +18,6 @@
   id: BuyClothingShirtDressBlueOpen
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressBlueOpen
@@ -29,7 +26,6 @@
   id: BuyClothingShirtDressBlueYellow
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressBlueYellow
@@ -38,7 +34,6 @@
   id: BuyClothingShirtDressGreenBelt
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressGreenBelt
@@ -47,7 +42,6 @@
   id: BuyClothingShirtDressGreenBelt2
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressGreenBelt2
@@ -56,7 +50,6 @@
   id: BuyClothingShirtDressLightGreen
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressLightGreen
@@ -74,7 +67,6 @@
   id: BuyClothingShirtDressOpenRed
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressOpenRed
@@ -83,7 +75,6 @@
   id: BuyClothingShirtDressOpenYellow
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressOpenYellow
@@ -92,7 +83,6 @@
   id: BuyClothingShirtDressRed
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressRed
@@ -101,7 +91,6 @@
   id: BuyClothingShirtDressWhiteBlue
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteBlue
@@ -110,7 +99,6 @@
   id: BuyClothingShirtDressWhiteBlue2
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteBlue2
@@ -119,7 +107,6 @@
   id: BuyClothingShirtDressWhiteBrown
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteBrown
@@ -128,7 +115,6 @@
   id: BuyClothingShirtDressWhiteBrown2
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteBrown2
@@ -137,7 +123,6 @@
   id: BuyClothingShirtDressWhiteBrown3
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteBrown3
@@ -146,7 +131,6 @@
   id: BuyClothingShirtDressWhiteCollar
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteCollar
@@ -155,7 +139,6 @@
   id: BuyClothingShirtDressWhiteGreen
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteGreen
@@ -164,7 +147,6 @@
   id: BuyClothingShirtDressWhiteGreenYellow
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteGreenYellow
@@ -173,7 +155,6 @@
   id: BuyClothingShirtDressWhiteRedBlue
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteRedBlue
@@ -182,7 +163,6 @@
   id: BuyClothingShirtDressYellowBlue
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressYellowBlue
@@ -191,7 +171,6 @@
   id: BuyClothingShirtDressYellowCollar
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressYellowCollar
@@ -200,7 +179,6 @@
   id: BuyClothingShirtDressYellowWizard
   list: General
   category: TradeDresses
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressYellowWizard

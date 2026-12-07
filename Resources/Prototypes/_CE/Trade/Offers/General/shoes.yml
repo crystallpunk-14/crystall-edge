@@ -2,7 +2,6 @@
   id: BuyClothingShoesBlack
   list: General
   category: TradeShoes
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesBlack
@@ -11,7 +10,6 @@
   id: BuyClothingShoesAristocraticBlack
   list: General
   category: TradeShoes
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesAristocraticBlack
@@ -20,7 +18,6 @@
   id: BuyClothingShoesSandals
   list: General
   category: TradeShoes
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesSandals
@@ -29,7 +26,6 @@
   id: BuyClothingShoesLongLeatherBoots
   list: General
   category: TradeShoes
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesLongLeatherBoots
@@ -38,7 +34,6 @@
   id: BuyClothingShoesJestersRingers
   list: General
   category: TradeShoes
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesJestersRingers
@@ -47,7 +42,9 @@
   id: BuyClothingShoesPinkSlippers
   list: General
   category: TradeShoes
-  bonus: 100
+  bonus: 20
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesPinkSlippers
@@ -56,7 +53,6 @@
   id: BuyClothingShoesHeels
   list: General
   category: TradeShoes
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesHeels

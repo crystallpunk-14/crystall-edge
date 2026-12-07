@@ -18,7 +18,6 @@
   id: BuyBradCleansingBomb
   list: General
   category: TradeMedicine
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialAlchemyBombBradCleansing
@@ -28,7 +27,6 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-healing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradHealing
@@ -38,7 +36,6 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-burn
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradBurn
@@ -48,7 +45,6 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-blood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradBlood
@@ -58,7 +54,6 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-stamina
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradStamina
@@ -68,7 +63,6 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-haste
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradHaste
@@ -78,7 +72,6 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-mana
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradMana

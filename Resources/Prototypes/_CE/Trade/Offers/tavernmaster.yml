@@ -2,7 +2,6 @@
   id: BuyClothingHeadBowlerTavernmaster
   list: Tavernmaster
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBowlerTavernmaster
@@ -11,7 +10,6 @@
   id: BuyClothingCloakTavernmasterJacket1
   list: Tavernmaster
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakTavernmasterJacket1
@@ -20,7 +18,6 @@
   id: BuyClothingCloakTavernmasterJacket2
   list: Tavernmaster
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakTavernmasterJacket2

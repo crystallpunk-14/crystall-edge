@@ -13,7 +13,6 @@
   id: BuyClothingWristwatch
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingWristwatch
@@ -22,7 +21,6 @@
   id: BuyClothingWristwatchGold
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingWristwatchGold
@@ -31,7 +29,6 @@
   id: BuyClothingGlovesJagermeister
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingGlovesJagermeister
@@ -40,7 +37,6 @@
   id: BuyClothingGlovesLeather
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingGlovesLeather
@@ -49,7 +45,6 @@
   id: BuyClothingMaskNeckerchief
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingMaskNeckerchief
@@ -58,7 +53,6 @@
   id: BuyClothingMaskRedNeckerchief
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingMaskRedNeckerchief
@@ -67,7 +61,6 @@
   id: BuyClothingMaskGreenNeckerchief
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingMaskGreenNeckerchief
@@ -76,7 +69,6 @@
   id: BuyClothingMaskMime
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingMaskMime
@@ -121,7 +113,6 @@
   id: BuyClothingEyesGlasses
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesGlasses
@@ -130,7 +121,6 @@
   id: BuyClothingEyesMonocle
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesMonocle
@@ -139,7 +129,6 @@
   id: BuyClothingEyesMerchantMonocle
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesMerchantMonocle
@@ -148,7 +137,6 @@
   id: BuyClothingEyesEyePatch
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesEyePatch
@@ -157,7 +145,6 @@
   id: BuyClothingGlovesGirdles
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingGlovesGirdles
@@ -166,7 +153,6 @@
   id: BuyClothingMaskSteelMask
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingMaskSteelMask
@@ -175,7 +161,6 @@
   id: BuyClothingMaskBoneMask
   list: General
   category: TradeAccessories
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingMaskBoneMask

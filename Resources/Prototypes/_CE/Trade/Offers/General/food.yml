@@ -59,7 +59,6 @@
   id: BuyFoodMeatLamb
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatLamb
@@ -68,7 +67,6 @@
   id: BuyFoodMeatFrogLeg
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatFrogLeg
@@ -77,7 +75,6 @@
   id: BuyFoodMeatDino
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatDino
@@ -86,7 +83,6 @@
   id: BuyFoodMeatHydra
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatHydra
@@ -95,7 +91,6 @@
   id: BuyFoodMeatRabbit
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatRabbit
@@ -104,7 +99,6 @@
   id: BuyFoodMeatPig
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatPig
@@ -113,7 +107,6 @@
   id: BuyFoodMeatPigLeg
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatPigLeg
@@ -122,7 +115,6 @@
   id: BuyFoodMeatBoar
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatBoar
@@ -131,7 +123,6 @@
   id: BuyFoodMeatMonster
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatMonster
@@ -140,7 +131,6 @@
   id: BuyFoodMeatMonsterLeg
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodMeatMonsterLeg
@@ -149,7 +139,6 @@
   id: BuyFoodCheeseWheel
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodCheeseWheel
@@ -158,7 +147,6 @@
   id: BuyFoodBlueCheeseWheel
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodBlueCheeseWheel
@@ -167,7 +155,6 @@
   id: BuyFoodAgedCheeseWheel
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodAgedCheeseWheel
@@ -176,7 +163,6 @@
   id: BuyFoodDoughLarge
   list: General
   category: TradeFood
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodDoughLarge

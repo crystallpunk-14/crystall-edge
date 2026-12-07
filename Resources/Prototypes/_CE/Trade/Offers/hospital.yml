@@ -2,7 +2,6 @@
   id: BuyClothingEyesAlchemyGlasses
   list: Hospital
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesAlchemyGlasses
@@ -11,7 +10,6 @@
   id: BuyClothingHeadBeretDoctor
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBeretDoctor
@@ -20,7 +18,6 @@
   id: BuyClothingHeadCapOrderly
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadCapOrderly
@@ -47,7 +44,6 @@
   id: BuyClothingShirtMedicalWhite
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtMedicalWhite
@@ -56,7 +52,6 @@
   id: BuyClothingShirtMedicalGreenCollar
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtMedicalGreenCollar
@@ -65,7 +60,6 @@
   id: BuyClothingShirtMedicalOpenTeal
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtMedicalOpenTeal
@@ -74,7 +68,6 @@
   id: BuyClothingShirtMedicalOpenGreen
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtMedicalOpenGreen
@@ -83,7 +76,6 @@
   id: BuyClothingShirtMedicalWhiteTeal
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtMedicalWhiteTeal
@@ -92,7 +84,6 @@
   id: BuyClothingShirtDressWhiteTeal
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressWhiteTeal
@@ -101,7 +92,6 @@
   id: BuyClothingShirtDressOpenGreen
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressOpenGreen
@@ -110,7 +100,6 @@
   id: BuyClothingShirtDressTealPanel
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressTealPanel
@@ -119,7 +108,6 @@
   id: BuyClothingShirtDressMedicalGreenBelt
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressMedicalGreenBelt
@@ -128,7 +116,6 @@
   id: BuyClothingShirtDressTealCollar
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressTealCollar
@@ -137,7 +124,6 @@
   id: BuyClothingPantsMedicalSkirt
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsMedicalSkirt
@@ -146,7 +132,6 @@
   id: BuyClothingShoesMedicalHeels
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesMedicalHeels
@@ -164,7 +149,6 @@
   id: BuyClothingEyesMedicalGlasses
   list: Hospital
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesMedicalGlasses
@@ -173,7 +157,6 @@
   id: BuyClothingEyesAlchemyMonocle
   list: Hospital
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesAlchemyMonocle
@@ -182,7 +165,6 @@
   id: BuyClothingHeadBeretAlchemist
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBeretAlchemist
@@ -191,7 +173,6 @@
   id: BuyClothingHeadBandanaAlchemist
   list: Hospital
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBandanaAlchemist

@@ -2,7 +2,6 @@
   id: BuyMortarAndPestle
   list: General
   category: TradeGlassware
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEMortar
@@ -13,7 +12,6 @@
   id: BuyDropper
   list: General
   category: TradeGlassware
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEDropper
@@ -22,7 +20,6 @@
   id: BuySyringe
   list: General
   category: TradeGlassware
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CESyringe
@@ -39,7 +36,6 @@
   id: BuyVialTiny
   list: General
   category: TradeGlassware
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialTiny
@@ -48,7 +44,6 @@
   id: BuyVialTinyReinforced
   list: General
   category: TradeGlassware
-  bonus: 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialTinyReinforced
@@ -57,7 +52,6 @@
   id: BuyVialSmall
   list: General
   category: TradeGlassware
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSmall
@@ -66,7 +60,6 @@
   id: BuyVialSmallReinforced
   list: General
   category: TradeGlassware
-  bonus: 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSmallReinforced
@@ -75,7 +68,6 @@
   id: BuyVialMedium
   list: General
   category: TradeGlassware
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialMedium
@@ -84,7 +76,6 @@
   id: BuyVialMediumReinforced
   list: General
   category: TradeGlassware
-  bonus: 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialMediumReinforced
@@ -93,7 +84,6 @@
   id: BuyVialStar
   list: General
   category: TradeGlassware
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialStar
@@ -102,7 +92,6 @@
   id: BuyVialStarReinforced
   list: General
   category: TradeGlassware
-  bonus: 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialStarReinforced
@@ -111,7 +100,6 @@
   id: BuyVialSkull
   list: General
   category: TradeGlassware
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSkull
@@ -120,7 +108,6 @@
   id: BuyVialSkullReinforced
   list: General
   category: TradeGlassware
-  bonus: 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialSkullReinforced
@@ -129,7 +116,7 @@
   id: BuyAlchemyBomb
   list: General
   category: TradeGlassware
-  bonus: 1
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialAlchemyBomb

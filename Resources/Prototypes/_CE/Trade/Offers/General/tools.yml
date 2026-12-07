@@ -2,7 +2,6 @@
   id: BuyCompassLucson
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CECompassLucson
@@ -20,7 +19,6 @@
   id: BuySack
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CESack
@@ -29,7 +27,6 @@
   id: BuyBucket
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBucket
@@ -38,7 +35,6 @@
   id: BuyWeaponDaggerHatchet
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponDaggerHatchet
@@ -47,7 +43,6 @@
   id: BuyWeaponDaggerSickle
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponDaggerSickle
@@ -56,7 +51,6 @@
   id: BuyWeaponShovelIron
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponShovelIron
@@ -65,7 +59,6 @@
   id: BuyMop
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponMop
@@ -74,7 +67,6 @@
   id: BuyCrowbar
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CECrowbar
@@ -83,7 +75,6 @@
   id: BuyWeaponHammerIron
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponHammerIron
@@ -92,7 +83,6 @@
   id: BuyWrench
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWrench
@@ -110,7 +100,6 @@
   id: BuyLantern
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CELantern
@@ -119,7 +108,6 @@
   id: BuyScrewdriver
   list: General
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEScrewdriver

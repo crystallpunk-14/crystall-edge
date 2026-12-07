@@ -2,7 +2,6 @@
   id: BuyClothingCloakHospitalWarden
   list: HospitalWarden
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakHospitalWarden
@@ -11,7 +10,6 @@
   id: BuyClothingHeadNurseHat
   list: HospitalWarden
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadNurseHat
@@ -20,7 +18,6 @@
   id: BuyClothingHeadMirrorHat
   list: HospitalWarden
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadMirrorHat
@@ -29,7 +26,6 @@
   id: BuyClothingShirtDressNurse
   list: HospitalWarden
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressNurse

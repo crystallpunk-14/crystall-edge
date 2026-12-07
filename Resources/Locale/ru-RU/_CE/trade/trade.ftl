@@ -8,7 +8,6 @@ ce-trade-list-guard = Стража
 ce-trade-list-engineering = Инженеры
 ce-trade-list-hospital = Госпиталь
 ce-trade-list-tavern = Таверна
-ce-trade-list-guild = Гильдия
 ce-trade-list-sheriff = Шериф
 ce-trade-list-brigadier = Бригадир
 ce-trade-list-hospital-warden = Смотритель

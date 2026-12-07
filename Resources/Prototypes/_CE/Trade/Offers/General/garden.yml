@@ -82,7 +82,6 @@
   id: BuySeedAppleTree
   list: General
   category: TradeGarden
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CESeedAppleTree
@@ -101,7 +100,6 @@
   category: TradeGarden
   chance: 0.3
   stock: 1, 2
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CESeedEnergyIvy

@@ -2,7 +2,6 @@
   id: BuyClothingHeadBeretMercenary
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBeretMercenary
@@ -11,7 +10,6 @@
   id: BuyClothingHeadFedoraBlack
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadFedoraBlack
@@ -20,7 +18,6 @@
   id: BuyClothingHeadFedoraBlue
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadFedoraBlue
@@ -29,7 +26,6 @@
   id: BuyClothingHeadFedoraGreen
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadFedoraGreen
@@ -38,7 +34,6 @@
   id: BuyClothingHeadFedoraRed
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadFedoraRed
@@ -47,7 +42,6 @@
   id: BuyClothingHeadFedoraBrown
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadFedoraBrown
@@ -56,7 +50,6 @@
   id: BuyClothingHeadBowlerHat
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBowlerHat
@@ -65,7 +58,6 @@
   id: BuyClothingHeadBowlerGoldenHat
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBowlerGoldenHat
@@ -74,7 +66,6 @@
   id: BuyClothingHeadJestersCap
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadJestersCap
@@ -83,7 +74,6 @@
   id: BuyClothingHeadKasaHat
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadKasaHat
@@ -92,7 +82,6 @@
   id: BuyClothingHeadStrawHat
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadStrawHat
@@ -101,7 +90,6 @@
   id: BuyClothingHeadChristmasHat
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadChristmasHat
@@ -110,7 +98,6 @@
   id: BuyClothingHeadWreath
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadWreath
@@ -119,7 +106,6 @@
   id: BuyClothingHeadTriangularLeather
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadTriangularLeather
@@ -128,7 +114,6 @@
   id: BuyClothingHeadTriangularLeatherGolden
   list: General
   category: TradeHats
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadTriangularLeatherGolden
@@ -139,7 +124,38 @@
   category: TradeHats
   chance: 0.1
   stock: 1
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadAmanitaHelmet
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretGuild
+  list: General
+  category: TradeHats
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretGuild
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretGuildBlue
+  list: General
+  category: TradeHats
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretGuildBlue
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretGuildRed
+  list: General
+  category: TradeHats
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretGuildRed
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretGuildYellow
+  list: General
+  category: TradeHats
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretGuildYellow

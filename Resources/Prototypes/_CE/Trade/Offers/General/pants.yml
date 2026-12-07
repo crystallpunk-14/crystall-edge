@@ -2,7 +2,6 @@
   id: BuyClothingPantsAristocratic
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsAristocratic
@@ -11,7 +10,6 @@
   id: BuyClothingPantsBrown
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsBrown
@@ -20,7 +18,6 @@
   id: BuyClothingPantsGreen
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsGreen
@@ -29,7 +26,6 @@
   id: BuyClothingPantsHakama
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsHakama
@@ -38,7 +34,6 @@
   id: BuyClothingPantsHunter
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsHunter
@@ -47,7 +42,6 @@
   id: BuyClothingPantsJesters
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsJesters
@@ -56,7 +50,6 @@
   id: BuyClothingPantsLoincloth
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsLoincloth
@@ -65,7 +58,6 @@
   id: BuyClothingPantsMercenary
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsMercenary
@@ -74,7 +66,6 @@
   id: BuyClothingPantsMerchantsPantaloons
   list: General
   category: TradePants
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsMerchantsPantaloons

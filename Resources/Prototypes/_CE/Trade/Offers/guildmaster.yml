@@ -2,7 +2,6 @@
   id: BuyClothingHeadFedoraGuildmaster
   list: Guildmaster
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadFedoraGuildmaster

@@ -26,13 +26,13 @@ namespace Content.IntegrationTests.Tests._CE;
 [TestFixture]
 public sealed class CETradeTest
 {
-    private static readonly EntProtoId Table = "CETradeDiscountPostament";
+    private static readonly EntProtoId Table = "CETradeDiscountCarpet";
     private static readonly EntProtoId Human = "CEMobHuman";
     private static readonly EntProtoId Money = "CECoinPlatinum10";
     private static readonly EntProtoId Marker = "CETradeCounterMarker";
 
     [Test]
-    public async Task DiscountPostament()
+    public async Task DiscountCarpet()
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -159,7 +159,7 @@ public sealed class CETradeTest
 
             role.MindRemoveRole<JobRoleComponent>(mindId.Owner);
             role.MindAddJobRole(mindId, jobPrototype: "CEGovernor");
-            Assert.That(Available(), Is.EquivalentTo(new[] { "General", "Governor", "Guard", "Engineering", "Hospital", "Tavern", "Guild" }));
+            Assert.That(Available(), Is.EquivalentTo(new[] { "General", "Governor", "Guard", "Engineering", "Hospital", "Tavern" }));
 
             List<string> Available()
             {
@@ -268,7 +268,7 @@ public sealed class CETradeTest
     /// <summary>
     /// No order may pay more than the counter itself charges for what it asks, or coins could be printed
     /// by buying and selling back. Barters count as one more way to get items.
-    /// Discount postaments are left out on purpose: they sell once per slot a night.
+    /// Discount carpets are left out on purpose: they sell once per slot a night.
     /// </summary>
     [Test]
     public async Task NoResaleProfit()

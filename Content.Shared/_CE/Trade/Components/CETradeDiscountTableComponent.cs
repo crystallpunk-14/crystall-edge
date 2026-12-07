@@ -17,7 +17,7 @@ public sealed partial class CETradeDiscountTableComponent : Component
     /// Fraction of the normal price the buyer pays.
     /// </summary>
     [DataField]
-    public float PriceMultiplier = 0.25f;
+    public float PriceMultiplier = 0.5f;
 
     /// <summary>
     /// Slots already sold from tonight; cleared when the next night starts.

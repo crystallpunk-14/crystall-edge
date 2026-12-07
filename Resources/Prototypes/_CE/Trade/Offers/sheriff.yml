@@ -2,7 +2,6 @@
   id: BuyWeaponGunPeacekeeper
   list: Sheriff
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponGunPeacekeeper
@@ -11,7 +10,6 @@
   id: BuyWeaponGunArbiter
   list: Sheriff
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponGunArbiter
@@ -20,7 +18,6 @@
   id: BuyWeaponMaceTwoHandedSheriff
   list: Sheriff
   category: Weapon
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEWeaponMaceTwoHandedSheriff

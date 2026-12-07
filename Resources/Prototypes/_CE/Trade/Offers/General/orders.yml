@@ -210,7 +210,6 @@
   - !type:StackResource
     stack: CEDiamond
     count: 1
-  bonus: 1
 
 - type: tradeOffer
   id: SellEnergyCrystalShard
@@ -222,7 +221,6 @@
   - !type:ProtoIdResource
     protoId: CEEnergyCrystalShard
     count: 1
-  bonus: 1
 
 - type: tradeOffer
   id: SellEnergyCrystalCell
@@ -234,7 +232,6 @@
   - !type:ProtoIdResource
     protoId: CEEnergyCrystalCell
     count: 1
-  bonus: 1
 
 - type: tradeOffer
   id: SellBone
@@ -246,7 +243,6 @@
   - !type:StackResource
     stack: CEBone
     count: 1
-  bonus: 1
 
 - type: tradeOffer
   id: SellStoneHeart
@@ -270,7 +266,6 @@
   - !type:ProtoIdResource
     protoId: CEFoodCabbage
     count: 1
-  bonus: 2
 
 - type: tradeOffer
   id: SellPumpkin
@@ -282,7 +277,6 @@
   - !type:ProtoIdResource
     protoId: CEFoodPumpkin
     count: 1
-  bonus: 2
 
 - type: tradeOffer
   id: SellCucumber
@@ -294,7 +288,6 @@
   - !type:ProtoIdResource
     protoId: CEFoodCucumber
     count: 1
-  bonus: 2
 
 - type: tradeOffer
   id: SellTomatoes
@@ -306,7 +299,6 @@
   - !type:ProtoIdResource
     protoId: CEFoodTomatoes
     count: 1
-  bonus: 2
 
 - type: tradeOffer
   id: SellPepper
@@ -318,7 +310,6 @@
   - !type:ProtoIdResource
     protoId: CEFoodPepper
     count: 1
-  bonus: 2
 
 - type: tradeOffer
   id: SellCorn
@@ -330,7 +321,6 @@
   - !type:ProtoIdResource
     protoId: CEFoodCorn
     count: 1
-  bonus: 2
 
 - type: tradeOffer
   id: SellCarrot
@@ -342,7 +332,6 @@
   - !type:ProtoIdResource
     protoId: CEFoodCarrot
     count: 1
-  bonus: 2
 
 - type: tradeOffer
   id: SellAgaric
@@ -354,7 +343,6 @@
   - !type:ProtoIdResource
     protoId: CEFoodAgaric
     count: 1
-  bonus: 2
 
 - type: tradeOffer
   id: SellChanterelle
@@ -366,4 +354,3 @@
   - !type:ProtoIdResource
     protoId: CEFoodChanterelle
     count: 1
-  bonus: 2

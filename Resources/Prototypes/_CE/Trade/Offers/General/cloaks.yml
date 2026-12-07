@@ -2,7 +2,6 @@
   id: BuyClothingCloakCapeFur
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakCapeFur
@@ -11,7 +10,6 @@
   id: BuyClothingCloakCapeFur2
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakCapeFur2
@@ -20,7 +18,6 @@
   id: BuyClothingCloakCapeBarbarian
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakCapeBarbarian
@@ -29,7 +26,6 @@
   id: BuyClothingCloakBlue
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakBlue
@@ -38,7 +34,6 @@
   id: BuyClothingCloakInsulatedMantle
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakInsulatedMantle
@@ -47,7 +42,6 @@
   id: BuyClothingCloakCoatFur
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakCoatFur
@@ -56,7 +50,6 @@
   id: BuyClothingCloakCoatFurBrown
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakCoatFurBrown
@@ -65,7 +58,6 @@
   id: BuyClothingCloakCheetahSkin
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakCheetahSkin
@@ -74,7 +66,6 @@
   id: BuyClothingCloakHaori
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakHaori
@@ -92,7 +83,6 @@
   id: BuyClothingCloakRaincoatGreen
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakRaincoatGreen
@@ -101,7 +91,6 @@
   id: BuyClothingCloakRaincoatWhite
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakRaincoatWhite
@@ -110,7 +99,6 @@
   id: BuyClothingShirtSyurkoBlack
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtSyurkoBlack
@@ -119,7 +107,6 @@
   id: BuyClothingShirtSyurkoBlue
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtSyurkoBlue
@@ -128,7 +115,6 @@
   id: BuyClothingShirtSyurkoGreen
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtSyurkoGreen
@@ -137,7 +123,6 @@
   id: BuyClothingShirtSyurkoRed
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtSyurkoRed
@@ -146,7 +131,6 @@
   id: BuyClothingShirtSyurkoWhite
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtSyurkoWhite
@@ -155,7 +139,6 @@
   id: BuyClothingShirtSyurkoYellow
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtSyurkoYellow
@@ -164,7 +147,6 @@
   id: BuyClothingCloakLeatherApron
   list: General
   category: TradeCloaks
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakLeatherApron
@@ -175,7 +157,6 @@
   category: TradeCloaks
   chance: 0.25
   stock: 1
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakMantleThaumaturge
@@ -186,7 +167,6 @@
   category: TradeCloaks
   chance: 0.1
   stock: 1
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakVampireWhite
@@ -197,7 +177,6 @@
   category: TradeCloaks
   chance: 0.1
   stock: 1
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakVampireBlue
@@ -208,7 +187,6 @@
   category: TradeCloaks
   chance: 0.1
   stock: 1
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakVampireRed

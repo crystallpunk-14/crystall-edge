@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "size": {
+    "x": 9,
+    "y": 9
+  },
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Created by TheShuEd (Github)",
+  "states": [
+    {
+      "name": "machine_core"
+    },
+    {
+      "name": "pickaxe"
+    },
+    {
+      "name": "weapon"
+    },
+    {
+      "name": "armor"
+    },
+    {
+      "name": "materials"
+    },
+    {
+      "name": "floor_tile"
+    },
+    {
+      "name": "carpet"
+    },
+    {
+      "name": "wallpaper"
+    },
+    {
+      "name": "clothing"
+    },
+    {
+      "name": "decoration"
+    },
+    {
+      "name": "food"
+    },
+    {
+      "name": "garden"
+    },
+    {
+      "name": "dishes"
+    },
+    {
+      "name": "alcohol"
+    },
+    {
+      "name": "medicine"
+    },
+    {
+      "name": "reagents"
+    },
+    {
+      "name": "glassware"
+    },
+    {
+      "name": "hats"
+    },
+    {
+      "name": "cloaks"
+    },
+    {
+      "name": "pants"
+    },
+    {
+      "name": "shoes"
+    },
+    {
+      "name": "accessories"
+    },
+    {
+      "name": "toys"
+    },
+    {
+      "name": "chancellery"
+    }
+  ]
+}

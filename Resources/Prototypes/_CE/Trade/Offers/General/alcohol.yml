@@ -2,7 +2,6 @@
   id: BuyBottleWine
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleWineFull
@@ -11,7 +10,6 @@
   id: BuyBottleWhiskey
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleWhiskeyFull
@@ -20,7 +18,6 @@
   id: BuyBottleVodka
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleVodkaFull
@@ -29,7 +26,6 @@
   id: BuyBottleRum
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleRumFull
@@ -38,7 +34,6 @@
   id: BuyBottleSyrupGrenadineine
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleSyrupGrenadineineFull
@@ -47,7 +42,6 @@
   id: BuyBottleSyrupSugar
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleSyrupSugarFull
@@ -56,7 +50,6 @@
   id: BuyBottleGin
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleGinFull
@@ -65,7 +58,6 @@
   id: BuyBottleAbsinthe
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleAbsintheFull
@@ -74,7 +66,6 @@
   id: BuyBottleBrandy
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleBrandyFull
@@ -83,7 +74,6 @@
   id: BuyBottleBlueCuracao
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleBlueCuracaoFull
@@ -92,7 +82,6 @@
   id: BuyBottleCherryLiqueur
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleCherryLiqueurFull
@@ -101,7 +90,6 @@
   id: BuyBottleCitrusJuice
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottleCitrusJuiceFull
@@ -110,7 +98,6 @@
   id: BuyBottlePineBitter
   list: General
   category: TradeAlcohol
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBottlePineBitterFull

@@ -2,7 +2,6 @@
   id: BuyClothingHeadCapGovernor
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadCapGovernor
@@ -11,7 +10,6 @@
   id: BuyClothingHeadFedoraGovernor
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadFedoraGovernor
@@ -20,7 +18,6 @@
   id: BuyClothingHeadPlumedHatGovernor
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadPlumedHatGovernor
@@ -29,7 +26,6 @@
   id: BuyClothingHeadBeretGovernor
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBeretGovernor
@@ -38,7 +34,6 @@
   id: BuyClothingHeadWideHatGovernor
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadWideHatGovernor
@@ -47,7 +42,6 @@
   id: BuyClothingHeadBowlerHatWhite
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBowlerHatWhite
@@ -56,7 +50,6 @@
   id: BuyClothingCloakGovernor
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakGovernor
@@ -65,7 +58,6 @@
   id: BuyClothingCloakJacketWhite
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakJacketWhite
@@ -74,7 +66,6 @@
   id: BuyClothingShirtExpensive
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtExpensive
@@ -83,7 +74,6 @@
   id: BuyClothingShirtJacketWhite
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtJacketWhite
@@ -92,7 +82,6 @@
   id: BuyClothingShirtDressPurity
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtDressPurity
@@ -101,7 +90,6 @@
   id: BuyClothingPantsExpensive
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsExpensive
@@ -110,7 +98,6 @@
   id: BuyClothingShoesGilded
   list: Governor
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShoesGilded

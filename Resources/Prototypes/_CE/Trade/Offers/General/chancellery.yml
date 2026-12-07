@@ -2,7 +2,6 @@
   id: BuyPenFeather
   list: General
   category: TradeChancellery
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPenFeather
@@ -19,7 +18,6 @@
   id: BuyPaperFolderBlue
   list: General
   category: TradeChancellery
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPaperFolderBlue
@@ -28,7 +26,6 @@
   id: BuyPaperFolderRed
   list: General
   category: TradeChancellery
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPaperFolderRed
@@ -37,7 +34,6 @@
   id: BuyPaperFolderGreen
   list: General
   category: TradeChancellery
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPaperFolderGreen
@@ -46,7 +42,6 @@
   id: BuyPaperFolderPurple
   list: General
   category: TradeChancellery
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPaperFolderPurple
@@ -55,7 +50,6 @@
   id: BuyBookEmpty
   list: General
   category: TradeChancellery
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEBookEmpty

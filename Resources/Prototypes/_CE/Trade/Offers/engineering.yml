@@ -2,7 +2,6 @@
   id: BuyThirdArm
   list: Engineering
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEThirdArm
@@ -11,7 +10,6 @@
   id: BuyThirdArmModuleLight
   list: Engineering
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEThirdArmModuleLight
@@ -20,7 +18,6 @@
   id: BuyThirdArmModuleManipulation
   list: Engineering
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEThirdArmModuleManipulation
@@ -29,7 +26,6 @@
   id: BuyClothingEyesMiningGlasses
   list: Engineering
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesMiningGlasses
@@ -38,7 +34,6 @@
   id: BuyClothingEyesEnergyScanner
   list: Engineering
   category: Tools
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesEnergyScanner
@@ -47,7 +42,6 @@
   id: BuyClothingHeadHelmetBrassInsulator
   list: Engineering
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadHelmetBrassInsulator
@@ -56,7 +50,6 @@
   id: BuyClothingOuterClothingBrassInsulator
   list: Engineering
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingOuterClothingBrassInsulator
@@ -65,7 +58,6 @@
   id: BuyClothingHeadBowlerLeather
   list: Engineering
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBowlerLeather
@@ -74,7 +66,6 @@
   id: BuyClothingShirtEngineeringShirt
   list: Engineering
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtEngineeringShirt
@@ -83,7 +74,6 @@
   id: BuyClothingShirtEngineeringJacket
   list: Engineering
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtEngineeringJacket
@@ -92,7 +82,6 @@
   id: BuyClothingShirtEngineeringDress
   list: Engineering
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtEngineeringDress
@@ -101,7 +90,6 @@
   id: BuyClothingPantsEngineering
   list: Engineering
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsEngineering

@@ -11,7 +11,6 @@
   id: BuyClothingHeadChefHat1
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadChefHat1
@@ -20,7 +19,6 @@
   id: BuyClothingHeadChefHat2
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadChefHat2
@@ -29,7 +27,6 @@
   id: BuyClothingHeadBeretChef
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBeretChef
@@ -38,7 +35,6 @@
   id: BuyClothingHeadBeretBartender
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadBeretBartender
@@ -47,7 +43,6 @@
   id: BuyClothingCloakChefApron1
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakChefApron1
@@ -56,7 +51,6 @@
   id: BuyClothingCloakChefApron2
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakChefApron2
@@ -65,7 +59,6 @@
   id: BuyClothingCloakChefApron3
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakChefApron3
@@ -74,7 +67,6 @@
   id: BuyClothingCloakBartenderVest1
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakBartenderVest1
@@ -83,7 +75,6 @@
   id: BuyClothingCloakBartenderVest2
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakBartenderVest2
@@ -92,7 +83,6 @@
   id: BuyClothingCloakFarmerOveralls1
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakFarmerOveralls1
@@ -101,7 +91,6 @@
   id: BuyClothingCloakFarmerOveralls2
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakFarmerOveralls2
@@ -110,7 +99,6 @@
   id: BuyClothingShirtChef1
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtChef1
@@ -119,7 +107,6 @@
   id: BuyClothingShirtChef2
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtChef2
@@ -128,7 +115,6 @@
   id: BuyClothingShirtChef3
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtChef3
@@ -137,7 +123,6 @@
   id: BuyClothingShirtBartender
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtBartender
@@ -146,7 +131,6 @@
   id: BuyClothingShirtFarmer1
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtFarmer1
@@ -155,7 +139,6 @@
   id: BuyClothingShirtFarmer2
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtFarmer2
@@ -164,7 +147,6 @@
   id: BuyClothingPantsTavern
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsTavern
@@ -173,7 +155,6 @@
   id: BuyClothingPantsTavernSkirt
   list: Tavern
   category: Clothing
-  bonus: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsTavernSkirt
