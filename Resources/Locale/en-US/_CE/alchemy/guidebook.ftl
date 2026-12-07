@@ -20,7 +20,7 @@ ce-guidebook-alchemy-effect-line-status = Applies the [color=#1fa383]{$status}[/
 ce-guidebook-alchemy-duration-seconds = {$value} sec.
 ce-guidebook-alchemy-duration-minutes = {$value} min.
 ce-guidebook-alchemy-dose = Dose:
-ce-guidebook-alchemy-dose-value = {$value} u
+ce-guidebook-alchemy-dose-unit = u
 ce-guidebook-alchemy-copy-effects = [bold]Effects:[/bold]
 ce-guidebook-alchemy-copy-effect = • [bold]{$zone}[/bold]: {$effects}
 ce-alchemy-scan-header = [bold]Alchemical mixture, [color=#1fa383]{$amount}[/color]u:[/bold]

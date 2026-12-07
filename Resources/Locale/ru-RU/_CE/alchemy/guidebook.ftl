@@ -20,7 +20,7 @@ ce-guidebook-alchemy-effect-line-status = Накладывает статус-э
 ce-guidebook-alchemy-duration-seconds = {$value} сек.
 ce-guidebook-alchemy-duration-minutes = {$value} мин.
 ce-guidebook-alchemy-dose = Принято:
-ce-guidebook-alchemy-dose-value = {$value} ед.
+ce-guidebook-alchemy-dose-unit = ед.
 ce-guidebook-alchemy-copy-effects = [bold]Эффекты:[/bold]
 ce-guidebook-alchemy-copy-effect = • [bold]{$zone}[/bold]: {$effects}
 ce-alchemy-scan-header = [bold]Алхимический раствор, [color=#1fa383]{$amount}[/color] ед.:[/bold]
