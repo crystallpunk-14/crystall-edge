@@ -20,20 +20,3 @@ ce-achievement-rounds-finished-alive-2-unlocks = профессия Авантю
 ce-achievement-rounds-finished-alive-3-name = Все становится запутаннее: Ночная охота
 ce-achievement-rounds-finished-alive-3-desc = Закончите 3 раунда, не умерев
 ce-achievement-rounds-finished-alive-3-unlocks = роль Оборотня и профессия Шерифа
-
-ce-achievement-rounds-finished-alive-engineering-2-name = Бригадир
-ce-achievement-rounds-finished-alive-engineering-2-desc = Закончите 2 раунда, не умерев, работая в Инженерном отделе
-ce-achievement-rounds-finished-alive-engineering-2-unlocks = профессия Бригадира
-
-ce-achievement-rounds-finished-alive-guild-2-name = Гильдмастер
-ce-achievement-rounds-finished-alive-guild-2-desc = Закончите 2 раунда, не умерев, работая в Гильдии авантюристов
-ce-achievement-rounds-finished-alive-guild-2-unlocks = профессия Гильдмастера
-
-ce-achievement-rounds-finished-alive-tavern-2-name = Хозяин трактира
-ce-achievement-rounds-finished-alive-tavern-2-desc = Закончите 2 раунда, не умерев, работая в Таверне
-ce-achievement-rounds-finished-alive-tavern-2-unlocks = профессия Хозяина трактира
-
-ce-achievement-rounds-finished-alive-hospital-2-name = Смотритель госпиталя
-ce-achievement-rounds-finished-alive-hospital-2-desc = Закончите 2 раунда, не умерев, работая в Госпитале
-ce-achievement-rounds-finished-alive-hospital-2-unlocks = профессия Смотрителя госпиталя
-

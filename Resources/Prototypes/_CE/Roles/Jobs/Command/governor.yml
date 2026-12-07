@@ -10,10 +10,21 @@
   requireAdminNotify: true
   joinNotifyCrew: true
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 1h
-    - !type:CEAchievementRequirement
-      achievement: RoundsFinishedAlive3
+    - !type:DepartmentTimeRequirement
+      department: CEEngineering
+      time: 3h
+    - !type:DepartmentTimeRequirement
+      department: CEGuild
+      time: 3h
+    - !type:DepartmentTimeRequirement
+      department: CETavern
+      time: 3h
+    - !type:DepartmentTimeRequirement
+      department: CEHospital
+      time: 3h
+    - !type:DepartmentTimeRequirement
+      department: CEGuard
+      time: 3h
 
 - type: startingGear
   id: CEGovernorGear

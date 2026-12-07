@@ -10,8 +10,9 @@
   requireAdminNotify: true
   joinNotifyCrew: true
   requirements:
-    - !type:CEAchievementRequirement
-      achievement: RoundsFinishedAliveTavern2
+    - !type:DepartmentTimeRequirement
+      department: CETavern
+      time: 3h
 
 - type: startingGear
   id: CETavernmasterGear

@@ -1,12 +1,11 @@
 using Content.Server._CE.Statistics;
 using Content.Shared._CE.Achievements.Prototypes;
-using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._CE.Achievements.Achievement;
 
 /// <summary>
-/// Grants achievements once the player has finished enough rounds alive, overall or within a department.
+/// Grants achievements once the player has finished enough rounds alive.
 /// </summary>
 public sealed partial class CERoundsFinishedAliveAchievementSystem : EntitySystem
 {
@@ -19,14 +18,6 @@ public sealed partial class CERoundsFinishedAliveAchievementSystem : EntitySyste
         (3, "RoundsFinishedAlive3"),
     ];
 
-    private static readonly (ProtoId<DepartmentPrototype> Department, long Rounds, ProtoId<CEAchievementPrototype> Achievement)[] DepartmentThresholds =
-    [
-        ("CEEngineering", 2, "RoundsFinishedAliveEngineering2"),
-        ("CEGuild", 2, "RoundsFinishedAliveGuild2"),
-        ("CETavern", 2, "RoundsFinishedAliveTavern2"),
-        ("CEHospital", 2, "RoundsFinishedAliveHospital2"),
-    ];
-
     [SubscribeLocalEvent]
     private void OnStatisticUpdated(CEStatisticUpdatedEvent ev)
     {
@@ -34,12 +25,6 @@ public sealed partial class CERoundsFinishedAliveAchievementSystem : EntitySyste
         foreach (var (required, achievement) in OverallThresholds)
         {
             if (rounds >= required)
-                TryGrant(ev, achievement);
-        }
-
-        foreach (var (department, required, achievement) in DepartmentThresholds)
-        {
-            if (ev.GetTotalValue(CEStatistics.RoundsFinishedAliveDepartment, department) >= required)
                 TryGrant(ev, achievement);
         }
     }
