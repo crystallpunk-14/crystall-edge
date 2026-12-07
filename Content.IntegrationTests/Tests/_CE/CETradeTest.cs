@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Server._CE.Trade;
+using Content.Server._CE.Trade.Components;
+using Content.Shared._CE.Currency;
 using Content.Shared._CE.DayCycle;
 using Content.Shared._CE.EntityEffect;
 using Content.Shared._CE.Trade;
@@ -26,6 +28,7 @@ public sealed class CETradeTest
     private static readonly EntProtoId Table = "CETradeDiscountPostament";
     private static readonly EntProtoId Human = "CEMobHuman";
     private static readonly EntProtoId Money = "CECoinPlatinum10";
+    private static readonly EntProtoId Marker = "CETradeCounterMarker";
 
     [Test]
     public async Task DiscountPostament()
@@ -165,6 +168,97 @@ public sealed class CETradeTest
                     .Select(list => list.ID)
                     .ToList();
             }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task CounterPartyAndDeals()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
+
+        var map = await pair.CreateTestMap();
+        var marker = EntityUid.Invalid;
+        var counter = EntityUid.Invalid;
+        var rotation = Angle.FromDegrees(90);
+
+        // A test map has no day cycle and counts as night.
+        await server.WaitPost(() =>
+        {
+            marker = entMan.SpawnAttachedTo(Marker, new EntityCoordinates(map.Grid.Owner, new Vector2(0.5f, 0.5f)), rotation: rotation);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var trade = entMan.System<CETradeSystem>();
+            var currency = entMan.System<CESharedCurrencySystem>();
+
+            var spawned = entMan.GetComponent<CETradeCounterMarkerComponent>(marker).Spawned;
+            Assert.That(spawned, Is.Not.Null, "The marker spawns a counter at night");
+            counter = spawned.Value;
+            Assert.That(entMan.GetComponent<TransformComponent>(counter).LocalRotation.Theta, Is.EqualTo(rotation.Theta).Within(0.01));
+
+            Assert.That(trade.TryGetParty(counter, out var party));
+            foreach (var offer in protoMan.EnumeratePrototypes<CETradeOfferPrototype>())
+            {
+                if (offer.Chance >= 1f && offer.Stock == null)
+                    Assert.That(party.Comp.Offers.ContainsKey(offer.ID), $"{offer.ID} is in every party");
+
+                if (!party.Comp.Offers.TryGetValue(offer.ID, out var entry))
+                    continue;
+
+                Assert.That(entry.Stock == null, Is.EqualTo(offer.Stock == null), offer.ID);
+                Assert.That(entry.Stock ?? 1, Is.GreaterThan(0), offer.ID);
+                Assert.That(entry.Pay > 0, Is.EqualTo(offer.Cost.Count == 0), offer.ID);
+                Assert.That(entry.Receive > 0, Is.EqualTo(offer.Reward.Count == 0), offer.ID);
+            }
+
+            var buyer = entMan.SpawnEntity(Human, new EntityCoordinates(map.Grid.Owner, new Vector2(1.5f, 0.5f)));
+            var purchase = protoMan.EnumeratePrototypes<CETradeOfferPrototype>()
+                .First(p => p.List == "General" && p.Cost.Count == 0 && p.Reward.Count > 0 && p.Chance >= 1f && p.Stock == null);
+
+            Assert.That(trade.TryDeal(counter, buyer, purchase.ID, 1), Is.Zero, "Can't buy without money");
+
+            var coins = entMan.SpawnEntity(Money, entMan.GetComponent<TransformComponent>(buyer).Coordinates);
+            entMan.System<SharedHandsSystem>().TryPickupAnyHand(buyer, coins);
+
+            var price = party.Comp.Offers[purchase.ID].Pay;
+            var money = currency.GetPriceTotal(buyer);
+            Assert.That(trade.TryDeal(counter, buyer, purchase.ID, 3), Is.EqualTo(3), "Several are bought at once");
+            // Change that didn't fit the buyer's inventory is on the floor.
+            Assert.That(currency.GetPriceTotal(buyer), Is.LessThanOrEqualTo(money - price * 3));
+
+            // Limited stock is spent and not exceeded.
+            var limited = party.Comp.Offers[purchase.ID] with { Stock = 2 };
+            party.Comp.Offers[purchase.ID] = limited;
+            Assert.That(trade.TryDeal(counter, buyer, purchase.ID, 5), Is.EqualTo(2));
+            Assert.That(party.Comp.Offers[purchase.ID].Stock, Is.Zero);
+            Assert.That(trade.TryDeal(counter, buyer, purchase.ID, 1), Is.Zero, "Sold out");
+
+            var foreign = protoMan.EnumeratePrototypes<CETradeOfferPrototype>()
+                .First(p => p.List == "Sheriff" && p.Cost.Count == 0);
+            party.Comp.Offers[foreign.ID] = new CETradePartyEntry { Pay = 1 };
+            Assert.That(trade.GetAvailableLists(buyer).Select(l => l.Id), Is.EqualTo(new[] { "General" }));
+            Assert.That(trade.TryDeal(counter, buyer, foreign.ID, 1), Is.Zero, "Another's list can't be used");
+
+            entMan.EventBus.RaiseEvent(EventSource.Local, new CEStartDayEvent(map.MapUid));
+            Assert.That(entMan.HasComponent<CETradePartyComponent>(party.Owner), Is.False, "The party ends at dawn");
+        });
+
+        await server.WaitRunTicks(1);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.EntityExists(counter), Is.False, "The counter dissolves at dawn");
+
+            entMan.EventBus.RaiseEvent(EventSource.Local, new CEStartNightEvent(map.MapUid));
+            var next = entMan.GetComponent<CETradeCounterMarkerComponent>(marker).Spawned;
+            Assert.That(next, Is.Not.Null.And.Not.EqualTo(counter), "A new counter appears at sunset");
+            Assert.That(entMan.EntityExists(next.Value));
         });
 
         await pair.CleanReturnAsync();
