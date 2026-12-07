@@ -23,16 +23,16 @@ public partial record struct CETradePartyEntry
     public int? Stock;
 
     /// <summary>
-    /// Coins the player pays for one deal.
+    /// Unrounded coins the player pays for one deal, see <see cref="CESharedTradeSystem.GetTotal"/>.
     /// </summary>
     [DataField]
-    public int Pay;
+    public double Pay;
 
     /// <summary>
-    /// Coins the player receives for one deal.
+    /// Unrounded coins the player receives for one deal.
     /// </summary>
     [DataField]
-    public int Receive;
+    public double Receive;
 }
 
 /// <summary>

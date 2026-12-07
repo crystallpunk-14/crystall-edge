@@ -116,7 +116,7 @@ public sealed partial class CETradeSystem
             if (stock <= 0)
                 continue;
 
-            var (pay, receive) = GetPrices(offer);
+            var (pay, receive) = GetUnitPrices(offer);
             party.Offers[offer.ID] = new CETradePartyEntry { Stock = stock, Pay = pay, Receive = receive };
         }
     }

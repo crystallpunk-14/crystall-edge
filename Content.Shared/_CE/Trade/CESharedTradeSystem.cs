@@ -227,10 +227,10 @@ public abstract partial class CESharedTradeSystem : EntitySystem
     }
 
     /// <summary>
-    /// Coins the player pays and receives for the offer. At most one of the two is non-zero,
-    /// see <see cref="CETradeOfferPrototype"/>.
+    /// Unrounded value of one deal: coins the player pays and receives. At most one of the two is non-zero,
+    /// see <see cref="CETradeOfferPrototype"/>. Turn it into coins with <see cref="GetTotal"/>.
     /// </summary>
-    public (int Pay, int Receive) GetPrices(CETradeOfferPrototype offer, float multiplier = 1f)
+    public (double Pay, double Receive) GetUnitPrices(CETradeOfferPrototype offer, float multiplier = 1f)
     {
         var sells = offer.Reward.Count > 0;
         if (sells == offer.Cost.Count > 0)
@@ -247,8 +247,46 @@ public abstract partial class CESharedTradeSystem : EntitySystem
             price += cost.GetPrice(EntityManager, Proto);
         }
 
-        var coins = Math.Max(1, (int) Math.Round(price * multiplier));
-        return sells ? (coins, 0) : (0, coins);
+        var unit = price * multiplier;
+        // Even a worthless offer costs a coin.
+        if (unit <= 0)
+            unit = 1;
+
+        return sells ? (unit, 0) : (0, unit);
+    }
+
+    /// <summary>
+    /// Coins for one deal of the offer.
+    /// </summary>
+    public (int Pay, int Receive) GetPrices(CETradeOfferPrototype offer, float multiplier = 1f)
+    {
+        var (pay, receive) = GetUnitPrices(offer, multiplier);
+        return (GetTotal(pay, 1), GetTotal(receive, 1));
+    }
+
+    /// <summary>
+    /// Coins for <paramref name="count"/> deals at once. Rounded after multiplying, so cheap goods
+    /// bought in bulk don't cost a whole coin each.
+    /// </summary>
+    public static int GetTotal(double unit, int count)
+    {
+        if (unit <= 0 || count <= 0)
+            return 0;
+
+        return Math.Max(1, (int) Math.Round(unit * count, MidpointRounding.AwayFromZero));
+    }
+
+    /// <summary>
+    /// The most deals, up to <paramref name="max"/>, that <paramref name="coins"/> pay for.
+    /// </summary>
+    public static int GetAffordableCount(double unit, int coins, int max)
+    {
+        while (max > 0 && GetTotal(unit, max) > coins)
+        {
+            max--;
+        }
+
+        return max;
     }
 
     /// <summary>

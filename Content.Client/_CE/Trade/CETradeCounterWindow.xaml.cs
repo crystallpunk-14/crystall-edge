@@ -411,7 +411,7 @@ public sealed partial class CETradeCounterWindow : FancyWindow
 
         var result = CESharedTradeSystem.MaxDealCount;
         if (entry.Pay > 0)
-            result = Math.Min(result, _balance / entry.Pay);
+            result = CESharedTradeSystem.GetAffordableCount(entry.Pay, _balance, result);
 
         foreach (var cost in offer.Cost)
         {
@@ -485,7 +485,7 @@ public sealed partial class CETradeCounterWindow : FancyWindow
         }
 
         if (entry.Pay > 0)
-            GiveBox.AddChild(Price(entry.Pay * _count));
+            GiveBox.AddChild(Price(CESharedTradeSystem.GetTotal(entry.Pay, _count)));
 
         GetBox.RemoveAllChildren();
         foreach (var reward in offer.Reward)
@@ -495,7 +495,7 @@ public sealed partial class CETradeCounterWindow : FancyWindow
         }
 
         if (entry.Receive > 0)
-            GetBox.AddChild(Price(entry.Receive * _count));
+            GetBox.AddChild(Price(CESharedTradeSystem.GetTotal(entry.Receive, _count)));
 
         Stepper.Visible = max > 1;
         CountLabel.Text = _count.ToString();
@@ -530,10 +530,11 @@ public sealed partial class CETradeCounterWindow : FancyWindow
         if (affordable > 0)
             return;
 
-        if (entry.Pay > _balance)
+        var price = CESharedTradeSystem.GetTotal(entry.Pay, 1);
+        if (price > _balance)
         {
             MissingBox.AddChild(MissingText(Loc.GetString("ce-trade-window-missing-coins")));
-            MissingBox.AddChild(Price(entry.Pay - _balance));
+            MissingBox.AddChild(Price(price - _balance));
         }
 
         foreach (var cost in offer.Cost)
@@ -613,7 +614,7 @@ public sealed partial class CETradeCounterWindow : FancyWindow
             return icon;
         }
 
-        return EntityIcon(_trade.GetPreview(offer, entry.Receive), scale);
+        return EntityIcon(_trade.GetPreview(offer, CESharedTradeSystem.GetTotal(entry.Receive, 1)), scale);
     }
 
     private static EntityPrototypeView EntityIcon(EntProtoId? proto, int scale)

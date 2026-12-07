@@ -87,6 +87,22 @@
     proto: CESeedAppleTree
 
 - type: tradeOffer
+  id: BuyFloorTileGrass
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFloorTileGrass
+
+- type: tradeOffer
+  id: BuyFloorTileGrassAutumn
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFloorTileGrassAutumn
+
+- type: tradeOffer
   id: BuyFloorTileMycelium
   list: General
   category: TradeGarden

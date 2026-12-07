@@ -114,6 +114,8 @@
   id: BuySteelGobletGold
   list: General
   category: TradeDishes
+  chance: 0.25
+  stock: 1, 4
   reward:
   - !type:CETradeSpawnReward
     proto: CESteelGobletGold

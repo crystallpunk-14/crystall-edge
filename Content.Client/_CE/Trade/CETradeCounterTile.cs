@@ -77,7 +77,7 @@ public sealed class CETradeCounterTile : ContainerButton
             if (entry.Receive > 0)
                 price.AddChild(new Label { Text = "+", Margin = new Thickness(0, 0, 2, 0) });
 
-            price.AddChild(new CEPriceControl(entry.Pay > 0 ? entry.Pay : entry.Receive));
+            price.AddChild(new CEPriceControl(CESharedTradeSystem.GetTotal(entry.Pay > 0 ? entry.Pay : entry.Receive, 1)));
             content.AddChild(price);
         }
 

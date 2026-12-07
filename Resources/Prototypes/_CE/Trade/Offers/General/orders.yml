@@ -227,7 +227,7 @@
   list: General
   category: TradeOrders
   chance: 0.5
-  stock: 1, 5
+  stock: 10, 15
   cost:
   - !type:ProtoIdResource
     protoId: CEEnergyCrystalCell
@@ -353,4 +353,70 @@
   cost:
   - !type:ProtoIdResource
     protoId: CEFoodChanterelle
+    count: 1
+
+- type: tradeOffer
+  id: SellIronSheet
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 50
+  cost:
+  - !type:StackResource
+    stack: CEIronSheet
+    count: 1
+
+- type: tradeOffer
+  id: SellBrassSheet
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 50
+  cost:
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 1
+
+- type: tradeOffer
+  id: SellIronRod
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 50
+  cost:
+  - !type:StackResource
+    stack: CEIronRod
+    count: 1
+
+- type: tradeOffer
+  id: SellBrassRod
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 10, 50
+  cost:
+  - !type:StackResource
+    stack: CEBrassRod
+    count: 1
+
+- type: tradeOffer
+  id: SellEnergyLine
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 5, 10
+  cost:
+  - !type:StackResource
+    stack: CEMachinePartEnergyLine
+    count: 1
+
+- type: tradeOffer
+  id: SellCoalDiffuser
+  list: General
+  category: TradeOrders
+  chance: 0.5
+  stock: 5, 10
+  cost:
+  - !type:StackResource
+    stack: CEMachinePartCoalDiffuser
     count: 1

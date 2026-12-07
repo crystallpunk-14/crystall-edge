@@ -122,24 +122,24 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
         EntityUid origin,
         List<CEResourceRequirement> cost,
         List<CETradeReward> reward,
-        int payPrice,
-        int receivePrice,
+        double payPrice,
+        double receivePrice,
         SoundSpecifier sound,
         int count = 1)
     {
         var items = CollectTradeableItems(user);
 
-        if (GetMissing(user, items, cost, payPrice) is { } missing)
+        if (GetMissing(user, items, cost, GetTotal(payPrice, 1)) is { } missing)
         {
             _popup.PopupEntity(Loc.GetString("ce-trade-missing", ("items", missing)), origin, user, PopupType.SmallCaution);
             return 0;
         }
 
         if (payPrice > 0)
-            count = Math.Min(count, Currency.GetPriceTotal(user) / payPrice);
+            count = GetAffordableCount(payPrice, Currency.GetPriceTotal(user), count);
 
         // Paid in one go, so the buyer gets their change once.
-        if (!_currency.TryTakeCurrency(user, payPrice * count, out var change))
+        if (!_currency.TryTakeCurrency(user, GetTotal(payPrice, count), out var change))
             return 0;
 
         var done = 0;
@@ -174,11 +174,11 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
         _audio.PlayPvs(sound, coords);
         Deliver(given, user, mapCoords, coords, handsFirst: true);
 
-        var money = receivePrice * done + change;
+        var money = GetTotal(receivePrice, done) + change;
         if (money > 0)
             Deliver(_currency.GenerateMoney(money, _transform.ToCoordinates(mapCoords)).ToList(), user, mapCoords, coords);
 
-        var ev = new CETradeCompletedEvent(user, source, payPrice * done, receivePrice * done);
+        var ev = new CETradeCompletedEvent(user, source, GetTotal(payPrice, done), GetTotal(receivePrice, done));
         RaiseLocalEvent(ref ev);
         return done;
     }

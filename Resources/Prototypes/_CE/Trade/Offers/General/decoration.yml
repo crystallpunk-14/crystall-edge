@@ -18,6 +18,7 @@
   id: BuyMannequinHumanMale
   list: General
   category: Decoration
+  stock: 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEMannequinHumanMale
@@ -26,6 +27,7 @@
   id: BuyMannequinCarcat
   list: General
   category: Decoration
+  stock: 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEMannequinCarcat

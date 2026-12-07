@@ -28,7 +28,7 @@
   - type: Sprite
     state: seeds
   - type: StackPrice
-    price: 0.5
+    price: 2
   - type: Stack
     count: 1
   - type: GuideHelp

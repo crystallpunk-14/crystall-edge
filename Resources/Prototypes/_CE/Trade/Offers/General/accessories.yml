@@ -21,6 +21,8 @@
   id: BuyClothingWristwatchGold
   list: General
   category: TradeAccessories
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingWristwatchGold
@@ -164,3 +166,33 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingMaskBoneMask
+
+- type: tradeOffer
+  id: BuyClothingMaskVampireDevourers
+  list: General
+  category: TradeAccessories
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingMaskVampireVoiceDevourers
+
+- type: tradeOffer
+  id: BuyClothingMaskVampireNightChildrens
+  list: General
+  category: TradeAccessories
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingMaskVampireVoiceNightChildrens
+
+- type: tradeOffer
+  id: BuyClothingMaskVampireUnnameable
+  list: General
+  category: TradeAccessories
+  chance: 0.1
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingMaskVampireVoiceUnnameable

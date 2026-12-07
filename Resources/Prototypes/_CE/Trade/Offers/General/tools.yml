@@ -120,3 +120,21 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CERope
+
+- type: tradeOffer
+  id: BuyHandLabeler
+  list: General
+  category: Tools
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEHandLabeler
+
+- type: tradeOffer
+  id: BuyManaTransferGlove
+  list: General
+  category: Tools
+  chance: 0.5
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEManaTransferGlove

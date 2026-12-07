@@ -231,7 +231,7 @@ public sealed class CETradeTest
             var money = currency.GetPriceTotal(buyer);
             Assert.That(trade.TryDeal(counter, buyer, purchase.ID, 3), Is.EqualTo(3), "Several are bought at once");
             // Change that didn't fit the buyer's inventory is on the floor.
-            Assert.That(currency.GetPriceTotal(buyer), Is.LessThanOrEqualTo(money - price * 3));
+            Assert.That(currency.GetPriceTotal(buyer), Is.LessThanOrEqualTo(money - CETradeSystem.GetTotal(price, 3)));
 
             // Limited stock is spent and not exceeded.
             var limited = party.Comp.Offers[purchase.ID] with { Stock = 2 };
@@ -290,7 +290,7 @@ public sealed class CETradeTest
 
             foreach (var offer in offers.Where(o => o.Cost.Count == 0))
             {
-                sources.Add((offer.ID, Give(offer), trade.GetPrices(offer).Pay));
+                sources.Add((offer.ID, Give(offer), trade.GetUnitPrices(offer).Pay));
             }
 
             var barters = offers.Where(o => o.Cost.Count > 0 && o.Reward.Count > 0).ToList();

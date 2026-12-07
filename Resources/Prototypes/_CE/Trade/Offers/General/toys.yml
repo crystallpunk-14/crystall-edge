@@ -2,6 +2,8 @@
   id: BuyPlushieHuman
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieHuman
@@ -10,6 +12,8 @@
   id: BuyPlushieDwarf
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieDwarf
@@ -18,6 +22,8 @@
   id: BuyPlushieElf
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieElf
@@ -26,6 +32,8 @@
   id: BuyPlushieGoblin
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoblin
@@ -34,6 +42,8 @@
   id: BuyPlushieSilva
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieSilva
@@ -42,6 +52,8 @@
   id: BuyPlushieInfernal
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieInfernal
@@ -50,6 +62,8 @@
   id: BuyPlushieCarcat
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieCarcat
@@ -58,6 +72,8 @@
   id: BuyPlushieFrog
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieFrog
@@ -66,6 +82,8 @@
   id: BuyPlushieSkeleton
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieSkeleton
@@ -74,6 +92,8 @@
   id: BuyPlushieAgaric
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieAgaric
@@ -82,6 +102,8 @@
   id: BuyPlushieZombie
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieZombie
@@ -90,6 +112,8 @@
   id: BuyPlushieLumi
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieLumi
@@ -98,6 +122,8 @@
   id: BuyPlushieFlem
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieFlem
@@ -106,6 +132,8 @@
   id: BuyPlushieCarrin
   list: General
   category: TradeToys
+  chance: 0.5
+  stock: 1, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieCarrin
@@ -132,7 +160,8 @@
   id: BuyPlushieGoldenHuman
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenHuman
@@ -141,7 +170,8 @@
   id: BuyPlushieGoldenDwarf
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenDwarf
@@ -150,7 +180,8 @@
   id: BuyPlushieGoldenElf
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenElf
@@ -159,7 +190,8 @@
   id: BuyPlushieGoldenGoblin
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenGoblin
@@ -168,7 +200,8 @@
   id: BuyPlushieGoldenSilva
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenSilva
@@ -177,7 +210,8 @@
   id: BuyPlushieGoldenInfernal
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenInfernal
@@ -186,7 +220,8 @@
   id: BuyPlushieGoldenCarcat
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenCarcat
@@ -195,7 +230,8 @@
   id: BuyPlushieGoldenFrog
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenFrog
@@ -204,7 +240,8 @@
   id: BuyPlushieGoldenSkeleton
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenSkeleton
@@ -213,7 +250,8 @@
   id: BuyPlushieGoldenLumi
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenLumi
@@ -222,7 +260,8 @@
   id: BuyPlushieGoldenFlem
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenFlem
@@ -231,7 +270,42 @@
   id: BuyPlushieGoldenAgaric
   list: General
   category: TradeToys
-  bonus: 200
+  chance: 0.1
+  stock: 1
   reward:
   - !type:CETradeSpawnReward
     proto: CEPlushieGoldenAgaric
+
+- type: tradeOffer
+  id: BuyInstrumentFlute
+  list: General
+  category: TradeToys
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEInstrumentFlute
+
+- type: tradeOffer
+  id: BuyInstrumentLute
+  list: General
+  category: TradeToys
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEInstrumentLute
+
+- type: tradeOffer
+  id: BuyInstrumentLyra
+  list: General
+  category: TradeToys
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEInstrumentLyra
+
+- type: tradeOffer
+  id: BuyInstrumentGuitarSkeleton
+  list: General
+  category: TradeToys
+  chance: 0.15
+  stock: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEInstrumentGuitarSkeleton
