@@ -318,6 +318,8 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
     private void Scatter(EntityUid item, MapCoordinates from)
     {
         var offset = new Vector2(_random.NextFloat(-ScatterOffset, ScatterOffset), _random.NextFloat(-ScatterOffset, ScatterOffset));
+        // Structures anchor themselves where they appear: a bought one has to be free to drag away.
+        _transform.Unanchor(item);
         _transform.SetMapCoordinates(item, from.Offset(offset));
         _transform.SetLocalRotation(item, _random.NextAngle());
 
