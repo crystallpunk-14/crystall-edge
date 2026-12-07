@@ -8,6 +8,7 @@ ce-trade-list-guard = Guard
 ce-trade-list-engineering = Engineering
 ce-trade-list-hospital = Hospital
 ce-trade-list-tavern = Tavern
+ce-trade-list-guild = Guild
 ce-trade-list-sheriff = Sheriff
 ce-trade-list-brigadier = Brigadier
 ce-trade-list-hospital-warden = Warden

@@ -69,3 +69,12 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingPantsMercenary
+
+- type: tradeOffer
+  id: BuyClothingPantsMerchantsPantaloons
+  list: General
+  category: TradePants
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingPantsMerchantsPantaloons

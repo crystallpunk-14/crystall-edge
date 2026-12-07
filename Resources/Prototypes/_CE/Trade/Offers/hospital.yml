@@ -159,3 +159,39 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingGlovesMedical
+
+- type: tradeOffer
+  id: BuyClothingEyesMedicalGlasses
+  list: Hospital
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesMedicalGlasses
+
+- type: tradeOffer
+  id: BuyClothingEyesAlchemyMonocle
+  list: Hospital
+  category: Tools
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesAlchemyMonocle
+
+- type: tradeOffer
+  id: BuyClothingHeadBeretAlchemist
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBeretAlchemist
+
+- type: tradeOffer
+  id: BuyClothingHeadBandanaAlchemist
+  list: Hospital
+  category: Clothing
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadBandanaAlchemist

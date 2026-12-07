@@ -116,3 +116,66 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CESafeFallingAmulet
+
+- type: tradeOffer
+  id: BuyClothingEyesGlasses
+  list: General
+  category: TradeAccessories
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesGlasses
+
+- type: tradeOffer
+  id: BuyClothingEyesMonocle
+  list: General
+  category: TradeAccessories
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesMonocle
+
+- type: tradeOffer
+  id: BuyClothingEyesMerchantMonocle
+  list: General
+  category: TradeAccessories
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesMerchantMonocle
+
+- type: tradeOffer
+  id: BuyClothingEyesEyePatch
+  list: General
+  category: TradeAccessories
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingEyesEyePatch
+
+- type: tradeOffer
+  id: BuyClothingGlovesGirdles
+  list: General
+  category: TradeAccessories
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingGlovesGirdles
+
+- type: tradeOffer
+  id: BuyClothingMaskSteelMask
+  list: General
+  category: TradeAccessories
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingMaskSteelMask
+
+- type: tradeOffer
+  id: BuyClothingMaskBoneMask
+  list: General
+  category: TradeAccessories
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingMaskBoneMask

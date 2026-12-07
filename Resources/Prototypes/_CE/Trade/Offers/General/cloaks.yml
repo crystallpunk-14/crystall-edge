@@ -159,3 +159,56 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtSyurkoYellow
+
+- type: tradeOffer
+  id: BuyClothingCloakLeatherApron
+  list: General
+  category: TradeCloaks
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakLeatherApron
+
+- type: tradeOffer
+  id: BuyClothingCloakMantleThaumaturge
+  list: General
+  category: TradeCloaks
+  chance: 0.25
+  stock: 1
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakMantleThaumaturge
+
+- type: tradeOffer
+  id: BuyClothingCloakVampireWhite
+  list: General
+  category: TradeCloaks
+  chance: 0.1
+  stock: 1
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakVampireWhite
+
+- type: tradeOffer
+  id: BuyClothingCloakVampireBlue
+  list: General
+  category: TradeCloaks
+  chance: 0.1
+  stock: 1
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakVampireBlue
+
+- type: tradeOffer
+  id: BuyClothingCloakVampireRed
+  list: General
+  category: TradeCloaks
+  chance: 0.1
+  stock: 1
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakVampireRed

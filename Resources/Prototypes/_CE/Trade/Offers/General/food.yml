@@ -42,6 +42,7 @@
   id: BuyFoodChanterelle
   list: General
   category: TradeFood
+  bonus: 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodChanterelle
@@ -187,3 +188,25 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEFoodEgg
+
+- type: tradeOffer
+  id: BuyFoodSilverNeedle
+  list: General
+  category: TradeFood
+  chance: 0.5
+  stock: 1, 5
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodSilverNeedle
+
+- type: tradeOffer
+  id: BuyFoodAgaric
+  list: General
+  category: TradeFood
+  chance: 0.5
+  stock: 1, 5
+  bonus: 5
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEFoodAgaric

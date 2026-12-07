@@ -15,15 +15,6 @@
     proto: CEHerbalOintment1
 
 - type: tradeOffer
-  id: BuyClothingEyesMedicalGlasses
-  list: General
-  category: TradeMedicine
-  bonus: 5
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEClothingEyesMedicalGlasses
-
-- type: tradeOffer
   id: BuyBradCleansingBomb
   list: General
   category: TradeMedicine

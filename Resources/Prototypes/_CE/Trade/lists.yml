@@ -1,12 +1,12 @@
 - type: tradeList
   id: General
   name: ce-trade-list-general
-  order: 0
+  order: 100
 
 - type: tradeList
   id: Guard
   name: ce-trade-list-guard
-  order: 10
+  order: 20
   conditions:
   - !type:HasJob
     departments: [ CEGuard ]
@@ -15,7 +15,7 @@
 - type: tradeList
   id: Engineering
   name: ce-trade-list-engineering
-  order: 11
+  order: 21
   conditions:
   - !type:HasJob
     departments: [ CEEngineering ]
@@ -24,7 +24,7 @@
 - type: tradeList
   id: Hospital
   name: ce-trade-list-hospital
-  order: 12
+  order: 22
   conditions:
   - !type:HasJob
     departments: [ CEHospital ]
@@ -33,16 +33,25 @@
 - type: tradeList
   id: Tavern
   name: ce-trade-list-tavern
-  order: 13
+  order: 23
   conditions:
   - !type:HasJob
     departments: [ CETavern ]
     jobs: [ CEGovernor ]
 
 - type: tradeList
+  id: Guild
+  name: ce-trade-list-guild
+  order: 24
+  conditions:
+  - !type:HasJob
+    departments: [ CEGuild ]
+    jobs: [ CEGovernor ]
+
+- type: tradeList
   id: Sheriff
   name: ce-trade-list-sheriff
-  order: 20
+  order: 10
   conditions:
   - !type:HasJob
     jobs: [ CESheriff ]
@@ -50,7 +59,7 @@
 - type: tradeList
   id: Brigadier
   name: ce-trade-list-brigadier
-  order: 21
+  order: 11
   conditions:
   - !type:HasJob
     jobs: [ CEBrigadier ]
@@ -58,7 +67,7 @@
 - type: tradeList
   id: HospitalWarden
   name: ce-trade-list-hospital-warden
-  order: 22
+  order: 12
   conditions:
   - !type:HasJob
     jobs: [ CEHospitalWarden ]
@@ -66,7 +75,7 @@
 - type: tradeList
   id: Tavernmaster
   name: ce-trade-list-tavernmaster
-  order: 23
+  order: 13
   conditions:
   - !type:HasJob
     jobs: [ CETavernmaster ]
@@ -74,7 +83,7 @@
 - type: tradeList
   id: Guildmaster
   name: ce-trade-list-guildmaster
-  order: 24
+  order: 14
   conditions:
   - !type:HasJob
     jobs: [ CEGuildmaster ]
@@ -82,7 +91,7 @@
 - type: tradeList
   id: Governor
   name: ce-trade-list-governor
-  order: 25
+  order: 15
   conditions:
   - !type:HasJob
     jobs: [ CEGovernor ]

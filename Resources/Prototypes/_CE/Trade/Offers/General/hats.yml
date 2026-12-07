@@ -96,3 +96,50 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingHeadStrawHat
+
+- type: tradeOffer
+  id: BuyClothingHeadChristmasHat
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadChristmasHat
+
+- type: tradeOffer
+  id: BuyClothingHeadWreath
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadWreath
+
+- type: tradeOffer
+  id: BuyClothingHeadTriangularLeather
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadTriangularLeather
+
+- type: tradeOffer
+  id: BuyClothingHeadTriangularLeatherGolden
+  list: General
+  category: TradeHats
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadTriangularLeatherGolden
+
+- type: tradeOffer
+  id: BuyClothingHeadAmanitaHelmet
+  list: General
+  category: TradeHats
+  chance: 0.1
+  stock: 1
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadAmanitaHelmet

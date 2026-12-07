@@ -177,3 +177,25 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtMerchant
+
+- type: tradeOffer
+  id: BuyClothingShirtAcademyRobe
+  list: General
+  category: TradeShirts
+  chance: 0.25
+  stock: 1
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtAcademyRobe
+
+- type: tradeOffer
+  id: BuyClothingShirtAcademyRobe2
+  list: General
+  category: TradeShirts
+  chance: 0.25
+  stock: 1
+  bonus: 1
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtAcademyRobe2
