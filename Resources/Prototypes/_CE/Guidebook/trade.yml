@@ -2,7 +2,7 @@
   hidden: false
   locFilter: "en-US"
   id: CETradeGuideEN
-  name: Traders
+  name: Trade
   text: "/ServerInfo/_CE/Guidebook_EN/Trade/Trade.xml"
   filterEnabled: True
 
@@ -10,6 +10,6 @@
   hidden: false
   locFilter: "ru-RU"
   id: CETradeGuideRU
-  name: Торговцы
+  name: Торговля
   text: "/ServerInfo/_CE/Guidebook_RU/Trade/Trade.xml"
   filterEnabled: True

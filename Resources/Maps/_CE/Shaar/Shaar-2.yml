@@ -4,7 +4,7 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/07/2026 20:39:45
+  time: 12/07/2026 22:34:29
   entityCount: 1831
 maps:
 - 1
@@ -500,18 +500,6 @@ entities:
       pos: -20.545252,9.773753
 - proto: CEBenchWood
   entities:
-  - uid: 432
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -20.5,12.5
-  - uid: 445
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -20.5,11.5
   - uid: 626
     components:
     - type: Transform
@@ -6523,6 +6511,22 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -3.5,-9.5
+- proto: CETradeShowcase
+  entities:
+  - uid: 432
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,12.5
+    - type: CEZPhysics
+      currentZLevel: -2
+  - uid: 445
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,11.5
+    - type: CEZPhysics
+      currentZLevel: -2
 - proto: CEVialAlchemyBomb
   entities:
   - uid: 173

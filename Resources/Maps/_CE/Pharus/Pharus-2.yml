@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/07/2026 20:33:00
-  entityCount: 1652
+  time: 12/07/2026 22:33:02
+  entityCount: 1651
 maps:
 - 1
 grids:
@@ -2771,11 +2771,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 10.5,-22.5
-  - uid: 1051
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.5,-20.5
 - proto: CECrystalGrowths
   entities:
   - uid: 1183
@@ -3603,13 +3598,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 12.5,-20.5
-    - type: CEZPhysics
-      currentZLevel: -2
-  - uid: 122
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.5,-20.5
     - type: CEZPhysics
       currentZLevel: -2
 - proto: CELamppostSingle
@@ -4569,6 +4557,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 20.5,-30.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 122
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-20.5
     - type: Fixtures
       fixtures: {}
   - uid: 154

@@ -4,8 +4,8 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/07/2026 20:39:46
-  entityCount: 2086
+  time: 12/07/2026 22:34:30
+  entityCount: 2088
 maps:
 - 1
 grids:
@@ -7655,6 +7655,22 @@ entities:
     - type: Transform
       parent: 1
       pos: -35.5,-2.5
+    - type: CEZPhysics
+      currentZLevel: -1
+- proto: CETradeShowcase
+  entities:
+  - uid: 929
+    components:
+    - type: Transform
+      parent: 1
+      pos: -29.5,-13.5
+    - type: CEZPhysics
+      currentZLevel: -1
+  - uid: 933
+    components:
+    - type: Transform
+      parent: 1
+      pos: -30.5,-13.5
     - type: CEZPhysics
       currentZLevel: -1
 - proto: CEVehicleHoverboard

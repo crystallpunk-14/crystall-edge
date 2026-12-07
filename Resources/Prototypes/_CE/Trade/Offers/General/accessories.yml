@@ -130,7 +130,7 @@
 - type: tradeOffer
   id: BuyClothingEyesMerchantMonocle
   list: General
-  category: TradeAccessories
+  category: Tools
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingEyesMerchantMonocle

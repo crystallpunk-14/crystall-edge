@@ -4,7 +4,7 @@ meta:
   engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 12/07/2026 20:32:59
+  time: 12/07/2026 22:33:01
   entityCount: 1260
 maps:
 - 1
@@ -3987,20 +3987,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 7.5,-36.5
-- proto: CEPottedPlant3
-  entities:
-  - uid: 647
-    components:
-    - type: Transform
-      parent: 1
-      pos: 24.5,-15.5
-- proto: CEPottedPlant4
-  entities:
-  - uid: 648
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,-15.5
 - proto: CEPulseProjector
   entities:
   - uid: 1034
@@ -4668,6 +4654,18 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 14.5,-19.5
+- proto: CETradeShowcase
+  entities:
+  - uid: 379
+    components:
+    - type: Transform
+      parent: 1
+      pos: 24.5,-15.5
+  - uid: 380
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,-15.5
 - proto: CEWallBrass
   entities:
   - uid: 72

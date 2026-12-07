@@ -68,6 +68,10 @@
         type: CECodeLockBoundUserInterface
       enum.CELockpickUiKey.Key:
         type: CELockpickBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - CETradeGuideEN
+    - CETradeGuideRU
   - type: StaticPrice
     price: 60
   - type: Damageable
