@@ -3,6 +3,9 @@
   name: ce-secret-role-name-lover
   description: ce-secret-role-description-lover
   icon: CESecretRoleIconLover
+  requirements:
+  - !type:CEAchievementRequirement
+    achievement: RoundsFinishedAlive1
   skills:
   - Attachment
   objectives: !type:AllSelector

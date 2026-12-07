@@ -23,6 +23,7 @@
     bumpOpen: false
     clickOpen: true
     canCrush: false
+    checkFixtureCollision: true
     closeTimeOne: 0
     closeTimeTwo: 0
     openTimeOne: 0

@@ -32,7 +32,7 @@
                     <PanelContainer.PanelOverride>
                         <gfx:StyleBoxFlat BackgroundColor="#181c1f" BorderThickness="1" BorderColor="#343b40"/>
                     </PanelContainer.PanelOverride>
-                    <ScrollContainer MinHeight="110" MaxHeight="150" HScrollEnabled="False">
+                    <ScrollContainer MinHeight="220" MaxHeight="300" HScrollEnabled="False">
                         <BoxContainer Name="Palette" Orientation="Vertical" Margin="4" SeparationOverride="2"/>
                     </ScrollContainer>
                 </PanelContainer>
@@ -43,9 +43,7 @@
                     <PanelContainer.PanelOverride>
                         <gfx:StyleBoxFlat BackgroundColor="#181c1f" BorderThickness="1" BorderColor="#343b40"/>
                     </PanelContainer.PanelOverride>
-                    <ScrollContainer MinHeight="90" MaxHeight="130" HScrollEnabled="False">
-                        <BoxContainer Name="StepsBox" Orientation="Vertical" Margin="4" SeparationOverride="2"/>
-                    </ScrollContainer>
+                    <BoxContainer Name="StepsBox" Orientation="Vertical" MinHeight="90" Margin="4" SeparationOverride="6"/>
                 </PanelContainer>
                 <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                     <Button Name="ClearButton" Text="{Loc 'ce-guidebook-alchemy-clear'}"/>
@@ -65,7 +63,8 @@
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                     <Label Text="{Loc 'ce-guidebook-alchemy-dose'}" FontColorOverride="#8e9a9a"/>
                     <Slider Name="DoseSlider" HorizontalExpand="True" MinValue="0" MaxValue="1" Value="1"/>
-                    <Label Name="DoseLabel" MinWidth="64" Align="Right"/>
+                    <LineEdit Name="DoseEdit" SetWidth="56"/>
+                    <Label Text="{Loc 'ce-guidebook-alchemy-dose-unit'}"/>
                 </BoxContainer>
                 <BoxContainer Name="HitsBox" Orientation="Vertical" SeparationOverride="4"/>
             </BoxContainer>

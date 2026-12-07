@@ -105,7 +105,8 @@ public sealed partial class CEAchievementsSystem : EntitySystem
     /// Adds an achievement to a player in the database, updates local caches and notifies connected clients.
     /// Returns true if the achievement was added, false if the player already had it or can't earn it this round.
     /// </summary>
-    /// <param name="force">Skips <see cref="CEAchievementAttemptEvent"/>, for admin grants.</param>
+    /// <param name="force">Skips <see cref="CEAchievementAttemptEvent"/>, for admin grants and rewards that
+    /// don't depend on the player still having their character.</param>
     public async Task<bool> AddPlayerAchievementAsync(Guid player, string achievementProtoId, bool force = false)
     {
         if (!force)

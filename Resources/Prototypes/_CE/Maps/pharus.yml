@@ -18,7 +18,7 @@
             CETechnician: [ 4, 4 ]
             #Hospital
             CEHospitalWarden: [ 1, 1 ]
-            CEDoctor: [ 4, 4 ]
+            CEDoctor: [ 3, 3 ]
             #Tavern
             CETavernmaster: [ 1, 1 ]
             CEChef: [ 4, 4 ]

@@ -8,8 +8,6 @@
   icon: CEJobIconSheriff
   supervisors: ce-job-supervisors-empire
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 1h
     - !type:CEAchievementRequirement
       achievement: RoundsFinishedAlive3
 

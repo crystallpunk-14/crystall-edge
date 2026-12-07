@@ -4,8 +4,8 @@
   desc: ce-achievement-rounds-finished-alive-1-desc
   unlocks: ce-achievement-rounds-finished-alive-1-unlocks
   icon:
-    sprite: _CE/Interface/Skills/recruitment.rsi
-    state: flag
+    sprite: _CE/Actions/lover.rsi
+    state: choose
 
 - type: achievement
   id: RoundsFinishedAlive2
@@ -13,8 +13,8 @@
   desc: ce-achievement-rounds-finished-alive-2-desc
   unlocks: ce-achievement-rounds-finished-alive-2-unlocks
   icon:
-    sprite: _CE/Achievements/sphere_of_light.rsi
-    state: icon
+    sprite: _CE/Actions/vampire.rsi
+    state: resurrection
 
 - type: achievement
   id: RoundsFinishedAlive3
@@ -22,5 +22,23 @@
   desc: ce-achievement-rounds-finished-alive-3-desc
   unlocks: ce-achievement-rounds-finished-alive-3-unlocks
   icon:
+    sprite: _CE/Clothing/Cloak/Sheriff/sheriff.rsi
+    state: icon
+
+- type: achievement
+  id: RoundsFinishedAlive4
+  name: ce-achievement-rounds-finished-alive-4-name
+  desc: ce-achievement-rounds-finished-alive-4-desc
+  unlocks: ce-achievement-rounds-finished-alive-4-unlocks
+  icon:
+    sprite: _CE/Achievements/brotherhood_hunt.rsi
+    state: icon
+
+- type: achievement
+  id: RoundsFinishedAlive5
+  name: ce-achievement-rounds-finished-alive-5-name
+  desc: ce-achievement-rounds-finished-alive-5-desc
+  unlocks: ce-achievement-rounds-finished-alive-5-unlocks
+  icon:
     sprite: _CE/Actions/werewolf.rsi
-    state: true_form
+    state: feast

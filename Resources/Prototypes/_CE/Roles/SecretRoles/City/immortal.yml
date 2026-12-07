@@ -3,5 +3,8 @@
   name: ce-secret-role-name-immortal
   description: ce-secret-role-description-immortal
   icon: CESecretRoleIconImmortal
+  requirements:
+  - !type:CEAchievementRequirement
+    achievement: RoundsFinishedAlive2
   skills:
   - MysticVitality

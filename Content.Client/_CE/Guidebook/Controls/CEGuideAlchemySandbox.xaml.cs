@@ -36,7 +36,8 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
     private static readonly FixedPoint2 BaseAmount = FixedPoint2.New(1);
 
     private const float MinStepAmount = 0.1f;
-    private const float MaxStepAmount = 10f;
+    private const float MaxStepSliderAmount = 10f;
+    private const float MaxStepInputAmount = 100f;
     private const float NewStepAmount = 5f;
 
     private static readonly Color UsefulColor = CEAlchemyZonePrototype.UsefulColor;
@@ -79,6 +80,8 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
             _doseFollowsMax = DoseSlider.Value >= DoseSlider.MaxValue - 0.05f;
             Rebuild();
         };
+        DoseEdit.OnTextEntered += _ => ApplyDoseInput();
+        DoseEdit.OnFocusExit += _ => ApplyDoseInput();
         ClearButton.OnPressed += _ =>
         {
             _steps.Clear();
@@ -397,6 +400,7 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
                 continue;
 
             var index = i;
+            var step = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical };
             var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
             row.AddChild(new Label
             {
@@ -414,8 +418,6 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
                 ClipText = true,
             });
 
-            AddAmountEditor(row, index, amount.Float());
-
             var remove = new Button { Text = "✕", MinWidth = 26 };
             remove.OnPressed += _ =>
             {
@@ -424,48 +426,87 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
             };
             row.AddChild(remove);
 
-            StepsBox.AddChild(row);
+            step.AddChild(row);
+            step.AddChild(MakeAmountEditor(index, amount.Float()));
+            StepsBox.AddChild(step);
         }
     }
 
     /// <summary>
-    /// Slider and value of an already added step.
+    /// Slider and input field of an already added step. The field accepts more than the slider can reach.
     /// </summary>
-    private void AddAmountEditor(BoxContainer row, int index, float amount)
+    private Control MakeAmountEditor(int index, float amount)
     {
+        var row = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            SeparationOverride = 6,
+            Margin = new Thickness(32, 2, 0, 0),
+        };
+
         var slider = new Slider
         {
-            MinWidth = 100,
+            HorizontalExpand = true,
             VerticalAlignment = VAlignment.Center,
             MinValue = MinStepAmount,
-            MaxValue = MaxStepAmount,
+            MaxValue = MaxStepSliderAmount,
         };
         slider.Value = amount;
 
-        var label = new Label
+        var edit = new LineEdit
         {
             Text = FormatAmount(amount),
-            MinWidth = 32,
-            Align = Label.AlignMode.Right,
-            Margin = new Thickness(4, 0, 6, 0),
+            SetWidth = 56,
         };
 
         // Subscribed after the initial value is set, so building the row does not edit the recipe
         slider.OnValueChanged += _ =>
         {
-            var value = MathF.Round(slider.Value * 10f) / 10f;
-            var step = _steps[index];
-            var newAmount = FixedPoint2.New(value);
-            if (step.Amount == newAmount)
-                return;
-
-            _steps[index] = (step.Reagent, newAmount);
-            label.Text = FormatAmount(value);
-            Recalculate();
+            var value = RoundAmount(slider.Value);
+            edit.Text = FormatAmount(value);
+            SetStepAmount(index, value);
         };
 
+        void ApplyInput()
+        {
+            var value = _steps[index].Amount.Float();
+            if (TryParseAmount(edit.Text, out var parsed))
+                value = RoundAmount(Math.Clamp(parsed, MinStepAmount, MaxStepInputAmount));
+
+            edit.Text = FormatAmount(value);
+            slider.SetValueWithoutEvent(value);
+            SetStepAmount(index, value);
+        }
+
+        edit.OnTextEntered += _ => ApplyInput();
+        edit.OnFocusExit += _ => ApplyInput();
+
         row.AddChild(slider);
-        row.AddChild(label);
+        row.AddChild(edit);
+        return row;
+    }
+
+    private void SetStepAmount(int index, float value)
+    {
+        var step = _steps[index];
+        var amount = FixedPoint2.New(value);
+        if (step.Amount == amount)
+            return;
+
+        _steps[index] = (step.Reagent, amount);
+        Recalculate();
+    }
+
+    private void ApplyDoseInput()
+    {
+        var total = BuildData().TotalAmount.Float();
+        if (TryParseAmount(DoseEdit.Text, out var parsed))
+        {
+            _dose = RoundAmount(Math.Clamp(parsed, 0f, total));
+            _doseFollowsMax = _dose >= total - 0.05f;
+        }
+
+        Recalculate();
     }
 
     private void RefreshHits(List<CEAlchemyHit> hits, CEAlchemyState state, CEAlchemyData data)
@@ -500,7 +541,8 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         DoseSlider.Disabled = total <= 0;
         _updatingDose = false;
 
-        DoseLabel.Text = Loc.GetString("ce-guidebook-alchemy-dose-value", ("value", FormatAmount(_dose)));
+        DoseEdit.Text = FormatAmount(_dose);
+        DoseEdit.Editable = total > 0;
     }
 
     /// <summary>
@@ -616,6 +658,20 @@ public sealed partial class CEGuideAlchemySandbox : PanelContainer, IDocumentTag
         }
 
         return builder.ToString().TrimEnd();
+    }
+
+    private static float RoundAmount(float value)
+    {
+        return MathF.Round(value * 10f) / 10f;
+    }
+
+    /// <summary>
+    /// Both the dot and the comma work as the decimal separator.
+    /// </summary>
+    private static bool TryParseAmount(string text, out float value)
+    {
+        return float.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value)
+            && !float.IsNaN(value);
     }
 
     private static string FormatAmount(float value)

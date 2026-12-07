@@ -10,8 +10,9 @@
   joinNotifyCrew: true
   supervisors: ce-job-supervisors-empire
   requirements:
-    - !type:CEAchievementRequirement
-      achievement: RoundsFinishedAliveHospital2
+    - !type:DepartmentTimeRequirement
+      department: CEHospital
+      time: 3h
 
 - type: startingGear
   id: CEHospitalWardenGear

@@ -26,12 +26,12 @@ public sealed partial class CEStatisticSystem : EntitySystem
 
     public void AddStatistic(NetUserId player, CEStatisticDef stat, long amount = 1)
     {
-        AddToBuffer(player, stat.Key, amount);
+        AddToBuffer(player, stat.Key, amount, stat.CountsAfterLeaving);
     }
 
     public void AddStatistic<T>(NetUserId player, CEStatisticDef<T> stat, T arg, long amount = 1) where T : notnull
     {
-        AddToBuffer(player, stat.GetKey(arg), amount);
+        AddToBuffer(player, stat.GetKey(arg), amount, stat.CountsAfterLeaving);
     }
 
     /// <summary>
@@ -84,12 +84,12 @@ public sealed partial class CEStatisticSystem : EntitySystem
         return true;
     }
 
-    private void AddToBuffer(NetUserId player, string key, long amount)
+    private void AddToBuffer(NetUserId player, string key, long amount, bool countsAfterLeaving)
     {
         if (_cfg.GetCVar(CCVars.DatabaseSynchronous))
             return;
 
-        var attempt = new CEStatisticAttemptEvent(player);
+        var attempt = new CEStatisticAttemptEvent(player, countsAfterLeaving);
         RaiseLocalEvent(ref attempt);
         if (attempt.Cancelled)
             return;
@@ -187,4 +187,4 @@ public sealed partial class CEStatisticSystem : EntitySystem
 /// Raised broadcast before a statistic is added to a player. Cancel to keep the player from gaining it.
 /// </summary>
 [ByRefEvent]
-public record struct CEStatisticAttemptEvent(NetUserId Player, bool Cancelled = false);
+public record struct CEStatisticAttemptEvent(NetUserId Player, bool CountsAfterLeaving, bool Cancelled = false);

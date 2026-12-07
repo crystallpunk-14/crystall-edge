@@ -52,11 +52,14 @@
     animations:
       Primary:
       - anim: ShadowEaterBite
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      40: Dead
   - type: Destructible
     thresholds:
     - trigger:
-        !type:DamageTrigger
-        damage: 40
+        !type:CEMobDeadTrigger
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]

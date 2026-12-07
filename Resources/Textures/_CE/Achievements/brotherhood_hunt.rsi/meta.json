@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "Combined by TheShuEd from _CE/Interface/Skills/target.rsi by TheShuEd and _CE/Objects/Tools/Weapons/Guns/justice.rsi icon by .vladimrs",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        }
+    ]
+}

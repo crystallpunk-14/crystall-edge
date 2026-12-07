@@ -39,6 +39,10 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
     private readonly CEFormSystem _form;
     private readonly SpriteSystem _sprite;
     private readonly BoxContainer _root = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 6, HorizontalExpand = true, Margin = new Thickness(2) };
+    private readonly ScrollContainer _scroll = new() { HScrollEnabled = false, VerticalExpand = true, HorizontalExpand = true };
+    // Kept between rebuilds, so that an update from the server does not scroll the list of forms back to the top.
+    private readonly ScrollContainer _formsScroll = new() { HScrollEnabled = false, VerticalExpand = true, HorizontalExpand = true };
+    private readonly BoxContainer _forms = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4, VerticalAlignment = Control.VAlignment.Top };
 
     private Entity<CEAccountingDeskComponent> _desk;
     private List<CEMailRecipient> _residents = new();
@@ -65,9 +69,9 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         SetSize = new Vector2(580, 460);
         MinSize = new Vector2(580, 460);
 
-        var scroll = new ScrollContainer { HScrollEnabled = false, VerticalExpand = true, HorizontalExpand = true };
-        scroll.AddChild(_root);
-        Contents.AddChild(scroll);
+        _formsScroll.AddChild(_forms);
+        _scroll.AddChild(_root);
+        Contents.AddChild(_scroll);
     }
 
     public void Setup(EntityUid owner)
@@ -148,6 +152,8 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         _root.RemoveAllChildren();
         _checklistBox = null;
         _built = GetStageKey();
+        // The stage of choosing scrolls only the list of forms, the categories stay in place.
+        _scroll.VScrollEnabled = true;
 
         var paper = _form.GetDeskPaper(_desk);
         if (paper is { } form &&
@@ -187,11 +193,13 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
         if (_category == null || categories.All(c => c.ID != _category))
             _category = categories.FirstOrDefault()?.ID;
 
+        _scroll.VScrollEnabled = false;
         _root.AddChild(Heading(Loc.GetString("ce-accounting-desk-choose")));
 
         var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8, VerticalExpand = true };
         var left = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 2, MinWidth = 150 };
-        var right = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4, HorizontalExpand = true, VerticalAlignment = Control.VAlignment.Top };
+        _forms.RemoveAllChildren();
+        _formsScroll.Orphan();
 
         foreach (var category in categories)
         {
@@ -214,6 +222,7 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
             button.OnPressed += _ =>
             {
                 _category = id;
+                _formsScroll.SetScrollValue(Vector2.Zero);
                 Rebuild();
             };
             left.AddChild(button);
@@ -242,11 +251,11 @@ public sealed partial class CEAccountingDeskWindow : DefaultWindow
             card.AddChild(content);
             var id = form.ID;
             card.OnPressed += _ => OnPick?.Invoke(id);
-            right.AddChild(card);
+            _forms.AddChild(card);
         }
 
         row.AddChild(left);
-        row.AddChild(right);
+        row.AddChild(_formsScroll);
         _root.AddChild(row);
     }
 

@@ -8,8 +8,8 @@
   icon: CEJobIconAdventurer
   supervisors: ce-job-supervisors-guildmaster
   requirements:
-    - !type:CEAchievementRequirement
-      achievement: RoundsFinishedAlive2
+    - !type:OverallPlaytimeRequirement
+      time: 3h
 
 - type: startingGear
   id: CEAdventurerGear

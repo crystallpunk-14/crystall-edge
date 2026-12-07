@@ -10,8 +10,9 @@
   requireAdminNotify: true
   joinNotifyCrew: true
   requirements:
-    - !type:CEAchievementRequirement
-      achievement: RoundsFinishedAliveGuild2
+    - !type:DepartmentTimeRequirement
+      department: CEGuild
+      time: 3h
 
 - type: startingGear
   id: CEGuildmasterGear
