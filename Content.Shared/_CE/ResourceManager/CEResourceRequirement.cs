@@ -50,6 +50,24 @@ public abstract partial class CEResourceRequirement
     }
 
     /// <summary>
+    /// For requirements counted in pieces: their name and how many pieces one fulfilment takes.
+    /// </summary>
+    public virtual bool TryGetPieces(IPrototypeManager protoManager, out string name, out int count)
+    {
+        name = string.Empty;
+        count = 0;
+        return false;
+    }
+
+    /// <summary>
+    /// How many pieces of a requirement counted in pieces are among the entities, see <see cref="TryGetPieces"/>.
+    /// </summary>
+    public virtual int CountPieces(IEntityManager entManager, HashSet<EntityUid> placedEntities)
+    {
+        return 0;
+    }
+
+    /// <summary>
     /// Icon layers drawn bottom to top. Empty to hide the icon.
     /// </summary>
     public virtual List<CEResourceIconLayer> GetRequirementIcon(IEntityManager entManager, IPrototypeManager protoManager)

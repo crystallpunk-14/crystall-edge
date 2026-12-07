@@ -29,6 +29,11 @@ public abstract partial class CESharedTradeSystem : EntitySystem
     [Dependency] private EntityQuery<CETradeOfferComponent> _offerQuery = default!;
     [Dependency] private EntityQuery<CETradeDiscountTableComponent> _discountQuery = default!;
 
+    /// <summary>
+    /// Most deals one <see cref="CETradeDealMessage"/> can make, bounds the work it causes.
+    /// </summary>
+    public const int MaxDealCount = 100;
+
     private static readonly (EntProtoId Proto, int Value)[] Coins =
     [
         ("CECoinCopper1", 1),

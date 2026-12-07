@@ -17,9 +17,6 @@ public sealed partial class CETradeSystem
 
     [Dependency] private EntityQuery<CETradeCounterComponent> _counterQuery = default!;
 
-    // Bounds the work a single message can cause.
-    private const int MaxDealCount = 100;
-
     [SubscribeLocalEvent]
     private void OnMarkerMapInit(Entity<CETradeCounterMarkerComponent> ent, ref MapInitEvent args)
     {

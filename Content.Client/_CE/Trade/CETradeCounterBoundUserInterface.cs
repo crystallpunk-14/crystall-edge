@@ -1,8 +1,37 @@
+using Content.Shared._CE.Trade;
 using Robust.Client.UserInterface;
 
 namespace Content.Client._CE.Trade;
 
-/// <summary>
-/// Client side of the shop counter UI. Has no window yet.
-/// </summary>
-public sealed class CETradeCounterBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey);
+public sealed class CETradeCounterBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+{
+    private CETradeCounterWindow? _window;
+
+    protected override void Open()
+    {
+        base.Open();
+
+        _window = this.CreateWindow<CETradeCounterWindow>();
+        _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
+        _window.OnDeal += (offer, count) => SendMessage(new CETradeDealMessage(offer, count));
+
+        // The tabs depend on the player, so they are not in the state shared by everyone at the counter.
+        SendMessage(new CETradeListsRequestMessage());
+    }
+
+    protected override void UpdateState(BoundUserInterfaceState state)
+    {
+        base.UpdateState(state);
+
+        if (state is CETradeCounterState counter)
+            _window?.SetOffers(counter.Offers);
+    }
+
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        if (message is CETradeListsMessage lists)
+            _window?.SetLists(lists.Lists);
+    }
+}

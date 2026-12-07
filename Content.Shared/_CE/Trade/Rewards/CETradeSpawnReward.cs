@@ -27,12 +27,12 @@ public sealed partial class CETradeSpawnReward : CETradeReward
         return entMan.System<CESharedTradeSystem>().EstimatePrice(Proto) * Count;
     }
 
-    public override string GetName(IPrototypeManager protoMan)
+    public override string GetName(IPrototypeManager protoMan, int times = 1)
     {
         if (!protoMan.TryIndex(Proto, out var indexed))
             return Proto;
 
-        var count = Count;
+        var count = Count * times;
         if (indexed.TryGetComponent<StackComponent>(out var stack, IoCManager.Resolve<IComponentFactory>()))
             count *= stack.Count;
 

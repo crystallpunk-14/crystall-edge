@@ -19,34 +19,29 @@ public sealed partial class MaterialResource : CEResourceRequirement
         IPrototypeManager protoManager,
         HashSet<EntityUid> placedEntities)
     {
+        return CountPieces(entManager, placedEntities) >= Count;
+    }
+
+    public override bool TryGetPieces(IPrototypeManager protoManager, out string name, out int count)
+    {
+        name = protoManager.TryIndex(Material, out var indexedMaterial) ? Loc.GetString(indexedMaterial.Name) : Material;
+        count = Count;
+        return true;
+    }
+
+    public override int CountPieces(IEntityManager entManager, HashSet<EntityUid> placedEntities)
+    {
         var count = 0;
         foreach (var ent in placedEntities)
         {
-            if (!entManager.TryGetComponent<PhysicalCompositionComponent>(ent, out var material))
+            if (!entManager.TryGetComponent<PhysicalCompositionComponent>(ent, out var material)
+                || !material.MaterialComposition.TryGetValue(Material, out var value))
                 continue;
 
-            entManager.TryGetComponent<StackComponent>(ent, out var stack);
-
-            foreach (var (key, value) in material.MaterialComposition)
-            {
-                if (key != Material)
-                    continue;
-
-                if (stack is null)
-                {
-                    count += value;
-                }
-                else
-                {
-                    count += value * stack.Count;
-                }
-            }
+            count += entManager.TryGetComponent<StackComponent>(ent, out var stack) ? value * stack.Count : value;
         }
 
-        if (count < Count)
-            return false;
-
-        return true;
+        return count;
     }
 
     public override void PostCraft(IEntityManager entManager, IPrototypeManager protoManager, HashSet<EntityUid> placedEntities)

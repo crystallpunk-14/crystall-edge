@@ -18,22 +18,26 @@ public sealed partial class StackResource : CEResourceRequirement
         IPrototypeManager protoManager,
         HashSet<EntityUid> placedEntities)
     {
+        return CountPieces(entManager, placedEntities) >= Count;
+    }
+
+    public override bool TryGetPieces(IPrototypeManager protoManager, out string name, out int count)
+    {
+        name = protoManager.TryIndex(Stack, out var indexedStack) ? Loc.GetString(indexedStack.Name) : Stack;
+        count = Count;
+        return true;
+    }
+
+    public override int CountPieces(IEntityManager entManager, HashSet<EntityUid> placedEntities)
+    {
         var count = 0;
         foreach (var ent in placedEntities)
         {
-            if (!entManager.TryGetComponent<StackComponent>(ent, out var stack))
-                continue;
-
-            if (stack.StackTypeId != Stack)
-                continue;
-
-            count += stack.Count;
+            if (entManager.TryGetComponent<StackComponent>(ent, out var stack) && stack.StackTypeId == Stack)
+                count += stack.Count;
         }
 
-        if (count < Count)
-            return false;
-
-        return true;
+        return count;
     }
 
     public override void PostCraft(IEntityManager entManager,
