@@ -18,10 +18,12 @@
   equipment:
     belt: CEKeyRingBrigadier
     pocket1: CEWalletFilledBrigadier
+    neck: CEThirdArm
   storage:
     back:
     - CERubberStampApproved
     - CERubberStampDenied
+    - CEThirdArmModuleMining
 
 - type: entity
   id: CEWalletFilledBrigadier
