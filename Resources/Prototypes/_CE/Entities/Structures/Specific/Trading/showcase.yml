@@ -73,7 +73,7 @@
     - CETradeGuideEN
     - CETradeGuideRU
   - type: StaticPrice
-    price: 60
+    price: 33
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable

@@ -78,11 +78,11 @@
   requirements:
   - !type:MaterialResource
     material: CEGlass
-    count: 5
+    count: 50
   - !type:StackResource
     stack: CECoal
     count: 1
-  result: CEGlassSheet1
+  result: CEGlassSheet10
   resultCount: 1
 
 #MARK: Ash

@@ -45,7 +45,7 @@
   id: CETradeCounterMarker
   name: shop counter marker
   description: A shop counter appears here for the night.
-  categories: [ ForkFiltered ]
+  categories: [ ForkFiltered, Spawner ]
   components:
   - type: Transform
     noRot: true
