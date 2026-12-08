@@ -10,7 +10,6 @@
   - CEManaTransferGlove
   - CEBaseLockpick
   - CESafeFallingAmulet
-  - CEPulseAmulet
   # Unlockable
   - CECoinGold1
 
@@ -53,9 +52,4 @@
   storage:
     back:
     - CEBaseLockpick
-
-- type: loadout
-  id: CEPulseAmulet
-  equipment:
-    belt2: CEPulseAmulet
 

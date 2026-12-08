@@ -1,9 +1,9 @@
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
-namespace Content.Server._CE.PulseAmulet;
+namespace Content.Server._CE.PulseProjector;
 
 /// <summary>
-/// Machine that shows every charged pulse amulet on the island map, together with its wearer's condition.
+/// Machine that shows the body of every registered resident on its island, together with its condition.
 /// </summary>
 [RegisterComponent, AutoGenerateComponentPause]
 [Access(typeof(CEPulseProjectorSystem))]

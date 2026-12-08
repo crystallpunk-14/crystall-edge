@@ -14,6 +14,11 @@
       sprite: _CE/Effects/Footprints/feet.rsi
       state: werewolf
   - type: CEUnpolymorphOnDawn
+  - type: CEPulseMarker
+    color: "#a3156f"
+    conditions:
+    - !type:InMurk
+      inverted: true
   - type: CERevertOnChasm
   - type: Sprite
     drawdepth: Mobs

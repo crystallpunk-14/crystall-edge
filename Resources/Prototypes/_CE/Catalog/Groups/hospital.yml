@@ -31,8 +31,6 @@
       amount: 3
     - id: CESyringe
       amount: 3
-    - id: CEPulseAmulet
-      amount: 2
     # Brad mixture injectors, one of each kind
     - id: CEAlchemyInjectorBradHealing
     - id: CEAlchemyInjectorBradBurn

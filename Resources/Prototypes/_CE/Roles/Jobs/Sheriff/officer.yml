@@ -7,10 +7,6 @@
   startingGear: CEOfficerGear
   icon: CEJobIconOfficer
   supervisors: ce-job-supervisors-sheriff
-  special:
-  - !type:CELearnSkillsSpecial
-    skills:
-    - MilitaryTraining
 
 - type: startingGear
   id: CEOfficerGear

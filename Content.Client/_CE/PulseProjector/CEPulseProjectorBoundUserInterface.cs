@@ -1,7 +1,7 @@
-using Content.Shared._CE.PulseAmulet;
+using Content.Shared._CE.PulseProjector;
 using Robust.Client.UserInterface;
 
-namespace Content.Client._CE.PulseAmulet;
+namespace Content.Client._CE.PulseProjector;
 
 public sealed class CEPulseProjectorBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
