@@ -698,25 +698,6 @@
   resultCount: 1
 
 - type: workbenchRecipe
-  id: MachineCoreMurkShieldGenerator
-  parent: BaseAssemblyShopRecipe
-  category: MachineCore
-  craftTime: 2.0
-  requirements:
-  - !type:StackResource
-    stack: CEBrassBar
-    count: 2
-  - !type:StackResource
-    stack: CEBrassSheet
-    count: 6
-  - !type:StackResource
-    stack: CEMachinePartEnergyLine
-    count: 3
-  result: CEMachineCoreMurkShieldGenerator
-  preview: CEMurkShieldGenerator
-  resultCount: 1
-
-- type: workbenchRecipe
   id: MachineCoreAccumulatorVessel
   parent: BaseAssemblyShopRecipe
   category: MachineCore

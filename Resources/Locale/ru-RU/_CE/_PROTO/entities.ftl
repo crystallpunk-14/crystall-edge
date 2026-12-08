@@ -2300,10 +2300,6 @@ ent-CEMachineCoreAccountingDesk = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = accounting desk
 
-ent-CEMachineCoreMurkShieldGenerator = { ent-CEBaseMachineCore }
-    .desc = { ent-CEBaseMachineCore.desc }
-    .suffix = генератор щита от мрака
-
 ent-CEMachineCoreKeyForge = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = кузница ключей
@@ -2719,9 +2715,6 @@ ent-CEGlassSheet5 = { ent-CEGlassSheet1 }
 ent-CEGlassSheet10 = { ent-CEGlassSheet1 }
     .desc = { ent-CEGlassSheet1.desc }
     .suffix = 10
-
-ent-CEMurkShield = щит от мрака
-    .desc = Небольшая сфера, защищающая от мрака. Действует до самого заката.
 
 ent-CEVialMediumAlchemyMixture = { ent-CEVialMedium }
     .desc = { ent-CEVialMedium.desc }
@@ -6407,9 +6400,6 @@ ent-CEMailbox = mailbox
 
 ent-CEMapProjector = проектор карты
     .desc = Проецирует трёхмерную вращающуюся модель острова.
-
-ent-CEMurkShieldGenerator = генератор щита от мрака
-    .desc = Kindles a murk shield at every dawn. Without power it waits and kindles it once power returns before sunset.
 
 ent-CEPowerGridProjector = проектор энергосети острова
     .desc = Проецирует трёхмерную вращающуюся модель острова с подробной схемой всех энергетических устройств.

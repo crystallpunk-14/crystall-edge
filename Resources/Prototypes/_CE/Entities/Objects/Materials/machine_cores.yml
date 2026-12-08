@@ -290,18 +290,6 @@
   - type: StaticPrice
     price: 45
 
-# Guild
-
-- type: entity
-  id: CEMachineCoreMurkShieldGenerator
-  parent: CEBaseMachineCore
-  suffix: murk shield generator
-  components:
-  - type: CEPlaceable
-    prototype: CEMurkShieldGenerator
-  - type: StaticPrice
-    price: 150
-
 # Key keeper
 
 - type: entity
