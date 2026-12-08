@@ -1,6 +1,8 @@
 using Content.Shared._CE.Murk.Components;
+using Content.Shared.CCVar;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
+using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -8,52 +10,112 @@ using Robust.Shared.Timing;
 namespace Content.Client._CE.Murk;
 
 /// <summary>
-/// Drains the color out of the local player's vision the more dissolved they are.
+/// Drains the color out of the local player's vision and creeps black veins over it the more
+/// dissolved they are. Stepping into the murk hits with a blurred, colorless flare that slowly wears off.
 /// </summary>
 public sealed partial class CEMurkDissolvingOverlay : Overlay
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IConfigurationManager _config = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
 
-    private readonly ShaderInstance _desaturateShader;
+    private readonly ShaderInstance _shader;
 
-    private readonly ProtoId<ShaderPrototype> _desaturateShaderProto = "CEMurkDesaturate";
+    private static readonly ProtoId<ShaderPrototype> ShaderProto = "CEMurkVision";
 
     /// <summary>
-    /// Dissolution level at which the screen goes fully black and white.
+    /// Dissolution level at which the effect reaches full strength.
     /// </summary>
-    private const float FullyDesaturatedAt = 0.8f;
+    private const float FullStrengthAt = 0.8f;
 
-    public float CurrentDissolved; // between 0 and 1
-    private float _visualScale = 0; // between 0 and 1
+    /// <summary>
+    /// Strength added on top of the dissolution level at the peak of the entry flare.
+    /// </summary>
+    private const float FlareStrength = 0.65f;
+
+    /// <summary>
+    /// Radial blur at the peak of the flare. Skipped entirely with reduced motion.
+    /// </summary>
+    private const float FlareBlur = 0.13f;
+
+    private const float FlareRiseSeconds = 0.3f;
+    private const float FlareFallSeconds = 6f;
+
+    /// <summary>
+    /// How fast the shown level follows the real one, which only changes once a second.
+    /// </summary>
+    private const float SmoothingRate = 2f;
+
+    private EntityUid? _viewer;
+    private float _dissolved;
+    private float _strength;
+    private float _flare;
+    private TimeSpan? _flareStart;
 
     public CEMurkDissolvingOverlay()
     {
         IoCManager.InjectDependencies(this);
-        _desaturateShader = _prototypeManager.Index(_desaturateShaderProto).InstanceUnique();
+        _shader = _prototypeManager.Index(ShaderProto).InstanceUnique();
 
         ZIndex = 9; // same as the noir overlay - over the damage/rainbow overlays, before the black and white shader
     }
 
+    public void Flare()
+    {
+        // A flare that is still fading rises again from where it is instead of blinking off first.
+        _flareStart = _timing.RealTime - TimeSpan.FromSeconds(GetFlare() * FlareRiseSeconds);
+    }
+
     protected override void FrameUpdate(FrameEventArgs args)
     {
-        var playerEntity = _playerManager.LocalEntity;
+        var viewer = _playerManager.LocalEntity;
+        var dissolved = GetDissolved(viewer);
 
-        if (playerEntity == null)
-            return;
-
-        if (!_entityManager.TryGetComponent<CEMurkDissolvingStatusComponent>(playerEntity, out var status)
-            || !status.OverlayEnabled)
+        // A new body starts from its own state: nothing to smooth from and no leftover flare.
+        if (viewer != _viewer)
         {
-            CurrentDissolved = 0f;
-            return;
+            _viewer = viewer;
+            _dissolved = dissolved;
+            _flareStart = null;
         }
 
-        CurrentDissolved = status.Dissolved;
+        _dissolved = MathHelper.Lerp(_dissolved, dissolved, 1f - MathF.Exp(-SmoothingRate * args.DeltaSeconds));
+        _flare = GetFlare();
+        _strength = Math.Clamp(_dissolved / FullStrengthAt + _flare * FlareStrength, 0f, 1f);
+    }
+
+    /// <summary>
+    /// Envelope of the entry flare, 0 to 1.
+    /// </summary>
+    private float GetFlare()
+    {
+        if (_flareStart is not { } start)
+            return 0f;
+
+        var elapsed = (float) (_timing.RealTime - start).TotalSeconds;
+        if (elapsed < FlareRiseSeconds)
+            return elapsed / FlareRiseSeconds;
+
+        var left = 1f - (elapsed - FlareRiseSeconds) / FlareFallSeconds;
+        // Eased on both ends, so it lingers near the peak before letting go.
+        if (left > 0f)
+            return left * left * (3f - 2f * left);
+
+        _flareStart = null;
+        return 0f;
+    }
+
+    private float GetDissolved(EntityUid? viewer)
+    {
+        if (!_entityManager.TryGetComponent<CEMurkDissolvingStatusComponent>(viewer, out var status) || !status.OverlayEnabled)
+            return 0f;
+
+        return status.Dissolved;
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -64,8 +126,7 @@ public sealed partial class CEMurkDissolvingOverlay : Overlay
         if (args.Viewport.Eye != eyeComp.Eye)
             return false;
 
-        _visualScale = Math.Clamp(CurrentDissolved / FullyDesaturatedAt, 0.0f, 1.0f);
-        return _visualScale > 0;
+        return _strength > 0.001f;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -74,9 +135,11 @@ public sealed partial class CEMurkDissolvingOverlay : Overlay
             return;
 
         var handle = args.WorldHandle;
-        _desaturateShader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
-        _desaturateShader.SetParameter("Strength", _visualScale);
-        handle.UseShader(_desaturateShader);
+        _shader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
+        _shader.SetParameter("Strength", _strength);
+        _shader.SetParameter("Flare", _flare);
+        _shader.SetParameter("Blur", _config.GetCVar(CCVars.ReducedMotion) ? 0f : _flare * FlareBlur);
+        handle.UseShader(_shader);
         handle.DrawRect(args.WorldBounds, Color.White);
         handle.UseShader(null);
     }

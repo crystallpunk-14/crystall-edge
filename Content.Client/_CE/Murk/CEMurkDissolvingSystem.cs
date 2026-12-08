@@ -3,16 +3,22 @@ using Content.Shared._CE.Murk.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Client._CE.Murk;
 
 public sealed partial class CEMurkDissolvingSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayMan = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private CEClientMurkSystem _murk = default!;
 
     private static readonly ProtoId<ShaderPrototype> Shader = "CEMurkDissolving";
 
@@ -20,15 +26,84 @@ public sealed partial class CEMurkDissolvingSystem : EntitySystem
     private const float EffectStart = 0.2f;
     private const float EffectEnd = 0.8f;
 
-    private CEMurkDissolvingOverlay? _overlay;
+    /// <summary>
+    /// The murk greeting whoever steps into it.
+    /// </summary>
+    private static readonly SoundSpecifier EntrySound =
+        new SoundPathSpecifier("/Audio/_CE/Effects/murk_entry.ogg", AudioParams.Default.WithVolume(-3f));
+
+    /// <summary>
+    /// Time out of the murk before stepping back in counts again, so walking the edge doesn't spam it.
+    /// </summary>
+    private static readonly TimeSpan EntryRearm = TimeSpan.FromSeconds(3);
+
+    private CEMurkDissolvingOverlay _overlay = default!;
+    private EntityUid? _viewer;
+    private bool _inMurk;
+    private TimeSpan _lastInMurk;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        _overlay = new CEMurkDissolvingOverlay();
+        _overlayMan.AddOverlay(_overlay);
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+
+        _overlayMan.RemoveOverlay<CEMurkDissolvingOverlay>();
+    }
+
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+
+        var viewer = _player.LocalEntity;
+        var inMurk = IsInMurk(viewer);
+
+        // A body the player has only just taken over didn't step in anywhere.
+        var entered = inMurk && !_inMurk && viewer == _viewer && _timing.RealTime - _lastInMurk > EntryRearm;
+
+        _viewer = viewer;
+        _inMurk = inMurk;
+
+        if (inMurk)
+            _lastInMurk = _timing.RealTime;
+
+        if (entered)
+            OnEnteredMurk(viewer!.Value);
+    }
+
+    private bool IsInMurk(EntityUid? viewer)
+    {
+        if (viewer is not { } uid
+            || !TryComp<CEMurkDissolvingComponent>(uid, out var dissolving)
+            || !dissolving.Enabled
+            || dissolving.Converted)
+            return false;
+
+        return _murk.InMurk(uid) || _murk.OutsideBoundary(uid);
+    }
+
+    private void OnEnteredMurk(EntityUid viewer)
+    {
+        // The status only shows up with the first dissolving tick, so a missing one means everything is on.
+        TryComp<CEMurkDissolvingStatusComponent>(viewer, out var status);
+
+        if (status?.OverlayEnabled ?? true)
+            _overlay.Flare();
+
+        if (status?.SoundEnabled ?? true)
+            _audio.PlayGlobal(EntrySound, Filter.Local(), false);
+    }
 
     [SubscribeLocalEvent]
     private void OnStartup(Entity<CEMurkDissolvingStatusComponent> ent, ref ComponentStartup args)
     {
         UpdateShader(ent);
-
-        if (ent.Owner == _player.LocalEntity)
-            AddOverlay();
     }
 
     [SubscribeLocalEvent]
@@ -36,40 +111,6 @@ public sealed partial class CEMurkDissolvingSystem : EntitySystem
     {
         if (!Terminating(ent))
             SetShader(ent.Owner, false);
-
-        if (ent.Owner == _player.LocalEntity)
-            RemoveOverlay();
-    }
-
-    [SubscribeLocalEvent]
-    private void OnPlayerAttached(LocalPlayerAttachedEvent args)
-    {
-        if (HasComp<CEMurkDissolvingStatusComponent>(args.Entity))
-            AddOverlay();
-    }
-
-    [SubscribeLocalEvent]
-    private void OnPlayerDetached(LocalPlayerDetachedEvent args)
-    {
-        RemoveOverlay();
-    }
-
-    private void AddOverlay()
-    {
-        if (_overlay != null)
-            return;
-
-        _overlay = new CEMurkDissolvingOverlay();
-        _overlayMan.AddOverlay(_overlay);
-    }
-
-    private void RemoveOverlay()
-    {
-        if (_overlay == null)
-            return;
-
-        _overlayMan.RemoveOverlay(_overlay);
-        _overlay = null;
     }
 
     [SubscribeLocalEvent]

@@ -488,6 +488,11 @@ CETradeTableImperialChancellery: null
 CETradeTableOrders: null
 CEActionShopEmpireSheriff: null
 
+# 2026-12-08
+CEMurkShield: null
+CEMurkShieldGenerator: null
+CEMachineCoreMurkShieldGenerator: null
+
 # CrystallEdge migration zone end
 
 

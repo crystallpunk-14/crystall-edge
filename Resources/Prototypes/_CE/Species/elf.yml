@@ -13,6 +13,7 @@
   - ManaControl
   - ManaGift
   - ManaSteal
+  - ManaVision
   skillsBadgeColor: "#92efef"
   prototype: CEMobElf
   dollPrototype: CEAppearanceElf

@@ -78,10 +78,41 @@ public sealed partial class CEMurkConsumingRuleComponent : Component
 
     /// <summary>
     /// Fraction of the sphere's base intensity left by the moment of collapse. After the crack the
-    /// safe zone shrinks linearly from 1 to this value with the collapse progress.
+    /// night safe zone shrinks linearly from 1 to this value with the collapse progress.
     /// </summary>
     [DataField]
     public float ShrinkMultiplier = 0.7f;
+
+    /// <summary>
+    /// Share of the daylight (0 is dawn, 1 is sunset) by which the safe zone has grown from its night size
+    /// to the sphere's murk boundary.
+    /// </summary>
+    [DataField]
+    public float DayExpandEnd = 0.2f;
+
+    /// <summary>
+    /// Share of the daylight at which the safe zone starts closing in, to be back at its night size by sunset.
+    /// </summary>
+    [DataField]
+    public float DayShrinkStart = 0.5f;
+
+    /// <summary>
+    /// How long the safe zone takes to close in from its current size once the ritual starts.
+    /// </summary>
+    [DataField]
+    public TimeSpan RitualCollapseDuration = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    /// The sphere's source intensity at the moment the ritual started. Null until it does.
+    /// </summary>
+    [DataField]
+    public float? RitualStartIntensity;
+
+    /// <summary>
+    /// Safe zone size (fraction of the base intensity) of the current ritual pulse.
+    /// </summary>
+    [DataField]
+    public float RitualPulseMultiplier;
 
     /// <summary>
     /// Lower bound of the random safe zone size (fraction of the base intensity) during the ritual.
@@ -114,7 +145,7 @@ public sealed partial class CEMurkConsumingRuleComponent : Component
     public TimeSpan NextPulseTime;
 
     /// <summary>
-    /// While shrinking, the sphere's intensity is only rewritten (and networked) once the target
+    /// While the safe zone moves, the sphere's intensity is only rewritten (and networked) once the target
     /// drifts at least this far (in tiles) from the current value.
     /// </summary>
     [DataField]

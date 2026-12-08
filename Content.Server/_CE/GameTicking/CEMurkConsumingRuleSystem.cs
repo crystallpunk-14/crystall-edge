@@ -165,23 +165,24 @@ public sealed partial class CEMurkConsumingRuleSystem : GameRuleSystem<CEMurkCon
             switch (sphere.State)
             {
                 case CEMurkSphereState.PreRound:
-                    SetSphereIntensity((sphereUid, source), sphere, 1f, 0f);
+                    UpdateDayCycleZone(component, (sphereUid, source), sphere, 1f);
                     if (Timing.CurTime >= GameTicker.RoundStartTimeSpan + component.CrackDelay)
                         StartRound(component, (sphereUid, sphere));
                     break;
                 case CEMurkSphereState.InGame:
                     var shrink = MathHelper.Lerp(1f, component.ShrinkMultiplier, GetCollapseProgress(component));
-                    SetSphereIntensity((sphereUid, source), sphere, shrink, component.IntensityWriteThreshold);
+                    UpdateDayCycleZone(component, (sphereUid, source), sphere, shrink);
                     if (component.CrackTime is { } crackTime && Timing.CurTime >= crackTime + component.CollapseDelay)
                         Collapse();
                     break;
                 case CEMurkSphereState.Ritual:
                     if (pulse)
                     {
-                        var size = RobustRandom.NextFloat(component.RitualMinMultiplier, component.RitualMaxMultiplier);
-                        SetSphereIntensity((sphereUid, source), sphere, size, 0f);
+                        component.RitualPulseMultiplier = RobustRandom.NextFloat(component.RitualMinMultiplier, component.RitualMaxMultiplier);
                         pulsed = true;
                     }
+
+                    UpdateRitualZone(component, (sphereUid, source), sphere);
 
                     if (component.RitualStartTime is { } ritualStart && Timing.CurTime >= ritualStart + component.RitualDuration)
                         CompleteRitual((sphereUid, sphere));
@@ -257,7 +258,8 @@ public sealed partial class CEMurkConsumingRuleSystem : GameRuleSystem<CEMurkCon
             consuming.RitualDuration = _audio.GetAudioLength(music);
             consuming.RitualMusicStream = _audio.PlayGlobal(music, Filter.Broadcast(), true, consuming.RitualMusic.Params)?.Entity;
             consuming.RitualStartTime = Timing.CurTime;
-            consuming.NextPulseTime = Timing.CurTime; // The safe zone drops into the pulse range right away.
+            consuming.NextPulseTime = Timing.CurTime;
+            consuming.RitualStartIntensity = CompOrNull<CEMurkSourceComponent>(sphere)?.Intensity;
 
             SetSphereState(sphere, CEMurkSphereState.Ritual);
             Spawn(_sphereShockwave, Transform(sphere.Owner).Coordinates);
@@ -602,7 +604,11 @@ public sealed partial class CEMurkConsumingRuleSystem : GameRuleSystem<CEMurkCon
         if (sphere.BaseIntensity is not { } baseIntensity)
             return;
 
-        var target = baseIntensity * multiplier;
+        SetIntensity(source, baseIntensity * multiplier, threshold);
+    }
+
+    private void SetIntensity(Entity<CEMurkSourceComponent> source, float target, float threshold)
+    {
         var delta = MathF.Abs(source.Comp.Intensity - target);
         if (delta <= 0f || delta < threshold)
             return;
