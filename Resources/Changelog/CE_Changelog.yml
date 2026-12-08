@@ -2196,3 +2196,20 @@
   id: 1180
   time: '2026-12-08T16:39:50.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/635
+- author: TheShuEd
+  changes:
+  - message: The Pulse Projector now displays all players registered with the city
+      on the map. It remains anonymous, as before. It also marks the werewolf with
+      a purple dot when it is not in the murk.
+    type: Tweak
+  - message: Pulse amulets have been removed
+    type: Remove
+  - message: The ruins surrounding the city now contain brass scrap cores. Engineers
+      may be interested in automating their processing.
+    type: Add
+  - message: The first dungeon structures near the city have been added. It's empty
+      for now, but you can already explore it.
+    type: Add
+  id: 1181
+  time: '2026-12-08T23:14:26.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/636
