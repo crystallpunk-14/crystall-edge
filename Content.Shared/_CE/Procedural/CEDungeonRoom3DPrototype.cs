@@ -1,5 +1,6 @@
 using Content.Shared._CE.ZLevels.Mapping.Prototypes;
 using Content.Shared.Maps;
+using Content.Shared.Tag;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._CE.Procedural;
@@ -42,6 +43,12 @@ public sealed partial class CEDungeonRoom3DPrototype : IPrototype
     /// </summary>
     [DataField]
     public float Weight = 1f;
+
+    /// <summary>
+    /// Dungeons gather their rooms by these.
+    /// </summary>
+    [DataField]
+    public HashSet<ProtoId<TagPrototype>> Tags = new();
 
     /// <summary>
     /// The role this room can play in a dungeon. Rooms without one are only placed on their own.

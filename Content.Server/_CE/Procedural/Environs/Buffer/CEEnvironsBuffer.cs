@@ -38,6 +38,11 @@ public sealed class CEEnvironsBuffer
     /// </summary>
     public float[]? Shore;
 
+    /// <summary>
+    /// Spots in front of the ways into the dungeons, for paths to lead to.
+    /// </summary>
+    public readonly List<(int Z, Vector2i Tile)> Entrances = new();
+
     public CEEnvironsBuffer(Box2i bounds, IPrototypeManager proto, IComponentFactory compFactory)
     {
         _proto = proto;

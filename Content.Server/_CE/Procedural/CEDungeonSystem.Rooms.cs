@@ -67,6 +67,59 @@ public sealed partial class CEDungeonSystem
     }
 
     /// <summary>
+    /// The tiles each floor of the room covers and the passways marked on it, both relative to the room's origin tile.
+    /// </summary>
+    public bool TryReadRoom(CEDungeonRoom3DPrototype room, out CEDungeonRoomFloor[] floors)
+    {
+        floors = new CEDungeonRoomFloor[room.Height];
+        if (!_proto.Resolve(room.ZLevelMap, out var indexedZMap))
+            return false;
+
+        var bounds = new Box2(room.Offset, room.Offset + room.Size);
+        for (var floor = 0; floor < room.Height; floor++)
+        {
+            var templateMapUid = _maps.GetMapOrInvalid(GetOrCreateTemplate(indexedZMap.Maps[floor]));
+            var templateGrid = Comp<MapGridComponent>(templateMapUid);
+            var data = new CEDungeonRoomFloor(new List<Vector2i>(), new List<CEDungeonPassway>());
+
+            for (var x = 0; x < room.Size.X; x++)
+            {
+                for (var y = 0; y < room.Size.Y; y++)
+                {
+                    var local = new Vector2i(x, y);
+                    if (!IsIgnored(room, templateGrid, local + room.Offset))
+                        data.Cells.Add(local);
+                }
+            }
+
+            var markers = AllEntityQuery<CERoomPasswayMarkerComponent, TransformComponent>();
+            while (markers.MoveNext(out _, out var xform))
+            {
+                if (xform.MapUid != templateMapUid || !bounds.Contains(xform.LocalPosition))
+                    continue;
+
+                var local = xform.LocalPosition.Floored() - room.Offset;
+                data.Passways.Add(new CEDungeonPassway(local, xform.LocalRotation.GetCardinalDir().ToIntVec()));
+            }
+
+            // Query order isn't stable and generation has to repeat for a seed.
+            data.Passways.Sort((a, b) => (a.Tile.X, a.Tile.Y, a.Direction.X, a.Direction.Y)
+                .CompareTo((b.Tile.X, b.Tile.Y, b.Direction.X, b.Direction.Y)));
+
+            floors[floor] = data;
+        }
+
+        return true;
+    }
+
+    private bool IsIgnored(CEDungeonRoom3DPrototype room, MapGridComponent templateGrid, Vector2i indices)
+    {
+        return room.IgnoreTile is { } ignore &&
+               _maps.TryGetTileDef(templateGrid, indices, out var tileDef) &&
+               ignore == tileDef.ID;
+    }
+
+    /// <summary>
     /// Copies the room's tiles, entities and decals into the buffer with its origin tile on <paramref name="anchor"/>,
     /// turned by <paramref name="rotation"/> quarter turns; floor k of the room lands on level <paramref name="baseZ"/> + k.
     /// Covered cells lose what they held and become <see cref="CEEnvironsZone.Room"/>.
@@ -96,9 +149,7 @@ public sealed partial class CEDungeonSystem
                 {
                     var local = new Vector2i(x, y);
                     var indices = local + room.Offset;
-                    if (room.IgnoreTile is { } ignore &&
-                        _maps.TryGetTileDef(templateGrid, indices, out var tileDef) &&
-                        ignore == tileDef.ID)
+                    if (IsIgnored(room, templateGrid, indices))
                         continue;
 
                     var i = buffer.Index(anchor + RotateTile(local, rotation));
@@ -113,6 +164,10 @@ public sealed partial class CEDungeonSystem
 
             foreach (var templateEnt in _lookup.GetEntitiesIntersecting(templateMapUid, bounds, LookupFlags.Uncontained))
             {
+                // Passway markers only steer generation.
+                if (HasComp<CERoomPasswayMarkerComponent>(templateEnt))
+                    continue;
+
                 if (_metaQuery.GetComponent(templateEnt).EntityPrototype?.ID is not { } protoId)
                     continue;
 
@@ -129,12 +184,13 @@ public sealed partial class CEDungeonSystem
                 });
             }
 
-            if (!HasComp<DecalGridComponent>(templateMapUid))
-                continue;
-
             var half = new Vector2(0.5f, 0.5f);
-            foreach (var (_, decal) in _decals.GetDecalsIntersecting(templateMapUid, bounds))
+            // A decal is stored by its bottom-left corner, which may stick out of the room it is drawn in.
+            foreach (var (_, decal) in _decals.GetDecalsIntersecting(templateMapUid, bounds.Enlarged(1f)))
             {
+                if (!bounds.Contains(decal.Coordinates + half))
+                    continue;
+
                 // Decals sit by their bottom-left corner, so the sprite center is what gets turned.
                 var position = ToBuffer(decal.Coordinates + half - room.Offset, anchor, angle) - half;
                 var decalAngle = (decal.Angle + angle).Reduced();
@@ -146,7 +202,7 @@ public sealed partial class CEDungeonSystem
                 else if (decalAngle.Equals(Math.PI / 2f))
                     position += new Vector2(0f, 1f / 32f);
 
-                var i = buffer.Index(position.Floored());
+                var i = buffer.Index((position + half).Floored());
                 if (i < 0)
                     continue;
 
@@ -206,3 +262,10 @@ public sealed partial class CEDungeonSystem
         return map.Value.Comp.MapId;
     }
 }
+
+public readonly record struct CEDungeonRoomFloor(List<Vector2i> Cells, List<CEDungeonPassway> Passways);
+
+/// <summary>
+/// A tile where a room may be joined, with the cardinal direction leading out of the room.
+/// </summary>
+public readonly record struct CEDungeonPassway(Vector2i Tile, Vector2i Direction);

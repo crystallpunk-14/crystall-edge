@@ -12,7 +12,6 @@ using Content.Server.Station.Events;
 using Content.Server.Station.Systems;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.CCVar;
-using Content.Shared.Decals;
 using Content.Shared.Maps;
 using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
@@ -351,10 +350,6 @@ public sealed partial class CEEnvironsSystem : EntitySystem
                 }
             }
 
-            if (level.Decals.Count == 0)
-                continue;
-
-            EnsureComp<DecalGridComponent>(map);
             foreach (var decals in level.Decals.Values)
             {
                 foreach (var decal in decals)

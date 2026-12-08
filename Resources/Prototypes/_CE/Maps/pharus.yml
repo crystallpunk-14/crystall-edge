@@ -193,6 +193,7 @@
       tiles:
       - CEStone
   modifiers:
+  - BrassRuins
   - UndergroundRivers
   - ChromiumSlime
   - OreCoal
