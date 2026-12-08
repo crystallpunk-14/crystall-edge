@@ -187,3 +187,8 @@
   license: "CC0-1.0"
   copyright: 'by Vrymaa of Freesound.org. Cropped by TheShuEd.'
   source: "https://freesound.org/people/Vrymaa/sounds/770233/"
+
+- files: ["murk_entry.ogg"]
+  license: "CC0-1.0"
+  copyright: 'dimbark1 of Freesound.org. Fragments of the whisper layered and panned to stereo, with a synthesized low thud.'
+  source: "https://freesound.org/people/dimbark1/sounds/316797/"

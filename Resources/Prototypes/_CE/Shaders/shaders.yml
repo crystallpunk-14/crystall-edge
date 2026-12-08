@@ -55,9 +55,9 @@
   path: "/Textures/_CE/Shaders/murk_dissolving.swsl"
 
 - type: shader
-  id: CEMurkDesaturate
+  id: CEMurkVision
   kind: source
-  path: "/Textures/_CE/Shaders/murk_desaturate.swsl"
+  path: "/Textures/_CE/Shaders/murk_vision.swsl"
 
 - type: shader
   id: CEDarkSide
