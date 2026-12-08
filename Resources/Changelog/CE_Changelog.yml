@@ -2180,3 +2180,19 @@
   id: 1179
   time: '2026-12-07T22:57:38.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/634
+- author: TheShuEd
+  changes:
+  - message: Elves have gained the innate magical vision skill.
+    type: Add
+  - message: A visual effect has been added when entering the darkness to better indicate
+      danger
+    type: Add
+  - message: The shield generator and the murk-shield orb were removed from the game
+      and adventurers guild.
+    type: Remove
+  - message: The darkness now recedes from the city in the morning and slowly closes
+      in on the city again at sunset.
+    type: Tweak
+  id: 1180
+  time: '2026-12-08T16:39:50.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/635
