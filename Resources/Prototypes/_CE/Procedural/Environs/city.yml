@@ -1,0 +1,82 @@
+# Modifiers for the drawn city: they replace mapped rock with ore and cores.
+# Count: exactly N rocks replaced. Per: about one in N matching rocks replaced.
+
+- type: environsModifier
+  id: CityOreCoal
+  steps:
+  - !type:Replace
+    from: &replaceableRock
+      components:
+      - CERockReplacementMarker
+    to: CEWallStoneOreCoal
+    per: 10
+    perStdDev: 2
+
+- type: environsModifier
+  id: CityOreIron
+  steps:
+  - !type:Replace
+    from: *replaceableRock
+    to: CEWallStoneOreIron
+    per: 10
+    perStdDev: 2
+
+- type: environsModifier
+  id: CityOreDiamond
+  steps:
+  - !type:Replace
+    from: *replaceableRock
+    to: CEWallStoneOreDiamond
+    count: 10
+
+- type: environsModifier
+  id: CityCoreIron
+  steps:
+  - !type:Replace
+    from: *replaceableRock
+    to: CEWallIronCore
+    per: 50
+    perStdDev: 6
+
+- type: environsModifier
+  id: CityCoreCoal
+  steps:
+  - !type:Replace
+    from: *replaceableRock
+    to: CEWallCoalCore
+    per: 50
+    perStdDev: 6
+
+- type: environsModifier
+  id: CityCoreCrystal
+  steps:
+  - !type:Replace
+    from: *replaceableRock
+    to: CEWallCrystalCore
+    per: 50
+    perStdDev: 6
+
+- type: environsModifier
+  id: CityCoreDiamond
+  steps:
+  - !type:Replace
+    from: *replaceableRock
+    to: CEWallDiamondCore
+    count: 1
+
+# Guaranteed lumishrooms; fewer if the city lacks roofed soil.
+- type: environsModifier
+  id: CityLumishrooms
+  steps:
+  - !type:Scatter
+    entity: CEPlantLumishroomGrown
+    count:
+      min: 3
+      max: 3
+    mask:
+    - !type:RoofedMask
+    - !type:TileMask
+      tiles:
+      - CEDirt
+      - CEMycelium
+      - CEMyceliumLight

@@ -30,8 +30,8 @@
             CEBard: [ 2, 2 ]
             CESheriff: [ 1, 1 ]
             CETownfolk: [ -1, -1 ]
-        - type: CEStationWildlands
-          config: Shaar
+        - type: CEStationEnvirons
+          environs: Shaar
         - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:
@@ -95,9 +95,10 @@
             - type: CEZLevelChasm
             - type: CEMurkedMap
 
-- type: wildlandsConfig
+- type: environsMap
   id: Shaar
   center: -16, -3 # Lucson sphere position
+  size: 280, 280 # CEMurkLucsonSphere35 boundary diameter
   points:
   - id: snowIsland
     area: !type:RingArea
@@ -111,267 +112,278 @@
     area: !type:RingArea
       minRadius: 50
       maxRadius: 100
-  cityModifiers: !type:AllSelector
-    children:
-    # Ore veins
-    - id: CEWildlandsModifierOreCoalRatio10
-    - id: CEWildlandsModifierOreIronRatio10
-    - id: CEWildlandsModifierOreDiamondConstant10
-    - id: CEWildlandsModifierDamagedWoodenWallsRatio50
-    # Cores
-    - id: CEWildlandsModifierCoreIronRatio30
-    - id: CEWildlandsModifierCoreCoalRatio30
-    - id: CEWildlandsModifierCoreCrystalRatio30
-    - id: CEWildlandsModifierCoreDiamondConstant1
-    - id: CEWildlandsModifierLumishroomsConstant3
-  wildlandsModifiers: !type:AllSelector
-    children:
-    - id: CEWildlandsModifierOreCoalNoise
-    - id: CEWildlandsModifierOreIronNoise
-    - id: CEWildlandsModifierOreCrystalNoise
-    - id: CEWildlandsModifierDiamondVein
-    - id: CEWildlandsModifierBrassRuins
-    - id: CEWildlandsModifierDamagedWoodenWallsRatio50
-    - id: CEWildlandsModifierBoneyard
-    - id: CEWildlandsModifierGoldVein
-    - id: CEWildlandsModifierCaveEntrances
-    - id: CEWildlandsModifierMushroomGrove
-    - id: CEWildlandsModifierShadowEaters
-    - id: CEWildlandsModifierOreCrabsGold
-    - id: CEWildlandsModifierOreSpidersCoal
-    - id: CEWildlandsModifierOreSpidersGold
-    - id: CEWildlandsModifierLumishrooms
-    - id: CEWildlandsModifierEnergyIvy
+  modifiers:
+  - OreCoal
+  - OreIron
+  - OreCrystal
+  - DiamondVein
+  - DecayedWoodenWalls
+  - Boneyard
+  - GoldVein
+  - CaveEntrances
+  - MushroomGrove
+  - ShadowEaters
+  - OreCreatures
+  - Lumishrooms
+  - EnergyIvy
+  cityModifiers:
+  - CityOreCoal
+  - CityOreIron
+  - CityOreDiamond
+  - DecayedWoodenWalls
+  - CityCoreIron
+  - CityCoreCoal
+  - CityCoreCrystal
+  - CityCoreDiamond
+  - CityLumishrooms
   # Flat floating islands: the autumn archipelago is flat with caves underneath; only the ice island has caves on the surface and hills above.
-  layersByDepth:
+  steps:
   #MARK: 0 Surface
-    0:
-    - !type:TileNoiseDistanceLayer # island footprint, the widest level
-      size: &size 280, 280 # CEMurkLucsonSphere35 boundary diameter
-      distanceConfig: &distance !type:EuclideanSquaredDistance
-        blendWeight: 0.55
+  - !type:NoiseTiles # island footprint, the widest level
+    levels: [ 0 ]
+    size: &size 280, 280 # CEMurkLucsonSphere35 boundary diameter
+    distanceConfig: &distance !type:EuclideanSquaredDistance
+      blendWeight: 0.55
+    fill:
+    - tile: CEGrassAutumnTall
+      threshold: 0.4
+      noise: &islandNoise
+        frequency: 0.03
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        octaves: 3
+        lacunarity: 2
+        gain: 0.5
+  - !type:NoiseTiles # island centers, forest grows here
+    levels: [ 0 ]
+    size: *size
+    distanceConfig: *distance
+    fill:
+    - tile: CEStone
+      threshold: 0.6
+      noise: *islandNoise
+  - !type:AtPoint
+    levels: [ 0 ]
+    point: snowIsland
+    steps:
+    - !type:NoiseTiles # snow island: new land, painted over void and grass
+      size: &snowIslandSize 80, 80
+      distanceConfig: *distance
       fill:
-      - tile: CEGrassAutumnTall
-        threshold: 0.4
-        noise: &islandNoise
-          frequency: 0.03
+      - tile: CEIce
+        threshold: 0.5
+        noise: &snowIslandNoise
+          frequency: 0.04
           noiseType: OpenSimplex2
           fractalType: FBm
           octaves: 3
           lacunarity: 2
           gain: 0.5
-    - !type:TileNoiseDistanceLayer # island centers, forest grows here
-      size: *size
-      distanceConfig: *distance
-      fill:
-      - tile: CEStone
-        threshold: 0.6
-        noise: *islandNoise
-    - !type:AtPointLayer
-      point: snowIsland
-      layers:
-      - !type:TileNoiseDistanceLayer # snow island: new land, painted over void and grass
-        size: &snowIslandSize 80, 80
-        distanceConfig: *distance
-        fill:
-        - tile: CEIce
-          threshold: 0.5
-          noise: &snowIslandNoise
-            frequency: 0.04
-            noiseType: OpenSimplex2
-            fractalType: FBm
-            octaves: 3
-            lacunarity: 2
-            gain: 0.5
-        - tile: CESnow
-          threshold: 0.45
-          noise: *snowIslandNoise
-      - !type:TileNoiseDistanceLayer # halo: freezes the landscape's small islands around it
-        size: &snowHaloSize 110, 110
-        distanceConfig: &snowHaloDistance !type:EuclideanSquaredDistance
-          blendWeight: 0.8
-        mask:
-        - !type:TileMask
-          tiles:
-          - CEGrassAutumnTall
-          - CEStone
-        fill:
-        - tile: CESnow
-          threshold: 0.4
-          noise: &snowHaloNoise
-            frequency: 0.05
-            noiseType: OpenSimplex2
-            fractalType: FBm
-            octaves: 3
-            lacunarity: 2
-            gain: 0.5
-    - !type:AtPointLayer # void hole: punches a gap through the archipelago on every level
-      point: voidHole
-      layers: &voidHoleLayers
-      - !type:TileNoiseDistanceLayer
-        size: 90, 90
-        distanceConfig: !type:EuclideanSquaredDistance
-          blendWeight: 0.8
-        fill:
-        - tile: Space
-          threshold: 0.4
-          noise:
-            frequency: 0.06
-            noiseType: OpenSimplex2
-            fractalType: FBm
-            octaves: 3
-            lacunarity: 2
-            gain: 0.5
-    - !type:FillBiomeLayer # must run before the ice caves: it never outputs CEIce, while the caves output CESnow
-      biome: CESnowland
-      seed: 4
-      mask:
-      - !type:TileMask
-        tiles:
-        - CESnow
-    - !type:FillBiomeLayer # the ice island keeps its caves in the center
-      biome: CEIceCavesGeneric
-      seed: 4
-      mask:
-      - !type:TileMask
-        tiles:
-        - CEIce
-    - !type:FillBiomeLayer # autumn archipelago is flat, caves are only underneath. Rim = meadow, must run before the forest: it never outputs CEStone
-      biome: CEGrasslandAutumn
+      - tile: CESnow
+        threshold: 0.45
+        noise: *snowIslandNoise
+    - !type:NoiseTiles # halo: freezes the landscape's small islands around it
+      size: &snowHaloSize 110, 110
+      distanceConfig: &snowHaloDistance !type:EuclideanSquaredDistance
+        blendWeight: 0.8
       mask:
       - !type:TileMask
         tiles:
         - CEGrassAutumnTall
-    - !type:FillBiomeLayer # center = forest
-      biome: CEGrasslandAutumnForest
-      seed: 1
-      mask:
-      - !type:TileMask
-        tiles:
         - CEStone
+      fill:
+      - tile: CESnow
+        threshold: 0.4
+        noise: &snowHaloNoise
+          frequency: 0.05
+          noiseType: OpenSimplex2
+          fractalType: FBm
+          octaves: 3
+          lacunarity: 2
+          gain: 0.5
+  - !type:AtPoint # void hole: punches a gap through the archipelago on every level
+    levels: [ 0 ]
+    point: voidHole
+    steps: &voidHoleLayers
+    - !type:NoiseTiles
+      size: 90, 90
+      distanceConfig: !type:EuclideanSquaredDistance
+        blendWeight: 0.8
+      fill:
+      - tile: Space
+        threshold: 0.4
+        noise:
+          frequency: 0.06
+          noiseType: OpenSimplex2
+          fractalType: FBm
+          octaves: 3
+          lacunarity: 2
+          gain: 0.5
+  - !type:Biome # must run before the ice caves: it never outputs CEIce, while the caves output CESnow
+    levels: [ 0 ]
+    template: CESnowland
+    seed: 4
+    mask:
+    - !type:TileMask
+      tiles:
+      - CESnow
+  - !type:Biome # the ice island keeps its caves in the center
+    levels: [ 0 ]
+    template: CEIceCavesGeneric
+    seed: 4
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEIce
+  - !type:Biome # autumn archipelago is flat, caves are only underneath. Rim = meadow, must run before the forest: it never outputs CEStone
+    levels: [ 0 ]
+    template: CEGrasslandAutumn
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEGrassAutumnTall
+  - !type:Biome # center = forest
+    levels: [ 0 ]
+    template: CEGrasslandAutumnForest
+    seed: 1
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEStone
   #MARK: 1 Ice island hills
-    1:
-    - !type:AtPointLayer # only the ice island has hills, same contour as its surface
-      point: snowIsland
-      layers:
-      - !type:TileNoiseDistanceLayer
-        size: *snowIslandSize
-        distanceConfig: *distance
-        fill:
-        - tile: CEIce
-          threshold: 0.6
-          noise: *snowIslandNoise
-        - tile: CESnow
-          threshold: 0.45
-          noise: *snowIslandNoise
-    - !type:AtPointLayer
-      point: voidHole
-      layers: *voidHoleLayers
-    - !type:FillBiomeLayer # snow rim = meadow. Must run before the forest: it never outputs CEIce
-      biome: CESnowland
-      seed: 4
-      mask:
-      - !type:TileMask
-        tiles:
-        - CESnow
-    - !type:FillBiomeLayer # ice core = forest
-      biome: CESnowlandForest
-      seed: 4
-      mask:
-      - !type:TileMask
-        tiles:
-        - CEIce
+  - !type:AtPoint # only the ice island has hills, same contour as its surface
+    levels: [ 1 ]
+    point: snowIsland
+    steps:
+    - !type:NoiseTiles
+      size: *snowIslandSize
+      distanceConfig: *distance
+      fill:
+      - tile: CEIce
+        threshold: 0.6
+        noise: *snowIslandNoise
+      - tile: CESnow
+        threshold: 0.45
+        noise: *snowIslandNoise
+  - !type:AtPoint
+    levels: [ 1 ]
+    point: voidHole
+    steps: *voidHoleLayers
+  - !type:Biome # snow rim = meadow. Must run before the forest: it never outputs CEIce
+    levels: [ 1 ]
+    template: CESnowland
+    seed: 4
+    mask:
+    - !type:TileMask
+      tiles:
+      - CESnow
+  - !type:Biome # ice core = forest
+    levels: [ 1 ]
+    template: CESnowlandForest
+    seed: 4
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEIce
   #MARK: -1 Caves
-    -1:
-    - !type:TileNoiseDistanceLayer
-      size: *size
+  - !type:NoiseTiles
+    levels: [ -1 ]
+    size: *size
+    distanceConfig: *distance
+    fill:
+    - tile: CEStone
+      threshold: 0.4 # same footprint as the surface
+      noise: *islandNoise
+  - !type:AtPoint
+    levels: [ -1 ]
+    point: snowIsland
+    steps:
+    - !type:NoiseTiles
+      size: *snowIslandSize
       distanceConfig: *distance
       fill:
-      - tile: CEStone
+      - tile: CEIce
         threshold: 0.4 # same footprint as the surface
-        noise: *islandNoise
-    - !type:AtPointLayer
-      point: snowIsland
-      layers:
-      - !type:TileNoiseDistanceLayer
-        size: *snowIslandSize
-        distanceConfig: *distance
-        fill:
-        - tile: CEIce
-          threshold: 0.4 # same footprint as the surface
-          noise: *snowIslandNoise
-      - !type:TileNoiseDistanceLayer
-        size: *snowHaloSize
-        distanceConfig: *snowHaloDistance
-        mask:
-        - !type:TileMask
-          tiles:
-          - CEStone
-        fill:
-        - tile: CEIce
-          threshold: 0.4
-          noise: *snowHaloNoise
-    - !type:AtPointLayer
-      point: voidHole
-      layers: *voidHoleLayers
-    - !type:FillBiomeLayer
-      biome: CEIceCavesGeneric
-      seed: 5
-      mask:
-      - !type:TileMask
-        tiles:
-        - CEIce
-    - !type:FillBiomeLayer
-      biome: CECavesGeneric
-      seed: 2
+        noise: *snowIslandNoise
+    - !type:NoiseTiles
+      size: *snowHaloSize
+      distanceConfig: *snowHaloDistance
       mask:
       - !type:TileMask
         tiles:
         - CEStone
+      fill:
+      - tile: CEIce
+        threshold: 0.4
+        noise: *snowHaloNoise
+  - !type:AtPoint
+    levels: [ -1 ]
+    point: voidHole
+    steps: *voidHoleLayers
+  - !type:Biome
+    levels: [ -1 ]
+    template: CEIceCavesGeneric
+    seed: 5
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEIce
+  - !type:Biome
+    levels: [ -1 ]
+    template: CECavesGeneric
+    seed: 2
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEStone
   #MARK: -2 Caves
-    -2:
-    - !type:TileNoiseDistanceLayer
-      size: *size
+  - !type:NoiseTiles
+    levels: [ -2 ]
+    size: *size
+    distanceConfig: *distance
+    fill:
+    - tile: CEStone
+      threshold: 0.59
+      noise: *islandNoise
+  - !type:AtPoint
+    levels: [ -2 ]
+    point: snowIsland
+    steps:
+    - !type:NoiseTiles
+      size: *snowIslandSize
       distanceConfig: *distance
       fill:
-      - tile: CEStone
+      - tile: CEIce
         threshold: 0.59
-        noise: *islandNoise
-    - !type:AtPointLayer
-      point: snowIsland
-      layers:
-      - !type:TileNoiseDistanceLayer
-        size: *snowIslandSize
-        distanceConfig: *distance
-        fill:
-        - tile: CEIce
-          threshold: 0.59
-          noise: *snowIslandNoise
-      - !type:TileNoiseDistanceLayer
-        size: *snowHaloSize
-        distanceConfig: *snowHaloDistance
-        mask:
-        - !type:TileMask
-          tiles:
-          - CEStone
-        fill:
-        - tile: CEIce
-          threshold: 0.4
-          noise: *snowHaloNoise
-    - !type:AtPointLayer
-      point: voidHole
-      layers: *voidHoleLayers
-    - !type:FillBiomeLayer
-      biome: CEIceCavesGeneric
-      seed: 6
-      mask:
-      - !type:TileMask
-        tiles:
-        - CEIce
-    - !type:FillBiomeLayer
-      biome: CECavesGeneric
-      seed: 3
+        noise: *snowIslandNoise
+    - !type:NoiseTiles
+      size: *snowHaloSize
+      distanceConfig: *snowHaloDistance
       mask:
       - !type:TileMask
         tiles:
         - CEStone
+      fill:
+      - tile: CEIce
+        threshold: 0.4
+        noise: *snowHaloNoise
+  - !type:AtPoint
+    levels: [ -2 ]
+    point: voidHole
+    steps: *voidHoleLayers
+  - !type:Biome
+    levels: [ -2 ]
+    template: CEIceCavesGeneric
+    seed: 6
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEIce
+  - !type:Biome
+    levels: [ -2 ]
+    template: CECavesGeneric
+    seed: 3
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEStone

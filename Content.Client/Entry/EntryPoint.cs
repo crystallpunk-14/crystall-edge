@@ -142,7 +142,8 @@ namespace Content.Client.Entry
             _prototypeManager.RegisterIgnore("codewordFaction");
 
             // CrystallEdge
-            _prototypeManager.RegisterIgnore("wildlandsConfig");
+            _prototypeManager.RegisterIgnore("environsMap");
+            _prototypeManager.RegisterIgnore("environsModifier");
             // CrystallEdge end
 
             _componentFactory.GenerateNetIds();

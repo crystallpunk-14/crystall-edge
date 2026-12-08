@@ -1,0 +1,37 @@
+# Creatures outside the city. They sleep until a player comes near, so a full map of them costs nothing while unvisited.
+
+# Lone shadow eaters over every level.
+- type: environsModifier
+  id: ShadowEaters
+  steps:
+  - !type:Scatter
+    phase: Population
+    entity: CEMobShadowEater
+    per: 300
+    perStdDev: 10
+
+# Living stone under any roof, mostly the caves.
+- type: environsModifier
+  id: OreCreatures
+  steps:
+  - !type:Scatter
+    phase: Population
+    entity: CEMobOreCrabGold
+    per: 70
+    perStdDev: 10
+    mask:
+    - !type:RoofedMask
+  - !type:Scatter
+    phase: Population
+    entity: CEMobOreSpiderCoal
+    per: 150
+    perStdDev: 10
+    mask:
+    - !type:RoofedMask
+  - !type:Scatter
+    phase: Population
+    entity: CEMobOreSpiderGold
+    per: 150
+    perStdDev: 10
+    mask:
+    - !type:RoofedMask

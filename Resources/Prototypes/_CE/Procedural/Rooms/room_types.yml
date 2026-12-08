@@ -1,0 +1,15 @@
+- type: dungeonRoomType
+  id: Entrance
+
+- type: dungeonRoomType
+  id: Stairs
+
+- type: dungeonRoomType
+  id: Common
+  supportsWideConnection: true
+
+- type: dungeonRoomType
+  id: Treasure
+
+- type: dungeonRoomType
+  id: Heart

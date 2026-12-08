@@ -28,8 +28,7 @@ preload = false
 [salvage]
 expedition_cooldown = 30.0
 
-[wildlands]
-# Skips wildlands generation for faster loading. Set to true to test it.
+[environs]
 enabled = false
 
 [shuttle]

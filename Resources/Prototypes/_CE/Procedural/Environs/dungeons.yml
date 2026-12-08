@@ -1,0 +1,22 @@
+# Dungeons around the city; a map switches each one on as a modifier.
+
+# A gatehouse on the surface, two floors of brass rooms in the rock below.
+- type: environsModifier
+  id: BrassRuins
+  steps:
+  - !type:Dungeon
+    roomTag: CEBrassDungeon
+    distance:
+      min: 55
+      max: 90
+    floors: 2
+    rooms:
+      min: 6
+      max: 8
+    loops:
+      min: 1
+      max: 2
+    walls: [ CEWallStoneBrick, CEWallStoneBrickBrown, CEWallBrass ]
+    wallTile: CEStoneSmallCircles
+    corridorTile: CEStonebricks
+    door: CEIronDoor

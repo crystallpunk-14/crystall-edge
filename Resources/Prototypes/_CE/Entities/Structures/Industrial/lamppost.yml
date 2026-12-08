@@ -99,6 +99,14 @@
       shader: unshaded
 
 - type: entity
+  parent: CELamppostSingle
+  id: CELamppostSingleAlwaysPowered
+  suffix: Single, Always powered
+  components:
+  - type: ApcPowerReceiver
+    needsPower: false
+
+- type: entity
   parent: CELamppostBase
   id: CELamppostDouble
   suffix: Double

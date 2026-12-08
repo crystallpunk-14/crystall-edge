@@ -1,0 +1,12 @@
+- type: entity
+  id: CERoomPasswayMarker
+  parent: MarkerBase
+  name: room passway marker
+  categories: [ ForkFiltered ]
+  components:
+  - type: CERoomPasswayMarker
+  - type: PlacementReplacement
+    key: CERoomPasswayMarker
+  - type: Sprite
+    sprite: _CE/Markers/passway.rsi
+    state: arrow

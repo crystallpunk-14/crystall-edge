@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 289.0.0
+  engineVersion: 289.0.5
   forkId: ""
   forkVersion: ""
-  time: 10/14/2026 19:18:00
+  time: 12/08/2026 21:54:25
   entityCount: 1
 maps:
 - 1
@@ -52,4 +52,5 @@ entities:
     - type: ChunkContainer
       chunkEntities: []
     - type: ExplosionAirtightGrid
+    - type: LightTree
 ...
