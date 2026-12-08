@@ -71,12 +71,12 @@
             - type: CELightCycle
               colors:
                 0: "#1c1c27"
-                0.125: "#2e2f42"
-                0.25: "#465269"
+                0.125: "#1c1c27"
+                0.21: "#3e525b"
                 0.375: "#d8ffff"
-                0.625: "#d8ffff"
-                0.75: "#334347"
-                0.875: "#323347"
+                0.615: "#f8d6ff"
+                0.79: "#443347"
+                0.88: "#1c1c27"
             - type: SunShadowCycle
             - type: CEZLevelRoof
             - type: SunShadow
