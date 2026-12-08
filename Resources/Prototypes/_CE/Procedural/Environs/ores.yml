@@ -57,20 +57,24 @@
     - !type:LandMask
     - !type:EmptyMask
 
-# A single rich patch of gold ore and gold cores around one self-placed point.
+# A single rich patch of gold ore and gold cores around one place.
 - type: environsModifier
   id: GoldVein
-  points:
-  - id: goldVein
-    area: !type:RingArea
-      minRadius: 50
-      maxRadius: 110
   steps:
+  - !type:Site # only marks the spot: the vein stays inside the rock
+    id: goldVein
+    distance:
+      min: 50
+      max: 110
+    radius: 3
+    open: false
+    clear: false
+    path: false
   - !type:Fill
     entity: CEWallStoneOreGold
     mask:
-    - &goldVeinArea !type:RadiusMask
-      point: goldVein
+    - &goldVeinArea !type:SiteMask
+      id: goldVein
       radius: 25
       noiseAmplitude: 4
       noise:
@@ -106,17 +110,21 @@
 # A small, sparse patch of diamond ore, smaller and rarer than the gold vein.
 - type: environsModifier
   id: DiamondVein
-  points:
-  - id: diamondVein
-    area: !type:RingArea
-      minRadius: 50
-      maxRadius: 110
   steps:
+  - !type:Site # only marks the spot: the vein stays inside the rock
+    id: diamondVein
+    distance:
+      min: 50
+      max: 110
+    radius: 3
+    open: false
+    clear: false
+    path: false
   - !type:Fill
     entity: CEWallStoneOreDiamond
     mask:
-    - !type:RadiusMask
-      point: diamondVein
+    - !type:SiteMask
+      id: diamondVein
       radius: 15
       noiseAmplitude: 3
       noise:

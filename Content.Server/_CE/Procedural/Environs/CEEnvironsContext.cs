@@ -10,7 +10,7 @@ namespace Content.Server._CE.Procedural.Environs;
 
 /// <summary>
 /// Everything a step needs. <see cref="City"/> picks the region: city steps touch only the drawn city, the rest only
-/// what lies outside it. <see cref="Points"/> holds the named positions of the map and of the step's modifier.
+/// what lies outside it. <see cref="Points"/> holds the named positions of the map.
 /// </summary>
 public sealed record CEEnvironsContext(
     CEEnvironsBuffer Buffer,

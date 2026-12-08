@@ -43,6 +43,11 @@ public sealed class CEEnvironsBuffer
     /// </summary>
     public readonly List<(int Z, Vector2i Tile)> Entrances = new();
 
+    /// <summary>
+    /// Named places picked so far.
+    /// </summary>
+    public readonly List<CEEnvironsSite> Sites = new();
+
     public CEEnvironsBuffer(Box2i bounds, IPrototypeManager proto, IComponentFactory compFactory)
     {
         _proto = proto;
@@ -142,3 +147,8 @@ public sealed class CEEnvironsBuffer
 /// What generation needs to know about an entity prototype. Solid blocks walking; rock is any wall, which the landscape keeps.
 /// </summary>
 public readonly record struct CEEnvironsEntityInfo(bool Solid, bool Rock);
+
+/// <summary>
+/// A named place; <see cref="Path"/> asks for a road to it.
+/// </summary>
+public readonly record struct CEEnvironsSite(string Id, int Z, Vector2i Tile, int Radius, bool Path);

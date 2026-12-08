@@ -192,6 +192,71 @@
     - !type:TileMask
       tiles:
       - CEStone
+  #MARK: Places
+  # Places every round has; modifiers bring their own.
+  - !type:Site # old camp
+    id: camp
+    distance:
+      min: 48
+      max: 62
+    radius: 5
+    pad: CEDirt
+    features:
+    - entity: CERockSmall
+      count:
+        min: 3
+        max: 5
+      distance:
+        min: 3
+        max: 5
+  - !type:Site # lookout on the highest hill that has room
+    id: lookout
+    peak: true
+    distance:
+      min: 55
+      max: 105
+    radius: 4
+    pad: CECobblestone
+    features:
+    - entity: CEStatueStoneHeadHigh
+      distance:
+        min: 0
+        max: 1
+  - !type:Site
+    id: quarry
+    distance:
+      min: 66
+      max: 96
+    radius: 7
+    pad: CEStone
+    features:
+    - entity: CEWallStone
+      count:
+        min: 8
+        max: 12
+      distance:
+        min: 5
+        max: 7
+  #MARK: Paths
+  - !type:Roads
+    minLevel: -1
+    tile: CECobblestone
+    ramp: CEZLevelStairsDirtCliff
+    wideUntil: 46
+    lamp: CELamppostSingleAlwaysPowered
+    lampEvery: 9
+    lampUntil: 55
+    loops:
+      min: 1
+      max: 2
+    meander: 5 # sideways size of the bends
+    bend: 26 # length of one bend
+    tunnel: 25
+    noise:
+      noiseType: OpenSimplex2
+      fractalType: FBm
+      frequency: 0.09
+      octaves: 3
   modifiers:
   - BrassRuins
   - UndergroundRivers

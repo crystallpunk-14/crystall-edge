@@ -4,18 +4,13 @@ using Robust.Shared.Noise;
 namespace Content.Server._CE.Procedural.Environs.Masks;
 
 /// <summary>
-/// Matches cells within <see cref="Radius"/> of the context center, or of the nearest position of <see cref="Point"/>;
-/// <see cref="Noise"/> pushes the edge in and out by up to <see cref="NoiseAmplitude"/> tiles.
+/// A circle of <see cref="Radius"/> tiles; <see cref="Noise"/> pushes its edge in and out by up to
+/// <see cref="NoiseAmplitude"/> tiles.
 /// </summary>
-public sealed partial class RadiusMask : CEEnvironsMask
+public abstract partial class CECircleMask : CEEnvironsMask
 {
-    private static readonly ISawmill Sawmill = Logger.GetSawmill("ce.environs");
-
     [DataField(required: true)]
     public float Radius;
-
-    [DataField]
-    public string? Point;
 
     [DataField]
     public FastNoiseLite? Noise;
@@ -26,11 +21,8 @@ public sealed partial class RadiusMask : CEEnvironsMask
     [DataField]
     public int Seed;
 
-    private bool _reportedUnknownPoint;
-
-    public override bool Matches(CEEnvironsContext context, CEEnvironsLevel level, int i)
+    protected float GetRadiusSquared(CEEnvironsContext context, Vector2i tile)
     {
-        var tile = context.Buffer.Position(i);
         var radius = Radius;
         if (Noise is not null)
         {
@@ -39,23 +31,38 @@ public sealed partial class RadiusMask : CEEnvironsMask
             radius += Noise.GetNoise(local.X, local.Y) * NoiseAmplitude;
         }
 
-        var radiusSquared = radius * radius;
+        return radius * radius;
+    }
+}
 
-        if (Point is null)
-            return (tile - context.Center).LengthSquared <= radiusSquared;
+/// <summary>
+/// Matches cells around the context center.
+/// </summary>
+public sealed partial class RadiusMask : CECircleMask
+{
+    public override bool Matches(CEEnvironsContext context, CEEnvironsLevel level, int i)
+    {
+        var tile = context.Buffer.Position(i);
+        return (tile - context.Center).LengthSquared <= GetRadiusSquared(context, tile);
+    }
+}
 
-        if (!context.Points.TryGetValue(Point, out var positions))
+/// <summary>
+/// Matches cells around any place <see cref="Id"/> picked by <see cref="Steps.Site"/>, on every level. Only steps
+/// running after the places phase can find one.
+/// </summary>
+public sealed partial class SiteMask : CECircleMask
+{
+    [DataField(required: true)]
+    public string Id = string.Empty;
+
+    public override bool Matches(CEEnvironsContext context, CEEnvironsLevel level, int i)
+    {
+        var tile = context.Buffer.Position(i);
+        var radiusSquared = GetRadiusSquared(context, tile);
+        foreach (var site in context.Buffer.Sites)
         {
-            if (!_reportedUnknownPoint)
-                Sawmill.Error($"{nameof(RadiusMask)} references unknown point '{Point}'.");
-
-            _reportedUnknownPoint = true;
-            return false;
-        }
-
-        foreach (var position in positions)
-        {
-            if ((tile - position).LengthSquared <= radiusSquared)
+            if (site.Id == Id && (tile - site.Tile).LengthSquared <= radiusSquared)
                 return true;
         }
 

@@ -83,6 +83,31 @@ public sealed partial class NearRockMask : CEEnvironsMask
 }
 
 /// <summary>
+/// Matches cells with a road within <see cref="Distance"/> tiles on the same level.
+/// </summary>
+public sealed partial class NearRoadMask : CEEnvironsMask
+{
+    [DataField]
+    public int Distance = 1;
+
+    public override bool Matches(CEEnvironsContext context, CEEnvironsLevel level, int i)
+    {
+        var tile = context.Buffer.Position(i);
+        for (var x = -Distance; x <= Distance; x++)
+        {
+            for (var y = -Distance; y <= Distance; y++)
+            {
+                var n = context.Buffer.Index(tile + new Vector2i(x, y));
+                if (n >= 0 && level.Zones[n] == CEEnvironsZone.Road)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+/// <summary>
 /// Matches cells of the listed zones, e.g. roads and corridors.
 /// </summary>
 public sealed partial class ZoneMask : CEEnvironsMask

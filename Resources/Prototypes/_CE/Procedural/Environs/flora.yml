@@ -20,49 +20,52 @@
 # A mycelium patch in the caves with fly agarics and chanterelles growing around its point.
 - type: environsModifier
   id: MushroomGrove
-  points:
-  - id: grove
-    area: !type:RingArea
-      minRadius: 40
-      maxRadius: 100
   steps:
-  - !type:AtPoint
-    phase: Biome
-    point: grove
+  - !type:Site # a mycelium chamber under the surface; no road, found through the caves
+    id: grove
+    level: -1
+    distance:
+      min: 40
+      max: 100
+    radius: 6
+    pad: CEMycelium
+    path: false
+  - !type:Fill # mycelium patch over any existing floor
     minLevel: -2 # caves only: the mushrooms feed on darkness
     maxLevel: 0
-    steps:
-    - !type:NoiseTiles # mycelium patch over any existing floor
-      size: &groveSize 100, 100
-      distanceConfig: &groveDistance !type:EuclideanSquaredDistance
-        blendWeight: 0.7
-      mask: &groveFloor
-      - !type:LandMask
-      - !type:EmptyMask
-      fill:
-      - tile: CEMycelium
-        threshold: 0.7
-        noise: &groveNoise
-          frequency: 0.08
-          noiseType: OpenSimplex2
-          fractalType: FBm
-          octaves: 3
-    - !type:NoiseTiles # same noise, higher threshold: richer mycelium in the middle
-      size: *groveSize
-      distanceConfig: *groveDistance
-      mask: *groveFloor
-      fill:
-      - tile: CEMyceliumLight
-        threshold: 0.8
-        noise: *groveNoise
+    tile: CEMycelium
+    mask:
+    - !type:SiteMask
+      id: grove
+      radius: 30
+      noiseAmplitude: 12
+      noise: &groveNoise
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.08
+        octaves: 3
+    - !type:LandMask
+    - !type:EmptyMask
+  - !type:Fill # richer mycelium in the middle
+    minLevel: -2
+    maxLevel: 0
+    tile: CEMyceliumLight
+    mask:
+    - !type:SiteMask
+      id: grove
+      radius: 16
+      noiseAmplitude: 8
+      noise: *groveNoise
+    - !type:LandMask
+    - !type:EmptyMask
   # Rarer fly agarics first, so the chanterelles don't crowd them out.
   - !type:Fill
     minLevel: -2
     maxLevel: 0
     entity: CEPlantAgaricGrown
     mask:
-    - &groveArea !type:RadiusMask
-      point: grove
+    - &groveArea !type:SiteMask
+      id: grove
       radius: 45
       noiseAmplitude: 6
       noise:
@@ -100,17 +103,18 @@
 # One patch of frost-hardy berry bushes breaking through the snow.
 - type: environsModifier
   id: SilverNeedles
-  points:
-  - id: needleField
-    area: !type:RingArea
-      minRadius: 40
-      maxRadius: 100
   steps:
+  - !type:Site
+    id: needleField
+    distance:
+      min: 40
+      max: 100
+    radius: 7
   - !type:Fill
     entity: CEPlantSilverNeedleGrown
     mask:
-    - !type:RadiusMask
-      point: needleField
+    - !type:SiteMask
+      id: needleField
       radius: 35
       noiseAmplitude: 6
       noise:
@@ -136,24 +140,26 @@
 # A few small glades of fully grown radiating bushes under the open sky.
 - type: environsModifier
   id: EnergyIvy
-  points:
-  - id: ivyGlade
+  steps:
+  - !type:Site
+    id: ivyGlade
     count:
       min: 2
       max: 3
-    minDistance: 30
-    area: !type:RingArea
-      minRadius: 40
-      maxRadius: 100
-  steps:
+    distance:
+      min: 40
+      max: 100
+    radius: 4
+    gap: 30
+    pad: CEDirt
   - !type:Scatter
     entity: CEPlantEnergyIvyGrown
     count: # shared by all glades
       min: 20
       max: 27
     mask:
-    - !type:RadiusMask
-      point: ivyGlade
+    - !type:SiteMask
+      id: ivyGlade
       radius: 4
     - !type:RoofedMask
       inverted: true # the ivy feeds on light

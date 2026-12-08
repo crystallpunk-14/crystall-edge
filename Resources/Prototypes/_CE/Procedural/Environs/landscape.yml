@@ -52,22 +52,23 @@
       inverted: true
       radius: 70
 
-# A dragon skeleton, scattered spines and bone remains around one self-placed point.
+# A dragon skeleton, scattered spines and bone remains around one place.
 - type: environsModifier
   id: Boneyard
-  points:
-  - id: boneyard
-    area: !type:RingArea
-      minRadius: 50
-      maxRadius: 110
   steps:
+  - !type:Site
+    id: boneyard
+    distance:
+      min: 50
+      max: 110
+    radius: 9
   # Big bones first, so the remains flow around them.
   - !type:Rooms
     pool:
     - DragonSkeleton
     mask:
-    - &boneyardArea !type:RadiusMask
-      point: boneyard
+    - &boneyardArea !type:SiteMask
+      id: boneyard
       radius: 40
       noiseAmplitude: 5
       noise:

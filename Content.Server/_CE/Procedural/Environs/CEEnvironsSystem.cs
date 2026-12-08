@@ -65,14 +65,8 @@ public sealed partial class CEEnvironsSystem : EntitySystem
         var stopwatch = Stopwatch.StartNew();
 
         var buffer = CreateBuffer(environs, maps);
-        var mapPoints = CEProceduralPoint.Resolve(environs.Points, environs.Center, seed, new List<Vector2i>());
-        var taken = new List<Vector2i>();
-        foreach (var positions in mapPoints.Values)
-        {
-            taken.AddRange(positions);
-        }
-
-        var steps = Assemble(environs, buffer, seed, mapPoints, taken);
+        var points = CEProceduralPoint.Resolve(environs.Points, environs.Center, seed);
+        var steps = Assemble(environs, buffer, seed, points);
         foreach (var (step, context) in steps)
         {
             try
@@ -100,8 +94,7 @@ public sealed partial class CEEnvironsSystem : EntitySystem
         CEEnvironsMapPrototype environs,
         CEEnvironsBuffer buffer,
         int seed,
-        Dictionary<string, List<Vector2i>> mapPoints,
-        List<Vector2i> taken)
+        Dictionary<string, List<Vector2i>> points)
     {
         var entries = new List<(CEEnvironsStep Step, CEEnvironsContext Context, int Part, int Index)>();
         var baseContext = new CEEnvironsContext(
@@ -115,7 +108,7 @@ public sealed partial class CEEnvironsSystem : EntitySystem
             seed,
             environs.Center,
             false,
-            mapPoints);
+            points);
 
         AddPart(entries, environs.Steps, baseContext, 0);
 
@@ -126,23 +119,7 @@ public sealed partial class CEEnvironsSystem : EntitySystem
             {
                 var modifier = _proto.Index(id);
                 var partSeed = unchecked(seed + part * 7919);
-                var points = mapPoints;
-                if (modifier.Points.Count > 0)
-                {
-                    points = new Dictionary<string, List<Vector2i>>(mapPoints);
-                    var own = CEProceduralPoint.Resolve(modifier.Points, environs.Center, partSeed, taken, tile =>
-                    {
-                        var i = buffer.Index(tile);
-                        return i >= 0 && buffer.City[i] == city;
-                    });
-
-                    foreach (var (pointId, positions) in own)
-                    {
-                        points[pointId] = positions;
-                    }
-                }
-
-                AddPart(entries, modifier.Steps, baseContext with { Seed = partSeed, City = city, Points = points }, part);
+                AddPart(entries, modifier.Steps, baseContext with { Seed = partSeed, City = city }, part);
                 part++;
             }
         }

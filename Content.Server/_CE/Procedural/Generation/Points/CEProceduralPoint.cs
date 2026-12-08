@@ -35,17 +35,15 @@ public sealed partial class CEProceduralPoint
 
     /// <summary>
     /// Resolves <paramref name="points"/> in declaration order into absolute tile positions around
-    /// <paramref name="center"/>. <paramref name="taken"/> carries positions across calls so later points keep
-    /// <see cref="MinDistance"/> from earlier ones; a candidate <paramref name="allowed"/> rejects is rerolled.
-    /// A position that finds no valid spot is dropped.
+    /// <paramref name="center"/>; later points keep <see cref="MinDistance"/> from earlier ones. A position that
+    /// finds no valid spot is dropped.
     /// </summary>
     public static Dictionary<string, List<Vector2i>> Resolve(
         List<CEProceduralPoint> points,
         Vector2i center,
-        int seed,
-        List<Vector2i> taken,
-        Func<Vector2i, bool>? allowed = null)
+        int seed)
     {
+        var taken = new List<Vector2i>();
         IRobustRandom random = new RobustRandom();
         random.SetSeed(seed);
 
@@ -64,7 +62,7 @@ public sealed partial class CEProceduralPoint
                 for (var attempt = 0; attempt < MaxAttempts; attempt++)
                 {
                     var candidate = center + point.Area.Sample(random);
-                    if (allowed?.Invoke(candidate) == false || !point.IsClear(candidate, taken))
+                    if (!point.IsClear(candidate, taken))
                         continue;
 
                     positions.Add(candidate);

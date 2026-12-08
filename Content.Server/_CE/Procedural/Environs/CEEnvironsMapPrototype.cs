@@ -26,7 +26,7 @@ public sealed partial class CEEnvironsMapPrototype : IPrototype
     public Vector2i Size;
 
     /// <summary>
-    /// Named positions rolled once before the steps run and shared by the map and every modifier.
+    /// Named positions rolled once before the steps run, for landscape shaped around them.
     /// </summary>
     [DataField]
     public List<CEProceduralPoint> Points = new();
@@ -48,19 +48,13 @@ public sealed partial class CEEnvironsMapPrototype : IPrototype
 }
 
 /// <summary>
-/// A set of steps from any phases that a map switches on as one feature: take a spot, fill it, populate it.
+/// A set of steps from any phases that a map switches on as one feature: take a place, fill it, populate it.
 /// </summary>
 [Prototype("environsModifier")]
 public sealed partial class CEEnvironsModifierPrototype : IPrototype
 {
     [IdDataField]
     public string ID { get; private set; } = default!;
-
-    /// <summary>
-    /// Named positions of this modifier, rolled inside its region; they shadow same-named map points.
-    /// </summary>
-    [DataField]
-    public List<CEProceduralPoint> Points = new();
 
     [DataField(required: true)]
     public List<CEEnvironsStep> Steps = new();
