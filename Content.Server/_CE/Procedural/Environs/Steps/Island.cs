@@ -1,3 +1,4 @@
+using Content.Server._CE.Procedural.Generation.Distance;
 using Content.Shared.Maps;
 using Robust.Shared.Noise;
 using Robust.Shared.Prototypes;
@@ -5,31 +6,29 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._CE.Procedural.Environs.Steps;
 
 /// <summary>
-/// The island: ground on the surface and rock-filled stone on every level below, shrinking with depth.
-/// Leaves its field in <see cref="Buffer.CEEnvironsBuffer.Shore"/> for later relief steps.
+/// The island: ground on the surface and rock-filled stone on every level below. The seeded noise is blended toward
+/// <c>1 - distance</c>, and a level has land where the value reaches its threshold. Leaves the surface field in
+/// <see cref="Buffer.CEEnvironsBuffer.Shore"/> for later relief steps.
 /// </summary>
 public sealed partial class Island : CEEnvironsStep
 {
     /// <summary>
-    /// Distance from the center where the plain field reaches zero, in tiles.
+    /// Area the falloff is stretched over, centered on the context center.
     /// </summary>
     [DataField(required: true)]
-    public float Radius;
+    public Vector2i Size;
 
-    /// <summary>
-    /// How far <see cref="Noise"/> pushes the shore in and out, in field units.
-    /// </summary>
-    [DataField]
-    public float Shore = 0.35f;
+    [DataField(required: true)]
+    public ICEDistanceConfig DistanceConfig = default!;
 
     [DataField(required: true)]
     public FastNoiseLite Noise = new();
 
     /// <summary>
-    /// Field each level below the surface loses, so the island narrows going down.
+    /// Threshold of every level with land; level 0 is the surface.
     /// </summary>
-    [DataField]
-    public float Shrink = 0.03f;
+    [DataField(required: true)]
+    public Dictionary<int, float> Thresholds = new();
 
     [DataField(required: true)]
     public ProtoId<ContentTileDefinition> Tile;
@@ -52,20 +51,27 @@ public sealed partial class Island : CEEnvironsStep
         for (var i = 0; i < field.Length; i++)
         {
             var local = buffer.Position(i) - context.Center;
-            field[i] = 1f - local.Length / Radius + Noise.GetNoise(local.X, local.Y) * Shore;
+            var distance = DistanceConfig.GetDistance(2f * local.X / Size.X, 2f * local.Y / Size.Y);
+            field[i] = MathHelper.Lerp(Noise.GetNoise(local.X, local.Y), 1f - distance, DistanceConfig.BlendWeight);
         }
 
-        buffer.Shore = field;
+        var surface = Thresholds.GetValueOrDefault(0);
+        var shore = new float[buffer.Count];
+        for (var i = 0; i < field.Length; i++)
+        {
+            shore[i] = field[i] - surface;
+        }
+
+        buffer.Shore = shore;
 
         foreach (var level in context.Levels)
         {
-            if (level.Z > 0)
+            if (!Thresholds.TryGetValue(level.Z, out var threshold))
                 continue;
 
-            var min = -level.Z * Shrink;
             for (var i = 0; i < field.Length; i++)
             {
-                if (field[i] <= min || !context.InRegion(level, i))
+                if (field[i] < threshold || !context.InRegion(level, i))
                     continue;
 
                 level.SetTile(i, context.GetTile(level.Z == 0 ? Tile : Stone, random));

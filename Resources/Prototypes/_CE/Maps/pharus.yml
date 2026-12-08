@@ -117,17 +117,22 @@
   #MARK: Relief
   # Snow island over rock-filled stone; every level below the surface is solid rock until the caves dig it.
   - !type:Island
-    radius: 128
-    shore: 0.35
-    shrink: 0.03
+    size: 340, 340
+    distanceConfig: !type:EuclideanSquaredDistance
+      blendWeight: 0.95
+    thresholds: # the island widens slightly going down
+      0: 0.5
+      -1: 0.45
+      -2: 0.4
     tile: CESnow
     stone: CEStone
     rock: CEWallStone
     noise:
       noiseType: OpenSimplex2
-      fractalType: FBm
-      frequency: 0.025
-      octaves: 2
+      fractalType: Ridged
+      frequency: 0.05
+      lacunarity: 1.5
+      octaves: 1
   # Mountains ring the city instead of crowding it; levels 1 and 2 are the hills.
   - !type:Mountains
     ring: 82
@@ -259,6 +264,7 @@
       octaves: 3
   modifiers:
   - BrassRuins
+  - SurfaceRuins
   - UndergroundRivers
   - ChromiumSlime
   - OreCoal

@@ -11,10 +11,10 @@
     mask:
     - !type:LandMask
     - !type:NoiseMask
-      threshold: 0.9 # lower = wider rivers
+      threshold: 0.85 # lower = wider rivers
       noise:
         noiseType: OpenSimplex2
-        fractalType: FBm
+        fractalType: Ridged
         frequency: 0.012 # higher = more rivers
         octaves: 1
 
@@ -39,7 +39,7 @@
   - !type:Holes
     minLevel: -1
     maxLevel: 0
-    threshold: 0.6
+    threshold: 0.45 # lower = bigger holes
     noise:
       noiseType: OpenSimplex2
       fractalType: FBm
@@ -51,6 +51,24 @@
     - !type:RadiusMask
       inverted: true
       radius: 70
+
+# Small brass ruins scattered over the surface.
+- type: environsModifier
+  id: SurfaceRuins
+  steps:
+  - !type:Rooms
+    levels: [ 0 ]
+    pool:
+    - BrassRuins1
+    - BrassRuins2
+    - BrassRuins3
+    count:
+      min: 30
+      max: 50
+    spacing: 4
+    mask: # only walls block a room; trees and other clutter get cleared
+    - !type:RockMask
+      inverted: true
 
 # A dragon skeleton, scattered spines and bone remains around one place.
 - type: environsModifier
