@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server.Procedural;
+using Content.Server._CE.Procedural.Environs.Buffer;
 using Content.Shared._CE.Procedural;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.Decals;
@@ -65,166 +66,118 @@ public sealed partial class CEDungeonSystem
         return _availableRooms[^1];
     }
 
-    public bool TrySpawn3DRoom(
-        EntityUid gridUid,
-        MapGridComponent grid,
-        Matrix3x2 roomTransform,
-        CEDungeonRoom3DPrototype room,
-        HashSet<Vector2i>? reservedTiles = null,
-        bool clearExisting = false)
+    /// <summary>
+    /// Copies the room's tiles, entities and decals into the buffer with its origin tile on <paramref name="anchor"/>,
+    /// turned by <paramref name="rotation"/> quarter turns; floor k of the room lands on level <paramref name="baseZ"/> + k.
+    /// Covered cells lose what they held and become <see cref="CEEnvironsZone.Room"/>.
+    /// </summary>
+    public bool TryStampRoom(CEEnvironsBuffer buffer, CEDungeonRoom3DPrototype room, int baseZ, Vector2i anchor, int rotation)
     {
         if (!_proto.Resolve(room.ZLevelMap, out var indexedZMap))
             return false;
-        // Try to get z-level information for the provided grid. If none exists we'll just
-        // spawn everything onto the provided grid.
-        if (!TryComp<CEZMapComponent>(gridUid, out var zMapComp))
-            return false;
 
-        for (var offset = 0; offset < room.Height; offset++)
+        var angle = new Angle(rotation * Math.PI / 2);
+        var bounds = new Box2(room.Offset, room.Offset + room.Size);
+
+        for (var floor = 0; floor < room.Height; floor++)
         {
-            var mapPath = indexedZMap.Maps[offset];
-            var roomMap = GetOrCreateTemplate(mapPath);
-            var templateMapUid = _maps.GetMapOrInvalid(roomMap);
-            var templateGrid = Comp<MapGridComponent>(templateMapUid);
-            var roomDimensions = room.Size;
-
-            var finalRoomRotation = roomTransform.Rotation();
-
-            var roomCenter = (room.Offset + room.Size / 2f) * grid.TileSize;
-            var tileOffset = -roomCenter + grid.TileSizeHalfVector;
-            _tiles.Clear();
-
-            //Calculate target map
-            var targetMapUid = gridUid;
-            var targetGrid = grid;
-
-            if (offset != 0)
+            if (buffer.GetLevel(baseZ + floor) is not { } level)
             {
-                if (!_zLevels.TryMapOffset((gridUid, zMapComp), offset, out var found))
-                {
-                    Log.Error($"Failed to find target map for dungeon room z-level offset {offset} on map {Transform(gridUid).MapID}");
-                    continue;
-                }
-
-                targetMapUid = found;
-                targetGrid = Comp<MapGridComponent>(targetMapUid);
+                Log.Error($"Room {room.ID} needs level {baseZ + floor}, which the buffer doesn't have.");
+                return false;
             }
 
-            // Load tiles for this layer
-            for (var x = 0; x < roomDimensions.X; x++)
+            var templateMapUid = _maps.GetMapOrInvalid(GetOrCreateTemplate(indexedZMap.Maps[floor]));
+            var templateGrid = Comp<MapGridComponent>(templateMapUid);
+
+            for (var x = 0; x < room.Size.X; x++)
             {
-                for (var y = 0; y < roomDimensions.Y; y++)
+                for (var y = 0; y < room.Size.Y; y++)
                 {
-                    var indices = new Vector2i(x + room.Offset.X, y + room.Offset.Y);
-                    var tileRef = _maps.GetTileRef(templateMapUid, templateGrid, indices);
-
-                    var tilePos = Vector2.Transform(indices + tileOffset, roomTransform);
-                    var rounded = tilePos.Floored();
-
-                    if (!clearExisting && reservedTiles?.Contains(rounded) == true)
+                    var local = new Vector2i(x, y);
+                    var indices = local + room.Offset;
+                    if (room.IgnoreTile is { } ignore &&
+                        _maps.TryGetTileDef(templateGrid, indices, out var tileDef) &&
+                        ignore == tileDef.ID)
                         continue;
 
-                    if (room.IgnoreTile is not null)
-                    {
-                        if (_maps.TryGetTileDef(templateGrid, indices, out var tileDef) && room.IgnoreTile == tileDef.ID)
-                            continue;
-                    }
+                    var i = buffer.Index(anchor + RotateTile(local, rotation));
+                    if (i < 0)
+                        continue;
 
-                    _tiles.Add((rounded, tileRef.Tile));
-
-                    if (clearExisting)
-                    {
-                        var anchored = _maps.GetAnchoredEntities((targetMapUid, targetGrid), rounded);
-                        foreach (var ent in anchored)
-                        {
-                            QueueDel(ent);
-                        }
-                    }
+                    level.Clear(i);
+                    level.Tiles[i] = _maps.GetTileRef(templateMapUid, templateGrid, indices).Tile;
+                    level.Zones[i] = CEEnvironsZone.Room;
                 }
             }
 
-            var bounds = new Box2(room.Offset, room.Offset + room.Size);
-
-            _maps.SetTiles(targetMapUid, targetGrid, _tiles);
-
-            // Load entities from template into target map
             foreach (var templateEnt in _lookup.GetEntitiesIntersecting(templateMapUid, bounds, LookupFlags.Uncontained))
             {
-                var templateXform = _xformQuery.GetComponent(templateEnt);
-                var childPos = Vector2.Transform(templateXform.LocalPosition - roomCenter, roomTransform);
-
-                if (!clearExisting && reservedTiles?.Contains(childPos.Floored()) == true)
+                if (_metaQuery.GetComponent(templateEnt).EntityPrototype?.ID is not { } protoId)
                     continue;
 
-                var childRot = templateXform.LocalRotation + finalRoomRotation;
-                var protoId = _metaQuery.GetComponent(templateEnt).EntityPrototype?.ID;
+                var templateXform = _xformQuery.GetComponent(templateEnt);
+                var position = ToBuffer(templateXform.LocalPosition - room.Offset, anchor, angle);
+                var i = buffer.Index(position.Floored());
+                if (i < 0)
+                    continue;
 
-                var ent = Spawn(protoId, new EntityCoordinates(targetMapUid, childPos));
-
-                var childXform = _xformQuery.GetComponent(ent);
-                var anchored = templateXform.Anchored;
-                _transform.SetLocalRotation(ent, childRot, childXform);
-
-                if (anchored && !childXform.Anchored)
-                    _transform.AnchorEntity((ent, childXform), (targetMapUid, targetGrid));
-                else if (!anchored && childXform.Anchored)
-                    _transform.Unanchor(ent, childXform);
+                level.AddExtra(i, new CEEnvironsEntity(protoId, templateXform.LocalRotation + angle)
+                {
+                    Position = position,
+                    Anchored = templateXform.Anchored,
+                });
             }
 
-            // Load decals
-            if (HasComp<DecalGridComponent>(templateMapUid))
+            if (!HasComp<DecalGridComponent>(templateMapUid))
+                continue;
+
+            var half = new Vector2(0.5f, 0.5f);
+            foreach (var (_, decal) in _decals.GetDecalsIntersecting(templateMapUid, bounds))
             {
-                EnsureComp<DecalGridComponent>(targetMapUid);
+                // Decals sit by their bottom-left corner, so the sprite center is what gets turned.
+                var position = ToBuffer(decal.Coordinates + half - room.Offset, anchor, angle) - half;
+                var decalAngle = (decal.Angle + angle).Reduced();
 
-                foreach (var (_, decal) in _decals.GetDecalsIntersecting(templateMapUid, bounds))
-                {
-                    var position = Vector2.Transform(decal.Coordinates + targetGrid.TileSizeHalfVector - roomCenter, roomTransform);
-                    position -= targetGrid.TileSizeHalfVector;
+                if (decalAngle.Equals(Math.PI))
+                    position += new Vector2(-1f / 32f, 1f / 32f);
+                else if (decalAngle.Equals(-Math.PI / 2f) || decalAngle.Equals(Math.PI * 1.5f))
+                    position += new Vector2(-1f / 32f, 0f);
+                else if (decalAngle.Equals(Math.PI / 2f))
+                    position += new Vector2(0f, 1f / 32f);
 
-                    if (!clearExisting && reservedTiles?.Contains(position.Floored()) == true)
-                        continue;
+                var i = buffer.Index(position.Floored());
+                if (i < 0)
+                    continue;
 
-                    var angle = (decal.Angle + finalRoomRotation).Reduced();
-
-                    if (angle.Equals(Math.PI))
-                    {
-                        position += new Vector2(-1f / 32f, 1f / 32f);
-                    }
-                    else if (angle.Equals(-Math.PI / 2f))
-                    {
-                        position += new Vector2(-1f / 32f, 0f);
-                    }
-                    else if (angle.Equals(Math.PI / 2f))
-                    {
-                        position += new Vector2(0f, 1f / 32f);
-                    }
-                    else if (angle.Equals(Math.PI * 1.5f))
-                    {
-                        position += new Vector2(-1f / 32f, 0f);
-                    }
-
-                    var tilePos = position.Floored();
-
-                    if (!_maps.TryGetTileRef(targetMapUid, targetGrid, tilePos, out var tileRef) || tileRef.Tile.IsEmpty)
-                    {
-                        _maps.SetTile(targetMapUid, targetGrid, tilePos, _tile.GetVariantTile((ContentTileDefinition)_tileDefManager[FallbackTileId], _random.Next()));
-                    }
-
-                    var result = _decals.TryAddDecal(
-                        decal.Id,
-                        new EntityCoordinates(targetMapUid, position),
-                        out _,
-                        decal.Color,
-                        angle,
-                        decal.ZIndex,
-                        decal.Cleanable);
-
-                    DebugTools.Assert(result);
-                }
+                level.AddDecal(i, new CEEnvironsDecal(decal.Id, position, decal.Color, decalAngle, decal.ZIndex, decal.Cleanable));
             }
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Room tile offset turned by <paramref name="rotation"/> quarter turns counter-clockwise.
+    /// </summary>
+    public static Vector2i RotateTile(Vector2i v, int rotation)
+    {
+        return ((rotation % 4 + 4) % 4) switch
+        {
+            1 => new Vector2i(-v.Y, v.X),
+            2 => new Vector2i(-v.X, -v.Y),
+            3 => new Vector2i(v.Y, -v.X),
+            _ => v,
+        };
+    }
+
+    /// <summary>
+    /// Maps a position relative to the room's origin tile corner into the buffer, turning around the origin tile center.
+    /// </summary>
+    private static Vector2 ToBuffer(Vector2 local, Vector2i anchor, Angle angle)
+    {
+        var half = new Vector2(0.5f, 0.5f);
+        return anchor + half + angle.RotateVec(local - half);
     }
 
     private MapId GetOrCreateTemplate(ResPath atlasPath)

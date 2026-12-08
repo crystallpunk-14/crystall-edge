@@ -1,0 +1,177 @@
+# Plants growing in the wildlands.
+
+# Lone glowing mushrooms scattered thinly under any roof, mostly the caves.
+- type: environsModifier
+  id: Lumishrooms
+  steps:
+  - !type:Scatter
+    entity: CEPlantLumishroomGrown
+    count:
+      min: 300
+      max: 300
+    mask: &lumishroomSoil
+    - !type:RoofedMask
+    - !type:TileMask # same soils as CEPlantBaseFungalType, other tiles reject the plant
+      tiles:
+      - CEDirt
+      - CEMycelium
+      - CEMyceliumLight
+
+# A mycelium patch in the caves with fly agarics and chanterelles growing around its point.
+- type: environsModifier
+  id: MushroomGrove
+  points:
+  - id: grove
+    area: !type:RingArea
+      minRadius: 40
+      maxRadius: 100
+  steps:
+  - !type:AtPoint
+    phase: Biome
+    point: grove
+    minLevel: -2 # caves only: the mushrooms feed on darkness
+    maxLevel: 0
+    steps:
+    - !type:NoiseTiles # mycelium patch over any existing floor
+      size: &groveSize 100, 100
+      distanceConfig: &groveDistance !type:EuclideanSquaredDistance
+        blendWeight: 0.7
+      mask: &groveFloor
+      - !type:LandMask
+      - !type:EmptyMask
+      fill:
+      - tile: CEMycelium
+        threshold: 0.7
+        noise: &groveNoise
+          frequency: 0.08
+          noiseType: OpenSimplex2
+          fractalType: FBm
+          octaves: 3
+    - !type:NoiseTiles # same noise, higher threshold: richer mycelium in the middle
+      size: *groveSize
+      distanceConfig: *groveDistance
+      mask: *groveFloor
+      fill:
+      - tile: CEMyceliumLight
+        threshold: 0.8
+        noise: *groveNoise
+  # Rarer fly agarics first, so the chanterelles don't crowd them out.
+  - !type:Fill
+    minLevel: -2
+    maxLevel: 0
+    entity: CEPlantAgaricGrown
+    mask:
+    - &groveArea !type:RadiusMask
+      point: grove
+      radius: 45
+      noiseAmplitude: 6
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.1
+        octaves: 2
+    - !type:NoiseMask
+      seed: 101
+      threshold: 0.6
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.12
+        octaves: 2
+    - !type:LandMask
+    - !type:EmptyMask
+  - !type:Fill
+    minLevel: -2
+    maxLevel: 0
+    entity: CEPlantChanterelleGrown
+    mask:
+    - *groveArea
+    - !type:NoiseMask
+      seed: 202
+      threshold: 0.45
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.12
+        octaves: 2
+    - !type:LandMask
+    - !type:EmptyMask
+
+# One patch of frost-hardy berry bushes breaking through the snow.
+- type: environsModifier
+  id: SilverNeedles
+  points:
+  - id: needleField
+    area: !type:RingArea
+      minRadius: 40
+      maxRadius: 100
+  steps:
+  - !type:Fill
+    entity: CEPlantSilverNeedleGrown
+    mask:
+    - !type:RadiusMask
+      point: needleField
+      radius: 35
+      noiseAmplitude: 6
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.1
+        octaves: 2
+    - !type:NoiseMask
+      seed: 303
+      threshold: 0.62
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.12
+        octaves: 2
+    - !type:TileMask
+      tiles:
+      - CESnow
+      - CESnowDeep
+      - CESnowDeepDeep
+    - !type:EmptyMask
+
+# A few small glades of fully grown radiating bushes under the open sky.
+- type: environsModifier
+  id: EnergyIvy
+  points:
+  - id: ivyGlade
+    count:
+      min: 2
+      max: 3
+    minDistance: 30
+    area: !type:RingArea
+      minRadius: 40
+      maxRadius: 100
+  steps:
+  - !type:Scatter
+    entity: CEPlantEnergyIvyGrown
+    count: # shared by all glades
+      min: 20
+      max: 27
+    mask:
+    - !type:RadiusMask
+      point: ivyGlade
+      radius: 4
+    - !type:RoofedMask
+      inverted: true # the ivy feeds on light
+    - !type:TileMask # same soils as CEPlantEnergyIvy, other tiles reject the plant
+      tiles:
+      - CEGrass
+      - CEGrassLight
+      - CEGrassTall
+      - CEGrassBlood
+      - CEGrassLightBlood
+      - CEGrassTallBlood
+      - CEGrassAutumn
+      - CEGrassAutumnLight
+      - CEGrassAutumnTall
+      - CEDirt
+      - CEDirtSeedbed
+      - CESnow
+      - CESnowDeep
+      - CESnowDeepDeep
+      - CEMycelium
+      - CEMyceliumLight

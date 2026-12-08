@@ -5,7 +5,7 @@ namespace Content.Server._CE.Procedural.Generation.Points;
 
 /// <summary>
 /// Named set of positions rolled once per generation run and shared by every layer and level through
-/// <see cref="CEProceduralGenerationContext.Points"/> — e.g. where a sub-biome sits, identical on every z-level.
+/// <see cref="Environs.CEEnvironsContext.Points"/> — e.g. where a sub-biome sits, identical on every z-level.
 /// </summary>
 [DataDefinition]
 public sealed partial class CEProceduralPoint
@@ -36,7 +36,7 @@ public sealed partial class CEProceduralPoint
     /// <summary>
     /// Resolves <paramref name="points"/> in declaration order into absolute tile positions around
     /// <paramref name="center"/>. <paramref name="taken"/> carries positions across calls so later points keep
-    /// <see cref="MinDistance"/> from earlier ones; a candidate outside <paramref name="region"/> is rerolled.
+    /// <see cref="MinDistance"/> from earlier ones; a candidate <paramref name="allowed"/> rejects is rerolled.
     /// A position that finds no valid spot is dropped.
     /// </summary>
     public static Dictionary<string, List<Vector2i>> Resolve(
@@ -44,7 +44,7 @@ public sealed partial class CEProceduralPoint
         Vector2i center,
         int seed,
         List<Vector2i> taken,
-        CEProceduralRegion? region = null)
+        Func<Vector2i, bool>? allowed = null)
     {
         IRobustRandom random = new RobustRandom();
         random.SetSeed(seed);
@@ -64,7 +64,7 @@ public sealed partial class CEProceduralPoint
                 for (var attempt = 0; attempt < MaxAttempts; attempt++)
                 {
                     var candidate = center + point.Area.Sample(random);
-                    if (region?.Contains(candidate) == false || !point.IsClear(candidate, taken))
+                    if (allowed?.Invoke(candidate) == false || !point.IsClear(candidate, taken))
                         continue;
 
                     positions.Add(candidate);

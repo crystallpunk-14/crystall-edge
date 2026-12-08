@@ -1,0 +1,111 @@
+# Landscape features of the wildlands.
+
+# Winding water streams cut through floor and rock of the deepest caves, before any resources.
+- type: environsModifier
+  id: UndergroundRivers
+  steps:
+  - !type:Fill
+    phase: Biome
+    maxLevel: -2
+    entity: CEWaterFloorEntity
+    mask:
+    - !type:LandMask
+    - !type:NoiseMask
+      threshold: 0.85 # lower = wider rivers
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.012 # higher = more rivers
+        octaves: 1
+
+# Chromium slime sits on top of the river water.
+- type: environsModifier
+  id: ChromiumSlime
+  steps:
+  - !type:Scatter
+    entity: CEGatherableChromiumSlime
+    per: 50
+    perStdDev: 10
+    stack: true
+    mask:
+    - !type:EntityMask
+      entities:
+      - CEWaterFloorEntity
+
+# Holes through the floor into the caves, away from the city, on the surface and the first cave level.
+- type: environsModifier
+  id: CaveEntrances
+  steps:
+  - !type:Holes
+    minLevel: -1
+    maxLevel: 0
+    threshold: 0.6
+    noise:
+      noiseType: OpenSimplex2
+      fractalType: FBm
+      frequency: 0.035
+      octaves: 2
+      lacunarity: 2
+      gain: 0.5
+    mask:
+    - !type:RadiusMask
+      inverted: true
+      radius: 70
+
+# A dragon skeleton, scattered spines and bone remains around one self-placed point.
+- type: environsModifier
+  id: Boneyard
+  points:
+  - id: boneyard
+    area: !type:RingArea
+      minRadius: 50
+      maxRadius: 110
+  steps:
+  # Big bones first, so the remains flow around them.
+  - !type:Rooms
+    pool:
+    - DragonSkeleton
+    mask:
+    - &boneyardArea !type:RadiusMask
+      point: boneyard
+      radius: 40
+      noiseAmplitude: 5
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.1
+        octaves: 2
+    - !type:RockMask # only rock blocks the skeleton; trees and other clutter get cleared
+      inverted: true
+  - !type:Scatter
+    entity: CEBoneSpine
+    count:
+      min: 5
+      max: 10
+    mask:
+    - *boneyardArea
+  - !type:Fill
+    entity: CEBaseBoneRemains
+    mask:
+    - *boneyardArea
+    - !type:NoiseMask
+      threshold: 0.4
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.08
+        octaves: 3
+    - !type:LandMask
+    - !type:EmptyMask
+
+# Walls of wooden buildings worn into frames.
+- type: environsModifier
+  id: DecayedWoodenWalls
+  steps:
+  - !type:Replace
+    from:
+      components:
+      - WallReplacementMarker
+    to: CEWallFrameWooden
+    per: 50
+    perStdDev: 10
