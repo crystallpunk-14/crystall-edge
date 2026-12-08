@@ -1,5 +1,5 @@
 using Content.Shared.Physics;
-using Content.Shared.Tag;
+using Content.Shared.Wall;
 using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
 
@@ -11,11 +11,8 @@ namespace Content.Server._CE.Procedural.Environs.Buffer;
 /// </summary>
 public sealed class CEEnvironsBuffer
 {
-    private static readonly ProtoId<TagPrototype> RockTag = "Wall";
-
     private readonly IPrototypeManager _proto;
     private readonly IComponentFactory _compFactory;
-    private readonly TagSystem _tags;
     private readonly Dictionary<string, CEEnvironsEntityInfo> _info = new();
 
     /// <summary>
@@ -41,11 +38,10 @@ public sealed class CEEnvironsBuffer
     /// </summary>
     public float[]? Shore;
 
-    public CEEnvironsBuffer(Box2i bounds, IPrototypeManager proto, IComponentFactory compFactory, TagSystem tags)
+    public CEEnvironsBuffer(Box2i bounds, IPrototypeManager proto, IComponentFactory compFactory)
     {
         _proto = proto;
         _compFactory = compFactory;
-        _tags = tags;
         Origin = bounds.BottomLeft;
         Width = bounds.Width;
         Height = bounds.Height;
@@ -120,7 +116,7 @@ public sealed class CEEnvironsBuffer
                 }
             }
 
-            var rock = entity.TryGetComponent<TagComponent>(out var tags, _compFactory) && _tags.HasTag(tags, RockTag);
+            var rock = entity.TryGetComponent<WallComponent>(out _, _compFactory);
             info = new CEEnvironsEntityInfo(solid, rock);
         }
 
@@ -138,6 +134,6 @@ public sealed class CEEnvironsBuffer
 }
 
 /// <summary>
-/// What generation needs to know about an entity prototype. Solid blocks walking; rock is a wall the landscape keeps.
+/// What generation needs to know about an entity prototype. Solid blocks walking; rock is any wall, which the landscape keeps.
 /// </summary>
 public readonly record struct CEEnvironsEntityInfo(bool Solid, bool Rock);

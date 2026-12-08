@@ -1,4 +1,4 @@
-# Landscape features of the wildlands.
+# Landscape features outside the city.
 
 # Winding water streams cut through floor and rock of the deepest caves, before any resources.
 - type: environsModifier
@@ -11,7 +11,7 @@
     mask:
     - !type:LandMask
     - !type:NoiseMask
-      threshold: 0.85 # lower = wider rivers
+      threshold: 0.9 # lower = wider rivers
       noise:
         noiseType: OpenSimplex2
         fractalType: FBm

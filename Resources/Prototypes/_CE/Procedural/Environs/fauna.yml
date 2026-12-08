@@ -1,4 +1,4 @@
-# Creatures of the wildlands. They sleep until a player comes near, so a full map of them costs nothing while unvisited.
+# Creatures outside the city. They sleep until a player comes near, so a full map of them costs nothing while unvisited.
 
 # Lone shadow eaters over every level.
 - type: environsModifier

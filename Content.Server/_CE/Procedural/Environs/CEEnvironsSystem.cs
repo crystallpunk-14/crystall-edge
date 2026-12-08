@@ -14,7 +14,6 @@ using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Decals;
 using Content.Shared.Maps;
-using Content.Shared.Tag;
 using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
@@ -42,14 +41,13 @@ public sealed partial class CEEnvironsSystem : EntitySystem
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private CEDungeonSystem _dungeon = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private TagSystem _tags = default!;
 
     [SubscribeLocalEvent(after: [typeof(CEZLevelsSystem)])]
     private void OnStationPostInit(Entity<CEStationEnvironsComponent> ent, ref StationPostInitEvent args)
     {
-        if (!_cfg.GetCVar(CCVars.CEWildlandsEnabled))
+        if (!_cfg.GetCVar(CCVars.CEEnvironsEnabled))
         {
-            Log.Info($"Environs generation disabled by {CCVars.CEWildlandsEnabled.Name}, skipping {ToPrettyString(ent)}.");
+            Log.Info($"Environs generation disabled by {CCVars.CEEnvironsEnabled.Name}, skipping {ToPrettyString(ent)}.");
             return;
         }
 
@@ -61,7 +59,7 @@ public sealed partial class CEEnvironsSystem : EntitySystem
             return;
         }
 
-        var seed = _cfg.GetCVar(CCVars.CEWildlandsSeed);
+        var seed = _cfg.GetCVar(CCVars.CEEnvironsSeed);
         if (seed == 0)
             seed = _random.Next();
 
@@ -215,7 +213,7 @@ public sealed partial class CEEnvironsSystem : EntitySystem
         }
 
         // One cell of margin lets the city fill walk all the way around the city.
-        var buffer = new CEEnvironsBuffer(new Box2i(min - Vector2i.One, max + Vector2i.One), _proto, _compFactory, _tags);
+        var buffer = new CEEnvironsBuffer(new Box2i(min - Vector2i.One, max + Vector2i.One), _proto, _compFactory);
         foreach (var (z, map) in maps)
         {
             StampCity(buffer.AddLevel(z, map));
