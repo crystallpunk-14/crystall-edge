@@ -42,4 +42,10 @@ public sealed partial class CEDungeonRoom3DPrototype : IPrototype
     /// </summary>
     [DataField]
     public float Weight = 1f;
+
+    /// <summary>
+    /// The role this room can play in a dungeon. Rooms without one are only placed on their own.
+    /// </summary>
+    [DataField]
+    public ProtoId<CERoomTypePrototype>? RoomType;
 }
