@@ -56,6 +56,12 @@
         direction: West
         rotateWithEntity: true
         nodeGroupID: Apc
+  # The coil must draw a trickle of power: the solver reports a battery network with no load as unpowered,
+  # so without it the relay can't tell that its coil network has a source.
+  - type: PowerConsumer
+    voltage: Apc
+    node: coil
+    drawRate: 0.01
   - type: CERelay
   - type: CEPackable
     result: CERelayItem
