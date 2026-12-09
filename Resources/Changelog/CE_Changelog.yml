@@ -2213,3 +2213,12 @@
   id: 1181
   time: '2026-12-08T23:14:26.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/636
+- author: TheShuEd
+  changes:
+  - message: Added pressure plates!
+    type: Add
+  - message: Added power relays!
+    type: Add
+  id: 1182
+  time: '2026-12-09T20:03:30.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/637
