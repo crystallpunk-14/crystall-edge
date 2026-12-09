@@ -103,6 +103,28 @@
     proto: CEClothingBackSatchel
 
 - type: tradeOffer
+  id: BuyClothingBackBackpackGiant
+  list: General
+  category: TradeAccessories
+  chance: 0.3
+  stock: 1, 2
+  bonus: 25
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingBackBackpackGiant
+
+- type: tradeOffer
+  id: BuyClothingBackSatchelGiant
+  list: General
+  category: TradeAccessories
+  chance: 0.3
+  stock: 1, 2
+  bonus: 25
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingBackSatchelGiant
+
+- type: tradeOffer
   id: BuySafeFallingAmulet
   list: General
   category: TradeAccessories

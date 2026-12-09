@@ -75,3 +75,64 @@
       CECloth: 50 # 40u CECloth (8x10u) + 10u CEString ~~~ 15 additional coppers
       # Cost: (15×1.2) + (6×2) = 18 + 12 = 30 copper coins
 
+
+- type: entity
+  parent: CEClothingBackSatchelBase
+  id: CEClothingBackSatchelGiant
+  name: giant satchel
+  description: An enormous leather satchel stuffed with pockets and straps. Holds many times more items, but is incredibly awkward to carry.
+  components:
+  - type: Clothing
+    slots:
+    - back
+    equipDelay: 2
+    unequipDelay: 2.5
+  - type: Sprite
+    sprite: _CE/Clothing/Back/Generic/satchel_giant.rsi
+  - type: Storage
+    grid: # 64
+    - 0,0,0,3 # 1x4=4
+    - 2,1,5,3 # 4x3=12
+    - 7,0,14,3 # 8x4=32
+    - 16,1,19,3 # 4x3=12
+    - 21,0,21,3 # 1x4=4
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: PhysicalComposition
+    materialComposition:
+      CELeather: 30 # x2 of the regular satchel
+      CEIron: 12
+      CECloth: 100
+      # Cost: (30×1.2) + (12×2) = 36 + 24 = 60 copper coins
+
+- type: entity
+  parent: CEClothingBackBackpackBase
+  id: CEClothingBackBackpackGiant
+  name: giant backpack
+  description: An enormous leather backpack with pockets on every side. Holds many times more items, but is incredibly awkward to carry.
+  components:
+  - type: Clothing
+    slots:
+    - back
+    equipDelay: 2
+    unequipDelay: 2.5
+  - type: Sprite
+    sprite: _CE/Clothing/Back/Generic/backpack_giant.rsi
+  - type: Storage
+    grid: # 48
+    - 0,0,11,3 # 12x4=48
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: PhysicalComposition
+    materialComposition:
+      CELeather: 36 # x2 of the regular backpack
+      CEIron: 4
+      # Cost: (36×1.2) + (4×2) = 43.2 + 8 = ~51 copper coins
