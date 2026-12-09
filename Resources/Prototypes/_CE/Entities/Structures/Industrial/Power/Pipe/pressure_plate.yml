@@ -1,0 +1,83 @@
+- type: entity
+  id: CEPressurePlate
+  parent: CEPipeBase
+  name: pressure plate
+  description: A plate that closes the mana pipe while something stands on it, and opens it again when the weight is gone.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: InteractionOutline
+  - type: PlacementReplacement
+    key: pipe_medium
+  - type: Icon
+    sprite: _CE/Structures/Industrial/pressing_plate.rsi
+    state: base
+  - type: Sprite
+    snapCardinals: true
+    drawdepth: ThinWire
+    layers:
+    - sprite: _CE/Structures/Industrial/pressing_plate.rsi
+      state: base
+      map: ["plate"]
+  - type: GenericVisualizer
+    visuals:
+      enum.CEToggleableCableVisuals.Enabled:
+        plate:
+          True: { state: pressed }
+          False: { state: base }
+  # Sensor only: it just detects what stands on the tile, the same mask the conveyor belt uses.
+  - type: Fixtures
+    fixtures:
+      plate:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        layer:
+        - ConveyorMask
+  - type: NodeContainer
+    nodes:
+      center:
+        !type:CEConnectorCenterNode
+        nodeGroupID: Apc
+        active: false
+      north:
+        !type:CEConnectorEdgeNode
+        direction: North
+        nodeGroupID: Apc
+      south:
+        !type:CEConnectorEdgeNode
+        direction: South
+        nodeGroupID: Apc
+      east:
+        !type:CEConnectorEdgeNode
+        direction: East
+        nodeGroupID: Apc
+      west:
+        !type:CEConnectorEdgeNode
+        direction: West
+        nodeGroupID: Apc
+  - type: CEPressurePlate
+    pressSound:
+      path: /Audio/Machines/button.ogg
+      params:
+        pitch: 0.75
+    releaseSound:
+      path: /Audio/Machines/button.ogg
+      params:
+        pitch: 1
+  - type: CEPackable
+    result: CEPressurePlateItem
+    qualities: [ CEMatterManipulation ]
+    delay: 0.5
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

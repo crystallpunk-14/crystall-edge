@@ -424,3 +424,22 @@
   heatCapacity: 10000
   deconstructTools: [ Prying ]
   itemDrop: CEFloorTileMarbleBig
+
+- type: tile
+  editorHidden: false
+  id: CEReinforcedPlates
+  name: ce-tiles-reinforced-plates
+  sprite: /Textures/_CE/Tiles/reinforced_plates.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: CEBrassPlating
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepHull
+  heatCapacity: 10000
+  deconstructTools: [ CEMatterManipulation ]
+  itemDrop: CEBrassSheet1

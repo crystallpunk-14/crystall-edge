@@ -1,0 +1,13 @@
+- type: stack
+  id: CERelay
+  name: ce-stack-relay
+  spawn: CERelayItem
+  icon: { sprite: _CE/Structures/Industrial/relay.rsi, state: item }
+  maxCount: 10
+
+- type: stack
+  id: CERelayNC
+  name: ce-stack-relay-nc
+  spawn: CERelayNCItem
+  icon: { sprite: _CE/Structures/Industrial/relay.rsi, state: item }
+  maxCount: 10

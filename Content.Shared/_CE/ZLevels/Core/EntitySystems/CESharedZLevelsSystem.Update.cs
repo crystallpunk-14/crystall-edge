@@ -171,8 +171,8 @@ public abstract partial class CESharedZLevelsSystem
             if (entity.Comp2.BodyStatus != targetStatus)
             {
                 _physicsSystem.SetBodyStatus(entity, entity.Comp2, targetStatus);
-                var statusEv = new CEZBodyStatusChangedEvent(targetStatus);
-                RaiseLocalEvent(entity, ref statusEv);
+                var statusEv = new CEZBodyStatusChangedEvent(entity, targetStatus);
+                RaiseLocalEvent(entity, ref statusEv, broadcast: true);
             }
         }
 
@@ -199,7 +199,8 @@ public abstract partial class CESharedZLevelsSystem
 }
 
 /// <summary>
-/// Raised directed on an entity when its BodyStatus changes due to Z-physics height sync.
+/// Raised on an entity when its BodyStatus changes due to Z-physics height sync.
+/// Also broadcast, so systems can listen to it without claiming a component subscription.
 /// </summary>
 [ByRefEvent]
-public readonly record struct CEZBodyStatusChangedEvent(BodyStatus NewStatus);
+public readonly record struct CEZBodyStatusChangedEvent(EntityUid Entity, BodyStatus NewStatus);

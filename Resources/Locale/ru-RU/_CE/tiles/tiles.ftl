@@ -39,6 +39,7 @@ ce-tiles-mycelium-light = густой мицелий
 ce-tiles-foundation = фундамент
 ce-tiles-dirt-seedbed = земляная грядка
 ce-tiles-glass = стеклянный пол
+ce-tiles-reinforced-plates = укреплённые пластины
 ce-tiles-roof = черепица
 ce-tiles-concrete = бетон
 ce-tiles-concrete-bricks = бетонная кладка

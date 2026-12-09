@@ -91,7 +91,7 @@ public abstract partial class CESharedMurkSystem
 
         return true;
     }
-    private float GetDissolvingModifier(EntityUid uid)
+    public float GetDissolvingModifier(EntityUid uid)
     {
         if (!_statusEffects.TryEffectsWithComp<CEMurkDissolvingModifierComponent>(uid, out var effects))
             return 1f;

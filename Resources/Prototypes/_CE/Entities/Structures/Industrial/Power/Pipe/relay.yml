@@ -1,0 +1,118 @@
+# Faces south at rotation 0: the coil is on the back (north) side, the contacts are on the left and right.
+# The entity is rotated when it is placed, rotating it afterwards doesn't rebuild its nodes.
+- type: entity
+  id: CERelay
+  parent: CEPipeBase
+  name: relay
+  description: Closes its contacts while the pipe on its back side carries energy. The output side does not feed back into the controlling pipe.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: InteractionOutline
+  - type: PlacementReplacement
+    key: pipe_medium
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Physics
+    canCollide: false
+  - type: Icon
+    sprite: _CE/Structures/Industrial/relay.rsi
+    state: base
+  - type: Sprite
+    drawdepth: ThinWire
+    layers:
+    - sprite: _CE/Structures/Industrial/relay.rsi
+      state: base
+    - sprite: _CE/Structures/Industrial/relay.rsi
+      state: lamp_on
+      shader: unshaded
+      visible: false
+      map: ["lamp"]
+  - type: GenericVisualizer
+    visuals:
+      enum.CERelayVisuals.Energized:
+        lamp:
+          True: { visible: true }
+          False: { visible: false }
+  - type: NodeContainer
+    nodes:
+      center:
+        !type:CEConnectorCenterNode
+        nodeGroupID: Apc
+        active: false
+      coil:
+        !type:CEConnectorEdgeNode
+        direction: North
+        rotateWithEntity: true
+        switched: false
+        nodeGroupID: Apc
+      contactA:
+        !type:CEConnectorEdgeNode
+        direction: East
+        rotateWithEntity: true
+        nodeGroupID: Apc
+      contactB:
+        !type:CEConnectorEdgeNode
+        direction: West
+        rotateWithEntity: true
+        nodeGroupID: Apc
+  # The coil must draw a trickle of power: the solver reports a battery network with no load as unpowered,
+  # so without it the relay can't tell that its coil network has a source.
+  - type: PowerConsumer
+    voltage: Apc
+    node: coil
+    drawRate: 0.01
+  - type: CERelay
+  - type: CEPackable
+    result: CERelayItem
+    qualities: [ CEMatterManipulation ]
+    delay: 0.5
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  id: CERelayNC
+  parent: CERelay
+  name: inverting relay
+  description: Closes its contacts while the pipe on its back side carries NO energy.
+  suffix: Normally closed
+  components:
+  - type: NodeContainer
+    nodes:
+      center:
+        !type:CEConnectorCenterNode
+        nodeGroupID: Apc
+        active: true
+      coil:
+        !type:CEConnectorEdgeNode
+        direction: North
+        rotateWithEntity: true
+        switched: false
+        nodeGroupID: Apc
+      contactA:
+        !type:CEConnectorEdgeNode
+        direction: East
+        rotateWithEntity: true
+        nodeGroupID: Apc
+      contactB:
+        !type:CEConnectorEdgeNode
+        direction: West
+        rotateWithEntity: true
+        nodeGroupID: Apc
+  - type: CERelay
+    normallyClosed: true
+  - type: CEPackable
+    result: CERelayNCItem
+    qualities: [ CEMatterManipulation ]
+    delay: 0.5
