@@ -13,15 +13,10 @@
   - type: Icon
     sprite: _CE/Structures/Industrial/pressing_plate.rsi
     state: base
-  # Layer 0 is the pipe connections drawn underneath, layer 1 is the plate itself.
-  - type: CEPipeVisualizer
-    statePrefix: pipe_
   - type: Sprite
     snapCardinals: true
     drawdepth: ThinWire
     layers:
-    - sprite: _CE/Structures/Industrial/Power/Pipes/medium_flat.rsi
-      state: pipe_0
     - sprite: _CE/Structures/Industrial/pressing_plate.rsi
       state: base
       map: ["plate"]
