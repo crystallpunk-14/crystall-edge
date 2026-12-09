@@ -35,7 +35,7 @@ public sealed partial class CEMurkDissolvingSystem : EntitySystem
     /// <summary>
     /// Time out of the murk before stepping back in counts again, so walking the edge doesn't spam it.
     /// </summary>
-    private static readonly TimeSpan EntryRearm = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan EntryRearm = TimeSpan.FromSeconds(30);
 
     private CEMurkDissolvingOverlay _overlay = default!;
     private EntityUid? _viewer;
@@ -85,7 +85,12 @@ public sealed partial class CEMurkDissolvingSystem : EntitySystem
             || dissolving.Converted)
             return false;
 
-        return _murk.InMurk(uid) || _murk.OutsideBoundary(uid);
+        // Beyond the boundary immunity doesn't help, so the warning stays there.
+        if (_murk.OutsideBoundary(uid))
+            return true;
+
+        // Immune bodies don't dissolve, so the murk has nothing to greet them with.
+        return _murk.InMurk(uid) && _murk.GetDissolvingModifier(uid) > 0f;
     }
 
     private void OnEnteredMurk(EntityUid viewer)
