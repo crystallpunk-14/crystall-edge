@@ -2875,6 +2875,9 @@ ent-CEHandTeleporterAdminRift = разлом
 ent-CESafeFallingAmulet = амулет экстренной левитации
     .desc = An essential piece of everyday equipment for residents of the flying islands. Worn on the belt, it spends a quarter of its charge to soften a dangerous fall or catch you above the abyss. Recharge it on a charging platform.
 
+ent-CEManaStorageAmulet = амулет хранилища маны
+    .desc = Очень ёмкое и дорогое хранилище маны, с функцией восстановления маны носителя. Безопасен и полезен для тех, кто способен колдовать.
+
 ent-CEVoiceDistortionAmulet = амулет искажения голоса
     .desc = Теневая безделушка из Мрака. Если надеть её на пояс, она искажает голос носителя до неузнаваемости.
 

@@ -1,0 +1,52 @@
+- type: entity
+  id: CEZLevelStairsMarbleBase
+  abstract: true
+  name: marble stairs
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Architecture/Stairs/marble.rsi
+  - type: Damageable
+    damageModifierSet: CERockStructural
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/break_stone.ogg
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEStoneBlock1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent:
+  - CEZLevelStairsBase
+  - CEZLevelStairsMarbleBase
+  id: CEZLevelStairsMarble
+  name: marble stairs
+
+- type: entity
+  parent:
+  - CEZLevelStairsCornerBase
+  - CEZLevelStairsMarbleBase
+  id: CEZLevelStairsMarbleCorner
+  name: marble stairs
+  suffix: Corner
+
+- type: entity
+  parent:
+  - CEZLevelStairsCornerInnerBase
+  - CEZLevelStairsMarbleBase
+  id: CEZLevelStairsMarbleCornerInner
+  name: marble stairs
+  suffix: Inner Corner

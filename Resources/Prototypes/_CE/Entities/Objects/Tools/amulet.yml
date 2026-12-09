@@ -44,6 +44,50 @@
     price: 50
 
 - type: entity
+  id: CEManaStorageAmulet
+  parent: BaseItem
+  name: mana storage amulet
+  description: A very capacious and expensive mana storage that restores the mana of its wearer. Safe and useful for those who can cast spells.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _CE/Objects/Tools/mana_storage_amulet.rsi
+    layers:
+    - state: icon
+    - state: unshaded
+      shader: unshaded
+      visible: false
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BatteryVisuals.State:
+        enum.PowerDeviceVisualLayers.Powered:
+          Full: { visible: true }
+          Neither: { visible: true }
+          Empty: { visible: false }
+  - type: BatteryVisuals
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
+  - type: Battery
+    maxCharge: 300
+    startingCharge: 0
+  - type: ExaminableBattery
+  - type: CEBatteryTransferClothing
+    rate: 5
+  - type: Clothing
+    equipDelay: 0.25
+    unequipDelay: 0.25
+    quickEquip: false
+    equipWhileMoving: true
+    slots:
+    - BELT
+  - type: StaticPrice
+    price: 150
+
+- type: entity
   id: CEVoiceDistortionAmulet
   parent: BaseItem
   name: voice distortion amulet
