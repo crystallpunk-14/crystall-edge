@@ -14,7 +14,8 @@ public sealed partial class CEBatteryTransferClothingSystem : EntitySystem
     private void OnMapInit(Entity<CEBatteryTransferClothingComponent> ent, ref MapInitEvent args)
     {
         // A battery spawned empty never leaves its default state, which breaks BatteryVisuals
-        _battery.UpdateState(ent.Owner);
+        if (_batteryQuery.TryComp(ent, out var battery))
+            _battery.UpdateState((ent.Owner, battery));
     }
 
     public override void Update(float frameTime)
