@@ -38,6 +38,7 @@ ce-tiles-mycelium-light = dense mycelium
 ce-tiles-foundation = foundation
 ce-tiles-dirt-seedbed = dirt seedbed
 ce-tiles-glass = glass floor
+ce-tiles-reinforced-plates = reinforced plates
 ce-tiles-roof = roof tile
 ce-tiles-concrete = concrete
 ce-tiles-concrete-bricks = brick concrete
