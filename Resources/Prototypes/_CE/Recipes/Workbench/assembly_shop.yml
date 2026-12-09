@@ -956,6 +956,36 @@
   resultCount: 2
 
 - type: workbenchRecipe
+  id: Relay
+  parent: BaseAssemblyShopRecipe
+  category: Tools
+  craftTime: 1.0
+  requirements:
+  - !type:StackResource
+    stack: CEIronSheet
+    count: 2
+  - !type:StackResource
+    stack: CEBrassRod
+    count: 2
+  result: CERelayItem
+  resultCount: 2
+
+- type: workbenchRecipe
+  id: RelayNC
+  parent: BaseAssemblyShopRecipe
+  category: Tools
+  craftTime: 1.0
+  requirements:
+  - !type:StackResource
+    stack: CEIronSheet
+    count: 2
+  - !type:StackResource
+    stack: CEBrassRod
+    count: 2
+  result: CERelayNCItem
+  resultCount: 2
+
+- type: workbenchRecipe
   id: Isolator
   parent: BaseAssemblyShopRecipe
   category: Tools

@@ -7,3 +7,12 @@ public enum CEPowerConsumerVisuals : byte
 {
     Active,
 }
+
+[Serializable, NetSerializable]
+public enum CERelayVisuals : byte
+{
+    /// <summary>
+    /// Bool: the relay coil is powered.
+    /// </summary>
+    Energized,
+}

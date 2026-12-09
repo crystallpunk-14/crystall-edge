@@ -13,6 +13,32 @@ public sealed partial class CEConnectorEdgeNode : Node
     [DataField(required: true)]
     public Direction Direction = Direction.Invalid;
 
+    /// <summary>
+    /// If true, <see cref="Direction"/> is turned by the rotation of the entity, so one prototype can be placed facing any way.
+    /// The entity rotation is read when the node group is built: rotate the entity only before it is anchored.
+    /// </summary>
+    [DataField]
+    public bool RotateWithEntity;
+
+    /// <summary>
+    /// If false, a <see cref="CEConnectorCenterNode"/> on this tile never links this node to the other edges.
+    /// Used by things that sense a network, like a relay coil, instead of passing power through.
+    /// </summary>
+    [DataField]
+    public bool Switched = true;
+
+    /// <summary>
+    /// The world direction this node faces.
+    /// </summary>
+    public Direction GetDirection(IEntityManager entMan)
+    {
+        if (!RotateWithEntity || Direction == Direction.Invalid)
+            return Direction;
+
+        var rotation = entMan.GetComponent<TransformComponent>(Owner).LocalRotation;
+        return (Direction.ToAngle() + rotation).GetCardinalDir();
+    }
+
     public override IEnumerable<Node> GetReachableNodes(Entity<TransformComponent> xform,
         EntityQuery<NodeContainerComponent> nodeQuery,
         EntityQuery<TransformComponent> xformQuery,
@@ -31,24 +57,27 @@ public sealed partial class CEConnectorEdgeNode : Node
         // If a cable isolator is facing this direction (on our tile) or facing back at us
         // (on the neighbor tile), the connection across that direction is severed.
         var blocked = false;
+        var facing = GetDirection(entMan);
         List<(Direction, Node)> nodeDirs = new();
 
         foreach (var (dir, node) in NodeHelpers.GetCardinalNeighborNodes(nodeQuery, gridEnt, gridIndex, mapSystem))
         {
-            if (node is CableNode && Direction == dir)
+            if (node is CableNode && facing == dir)
             {
                 nodeDirs.Add((dir, node));
             }
 
-            if (node is CEConnectorCenterNode center && center.Active && (dir == Direction || dir == Direction.Invalid))
+            // Own-tile center is the switch between the edges, an unswitched edge never joins it.
+            if (node is CEConnectorCenterNode center && center.Active
+                && (dir == facing || (dir == Direction.Invalid && Switched)))
                 nodeDirs.Add((dir, node));
 
             if (node is CableTerminalNode)
             {
                 var terminalDir = xformQuery.GetComponent(node.Owner).LocalRotation.GetCardinalDir();
-                if (dir == Direction.Invalid && terminalDir == Direction)
+                if (dir == Direction.Invalid && terminalDir == facing)
                     blocked = true;
-                else if (dir == Direction && terminalDir.GetOpposite() == dir)
+                else if (dir == facing && terminalDir.GetOpposite() == dir)
                     blocked = true;
             }
         }
@@ -56,7 +85,7 @@ public sealed partial class CEConnectorEdgeNode : Node
         foreach (var (dir, node) in nodeDirs)
         {
             // Own-tile center link (dir == Invalid) is never blocked, only the cross-tile ones.
-            if (blocked && dir == Direction && (node is CableNode || node is CEConnectorCenterNode))
+            if (blocked && dir == facing && (node is CableNode || node is CEConnectorCenterNode))
                 continue;
 
             yield return node;
@@ -107,7 +136,7 @@ public sealed partial class CEConnectorCenterNode : Node
 
         foreach (var node in NodeHelpers.GetNodesInTile(nodeQuery, gridEnt, gridIndex, mapSystem))
         {
-            if (node is CEConnectorEdgeNode)
+            if (node is CEConnectorEdgeNode { Switched: true })
                 connectNodes.Add(node);
         }
 
