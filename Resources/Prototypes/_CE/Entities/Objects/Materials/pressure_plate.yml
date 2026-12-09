@@ -1,0 +1,40 @@
+- type: entity
+  id: CEPressurePlateItem
+  parent: BaseItem
+  name: pressure plate
+  description: A plate that closes the mana pipe while something stands on it. Lay it on the floor.
+  categories: [ ForkFiltered ]
+  suffix: 1
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/pressing_plate.rsi
+    state: item
+  - type: Stack
+    stackType: CEPressurePlate
+    count: 1
+  - type: PhysicalComposition
+    materialComposition:
+      CEIron: 5
+      CEBrass: 1
+  - type: CEPlaceable
+    prototype: CEPressurePlate
+    delay: 0.2
+    rotatable: false
+    conditions:
+    - !type:TileNotBlocked
+    - !type:NoAnchored
+      whitelist:
+        components:
+        - Conveyor
+    - !type:NoReplacementKey
+      key: pipe_medium
+
+- type: entity
+  id: CEPressurePlateItem10
+  parent: CEPressurePlateItem
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10

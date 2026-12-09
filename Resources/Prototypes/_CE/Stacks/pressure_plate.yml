@@ -1,0 +1,6 @@
+- type: stack
+  id: CEPressurePlate
+  name: ce-stack-pressure-plate
+  spawn: CEPressurePlateItem
+  icon: { sprite: _CE/Structures/Industrial/pressing_plate.rsi, state: item }
+  maxCount: 10
