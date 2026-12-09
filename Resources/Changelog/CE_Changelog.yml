@@ -2222,3 +2222,18 @@
   id: 1182
   time: '2026-12-09T20:03:30.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/637
+- author: TheShuEd
+  changes:
+  - message: The Mana Storage Amulet has been added. Its large mana capacity is combined
+      with a passive ability that transfers mana to players who are low on mana. Rarely
+      can be founded in store.
+    type: Add
+  - message: Marble staircases have been added
+    type: Add
+  - message: A giant satchel and backpack have been added. They offer nearly twice
+      as much storage space but impose a 30% movement speed penalty. They can sometimes
+      be found among the items in the store.
+    type: Add
+  id: 1183
+  time: '2026-12-09T22:54:34.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/638
