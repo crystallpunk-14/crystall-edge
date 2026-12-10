@@ -65,7 +65,7 @@ public sealed partial class ClientStealthSystem : StealthSystem
     [SubscribeLocalEvent]
     private void OnShutdown(Entity<InStealthComponent> ent, ref ComponentShutdown args)
     {
-        if (!Terminating(ent)) // CrystallEdge: our engine has no ComponentShutdown.LifeStage
+        if (args.LifeStage != EntityLifeStage.Terminating)
             SetShader((ent, ent.Comp, null), false);
     }
 
