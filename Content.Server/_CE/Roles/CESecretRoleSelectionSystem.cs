@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server._CE.GameTicking;
+using Content.Shared._CE.EntityEffect;
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
@@ -299,11 +300,7 @@ public sealed partial class CESecretRoleSelectionSystem : GameRuleSystem<CESecre
 
     private bool IsEligible(ICommonSession session, HumanoidCharacterProfile profile, CESecretRolePrototype role)
     {
-        if (role.ProhibitedJobs.Count > 0
-            && _mind.TryGetMind(session, out var mindId, out _)
-            && _jobs.MindTryGetJobId(mindId, out var job)
-            && job is { } jobId
-            && role.ProhibitedJobs.Contains(jobId))
+        if (!ConditionsPass(session, role))
             return false;
 
         _playTimeTracking.TryGetTrackerTimes(session, out var playTimes);
@@ -315,6 +312,24 @@ public sealed partial class CESecretRoleSelectionSystem : GameRuleSystem<CESecre
             _proto,
             profile,
             session.UserId);
+    }
+
+    private bool ConditionsPass(ICommonSession session, CESecretRolePrototype role)
+    {
+        if (role.Conditions.Count == 0)
+            return true;
+
+        if (session.AttachedEntity is not { } body)
+            return false;
+
+        var args = new CEEntityEffectArgs(EntityManager, body, null, Angle.Zero, 0f, body, Transform(body).Coordinates);
+        foreach (var condition in role.Conditions)
+        {
+            if (!condition.Passes(args))
+                return false;
+        }
+
+        return true;
     }
 
     private bool HasSecretRole(ICommonSession session)

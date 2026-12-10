@@ -36,8 +36,8 @@ ce-secret-role-name-bounty-hunter = Охотник за головами
 ce-secret-role-description-bounty-hunter = Вы получили крупную сумму денег и заказ уничтожить преступную группировку «Братство» в этом городе. Выполняйте свою работу.
 
 
-ce-secret-role-name-immortal = Бессмертный
-ce-secret-role-description-immortal = Вас невероятно тяжело убить. Можно сказать, почти невозможно.
+ce-secret-role-name-anarchist = Анархист
+ce-secret-role-description-anarchist = Городу не нужен хозяин. Сделайте так, чтобы кресло губернатора опустело, и не дайте никому занять его снова.
 
 # Ковен
 

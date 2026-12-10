@@ -1,4 +1,5 @@
 using Content.Shared._CE.Achievements.Prototypes;
+using Content.Shared._CE.EntityEffect;
 using Content.Shared._CE.Skill.Prototypes;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.Roles;
@@ -78,10 +79,11 @@ public sealed partial class CESecretRolePrototype : IPrototype, IInheritingProto
     public ProtoId<StartingGearPrototype>? Gear;
 
     /// <summary>
-    /// Players with any of these jobs are ineligible for this role.
+    /// The draw hands the role out only when all of these pass for the player's body at that moment.
+    /// Restrictions known from the profile belong in <see cref="Requirements"/>, which the character editor shows.
     /// </summary>
     [DataField]
-    public HashSet<ProtoId<JobPrototype>> ProhibitedJobs = new();
+    public List<CEEntityCondition> Conditions = new();
 
     /// <summary>
     /// Players with any of these jobs always receive this role, bypassing the priority draw

@@ -78,7 +78,7 @@
     state: decoration
   priority: 40
 
-# Trade
+#MARK: Trade
 
 - type: workbenchRecipeCategory
   id: TradeFood

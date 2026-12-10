@@ -15,7 +15,7 @@ ce-achievement-rounds-finished-alive-1-unlocks = Lover role
 
 ce-achievement-rounds-finished-alive-2-name = Not So Easy
 ce-achievement-rounds-finished-alive-2-desc = Finish 2 rounds
-ce-achievement-rounds-finished-alive-2-unlocks = Immortal role
+ce-achievement-rounds-finished-alive-2-unlocks = Anarchist role
 
 ce-achievement-rounds-finished-alive-3-name = New Law in Town
 ce-achievement-rounds-finished-alive-3-desc = Finish 3 rounds

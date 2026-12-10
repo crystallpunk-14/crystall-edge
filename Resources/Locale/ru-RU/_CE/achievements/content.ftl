@@ -15,7 +15,7 @@ ce-achievement-rounds-finished-alive-1-unlocks = роль Влюблённого
 
 ce-achievement-rounds-finished-alive-2-name = Не так-то просто
 ce-achievement-rounds-finished-alive-2-desc = Закончите 2 раунда
-ce-achievement-rounds-finished-alive-2-unlocks = роль Бессмертного
+ce-achievement-rounds-finished-alive-2-unlocks = роль Анархиста
 
 ce-achievement-rounds-finished-alive-3-name = Новый закон в городе
 ce-achievement-rounds-finished-alive-3-desc = Закончите 3 раунда

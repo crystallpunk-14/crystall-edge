@@ -1,0 +1,29 @@
+- type: secretRole
+  id: Anarchist
+  name: ce-secret-role-name-anarchist
+  description: ce-secret-role-description-anarchist
+  icon: CESecretRoleIconAnarchist
+  requirements:
+  - !type:CEAchievementRequirement
+    achievement: RoundsFinishedAlive2
+  conditions:
+  - !type:JobPresent
+    job: CEGovernor
+  - !type:HasJob
+    jobs:
+    - CEGovernor
+    inverted: true
+  objectives: !type:EntSelector
+    id: CEObjectiveAnarchistNoGovernor
+
+- type: entity
+  id: CEObjectiveAnarchistNoGovernor
+  name: Keep the governor's seat empty
+  description: There is no governor, or the governor is dead.
+  components:
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    state: todo
+  - type: CEObjective
+  - type: CEObjectiveJobVacantCondition
+    job: CEGovernor

@@ -15,7 +15,7 @@ public sealed partial class CESecretRoleSelectionComponent : Component
 
     /// <summary>
     /// Given to a player who got nothing from the draw. Ignores their priority, the role's requirements,
-    /// prohibited jobs and cap, and the department's quota and minimum players.
+    /// conditions and cap, and the department's quota and minimum players.
     /// </summary>
     [DataField]
     public ProtoId<CESecretRolePrototype>? OverflowRole;
