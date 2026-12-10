@@ -150,3 +150,14 @@
   conditions:
   - !type:InSecretDepartment
     department: Brotherhood
+
+- type: tradeList
+  id: Coven
+  name: ce-trade-list-coven
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/SecretRoles/coven.rsi
+    state: seer
+  order: 31
+  conditions:
+  - !type:InSecretDepartment
+    department: Coven

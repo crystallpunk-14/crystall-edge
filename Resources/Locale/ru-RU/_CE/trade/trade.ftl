@@ -15,6 +15,7 @@ ce-trade-list-tavernmaster = Трактирщик
 ce-trade-list-guildmaster = Мастер гильдии
 ce-trade-list-governor = Губернатор
 ce-trade-list-brotherhood = Братство
+ce-trade-list-coven = Ковен
 
 ce-trade-window-search = Поиск
 ce-trade-window-balance = У вас:

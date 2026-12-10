@@ -293,8 +293,13 @@ ent-CEClothingHeadHelmetSheriffCorinthian = коринфский шлем шер
 ent-CEClothingHeadHelmetBrassInsulator = латунный изолятор
     .desc = Простой, но эффективный изолятор магической энергии для головы. Не самая прочная защита, зато отлично защищает от избытка магической энергии.
 
-ent-CEClothingHeadHoodThaumaturge = капюшон тауматурга
-    .desc = Церемониальный капюшон, прикреплённый к мантии тауматурга.
+ent-CEClothingHeadHoodCoven = капюшон Ковена
+    .desc = Капюшон от мантии Ковена. Вы не можете разглядеть лица.
+
+ent-CEStatusEffectCovenShroud = покров Ковена
+
+ent-CEObjectiveCovenDarkSouls = Подарите городу тёмные души
+    .desc = Больше половины живых должны носить в себе Тёмную душу.
 
 ent-CEClothingHeadAmanitaHelmet = шлем аманиты
     .desc = Необычный шлем в форме гриба аманиты.
@@ -602,11 +607,11 @@ ent-CEClothingShirtEngineeringJacket = инженерная куртка
 ent-CEClothingShirtEngineeringShirt = инженерная рубашка
     .desc = Прочная инженерная рубашка, рассчитанная на практичное использование в технических условиях.
 
-ent-CEClothingShirtAcademyRobe = мантия академии
-    .desc = Парадная мантия, которую носят учёные Тауматургической академии.
+ent-CEClothingShirtCovenRobe = роба Ковена
+    .desc = Длинная роба Ковена.
 
-ent-CEClothingShirtAcademyRobe2 = мантия академии
-    .desc = Парадная мантия, которую носят учёные Тауматургической академии.
+ent-CEClothingShirtCovenRobe2 = роба Ковена
+    .desc = Длинная роба Ковена.
 
 ent-CEClothingShirtMedicalWhite = белая медицинская рубашка
     .desc = Простая белая рубашка, которую легко содержать в чистоте.
@@ -5833,8 +5838,8 @@ ent-CEClothingCloakCoatFurBrown = коричневая меховая шуба
 ent-CEClothingCloakMantleAlchemist = мантия алхимика
     .desc = Мантия, носимая алхимиками, часто используемая для защиты одежды от проливов и реагентов.
 
-ent-CEClothingCloakMantleThaumaturge = мантия тауматурга
-    .desc = Парадная мантия, которую носят тауматурги Академии, с пристёгивающимся церемониальным капюшоном.
+ent-CEClothingCloakMantleCoven = мантия Ковена
+    .desc = Мантия Ковена, пропитанная мраком.
 
 ent-CEClothingCloakLeatherApron = кожаный фартук
     .desc = Тяжёлый фартук, используемый кузнецами для защиты от искр и жара.

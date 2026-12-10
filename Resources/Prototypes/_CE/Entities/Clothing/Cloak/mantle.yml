@@ -13,19 +13,21 @@
 - type: entity
   parent:
   - CEClothingCloakBase
-  id: CEClothingCloakMantleThaumaturge
-  name: thaumaturge's mantle
-  description: A formal mantle worn by thaumaturges of the Academy, with an attachable ceremonial hood.
+  id: CEClothingCloakMantleCoven
+  name: Coven mantle
+  description: A Coven mantle, soaked in the murk.
   components:
   - type: Sprite
-    sprite: _CE/Clothing/Cloak/Academy/thaumaturge.rsi
+    sprite: _CE/Clothing/Cloak/Coven/mantle.rsi
   - type: Clothing
-    sprite: _CE/Clothing/Cloak/Academy/thaumaturge.rsi
+    sprite: _CE/Clothing/Cloak/Coven/mantle.rsi
   - type: ToggleableClothing
-    clothingPrototype: CEClothingHeadHoodThaumaturge
+    clothingPrototype: CEClothingHeadHoodCoven
     requiredSlot:
     - cloak
     slot: head
+  - type: StaticPrice
+    price: 50
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}

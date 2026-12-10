@@ -1,14 +1,25 @@
 - type: entity
   parent: CEClothingHeadBase
-  id: CEClothingHeadHoodThaumaturge
-  name: thaumaturge's hood
-  description: A ceremonial hood attached to the thaumaturge's mantle.
+  id: CEClothingHeadHoodCoven
+  name: Coven hood
+  description: The hood of the Coven mantle. You can't make out the face.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _CE/Clothing/Head/Academy/thaumaturge.rsi
+    sprite: _CE/Clothing/Head/Coven/hood.rsi
   - type: Clothing
-    sprite: _CE/Clothing/Head/Academy/thaumaturge.rsi
+    sprite: _CE/Clothing/Head/Coven/hood.rsi
+  - type: IdentityBlocker
+  - type: CEVoiceDistortionClothing
+  - type: CEStatusEffectClothing
+    statusEffect: CEStatusEffectCovenShroud
   - type: HideLayerClothing
     slots:
     - Hair
+
+- type: entity
+  parent: StatusEffectBase
+  id: CEStatusEffectCovenShroud
+  name: Coven shroud
+  components:
+  - type: CEMurkShadowStatusEffect

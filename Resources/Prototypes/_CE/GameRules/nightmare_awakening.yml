@@ -21,11 +21,11 @@
       - role: Thief
         weight: 2
       - role: Assassin
-    #- department: Coven
-    #  share: 0.05
-    #  roles:
-    #  - role: Seer
-    #    max: 1
+    - department: Coven
+      share: 0.05
+      roles:
+      - role: Seer
+        max: 1
     - department: City
       share: 0.70
       roles:

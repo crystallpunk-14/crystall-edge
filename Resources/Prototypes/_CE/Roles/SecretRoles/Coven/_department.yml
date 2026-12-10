@@ -7,3 +7,17 @@
   membersRecognizeEachOther: true
   roles:
   - Seer
+  objectives: !type:EntSelector
+    id: CEObjectiveCovenDarkSouls
+
+- type: entity
+  id: CEObjectiveCovenDarkSouls
+  name: Give the city dark souls
+  description: More than half of the living must carry a Dark Soul.
+  components:
+  - type: Sprite
+    sprite: _CE/Interface/Skills/murk_soul.rsi
+    state: icon
+  - type: CEObjective
+  - type: CEObjectiveStatusEffectShareCondition
+    statusEffect: CEStatusEffectMurkSoul
