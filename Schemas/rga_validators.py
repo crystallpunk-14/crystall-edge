@@ -14,6 +14,8 @@ class License(Validator):
         "CC-BY-NC-SA-4.0",
         "CC0-1.0",
         "MIT",
+        "OFL-1.1", # CrystallEdge: used by engine fonts
+        "Apache-2.0", # CrystallEdge: used by engine fonts
         "Custom", # implies that the license is described in the copyright field.
         "All rights reserved"
         ]
