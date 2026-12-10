@@ -7,6 +7,8 @@ ce-alerts-aircaught-desc = Вы подхвачены воздушным пото
 ce-alerts-featherfall-name = Падение перышком
 ce-alerts-featherfall-desc = Гравитация почти не действует на вас, позволяя падать медленно и безопасно.
 
+ce-alerts-shadow-meld-name = В тенях
+ce-alerts-shadow-meld-desc = Вы невидимы. Следующий удар нанесёт тройной урон, но атака или полученный урон выдадут вас.
 ce-alerts-divine-shield-name = Защитный барьер
 ce-alerts-divine-shield-desc = Щит света вдвое снижает любой получаемый вами урон.
 

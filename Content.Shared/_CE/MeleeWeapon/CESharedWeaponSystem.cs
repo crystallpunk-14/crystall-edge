@@ -151,6 +151,7 @@ public abstract partial class CESharedWeaponSystem : EntitySystem
 
         TryAttack(user, weapon, targets);
         ApplyArcEffects(user, weapon, targets, ev.EffectSlot, ev.Power);
+        RaiseAfterAttack(user, weapon.Owner, targets);
     }
 
     /// <summary>
@@ -183,13 +184,23 @@ public abstract partial class CESharedWeaponSystem : EntitySystem
                 1f,
                 target,
                 null,
-                power);
+                power,
+                Melee: true);
 
             foreach (var slotEffect in slotEffects)
             {
                 slotEffect.Effect(effectArgs);
             }
         }
+    }
+
+    /// <summary>
+    /// Announces that a melee swing is over: its damage, if it hit anything, has already been dealt.
+    /// </summary>
+    protected void RaiseAfterAttack(EntityUid user, EntityUid weapon, List<EntityUid> targets)
+    {
+        var ev = new CEAfterAttackEvent(weapon, targets);
+        RaiseLocalEvent(user, ev);
     }
 
     public bool TryUse(
@@ -429,9 +440,6 @@ public abstract partial class CESharedWeaponSystem : EntitySystem
         var usedEv = new CEAttackUsingEvent(user, valid);
         RaiseLocalEvent(weapon, usedEv);
 
-        var attackerEv = new CEAfterAttackEvent(weapon, valid);
-        RaiseLocalEvent(user, attackerEv);
-
         return true;
     }
 }
@@ -469,7 +477,8 @@ public sealed partial class CEAttackedEvent(EntityUid attacker, EntityUid weapon
 }
 
 /// <summary>
-/// Raised on attacker, after it attacks something with a CEWeaponComponent
+/// Raised on the attacker after every melee swing with a CEWeaponComponent, hit or miss, once its damage
+/// has been dealt. <see cref="CEAfterAttackEvent.Targets"/> is empty on a miss. Relayed to status effects.
 /// </summary>
 public sealed partial class CEAfterAttackEvent(EntityUid weapon, List<EntityUid> targets) : EntityEventArgs
 {

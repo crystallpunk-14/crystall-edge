@@ -5276,6 +5276,11 @@ ent-CEActionSpellCureWounds = Лечение ран
 ent-CEActionSpellDivineShield = Защитный барьер
     .desc = Вы окружаете существо, к которому прикасаетесь, щитом, вдвое снижающим любой получаемый урон на 30 секунд.
 
+ent-CEActionShadowMeld = Раствориться в тенях
+    .desc = Вы становитесь невидимы на небольшой промежуток времени. Ваши удары из невидимости наносят тройной урон, но атаки и получение урона сбрасывают эффект.
+
+ent-CEStatusEffectShadowMeld = в тенях
+
 ent-CEStatusEffectDivineShield = защитный барьер
     .desc = { "" }
 
