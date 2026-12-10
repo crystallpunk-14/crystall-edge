@@ -88,6 +88,6 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CELurkerShadowStepEffect
+      - CEWerewolfShadowStepEffect
     - !type:Delete
       effectTarget: User

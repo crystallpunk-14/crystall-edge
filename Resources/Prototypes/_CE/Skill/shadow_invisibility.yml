@@ -1,0 +1,23 @@
+# Invisibility together with the dark side view. Attacking, taking damage, falling into crit and dying end it.
+- type: entity
+  abstract: true
+  parent: StatusEffectBase
+  id: CEStatusEffectShadowInvisibilityBase
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+  - type: Stealth
+    innate: false
+    enabledOnDeath: false
+    data:
+      minVisibility: -1
+      maxVisibility: 1 # where the fade starts
+      passiveVisibilityRate: -1 # per second: the body fades out in 1s, the distortion settles in another
+      movementVisibilityRate: 0 # moving doesn't reveal
+      shimmerFrequency: 0
+  - type: CERemoveOnMeleeSwingStatusEffect
+  - type: CERemoveOnDamageStatusEffect
+  - type: CERemoveOnMobStateChangeStatusEffect
+  - type: CEDarkSideVisionStatusEffect

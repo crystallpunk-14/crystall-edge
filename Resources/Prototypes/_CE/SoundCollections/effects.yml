@@ -71,11 +71,11 @@
 
 
 - type: soundCollection
-  id: CELurkerRoar
+  id: CEWerewolfRoar
   files:
-    - /Audio/_CE/Effects/Lurker/roar1.ogg
-    - /Audio/_CE/Effects/Lurker/roar2.ogg
-    - /Audio/_CE/Effects/Lurker/roar3.ogg
+    - /Audio/_CE/Effects/Werewolf/roar1.ogg
+    - /Audio/_CE/Effects/Werewolf/roar2.ogg
+    - /Audio/_CE/Effects/Werewolf/roar3.ogg
 
 - type: soundCollection
   id: CEParry

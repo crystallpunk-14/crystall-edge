@@ -1,13 +1,13 @@
 - type: skill
-  id: LurkerShadowStep
+  id: WerewolfShadowStep
   icon:
-    sprite: _CE/Actions/lurker.rsi
+    sprite: _CE/Actions/werewolf.rsi
     state: step
   effect: !type:AddAction
-    action: CEActionLurkerShadowStep
+    action: CEActionWerewolfShadowStep
 
 - type: entity
-  id: CEActionLurkerShadowStep
+  id: CEActionWerewolfShadowStep
   name: Shadow Step
   description: A step through a tear in reality to a nearby spot you can see.
   components:
@@ -20,7 +20,7 @@
       path: /Audio/Magic/rumble.ogg
     useDelay: 30
   - type: Sprite
-    sprite: _CE/Actions/lurker.rsi
+    sprite: _CE/Actions/werewolf.rsi
     layers:
     - state: step
       map: ["enum.ActionVisuals.Icon"]
@@ -30,10 +30,10 @@
   - type: CEActionRequireLineOfSight
   - type: WorldTargetAction
     event: !type:CEWorldTargetActionAnimationEvent
-      animation: LurkerShadowStep
+      animation: WerewolfShadowStep
 
 - type: entityEffectAnimation
-  id: LurkerShadowStep
+  id: WerewolfShadowStep
   movementSpeed: 0.1
   duration: 1
   breakOnDamage: 1
@@ -42,21 +42,25 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CELurkerShadowStepEffect
+      - CEWerewolfShadowStepEffect
     0.95:
     - !type:Teleport
       effectTarget: User
       teleportTarget: Target
+    - !type:ApplyStatusEffect
+      effectTarget: User
+      statusEffect: CEStatusEffectShadowStep
+      duration: 30
     - !type:ModifyStealthVisibility
       effectTarget: User
       amount: -5 #Give full invisibility so people dont see where he go
 
 - type: entity
-  id: CELurkerShadowStepEffect
+  id: CEWerewolfShadowStepEffect
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _CE/Effects/lurker_shadow_step.rsi
+    sprite: _CE/Effects/werewolf_shadow_step.rsi
     drawdepth: Effects
     noRot: true
     layers:
@@ -66,3 +70,19 @@
   - type: Tag
     tags:
       - HideContextMenu
+
+- type: entity
+  parent: CEStatusEffectShadowInvisibilityBase
+  id: CEStatusEffectShadowStep
+  name: in the shadows
+  components:
+  - type: StatusEffectAlert
+    alert: CEShadowStep
+
+- type: alert
+  id: CEShadowStep
+  icons:
+  - sprite: /Textures/_CE/Actions/werewolf.rsi
+    state: step
+  name: ce-alerts-shadow-step-name
+  description: ce-alerts-shadow-step-desc

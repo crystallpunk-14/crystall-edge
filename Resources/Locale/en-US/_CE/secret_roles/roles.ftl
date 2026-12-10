@@ -4,7 +4,7 @@ ce-secret-role-name-werewolf = Werewolf
 ce-secret-role-description-werewolf =  Transform into a wolf under the cover of night. Hunt and kill your prey.
 
 ce-secret-role-name-cursed = Cursed
-ce-secret-role-description-cursed = Roam the dark side, unseen by others, setting traps and shadow bombs.
+ce-secret-role-description-cursed = A creature with a cursed, dark soul. Able to roam the murk, but unable to feel the trust of those around it.
 
 # City
 

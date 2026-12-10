@@ -9,6 +9,10 @@ ce-alerts-featherfall-desc = Гравитация почти не действу
 
 ce-alerts-shadow-meld-name = В тенях
 ce-alerts-shadow-meld-desc = Вы невидимы. Следующий удар нанесёт тройной урон, но атака или полученный урон выдадут вас.
+
+ce-alerts-shadow-step-name = В тенях
+ce-alerts-shadow-step-desc = Вы невидимы. Атака или полученный урон выдадут вас.
+
 ce-alerts-divine-shield-name = Защитный барьер
 ce-alerts-divine-shield-desc = Щит света вдвое снижает любой получаемый вами урон.
 
@@ -20,9 +24,6 @@ ce-alerts-bad-food-aftertaste-desc = Ужасно приготовленная �
 
 ce-alerts-murk-dissolving-name = Растворение во мраке
 ce-alerts-murk-dissolving-desc = Ваша плоть начинает дымиться и испаряться. Срочно покиньте мрак, если хотите остаться в живых!
-
-ce-alerts-dark-side-name = На тёмной стороне
-ce-alerts-dark-side-desc = Вы находитесь вне материального мира. Видеть вас могут лишь те, кто воспринимает магию.
 
 ce-alerts-choose-beloved-name = Выберите возлюбленного
 ce-alerts-choose-beloved-desc = Используйте способность, чтобы выбрать того, кого любите. Когда время выйдет, сердце выберет случайно.

@@ -68,7 +68,7 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CELurkerShadowStepEffect
+      - CEWerewolfShadowStepEffect
     - !type:PlaySound
       positional: true
       sound:
@@ -265,7 +265,7 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CELurkerShadowStepEffect
+      - CEWerewolfShadowStepEffect
     - !type:PlaySound
       positional: true
       sound:
@@ -286,7 +286,7 @@
       - !type:SpawnEntity
         effectTarget: Target
         spawns:
-        - CELurkerFearScreamEffect
+        - CEWerewolfFearScreamEffect
       - !type:Undress
       - !type:SpawnEntity
         spawns:

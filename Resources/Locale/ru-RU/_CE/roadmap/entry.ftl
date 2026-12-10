@@ -7,9 +7,6 @@ ce-roadmap-farming-magic-mutations-desc = Возможность мутации 
 ce-roadmap-general-weather-name = Погодные эффекты
 ce-roadmap-general-weather-desc = Динамическая погода, эффекты которой влияют на геймплей. Дожди орошают грядки, и заполняют водосборники, а метели заметают снегом дороги и крыши, оставляя сугробы.
 
-ce-roadmap-antagonists-lurker-name = Луркер
-ce-roadmap-antagonists-lurker-desc = Малый антагонист, наводящий террор и ужас на жителей летающего острова. Скрываясь в тени и ловя одиноких жертв, он проводит темный ритуал...
-
 ce-roadmap-general-personal-real-estate-name = Личная недвижимость
 ce-roadmap-general-personal-real-estate-desc = Личные дома, небольшие магазинчики или даже кафешки - необязательные ролеплейные возможности для обычных горожан, и заполнение города интересными постройками.
 

@@ -4,7 +4,7 @@ ce-secret-role-name-werewolf = Оборотень
 ce-secret-role-description-werewolf = Превращайтесь в волка под покровом ночи. Охотьтнсь и убивайте ваших жертв.
 
 ce-secret-role-name-cursed = Проклятый
-ce-secret-role-description-cursed = Бродите по темной стороне, незамеченным для окружающих, расставляя западни и теневые бомбы.
+ce-secret-role-description-cursed = Существо с проклятой темной душой. Способное бродить во мраке, но не способное ощущать доверие окружающих.
 
 # City
 

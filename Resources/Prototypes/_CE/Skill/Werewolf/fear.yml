@@ -1,13 +1,13 @@
 - type: skill
-  id: LurkerFear
+  id: WerewolfFear
   icon:
-    sprite: _CE/Actions/lurker.rsi
+    sprite: _CE/Actions/werewolf.rsi
     state: fear
   effect: !type:AddAction
-    action: CEActionLurkerFear
+    action: CEActionWerewolfFear
 
 - type: entity
-  id: CEActionLurkerFear
+  id: CEActionWerewolfFear
   name: Primal Terror
   description: You plunge the target into primal terror, crippling their ability to fight back.
   components:
@@ -20,7 +20,7 @@
       path: /Audio/Magic/rumble.ogg
     useDelay: 30
   - type: Sprite
-    sprite: _CE/Actions/lurker.rsi
+    sprite: _CE/Actions/werewolf.rsi
     layers:
     - state: fear
       map: ["enum.ActionVisuals.Icon"]
@@ -34,10 +34,10 @@
       components:
       - MobState
     event: !type:CEEntityTargetActionAnimationEvent
-      animation: LurkerFear
+      animation: WerewolfFear
 
 - type: entityEffectAnimation
-  id: LurkerFear
+  id: WerewolfFear
   movementSpeed: 0.25
   duration: 1
   breakOnDamage: 1
@@ -46,13 +46,13 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CELurkerFearScreamEffect
-    - !type:ModifyStealthVisibility
+      - CEWerewolfFearScreamEffect
+    - !type:RemoveStatusEffect
       effectTarget: User
-      amount: 5
+      statusEffect: CEStatusEffectShadowStep
     - !type:PlayFarSound
       sound:
-        collection: CELurkerRoar
+        collection: CEWerewolfRoar
         params:
           variation: 0.2
       minRange: 15
@@ -72,11 +72,11 @@
       frequency: 6
     - !type:ApplyStatusEffect
       effectTarget: Target
-      statusEffect: CEStatusEffectLurkerFear
+      statusEffect: CEStatusEffectWerewolfFear
       duration: 15
 
 - type: entity
-  id: CEStatusEffectLurkerFear
+  id: CEStatusEffectWerewolfFear
   parent: StatusEffectSlowdown
   name: primal terror
   categories: [ HideSpawnMenu ]
@@ -87,11 +87,11 @@
   - type: CEPacifismStatusEffect
 
 - type: entity
-  id: CELurkerFearScreamEffect
+  id: CEWerewolfFearScreamEffect
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _CE/Effects/lurker_fear_scream.rsi
+    sprite: _CE/Effects/werewolf_fear_scream.rsi
     drawdepth: Effects
     noRot: true
     layers:

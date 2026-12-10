@@ -922,12 +922,6 @@ ent-CESpawnPointDoctor = доктор
 ent-CESpawnPointLimboSoul = точка появления душ лимба
     .desc = { "" }
 
-ent-CELurkerRoarSound = рёв луркера
-    .desc = { "" }
-
-ent-CESpawnPointGhostMobLurker = точка появления луркера
-    .desc = Точка появления для роли призрака-луркера
-
 ent-CEMobOreCrabGold = золотой рудный краб
     .desc = { ent-CEMobOreCrabBase.desc }
 
@@ -5249,26 +5243,17 @@ ent-CEActionSpellManaGift = Дар маны
 ent-CEActionSpellManaSteal = Кража маны
     .desc = Вы крадёте ману у цели и добавляете её в свои запасы.
 
-ent-CEActionLurkerFear = Первобытный ужас
+ent-CEActionWerewolfFear = Первобытный ужас
     .desc = Вы погружаете цель в первобытный ужас, лишая её способности сопротивляться.
 
-ent-CEStatusEffectLurkerFear = первобытный ужас
+ent-CEStatusEffectWerewolfFear = первобытный ужас
     .desc = { "" }
 
-ent-CEActionLurkerJump = Прыжок
+ent-CEActionWerewolfJump = Прыжок
     .desc = Вы совершаете мощный прыжок, способный поднять вас на один уровень.
 
-ent-CEActionLurkerShadowStep = Теневой шаг
+ent-CEActionWerewolfShadowStep = Теневой шаг
     .desc = Шаг сквозь разрыв реальности в ближайшее место, которое вы видите.
-
-ent-CEActionDarkSideBanishment = Изгнание на тёмную сторону
-    .desc = Прикосновением вы изгоняете существо из материального мира на минуту. Увидеть его там смогут лишь те, кто воспринимает магию.
-
-ent-CEActionToggleDarkSideWalk = Шаг на тёмную сторону
-    .desc = Покиньте материальный мир или вернитесь в него по своему желанию.
-
-ent-CEStatusEffectDarkSide = на тёмной стороне
-    .desc = Вы находитесь вне материального мира. Увидеть вас могут лишь те, кто воспринимает магию.
 
 ent-CEActionSpellCureWounds = Лечение ран
     .desc = Вы восстанавливаете здоровье существа, к которому прикасаетесь.
@@ -5280,6 +5265,8 @@ ent-CEActionShadowMeld = Раствориться в тенях
     .desc = Вы становитесь невидимы на небольшой промежуток времени. Ваши удары из невидимости наносят тройной урон, но атаки и получение урона сбрасывают эффект.
 
 ent-CEStatusEffectShadowMeld = в тенях
+
+ent-CEStatusEffectShadowStep = в тенях
 
 ent-CEStatusEffectDivineShield = защитный барьер
     .desc = { "" }
@@ -5903,9 +5890,6 @@ ent-CEClothingShirtSyurkoYellow = жёлтое сюрко
 
 ent-CEMobWerewolf = оборотень
     .desc = Ужасающее и чрезвычайно опасное создание ночи. Днём прячется под личиной вашего дружелюбного соседа.
-
-ent-CEMobLurker = луркер
-    .desc = Дух голода и ночи. Охотник на заблудших одиночек.
 
 ent-CEMobOreCrabBase = ore crab
     .desc = A small, skittish crab with a shell of living stone, overgrown with ore.

@@ -27,7 +27,7 @@ public sealed partial class CEShadowRiftComponent : Component
     /// Spawned where a trader dissolves.
     /// </summary>
     [DataField]
-    public EntProtoId DissolveEffect = "CELurkerShadowStepEffect";
+    public EntProtoId DissolveEffect = "CEWerewolfShadowStepEffect";
 
     [ViewVariables]
     public List<EntityUid> Traders = new();

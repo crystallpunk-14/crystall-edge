@@ -1,13 +1,13 @@
 - type: skill
-  id: LurkerJump
+  id: WerewolfJump
   icon:
-    sprite: _CE/Actions/lurker.rsi
+    sprite: _CE/Actions/werewolf.rsi
     state: jump
   effect: !type:AddAction
-    action: CEActionLurkerJump
+    action: CEActionWerewolfJump
 
 - type: entity
-  id: CEActionLurkerJump
+  id: CEActionWerewolfJump
   name: Jump
   description: You perform a powerful leap that can raise you by one level.
   components:
@@ -19,7 +19,7 @@
       path: /Audio/Magic/rumble.ogg
     useDelay: 8
   - type: Sprite
-    sprite: _CE/Actions/lurker.rsi
+    sprite: _CE/Actions/werewolf.rsi
     layers:
     - state: jump
       map: ["enum.ActionVisuals.Icon"]
