@@ -28,7 +28,7 @@ public sealed partial class CEObjectiveJobVacantConditionSystem : EntitySystem
             if (!_job.MindTryGetJobId(uid, out var job) || job != ent.Comp.Job)
                 continue;
 
-            // A destroyed body has no uid left, it is out of play anyway.
+            // No body means someone else took it over, so this holder is out of play.
             if (character.Body is { } body)
                 progress = MathF.Min(progress, _objectives.GetEliminationProgress(body));
         }
