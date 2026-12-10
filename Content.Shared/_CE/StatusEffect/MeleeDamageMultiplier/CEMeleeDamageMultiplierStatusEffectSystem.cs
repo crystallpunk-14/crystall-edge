@@ -1,5 +1,5 @@
+using Content.Shared._CE.Animation.Item.Components;
 using Content.Shared._CE.EntityEffect.Effects;
-using Content.Shared._CE.MeleeWeapon.Components;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Whitelist;
 
