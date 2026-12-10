@@ -70,14 +70,6 @@
     proto: CEClothingMaskRedNeckerchief
 
 - type: tradeOffer
-  id: BuyClothingMaskGreenNeckerchief
-  list: General
-  category: TradeAccessories
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEClothingMaskGreenNeckerchief
-
-- type: tradeOffer
   id: BuyClothingMaskMime
   list: General
   category: TradeAccessories

@@ -1,0 +1,32 @@
+- type: entity
+  parent: CEClothingCloakBase
+  id: CEClothingCloakBlackEye
+  name: black cloak with an eye
+  description: A black cloak with an olive eye embroidered on the back.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Cloak/Brotherhood/cloak.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Cloak/Brotherhood/cloak.rsi
+
+- type: entity
+  parent: CEClothingCloakBase
+  id: CEClothingCloakRaincoatBlack
+  name: black raincoat
+  description: A waterproof black raincoat with a green trim.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Cloak/Brotherhood/raincoat.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Cloak/Brotherhood/raincoat.rsi
+
+- type: entity
+  parent: CEClothingCloakBase
+  id: CEClothingCloakHaoriEye
+  name: haori with an eye
+  description: A black haori with an olive eye on the back.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Cloak/Brotherhood/haori.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Cloak/Brotherhood/haori.rsi

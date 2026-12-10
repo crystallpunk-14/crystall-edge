@@ -145,7 +145,7 @@
   name: ce-trade-list-brotherhood
   icon:
     sprite: /Textures/_CE/Interface/Icons/SecretRoles/brotherhood.rsi
-    state: recruit
+    state: thief
   order: 30
   conditions:
   - !type:InSecretDepartment

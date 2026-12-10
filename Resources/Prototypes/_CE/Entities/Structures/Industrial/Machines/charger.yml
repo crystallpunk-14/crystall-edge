@@ -31,6 +31,12 @@
         - MidImpassable
         - LowImpassable
         hard: false
+      walls: # Stops the platform from moving through walls, has no layer so mobs and items still pass over it
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        mask:
+        - TabletopMachineMask
   - type: Transform
     anchored: true
     noRot: false

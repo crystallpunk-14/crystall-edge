@@ -5,3 +5,99 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEBaseLockpick
+
+- type: tradeOffer
+  id: BuyClothingShirtBlackTrim
+  list: Brotherhood
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtBlackTrim
+
+- type: tradeOffer
+  id: BuyClothingShirtBlackGreenCuffs
+  list: Brotherhood
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtBlackGreenCuffs
+
+- type: tradeOffer
+  id: BuyClothingShirtRobeBlackGreen
+  list: Brotherhood
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtRobeBlackGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtCoatBlackGreen
+  list: Brotherhood
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtCoatBlackGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtGarbBlackGreen
+  list: Brotherhood
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtGarbBlackGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtDressBlackGreen
+  list: Brotherhood
+  category: TradeDresses
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressBlackGreen
+
+- type: tradeOffer
+  id: BuyClothingShirtDressBlackSash
+  list: Brotherhood
+  category: TradeDresses
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtDressBlackSash
+
+- type: tradeOffer
+  id: BuyClothingCloakBlackEye
+  list: Brotherhood
+  category: TradeCloaks
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakBlackEye
+
+- type: tradeOffer
+  id: BuyClothingCloakRaincoatBlack
+  list: Brotherhood
+  category: TradeCloaks
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakRaincoatBlack
+
+- type: tradeOffer
+  id: BuyClothingCloakHaoriEye
+  list: Brotherhood
+  category: TradeCloaks
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakHaoriEye
+
+- type: tradeOffer
+  id: BuyClothingHeadFedoraBlackGreen
+  list: Brotherhood
+  category: TradeHats
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingHeadFedoraBlackGreen
+
+- type: tradeOffer
+  id: BuyClothingMaskGreenNeckerchief
+  list: Brotherhood
+  category: TradeAccessories
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingMaskGreenNeckerchief
