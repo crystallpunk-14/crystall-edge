@@ -4,7 +4,7 @@ ce-secret-role-name-werewolf = Оборотень
 ce-secret-role-description-werewolf = Превращайтесь в волка под покровом ночи. Охотьтнсь и убивайте ваших жертв.
 
 ce-secret-role-name-cursed = Проклятый
-ce-secret-role-description-cursed = Бродите по темной стороне, незамеченным для окружающих, расставляя западни и теневые бомбы.
+ce-secret-role-description-cursed = Существо с проклятой темной душой. Способное бродить во мраке, но не способное ощущать доверие окружающих.
 
 # City
 
@@ -22,6 +22,9 @@ ce-secret-role-description-thief = Угроза городского масшт�
 
 ce-secret-role-name-lover = Влюблённый
 ce-secret-role-description-lover = Вы одержимы одним особенным человеком. Вы готовы на все чтобы помочь ему.
+
+ce-secret-role-name-tormentor = Мучитель
+ce-secret-role-description-tormentor = Вы пойдете на все, чтобы видеть как ваша цель страдает всю свою оставшуюся жизнь, из-за постоянных поражений. И вы постараетесь, чтобы её поражения были гарантированны.
 
 ce-secret-role-name-recruiter = Вербовщик
 ce-secret-role-description-recruiter = Вы умеете замечать тех, кого подвёл город. Приведите их в братство - чем больше рук, тем безопаснее всем.
@@ -46,3 +49,9 @@ ce-secret-role-description-true-ruler = Этот город должен при�
 
 ce-secret-role-name-seer = Провидец
 ce-secret-role-description-seer = Вы глядите в души, и видите истинную суть окружающих вас людей. Раскрывайте скрытые роли, и используйте эту информацию для выполнения своих целей.
+
+ce-secret-role-name-soul-trader = Торговец душ
+ce-secret-role-description-soul-trader = Выкупайте бесценные души ничего не знающих жителей, предлагая им такие сладкие, но такие опасные дары.
+
+ce-secret-role-name-coven-member = Член ковена
+ce-secret-role-description-coven-member = Вы служите покровителю вместе с остальным ковеном.

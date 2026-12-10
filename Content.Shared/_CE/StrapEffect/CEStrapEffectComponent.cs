@@ -26,6 +26,21 @@ public sealed partial class CEStrapEffectComponent : Component
     public TimeSpan Cooldown = TimeSpan.FromSeconds(3);
 
     /// <summary>
+    /// The buckled entity (Target) must pass all of these for a cycle to start and keep running.
+    /// </summary>
+    [DataField]
+    public List<CEEntityCondition> Conditions = new();
+
+    /// <summary>
+    /// Applied to the buckled entity every <see cref="PulseInterval"/> while a cycle runs.
+    /// </summary>
+    [DataField]
+    public List<CEEntityEffect> PulseEffects = new();
+
+    [DataField]
+    public TimeSpan PulseInterval = TimeSpan.FromSeconds(1);
+
+    /// <summary>
     /// Applied to the buckled entity (Target) with the strap as Source and Used.
     /// </summary>
     [DataField]
@@ -48,6 +63,21 @@ public sealed partial class CEStrapEffectComponent : Component
 
     [DataField, AutoPausedField]
     public TimeSpan NextCycleTime = TimeSpan.Zero;
+
+    [DataField, AutoPausedField]
+    public TimeSpan NextPulseTime = TimeSpan.Zero;
+
+    /// <summary>
+    /// The playing <see cref="StartSound"/>, cut off when the cycle ends.
+    /// </summary>
+    [DataField]
+    public EntityUid? StartSoundStream;
+}
+
+[Serializable, NetSerializable]
+public enum CEStrapEffectVisuals : byte
+{
+    Active,
 }
 
 [Serializable, NetSerializable]

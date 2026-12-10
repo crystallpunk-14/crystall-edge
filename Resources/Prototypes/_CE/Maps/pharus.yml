@@ -263,6 +263,7 @@
       frequency: 0.09
       octaves: 3
   modifiers:
+  - ShadowMarket
   - BrassRuins
   - SurfaceRuins
   - UndergroundRivers

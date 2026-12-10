@@ -7,9 +7,6 @@ ce-roadmap-farming-magic-mutations-desc = The ability to mutate ordinary boring 
 ce-roadmap-general-weather-name = Weather effects
 ce-roadmap-general-weather-desc = Dynamic weather, the effects of which affect the gameplay. Rains irrigate the beds and fill the water basins, and snowstorms cover roads and roofs with snow, leaving snowdrifts.
 
-ce-roadmap-antagonists-lurker-name = Lurker
-ce-roadmap-antagonists-lurker-desc = Small antagonist, terrorizing and terrifying the inhabitants of the flying island. Hiding in the shadows and catching lonely victims, he conducts a dark ritual...
-
 ce-roadmap-general-personal-real-estate-name = Personal Real Estate
 ce-roadmap-general-personal-real-estate-desc = Personal houses, small shops or even cafes - optional roleplay opportunities for ordinary citizens, and filling the city with interesting buildings.
 

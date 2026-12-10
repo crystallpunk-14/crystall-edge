@@ -293,8 +293,13 @@ ent-CEClothingHeadHelmetSheriffCorinthian = коринфский шлем шер
 ent-CEClothingHeadHelmetBrassInsulator = латунный изолятор
     .desc = Простой, но эффективный изолятор магической энергии для головы. Не самая прочная защита, зато отлично защищает от избытка магической энергии.
 
-ent-CEClothingHeadHoodThaumaturge = капюшон тауматурга
-    .desc = Церемониальный капюшон, прикреплённый к мантии тауматурга.
+ent-CEClothingHeadHoodCoven = капюшон Ковена
+    .desc = Капюшон от мантии Ковена. Вы не можете разглядеть лица.
+
+ent-CEStatusEffectCovenShroud = покров Ковена
+
+ent-CEObjectiveCovenDarkSouls = Подарите городу тёмные души
+    .desc = Больше половины живых должны носить в себе Тёмную душу.
 
 ent-CEClothingHeadAmanitaHelmet = шлем аманиты
     .desc = Необычный шлем в форме гриба аманиты.
@@ -602,11 +607,11 @@ ent-CEClothingShirtEngineeringJacket = инженерная куртка
 ent-CEClothingShirtEngineeringShirt = инженерная рубашка
     .desc = Прочная инженерная рубашка, рассчитанная на практичное использование в технических условиях.
 
-ent-CEClothingShirtAcademyRobe = мантия академии
-    .desc = Парадная мантия, которую носят учёные Тауматургической академии.
+ent-CEClothingShirtCovenRobe = роба Ковена
+    .desc = Длинная роба Ковена.
 
-ent-CEClothingShirtAcademyRobe2 = мантия академии
-    .desc = Парадная мантия, которую носят учёные Тауматургической академии.
+ent-CEClothingShirtCovenRobe2 = роба Ковена
+    .desc = Длинная роба Ковена.
 
 ent-CEClothingShirtMedicalWhite = белая медицинская рубашка
     .desc = Простая белая рубашка, которую легко содержать в чистоте.
@@ -717,10 +722,6 @@ ent-CEEffectAreaHealingEffect = эффект исцеления по облас�
     .suffix = VFX
 
 ent-CEEffectHealingGeneric = эффект исцеления
-    .desc = { "" }
-    .suffix = VFX
-
-ent-CEEffectFrostConsume = { ent-CEEffectAreaHealingTelegraphy }
     .desc = { "" }
     .suffix = VFX
 
@@ -921,12 +922,6 @@ ent-CESpawnPointDoctor = доктор
 
 ent-CESpawnPointLimboSoul = точка появления душ лимба
     .desc = { "" }
-
-ent-CELurkerRoarSound = рёв луркера
-    .desc = { "" }
-
-ent-CESpawnPointGhostMobLurker = точка появления луркера
-    .desc = Точка появления для роли призрака-луркера
 
 ent-CEMobOreCrabGold = золотой рудный краб
     .desc = { ent-CEMobOreCrabBase.desc }
@@ -5171,6 +5166,18 @@ ent-CEObjectiveLoverAssist = Помочь возлюбленному
 ent-CEObjectiveLoverSurvive = Сохранить жизнь возлюбленному
     .desc = Человек, которого вы тайно любите, должен выжить.
 
+ent-CEObjectiveTormentorSpite = Сорвите планы цели
+    .desc = Сделайте всё возможное, чтобы человек, которого вы тайно презираете, провалил все свои личные цели.
+
+ent-CEObjectiveTormentorSurvive = Сохраните цели жизнь
+    .desc = Ваша цель должна жить под бременем осознания собственной ничтожности.
+
+ent-CEActionToggleObsession = Одержимость
+    .desc = Вы всегда чувствуете, где находится тот, кого презираете.
+
+ent-CEStatusEffectObsession = одержимость
+    .desc = Вы чувствуете, где находится тот, кого презираете.
+
 ent-CEActionChooseBeloved = Choose your beloved
     .desc = Click on a person you can see to give them your heart. There is no taking it back. If you don't choose within 10 minutes of becoming a lover, your heart will choose at random.
 
@@ -5249,26 +5256,17 @@ ent-CEActionSpellManaGift = Дар маны
 ent-CEActionSpellManaSteal = Кража маны
     .desc = Вы крадёте ману у цели и добавляете её в свои запасы.
 
-ent-CEActionLurkerFear = Первобытный ужас
+ent-CEActionWerewolfFear = Первобытный ужас
     .desc = Вы погружаете цель в первобытный ужас, лишая её способности сопротивляться.
 
-ent-CEStatusEffectLurkerFear = первобытный ужас
+ent-CEStatusEffectWerewolfFear = первобытный ужас
     .desc = { "" }
 
-ent-CEActionLurkerJump = Прыжок
+ent-CEActionWerewolfJump = Прыжок
     .desc = Вы совершаете мощный прыжок, способный поднять вас на один уровень.
 
-ent-CEActionLurkerShadowStep = Теневой шаг
+ent-CEActionWerewolfShadowStep = Теневой шаг
     .desc = Шаг сквозь разрыв реальности в ближайшее место, которое вы видите.
-
-ent-CEActionDarkSideBanishment = Изгнание на тёмную сторону
-    .desc = Прикосновением вы изгоняете существо из материального мира на минуту. Увидеть его там смогут лишь те, кто воспринимает магию.
-
-ent-CEActionToggleDarkSideWalk = Шаг на тёмную сторону
-    .desc = Покиньте материальный мир или вернитесь в него по своему желанию.
-
-ent-CEStatusEffectDarkSide = на тёмной стороне
-    .desc = Вы находитесь вне материального мира. Увидеть вас могут лишь те, кто воспринимает магию.
 
 ent-CEActionSpellCureWounds = Лечение ран
     .desc = Вы восстанавливаете здоровье существа, к которому прикасаетесь.
@@ -5280,6 +5278,8 @@ ent-CEActionShadowMeld = Раствориться в тенях
     .desc = Вы становитесь невидимы на небольшой промежуток времени. Ваши удары из невидимости наносят тройной урон, но атаки и получение урона сбрасывают эффект.
 
 ent-CEStatusEffectShadowMeld = в тенях
+
+ent-CEStatusEffectShadowStep = в тенях
 
 ent-CEStatusEffectDivineShield = защитный барьер
     .desc = { "" }
@@ -5296,13 +5296,6 @@ ent-CEActionSpellFeatherFall = Падение пёрышка
 
 ent-CEStatusEffectFeatherFall = падение пёрышка
     .desc = { "" }
-
-ent-CEActionFrostBlade = Ледяной клинок
-    .desc = Вы создаёте мощное временное оружие изо льда, наносящее высокий урон.
-
-ent-CEWeaponSwordFrostTemporary = ледяной клинок
-    .desc = Магическое оружие, сплетённое изо льда, которое скоро растает.
-    .suffix = 120 seconds
 
 ent-CEActionSpellPlantGrowth = Рост растений
     .desc = Вы направляете жизненную эссенцию в область, питая ближайшие растения энергией и ресурсами и ускоряя их рост, а также залечивая раны всех существ, попавших в цветение.
@@ -5834,8 +5827,8 @@ ent-CEClothingCloakCoatFurBrown = коричневая меховая шуба
 ent-CEClothingCloakMantleAlchemist = мантия алхимика
     .desc = Мантия, носимая алхимиками, часто используемая для защиты одежды от проливов и реагентов.
 
-ent-CEClothingCloakMantleThaumaturge = мантия тауматурга
-    .desc = Парадная мантия, которую носят тауматурги Академии, с пристёгивающимся церемониальным капюшоном.
+ent-CEClothingCloakMantleCoven = мантия Ковена
+    .desc = Мантия Ковена, пропитанная мраком.
 
 ent-CEClothingCloakLeatherApron = кожаный фартук
     .desc = Тяжёлый фартук, используемый кузнецами для защиты от искр и жара.
@@ -5903,9 +5896,6 @@ ent-CEClothingShirtSyurkoYellow = жёлтое сюрко
 
 ent-CEMobWerewolf = оборотень
     .desc = Ужасающее и чрезвычайно опасное создание ночи. Днём прячется под личиной вашего дружелюбного соседа.
-
-ent-CEMobLurker = луркер
-    .desc = Дух голода и ночи. Охотник на заблудших одиночек.
 
 ent-CEMobOreCrabBase = ore crab
     .desc = A small, skittish crab with a shell of living stone, overgrown with ore.
@@ -6500,3 +6490,40 @@ ent-CEPlantWheat = пшеница
 ent-CEVehicleHoverboard = ховерборд
     .desc = Парящее личное транспортное средство.
 
+ent-CEDarkAltar = тёмный алтарь
+    .desc = Холодный камень, исчерченный фиолетовыми трещинами. Лежащий на нём впускает в себя мрак.
+
+ent-CEDarkAltarCore = ядро тёмного алтаря
+    .desc = Сгусток мрака. Поставьте его на свободное место, чтобы вырастить алтарь.
+
+ent-CEObjectiveCovenPreserveSphere = Сохранить сферу Люксона
+    .desc = Воля вашего покровителя считает, что вам должно принять сторону Света в этом конфликте.
+
+ent-CEObjectiveCovenDestroySphere = Уничтожить сферу Люксона
+    .desc = Воля вашего покровителя считает, что вам должно принять сторону Тьмы в этом конфликте.
+
+ent-CEActionPatronShadowStep = Теневой шаг
+    .desc = Шаг сквозь разрыв реальности в видимое место неподалёку.
+
+ent-CEActionPatronShadowVeil = Теневой покров
+    .desc = Вы ненадолго становитесь невидимым. Удар или полученный урон снимают эффект.
+
+ent-CEStatusEffectPatronShadowVeil = в теневом покрове
+
+ent-CEActionPatronShadowBlade = Теневой клинок
+    .desc = Вы сплетаете из тьмы временный меч.
+
+ent-CEWeaponSwordShadowTemporary = теневой клинок
+    .desc = Меч, сотканный из тьмы. Его очертания всё время подрагивают.
+
+ent-CEActionPatronGift = Подарок покровителя
+    .desc = Выберите одно из тёмных заклинаний покровителя. Сделать это можно лишь раз.
+
+ent-CEActionSoulContract = Контракт души
+    .desc = Напишите контракт, предлагающий одно из тёмных заклинаний покровителя.
+
+ent-CESoulContract = контракт души
+    .desc = Лист, слегка пахнущий дымом. Подписывайте, только если хотите получить обещанное.
+
+ent-CEObjectiveSoulTraderDeals = Скупить души
+    .desc = Заключайте сделки с теми, чья душа ещё чиста.

@@ -1,0 +1,33 @@
+- type: tradeOffer
+  id: BuyClothingCloakMantleCoven
+  list: Coven
+  category: TradeCloaks
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingCloakMantleCoven
+
+- type: tradeOffer
+  id: BuyClothingShirtCovenRobe
+  list: Coven
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtCovenRobe
+
+- type: tradeOffer
+  id: BuyClothingShirtCovenRobe2
+  list: Coven
+  category: TradeShirts
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingShirtCovenRobe2
+
+- type: tradeOffer
+  id: BuyDarkAltarCore
+  list: Coven
+  category: Tools
+  stock: 1
+  preview: CEDarkAltar
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEDarkAltarCore

@@ -1,0 +1,118 @@
+- type: entity
+  id: CEDarkAltar
+  parent: BaseStructure
+  name: dark altar
+  description: Cold stone streaked with violet cracks. Whoever lies on it lets the murk in.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    snapCardinals: true
+    drawdepth: BelowMobs
+    sprite: _CE/Structures/Specific/Coven/dark_altar.rsi
+    layers:
+    - state: bed
+    - state: bed_powered
+      visible: false
+      shader: unshaded
+      map: ["active"]
+  - type: Icon
+    sprite: _CE/Structures/Specific/Coven/dark_altar.rsi
+    state: bed
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CEStrapEffectVisuals.Active:
+        active:
+          True: {visible: true}
+          False: {visible: false}
+  - type: PointLight
+    enabled: false
+    color: "#8a2be2"
+    radius: 4
+    energy: 5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.05"
+        density: 190
+        mask:
+        - TableMask
+  - type: Strap
+    position: Down
+    rotation: -90
+  - type: DoAfter
+  - type: CEStrapEffect
+    duration: 16
+    cooldown: 3
+    startSound:
+      path: /Audio/_CE/Effects/ritual_begin.ogg
+    finishSound:
+      path: /Audio/_CE/Effects/ritual_end.ogg
+    vfx: CEWerewolfFearScreamEffect
+    conditions:
+    - !type:HasComponents
+      components:
+      - type: CESkillStorage
+    - !type:IsMobState
+      state: Dead
+      inverted: true
+    - !type:HaveSkill
+      skill: MurkSoul
+      inverted: true
+    pulseEffects:
+    - !type:Jitter
+      effectTarget: Target
+      duration: 1.5
+      amplitude: 8
+      frequency: 5
+    effects:
+    - !type:MurkDissolve
+      effectTarget: Target
+      amount: 0.95
+      set: true
+    - !type:LearnSkill
+      skills:
+      - MurkSoul
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEStoneBlock1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  id: CEDarkAltarCore
+  parent: BaseItem
+  name: dark altar core
+  description: A clot of murk. Set it down on a free tile to grow an altar.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Specific/Coven/dark_altar_core.rsi
+    state: drop
+  - type: Item
+    size: Normal
+    sprite: _CE/Objects/Specific/Coven/dark_altar_core.rsi
+  - type: CEPlaceable
+    prototype: CEDarkAltar
+    conditions:
+    - !type:TileNotBlocked
+      mask: Impassable, MidImpassable
+    - !type:NoAnchored
+      whitelist:
+        components:
+        - CEPackable
+        - CEStrapEffect
+  - type: StaticPrice
+    price: 100 # one gold coin

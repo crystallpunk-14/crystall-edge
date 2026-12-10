@@ -9,9 +9,9 @@ ce-achievement-bounty-hunter-win-name = A Reward for the Witcher
 ce-achievement-bounty-hunter-win-desc = Complete all objectives and finish the round as a Bounty Hunter
 ce-achievement-bounty-hunter-win-unlocks = Gold coin in loadout
 
-ce-achievement-rounds-finished-alive-1-name = Warm Welcome
+ce-achievement-rounds-finished-alive-1-name = From Love to Hate
 ce-achievement-rounds-finished-alive-1-desc = Finish a round
-ce-achievement-rounds-finished-alive-1-unlocks = Lover role
+ce-achievement-rounds-finished-alive-1-unlocks = Lover and Tormentor roles
 
 ce-achievement-rounds-finished-alive-2-name = Not So Easy
 ce-achievement-rounds-finished-alive-2-desc = Finish 2 rounds

@@ -64,7 +64,7 @@ public sealed partial class CEObjectiveRoleCountConditionSystem : EntitySystem
         }
     }
 
-    private int GetActivePlayerCount()
+    public int GetActivePlayerCount()
     {
         var count = 0;
         foreach (var session in _player.Sessions)

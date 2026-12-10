@@ -37,31 +37,15 @@
       duration: 15
 
 - type: entity
-  parent: StatusEffectBase
+  parent: CEStatusEffectShadowInvisibilityBase
   id: CEStatusEffectShadowMeld
   name: melded into the shadows
   components:
-  - type: StatusEffect
-    whitelist:
-      components:
-      - MobState
-  - type: Stealth
-    innate: false
-    enabledOnDeath: false
-    data:
-      minVisibility: -1
-      maxVisibility: 1 # where the fade starts
-      passiveVisibilityRate: -1 # per second: the body fades out in 1s, the distortion settles in another
-      movementVisibilityRate: 0 # moving doesn't reveal
-      shimmerFrequency: 0
   - type: CEMeleeDamageMultiplierStatusEffect
     multiplier: 3
     whitelist:
       components:
       - MobState
-  - type: CERemoveOnMeleeSwingStatusEffect
-  - type: CERemoveOnDamageStatusEffect
-  - type: CERemoveOnMobStateChangeStatusEffect
   - type: StatusEffectAlert
     alert: CEShadowMeld
 

@@ -37,6 +37,7 @@
   - type: CETargetSecretRoleBlacklist # only limits the random pick, not choosing by hand
     secretRoleBlacklist:
     - Lover
+    - Tormentor
     - DarkVessel # its body is meant to die, which would fail the lover's survive objective
 
 - type: entity

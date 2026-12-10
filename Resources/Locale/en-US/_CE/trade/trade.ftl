@@ -15,6 +15,7 @@ ce-trade-list-tavernmaster = Tavernmaster
 ce-trade-list-guildmaster = Guildmaster
 ce-trade-list-governor = Governor
 ce-trade-list-brotherhood = Brotherhood
+ce-trade-list-coven = Coven
 
 ce-trade-window-search = Search
 ce-trade-window-balance = You have:

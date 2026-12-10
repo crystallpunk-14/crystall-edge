@@ -73,6 +73,17 @@ public abstract partial class CESharedMurkSystem
         SetDissolved(ent, status, Math.Clamp(status.Dissolved + delta, 0f, 1f));
     }
 
+    /// <summary>
+    /// Puts the dissolution level of an entity at exactly <paramref name="level"/>.
+    /// </summary>
+    public void SetDissolvedLevel(Entity<CEMurkDissolvingComponent?> ent, float level)
+    {
+        if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.Converted)
+            return;
+
+        SetDissolved(ent, EnsureComp<CEMurkDissolvingStatusComponent>(ent), Math.Clamp(level, 0f, 1f));
+    }
+
     private bool SetDissolved(EntityUid uid, CEMurkDissolvingStatusComponent status, float value)
     {
         if (value == status.Dissolved)

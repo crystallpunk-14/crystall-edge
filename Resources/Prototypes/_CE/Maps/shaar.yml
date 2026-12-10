@@ -113,6 +113,7 @@
       minRadius: 50
       maxRadius: 100
   modifiers:
+  - ShadowMarket
   - OreCoal
   - OreIron
   - OreCrystal

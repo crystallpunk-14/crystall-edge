@@ -196,7 +196,7 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CELurkerShadowStepEffect
+      - CEShadowStepEffect
     - !type:UserAnimation
       colorAnimation:
       - time: 0.0
@@ -249,7 +249,7 @@
       event: !type:CERestockTradeTableEvent
     - !type:SpawnEntity
       spawns:
-      - CELurkerShadowStepEffect
+      - CEShadowStepEffect
 
 - type: entity
   id: CEActionClearTradeTable

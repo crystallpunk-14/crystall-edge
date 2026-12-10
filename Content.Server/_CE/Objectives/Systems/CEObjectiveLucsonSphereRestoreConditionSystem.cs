@@ -10,8 +10,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._CE.Objectives.Systems;
 
 /// <summary>
-/// Handles <see cref="CEObjectiveLucsonSphereRestoreConditionComponent"/>: lists the round's prices in
-/// the objective's description and reports binary progress - complete only once the Restoration
+/// Handles <see cref="CEObjectiveLucsonSphereRestoreConditionComponent"/>: optionally lists the round's
+/// prices in the objective's description and reports binary progress - complete only once the Restoration
 /// Ritual has succeeded.
 /// </summary>
 public sealed partial class CEObjectiveLucsonSphereRestoreConditionSystem : EntitySystem
@@ -59,6 +59,9 @@ public sealed partial class CEObjectiveLucsonSphereRestoreConditionSystem : Enti
 
     private void UpdateDescription(Entity<CEObjectiveLucsonSphereRestoreConditionComponent> ent)
     {
+        if (!ent.Comp.ListPrices)
+            return;
+
         var builder = new StringBuilder(Loc.GetString(ent.Comp.Description));
 
         if (!_murkConsuming.TryGetPriceCount(out var priceCount) || priceCount == 0)

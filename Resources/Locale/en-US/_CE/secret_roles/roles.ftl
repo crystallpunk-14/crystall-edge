@@ -4,7 +4,7 @@ ce-secret-role-name-werewolf = Werewolf
 ce-secret-role-description-werewolf =  Transform into a wolf under the cover of night. Hunt and kill your prey.
 
 ce-secret-role-name-cursed = Cursed
-ce-secret-role-description-cursed = Roam the dark side, unseen by others, setting traps and shadow bombs.
+ce-secret-role-description-cursed = A creature with a cursed, dark soul. Able to roam the murk, but unable to feel the trust of those around it.
 
 # City
 
@@ -22,6 +22,9 @@ ce-secret-role-description-thief = A city-wide threat? A great opportunity to ma
 
 ce-secret-role-name-lover = Lover
 ce-secret-role-description-lover = You're obsessed with one special person. You'll do anything to help them.
+
+ce-secret-role-name-tormentor = Tormentor
+ce-secret-role-description-tormentor = You'll do whatever it takes to watch your target suffer through a lifetime of failure. You intend to make sure that failure is guaranteed.
 
 ce-secret-role-name-recruiter = Recruiter
 ce-secret-role-description-recruiter = You know how to spot people the city has failed. Bring them into the Brotherhood - the more hands, the safer everyone is.
@@ -46,3 +49,9 @@ ce-secret-role-description-true-ruler = This city should belong to you, and deep
 
 ce-secret-role-name-seer = Seer
 ce-secret-role-description-seer = You gaze into souls and see the true nature of the people around you. Uncover hidden roles and use that information to achieve your goals.
+
+ce-secret-role-name-soul-trader = Soul Trader
+ce-secret-role-description-soul-trader = Buy up the priceless souls of unsuspecting townsfolk, offering them such sweet and such dangerous gifts.
+
+ce-secret-role-name-coven-member = Coven Member
+ce-secret-role-description-coven-member = You serve the patron together with the rest of the coven.

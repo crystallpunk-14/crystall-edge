@@ -9,9 +9,9 @@ ce-achievement-bounty-hunter-win-name = Награда для ведьмака
 ce-achievement-bounty-hunter-win-desc = Выполните все цели и закончите раунд, играя за Охотника за головами
 ce-achievement-bounty-hunter-win-unlocks = золотая монета в снаряжении
 
-ce-achievement-rounds-finished-alive-1-name = Радушный прием
+ce-achievement-rounds-finished-alive-1-name = От любви до ненависти
 ce-achievement-rounds-finished-alive-1-desc = Закончите раунд
-ce-achievement-rounds-finished-alive-1-unlocks = роль Влюблённого
+ce-achievement-rounds-finished-alive-1-unlocks = роли Влюблённого и Мучителя
 
 ce-achievement-rounds-finished-alive-2-name = Не так-то просто
 ce-achievement-rounds-finished-alive-2-desc = Закончите 2 раунда

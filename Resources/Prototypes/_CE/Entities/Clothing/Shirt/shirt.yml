@@ -242,25 +242,25 @@
 
 - type: entity
   parent: CEClothingShirtBase
-  id: CEClothingShirtAcademyRobe
-  name: academy robe
-  description: A formal robe worn by scholars of the Thaumaturgic Academy.
+  id: CEClothingShirtCovenRobe
+  name: Coven robe
+  description: A long Coven robe.
   components:
   - type: Sprite
-    sprite: _CE/Clothing/Shirt/Academy/robe.rsi
+    sprite: _CE/Clothing/Shirt/Coven/robe.rsi
   - type: Clothing
-    sprite: _CE/Clothing/Shirt/Academy/robe.rsi
+    sprite: _CE/Clothing/Shirt/Coven/robe.rsi
 
 - type: entity
   parent: CEClothingShirtBase
-  id: CEClothingShirtAcademyRobe2
-  name: academy robe
-  description: A formal robe worn by scholars of the Thaumaturgic Academy.
+  id: CEClothingShirtCovenRobe2
+  name: Coven robe
+  description: A long Coven robe.
   components:
   - type: Sprite
-    sprite: _CE/Clothing/Shirt/Academy/robe2.rsi
+    sprite: _CE/Clothing/Shirt/Coven/robe2.rsi
   - type: Clothing
-    sprite: _CE/Clothing/Shirt/Academy/robe2.rsi
+    sprite: _CE/Clothing/Shirt/Coven/robe2.rsi
 
 - type: entity
   parent: CEClothingShirtBase

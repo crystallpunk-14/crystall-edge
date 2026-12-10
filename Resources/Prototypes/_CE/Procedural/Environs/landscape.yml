@@ -1,5 +1,28 @@
 # Landscape features outside the city.
 
+# The shadow shop at the end of a road. A room is closed to roads, so the road is laid to the spot first and the shop
+# is stamped right beside its end: the spot is only marked (a cleared one would not take a room), the room follows Paths.
+- type: environsModifier
+  id: ShadowMarket
+  steps:
+  - !type:Site
+    id: shadowMarket
+    distance:
+      min: 45
+      max: 60
+    radius: 12
+    clear: false
+  - !type:Rooms
+    levels: [ 0 ]
+    pool:
+    - ShadowMarket
+    mask:
+    - !type:SiteMask
+      id: shadowMarket
+      radius: 12 # just enough for the 9x9 room to stand beside the road end
+    - !type:RockMask
+      inverted: true
+
 # Winding water streams cut through floor and rock of the deepest caves, before any resources.
 - type: environsModifier
   id: UndergroundRivers

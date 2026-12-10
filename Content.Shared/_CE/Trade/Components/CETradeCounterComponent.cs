@@ -20,7 +20,7 @@ public sealed partial class CETradeCounterComponent : Component
     /// Left in place of the counter when it dissolves at dawn.
     /// </summary>
     [DataField]
-    public EntProtoId DissolveEffect = "CELurkerShadowStepEffect";
+    public EntProtoId DissolveEffect = "CEShadowStepEffect";
 
     /// <summary>
     /// How long the counter still counts as busy after a trade window is closed.

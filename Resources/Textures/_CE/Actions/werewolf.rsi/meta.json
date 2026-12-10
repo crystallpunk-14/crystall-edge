@@ -12,6 +12,18 @@
     },
     {
       "name": "feast"
+    },
+    {
+      "name": "fear"
+    },
+    {
+      "name": "kick"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "jump"
     }
   ]
 }

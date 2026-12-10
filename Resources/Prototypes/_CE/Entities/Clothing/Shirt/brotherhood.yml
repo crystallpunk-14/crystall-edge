@@ -1,0 +1,84 @@
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtBlackTrim
+  name: black shirt with olive trim
+  description: A black shirt with an olive collar and a green hem.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Brotherhood/black_trim.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Brotherhood/black_trim.rsi
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtBlackGreenCuffs
+  name: black shirt with green cuffs
+  description: A plain black shirt. Only the cuffs give away a hint of green.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Brotherhood/black_cuffs.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Brotherhood/black_cuffs.rsi
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtDressBlackGreen
+  name: black dress with green hem
+  description: A black dress with a deep green hem.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Brotherhood/dress_black.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Brotherhood/dress_black.rsi
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtDressBlackSash
+  name: black dress with olive sash
+  description: A black dress with green sleeves and an olive sash.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Brotherhood/dress_sash.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Brotherhood/dress_sash.rsi
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtRobeBlackGreen
+  name: black hooded robe
+  description: A long black robe with a green stripe down the front and an attached hood.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Brotherhood/robe.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Brotherhood/robe.rsi
+  - type: ToggleableClothing
+    clothingPrototype: CEClothingHeadHoodBlackGreen
+    requiredSlot:
+    - shirt
+    slot: head
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtCoatBlackGreen
+  name: black and green long coat
+  description: A long-skirted coat in black and dark green.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Brotherhood/coat.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Brotherhood/coat.rsi
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtGarbBlackGreen
+  name: black garb with green baldric
+  description: Tight black garb crossed by a green baldric. Nothing here gets in the way of a quick movement.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Brotherhood/garb.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Brotherhood/garb.rsi

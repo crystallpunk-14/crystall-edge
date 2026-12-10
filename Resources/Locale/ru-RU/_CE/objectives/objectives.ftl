@@ -1,5 +1,7 @@
 ce-lover-assist-objective-title = Помочь { $targetName }, должность: { CAPITALIZE($job) }, выполнить свои цели
 ce-lover-survive-objective-title = Сохранить жизнь { $targetName }, должность: { CAPITALIZE($job) }
+ce-tormentor-spite-objective-title = Сделать так, чтобы { $targetName }, должность: { CAPITALIZE($job) }, провалил свои цели
+ce-tormentor-survive-objective-title = Обеспечить, чтобы { $targetName }, должность: { CAPITALIZE($job) }, остался жив
 ce-brotherhood-patronage-objective-title = Помочь { $targetName }, должность: { CAPITALIZE($job) }, выполнить все свои цели
 ce-recruiter-recruit-objective-title = Завербовать {$count} {$count ->
     [one] человека
@@ -29,3 +31,5 @@ ce-objective-city-restore-reward-book = Книга «Восстановлени�
 
 ce-lover-target-selected = Теперь ваше сердце принадлежит { $targetName }.
 ce-manual-target-invalid = Этот выбор невозможен.
+
+ce-soul-trader-deals-objective-title = Заключить сделки с душами: {$count}

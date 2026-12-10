@@ -16,7 +16,7 @@ namespace Content.Server._CE.StationEvents;
 /// <summary>
 /// Generic station event: spawns <see cref="CETopTileSpawnRuleComponent.Prototype"/> at the first
 /// free tile found scanning down from the topmost z-level of a random column in the station's
-/// z-map network. Used e.g. to place a Lurker ghost role spawn point somewhere above the crew.
+/// z-map network.
 /// </summary>
 public sealed partial class CETopTileSpawnRuleSystem : StationEventSystem<CETopTileSpawnRuleComponent>
 {

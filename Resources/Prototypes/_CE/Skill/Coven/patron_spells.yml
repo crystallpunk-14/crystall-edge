@@ -1,0 +1,253 @@
+# The dark spells of the coven's patron: picked through the patron's gift or bought with a soul contract.
+
+#MARK: Shadow step
+- type: skill
+  id: PatronShadowStep
+  icon:
+    sprite: _CE/Actions/werewolf.rsi
+    state: step
+  effect: !type:AddAction
+    action: CEActionPatronShadowStep
+
+- type: entity
+  parent: BaseAction
+  id: CEActionPatronShadowStep
+  name: Shadow step
+  description: A step through a tear in reality to a nearby spot you can see.
+  components:
+  - type: CEVisualizeRadiusTargetAction
+  - type: CEVisualizeWideLineAction
+    width: 0.5
+  - type: CEActionManaCost
+    manaCost: 15
+  - type: Action
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/rumble.ogg
+    useDelay: 30
+  - type: Sprite
+    sprite: _CE/Actions/werewolf.rsi
+    layers:
+    - state: step
+      map: ["enum.ActionVisuals.Icon"]
+  - type: TargetAction
+    range: 3
+    checkCanAccess: false
+  - type: CEActionRequireLineOfSight
+  - type: WorldTargetAction
+    event: !type:CEWorldTargetActionAnimationEvent
+      animation: PatronShadowStep
+
+- type: entityEffectAnimation
+  id: PatronShadowStep
+  movementSpeed: 0.1
+  duration: 1
+  breakOnDamage: 1
+  events:
+    0:
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEShadowStepEffect
+    - !type:SpawnEntity
+      effectTarget: Target
+      spawns:
+      - CEShadowStepEffect
+    0.95:
+    - !type:Teleport
+      effectTarget: User
+      teleportTarget: Target
+
+#MARK: Shadow veil
+- type: skill
+  id: PatronShadowVeil
+  icon:
+    sprite: _CE/Actions/misc.rsi
+    state: todo
+  effect: !type:AddAction
+    action: CEActionPatronShadowVeil
+
+- type: entity
+  parent: BaseAction
+  id: CEActionPatronShadowVeil
+  name: Shadow veil
+  description: You become invisible for a short while. Attacking and taking damage end the effect.
+  components:
+  - type: CEActionManaCost
+    manaCost: 20
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 120
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    layers:
+    - state: todo
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: PatronShadowVeil
+
+- type: entityEffectAnimation
+  id: PatronShadowVeil
+  duration: 0.1
+  lockRotation: false
+  events:
+    0:
+    - !type:ApplyStatusEffect
+      effectTarget: User
+      statusEffect: CEStatusEffectPatronShadowVeil
+      duration: 15
+
+- type: entity
+  parent: CEStatusEffectShadowInvisibilityBase
+  id: CEStatusEffectPatronShadowVeil
+  name: veiled in shadows
+  components:
+  - type: StatusEffectAlert
+    alert: CEShadowMeld
+
+#MARK: Shadow blade
+- type: skill
+  id: PatronShadowBlade
+  icon:
+    sprite: _CE/Objects/Tools/Weapons/Melee/Sword/shadow_temporary.rsi
+    state: icon
+  effect: !type:AddAction
+    action: CEActionPatronShadowBlade
+
+- type: entity
+  parent: BaseAction
+  id: CEActionPatronShadowBlade
+  name: Shadow blade
+  description: You weave a temporary sword out of darkness.
+  components:
+  - type: CEActionManaCost
+    manaCost: 25
+  - type: Action
+    useDelay: 10
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/rumble.ogg
+  - type: Sprite
+    sprite: _CE/Objects/Tools/Weapons/Melee/Sword/shadow_temporary.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: PatronShadowBlade
+
+- type: entityEffectAnimation
+  id: PatronShadowBlade
+  movementSpeed: 0.3
+  duration: 1.5
+  breakOnDamage: 1
+  lockRotation: true
+  events:
+    0:
+    - !type:SpawnEntity
+      reparent: true
+      effectTarget: User
+      spawns:
+      - CEShadowStepEffect
+    - !type:UsedEntityAnimation
+      dummyEntity: CEWeaponSwordShadowTemporary
+      offsetAnimation:
+      - time: 0
+        offset: -0, -0.3
+        easing: QuadIn
+      - time: 0.4
+        offset: -0.5, -0.2
+        easing: QuadOut
+      - time: 0.8
+        offset: -0.5, 0.1
+        easing: QuadOut
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+        easing: QuadIn
+      - time: 0.4
+        rotation: -30
+      - time: 0.8
+        rotation: -90
+        easing: QuadOut
+      colorAnimation:
+        - time: 0.9
+          color: "#ffffff"
+        - time: 1
+          color: "#ffffff01"
+    0.6:
+    - !type:SpawnInHandEntity
+      spawns:
+      - CEWeaponSwordShadowTemporary
+
+- type: entity
+  id: CEWeaponSwordShadowTemporary
+  parent: BaseItem
+  categories: [ ForkFiltered ]
+  name: shadow blade
+  suffix: 120 seconds
+  description: A sword woven from darkness. Its outline never quite stays still.
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0, 0, 3, 0
+  - type: Sprite
+    sprite: _CE/Objects/Tools/Weapons/Melee/Sword/shadow_temporary.rsi
+    layers:
+    - state: icon
+  - type: Tag
+    tags:
+    - CESharp
+    - CEWeaponSword
+  - type: CERotationForAnimation
+    rotation: -90
+  - type: CEWeapon
+    range: 0.7
+    hitSound:
+      collection: MetalThud
+    effectSlots:
+      OnHit:
+      - !type:Damage
+        damage:
+          types:
+            Slash: 9
+      - !type:MurkDissolve
+        amount: 0.05
+        effectTarget: Target
+      OnHeavyHit:
+      - !type:Damage
+        damage:
+          types:
+            Slash: 9
+      - !type:MurkDissolve
+        amount: 0.05
+        effectTarget: Target
+    animations:
+      Primary:
+      - anim: SwordAttackLight1
+      - anim: SwordAttackLight2
+      Secondary:
+      - anim: SwordAttackHeavy1
+        speed: 1.2
+      - anim: SwordAttackHeavy2
+        speed: 1.2
+  - type: CEDualWield
+    animationSets:
+    - tag: CEWeaponSword
+      useType: Secondary
+      animations:
+      - anim: SwordAttackDualWield1
+      - anim: SwordAttackDualWield2
+      - anim: SwordAttackDualWield3
+  - type: CEWeaponStaminaCost
+    costs:
+      Primary: 7
+      Secondary: 7
+  - type: TimedDespawn
+    lifetime: 120
+  - type: PointLight
+    color: "#5a2a86"
+    radius: 1.5
+    energy: 2

@@ -1,5 +1,7 @@
 ce-lover-assist-objective-title = Help {$targetName}, {CAPITALIZE($job)} complete their objectives
 ce-lover-survive-objective-title = Keep {$targetName}, {CAPITALIZE($job)} alive
+ce-tormentor-spite-objective-title = Make {$targetName}, {CAPITALIZE($job)} fail their objectives
+ce-tormentor-survive-objective-title = Ensure {$targetName}, {CAPITALIZE($job)} stays alive
 ce-brotherhood-patronage-objective-title = Help {$targetName}, {CAPITALIZE($job)} complete all their objectives
 ce-recruiter-recruit-objective-title = Recruit {$count} {$count ->
     [one] person
@@ -29,3 +31,5 @@ ce-objective-city-restore-reward-book = Restoration of the sphere book
 
 ce-lover-target-selected = Your heart now belongs to {$targetName}.
 ce-manual-target-invalid = I can't choose them.
+
+ce-soul-trader-deals-objective-title = Close soul deals: {$count}

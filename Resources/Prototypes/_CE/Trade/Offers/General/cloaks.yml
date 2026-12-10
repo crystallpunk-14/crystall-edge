@@ -152,16 +152,6 @@
     proto: CEClothingCloakLeatherApron
 
 - type: tradeOffer
-  id: BuyClothingCloakMantleThaumaturge
-  list: General
-  category: TradeCloaks
-  chance: 0.25
-  stock: 1
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEClothingCloakMantleThaumaturge
-
-- type: tradeOffer
   id: BuyClothingCloakVampireWhite
   list: General
   category: TradeCloaks

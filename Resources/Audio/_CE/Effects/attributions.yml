@@ -192,3 +192,8 @@
   license: "CC0-1.0"
   copyright: 'dimbark1 of Freesound.org. Fragments of the whisper layered and panned to stereo, with a synthesized low thud.'
   source: "https://freesound.org/people/dimbark1/sounds/316797/"
+
+- files: ["ritual_begin.ogg", "ritual_end.ogg"]
+  license: "CC-BY-4.0"
+  copyright: 'Created by SilverIllusionist on Freesound.org'
+  source: "https://freesound.org/people/SilverIllusionist/sounds/671928/"

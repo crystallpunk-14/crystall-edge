@@ -38,13 +38,6 @@
   status: Backlog
 
 - type: roadmapItem
-  id: Lurker
-  name: ce-roadmap-antagonists-lurker-name
-  desc: ce-roadmap-antagonists-lurker-desc
-  category: Antagonist
-  status: Backlog
-
-- type: roadmapItem
   id: Alchemy
   name: ce-roadmap-medical-alchemy-name
   desc: ce-roadmap-medical-alchemy-desc

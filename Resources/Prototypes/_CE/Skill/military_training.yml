@@ -13,7 +13,7 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    useDelay: 45 # Lurker fear cooldown x1.5
+    useDelay: 45 # Werewolf fear cooldown x1.5
     checkCanInteract: false
   - type: Sprite
     sprite: _CE/Skills/Sheriff/military_training.rsi
@@ -42,7 +42,7 @@
       amount: 100
     - !type:RemoveStatusEffect
       effectTarget: User
-      statusEffect: CEStatusEffectLurkerFear
+      statusEffect: CEStatusEffectWerewolfFear
 
 - type: entity
   id: CEEffectMilitaryTraining

@@ -89,11 +89,10 @@
     - NightVision
     - MurkSoul
     - TimeSense
-    - Invisibility
     # Active
-    - LurkerShadowStep
-    - LurkerJump
-    - LurkerFear
+    - WerewolfShadowStep
+    - WerewolfJump
+    - WerewolfFear
     descriptorName: ce-secret-role-name-werewolf
     descriptorColor: "#922525"
   - type: Puller
@@ -107,7 +106,7 @@
   id: CEWerewolfPolymorph
   configuration:
     entity: CEMobWerewolf
-    effectProto: CELurkerShadowStepEffect
+    effectProto: CEShadowStepEffect
     polymorphSound:
       collection: gib
     exitPolymorphSound:
