@@ -7,8 +7,14 @@
   membersRecognizeEachOther: true
   roles:
   - Seer
-  objectives: !type:EntSelector
-    id: CEObjectiveCovenDarkSouls
+  objectives: !type:AllSelector
+    children:
+    - !type:EntSelector
+      id: CEObjectiveCovenDarkSouls
+    - !type:GroupSelector # the side the patron takes this round
+      children:
+      - id: CEObjectiveCovenPreserveSphere
+      - id: CEObjectiveCovenDestroySphere
 
 - type: entity
   id: CEObjectiveCovenDarkSouls
@@ -21,3 +27,26 @@
   - type: CEObjective
   - type: CEObjectiveStatusEffectShareCondition
     statusEffect: CEStatusEffectMurkSoul
+
+- type: entity
+  id: CEObjectiveCovenPreserveSphere
+  name: Preserve the Lucson Sphere
+  description: The will of your patron holds that you must take the side of Light in this conflict.
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/LucsonSphere/core.rsi
+    state: full
+  - type: CEObjective
+  - type: CEObjectiveLucsonSphereRestoreCondition
+    listPrices: false
+
+- type: entity
+  id: CEObjectiveCovenDestroySphere
+  name: Destroy the Lucson Sphere
+  description: The will of your patron holds that you must take the side of Darkness in this conflict.
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/LucsonSphere/core.rsi
+    state: cracked
+  - type: CEObjective
+  - type: CEObjectiveMurkSphereCollapseCondition

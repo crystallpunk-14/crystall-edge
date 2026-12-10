@@ -1,13 +1,18 @@
 namespace Content.Server._CE.Objectives.Components;
 
 /// <summary>
-/// Marks the city's Lucson Sphere restoration objective: its description lists the round's prices,
-/// and it completes only when the Restoration Ritual succeeds.
+/// Marks a Lucson Sphere restoration objective, completed only when the Restoration Ritual succeeds.
 /// See <see cref="Content.Server._CE.Objectives.Systems.CEObjectiveLucsonSphereRestoreConditionSystem"/>.
 /// </summary>
 [RegisterComponent]
 public sealed partial class CEObjectiveLucsonSphereRestoreConditionComponent : Component
 {
+    /// <summary>
+    /// Replaces the objective's description with <see cref="Description"/> and the round's prices.
+    /// </summary>
+    [DataField]
+    public bool ListPrices = true;
+
     /// <summary>
     /// Opening line of the description, followed by one line per round price.
     /// </summary>
