@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 289.0.5
+  engineVersion: 298.0.0
   forkId: ""
   forkVersion: ""
-  time: 12/08/2026 21:54:25
+  time: 12/10/2026 21:01:08
   entityCount: 1
 maps:
 - 1
@@ -22,27 +22,27 @@ entities:
     - type: MetaData
       name: Mapping DunGenAtlas [5]
     - type: Transform
+    - type: ChunkContainer
+      chunkEntities: []
+    - type: GridTree
     - type: Map
       mapPaused: True
-    - type: GridTree
+    - type: LightTree
     - type: Broadphase
     - type: OccluderTree
-    - type: MapGrid
-      chunks: {}
-    - type: SpreaderGrid
-      updateAccumulator: 0.93349075
     - type: GridPathfinding
     - type: Gravity
       inherent: True
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
       enabled: True
+    - type: SpreaderGrid
+      updateAccumulator: 0.93349075
+    - type: MapGrid
+      chunks: {}
     - type: Forensics
       residues: []
       fingerprints: []
       fibers: []
       dNAs: []
-    - type: ChunkContainer
-      chunkEntities: []
-    - type: LightTree
 ...
