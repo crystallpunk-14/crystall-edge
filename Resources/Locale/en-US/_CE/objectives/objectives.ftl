@@ -1,5 +1,7 @@
 ce-lover-assist-objective-title = Help {$targetName}, {CAPITALIZE($job)} complete their objectives
 ce-lover-survive-objective-title = Keep {$targetName}, {CAPITALIZE($job)} alive
+ce-tormentor-spite-objective-title = Make {$targetName}, {CAPITALIZE($job)} fail their objectives
+ce-tormentor-survive-objective-title = Ensure {$targetName}, {CAPITALIZE($job)} stays alive
 ce-brotherhood-patronage-objective-title = Help {$targetName}, {CAPITALIZE($job)} complete all their objectives
 ce-recruiter-recruit-objective-title = Recruit {$count} {$count ->
     [one] person

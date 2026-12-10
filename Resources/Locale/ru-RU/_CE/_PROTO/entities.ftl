@@ -5165,6 +5165,18 @@ ent-CEObjectiveLoverAssist = Помочь возлюбленному
 ent-CEObjectiveLoverSurvive = Сохранить жизнь возлюбленному
     .desc = Человек, которого вы тайно любите, должен выжить.
 
+ent-CEObjectiveTormentorSpite = Сорвите планы цели
+    .desc = Сделайте всё возможное, чтобы человек, которого вы тайно презираете, провалил все свои личные цели.
+
+ent-CEObjectiveTormentorSurvive = Сохраните цели жизнь
+    .desc = Ваша цель должна жить под бременем осознания собственной ничтожности.
+
+ent-CEActionToggleObsession = Одержимость
+    .desc = Вы всегда чувствуете, где находится тот, кого презираете.
+
+ent-CEStatusEffectObsession = одержимость
+    .desc = Вы чувствуете, где находится тот, кого презираете.
+
 ent-CEActionChooseBeloved = Choose your beloved
     .desc = Click on a person you can see to give them your heart. There is no taking it back. If you don't choose within 10 minutes of becoming a lover, your heart will choose at random.
 

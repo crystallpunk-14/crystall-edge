@@ -76,3 +76,11 @@
   pvsOverride: true
   maxRange: 500
   workOnGrid: true
+
+- type: waypointer
+  parent: BaseWaypointer
+  id: ObsessionWaypointer
+  color: "#8b1a1a"
+  pvsOverride: true
+  maxRange: 500
+  workOnGrid: true
