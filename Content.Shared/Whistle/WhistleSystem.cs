@@ -44,13 +44,11 @@ public sealed partial class WhistleSystem : EntitySystem
 
     private void MakeLoudWhistle(EntityUid uid, EntityUid owner, WhistleComponent component)
     {
-        StealthComponent? stealth = null;
-
         foreach (var iterator in
             _entityLookup.GetEntitiesInRange<HumanoidProfileComponent>(_transform.GetMapCoordinates(uid), component.Distance))
         {
             //Avoid pinging invisible entities
-            if (TryComp(iterator, out stealth) && stealth.Enabled)
+            if (HasComp<InStealthComponent>(iterator))
                 continue;
 
             //We don't want to ping user of whistle

@@ -286,7 +286,7 @@ public sealed partial class CEAlchemyMapControl : Control
         var previous = center + new Vector2(radius, 0);
         for (var i = 1; i <= segments; i++)
         {
-            var angle = MathHelper.TwoPi * i / segments;
+            var angle = MathF.Tau * i / segments;
             var next = center + new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
             DrawThickLine(handle, previous, next, 1.3f * UIScale, RingColor);
             previous = next;

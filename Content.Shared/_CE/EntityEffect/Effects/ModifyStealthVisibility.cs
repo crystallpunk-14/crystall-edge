@@ -5,9 +5,9 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._CE.EntityEffect.Effects;
 
 /// <summary>
-/// Shifts the effect entity's <see cref="StealthComponent"/> visibility.
+/// Shifts the effect entity's <see cref="InStealthComponent"/> visibility.
 /// Positive <see cref="Amount"/> reveals a cloaked entity, negative conceals it further.
-/// No-op if the entity has no <see cref="StealthComponent"/>.
+/// No-op if the entity has no <see cref="InStealthComponent"/>.
 /// </summary>
 public sealed partial class ModifyStealthVisibility : CEEntityEffectBase<ModifyStealthVisibility>
 {
@@ -27,14 +27,14 @@ public sealed partial class ModifyStealthVisibility : CEEntityEffectBase<ModifyS
 
 public sealed partial class CEModifyStealthVisibilitySystem : CEEntityEffectSystem<ModifyStealthVisibility>
 {
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     protected override void Effect(ref CEEntityEffectEvent<ModifyStealthVisibility> args)
     {
         if (ResolveEffectEntity(args.Args, args.Effect.EffectTarget) is not { } entity)
             return;
 
-        if (!HasComp<StealthComponent>(entity))
+        if (!HasComp<InStealthComponent>(entity))
             return;
 
         _stealth.ModifyVisibility(entity, args.Effect.Amount * args.Args.Power);

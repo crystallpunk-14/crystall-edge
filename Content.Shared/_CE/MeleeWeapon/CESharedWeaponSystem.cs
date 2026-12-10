@@ -35,10 +35,10 @@ public abstract partial class CESharedWeaponSystem : EntitySystem
     [Dependency] private CESharedAnimationActionSystem _animationAction = default!;
     [Dependency] protected IPrototypeManager _proto = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private SharedContainerSystem _container = default!;
 
-    [Dependency] private EntityQuery<StealthComponent> _stealthQuery = default!;
+    [Dependency] private EntityQuery<InStealthComponent> _stealthQuery = default!;
 
     [SubscribeLocalEvent]
     private void OnGetWeaponAnimation(Entity<CEWieldedWeaponComponent> ent, ref CEGetWeaponAnimationsEvent args)

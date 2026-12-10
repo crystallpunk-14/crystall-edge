@@ -105,7 +105,6 @@ public abstract partial class SharedStunSystem
     }
 
     #region Startup and Shutdown
-
     private void OnKnockInit(Entity<KnockedDownComponent> entity, ref ComponentInit args)
     {
         // Other systems should handle dropping held items...

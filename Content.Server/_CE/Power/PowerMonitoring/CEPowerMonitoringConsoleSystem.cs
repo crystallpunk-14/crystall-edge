@@ -184,7 +184,7 @@ public sealed partial class CEPowerMonitoringConsoleSystem : CESharedPowerMonito
     }
 
     [SubscribeLocalEvent]
-    private void OnCableShutdown(EntityUid uid, CECableComponent component, ComponentShutdown args)
+    private void OnCableShutdown(EntityUid uid, CECableComponent component, ref ComponentShutdown args)
     {
         SetCableBit(uid, false);
         RefreshVerticalIfNeeded(uid, ignore: uid);
@@ -326,7 +326,7 @@ public sealed partial class CEPowerMonitoringConsoleSystem : CESharedPowerMonito
     }
 
     [SubscribeLocalEvent]
-    private void OnCableCutRemoved(EntityUid uid, CECableCutComponent component, ComponentShutdown args)
+    private void OnCableCutRemoved(EntityUid uid, CECableCutComponent component, ref ComponentShutdown args)
     {
         RebuildCutsForEntity(uid, ignore: uid);
     }
@@ -404,7 +404,7 @@ public sealed partial class CEPowerMonitoringConsoleSystem : CESharedPowerMonito
     }
 
     [SubscribeLocalEvent]
-    private void OnDeviceShutdown(EntityUid uid, CEPowerMonitoringDeviceComponent component, ComponentShutdown args)
+    private void OnDeviceShutdown(EntityUid uid, CEPowerMonitoringDeviceComponent component, ref ComponentShutdown args)
     {
         UnregisterDevice(uid);
     }
