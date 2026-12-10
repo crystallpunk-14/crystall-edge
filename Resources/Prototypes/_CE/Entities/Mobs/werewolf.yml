@@ -106,7 +106,7 @@
   id: CEWerewolfPolymorph
   configuration:
     entity: CEMobWerewolf
-    effectProto: CEWerewolfShadowStepEffect
+    effectProto: CEShadowStepEffect
     polymorphSound:
       collection: gib
     exitPolymorphSound:

@@ -42,7 +42,7 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CEWerewolfShadowStepEffect
+      - CEShadowStepEffect
     0.95:
     - !type:Teleport
       effectTarget: User
@@ -56,11 +56,11 @@
       amount: -5 #Give full invisibility so people dont see where he go
 
 - type: entity
-  id: CEWerewolfShadowStepEffect
+  id: CEShadowStepEffect
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _CE/Effects/werewolf_shadow_step.rsi
+    sprite: _CE/Effects/shadow_step.rsi
     drawdepth: Effects
     noRot: true
     layers:

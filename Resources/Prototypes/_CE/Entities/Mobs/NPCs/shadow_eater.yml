@@ -68,7 +68,7 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CEWerewolfShadowStepEffect
+      - CEShadowStepEffect
     - !type:PlaySound
       positional: true
       sound:
@@ -265,7 +265,7 @@
     - !type:SpawnEntity
       effectTarget: User
       spawns:
-      - CEWerewolfShadowStepEffect
+      - CEShadowStepEffect
     - !type:PlaySound
       positional: true
       sound:
