@@ -11,7 +11,7 @@ ce-secret-role-description-cursed = Roam the dark side, unseen by others, settin
 ce-secret-role-name-sheriff = Sheriff
 ce-secret-role-description-sheriff = You are the defender of this city on the brink of darkness. Dark creatures hide among its residents. Find them and destroy every last one.
 
-ce-secret-role-name-civilian = Peaceful Citizen
+ce-secret-role-name-civilian = Resident
 ce-secret-role-description-civilian = Nothing special! You just want the city to survive.
 
 ce-secret-role-name-dark-vessel = Dark Vessel
@@ -38,6 +38,9 @@ ce-secret-role-description-bounty-hunter = You've been paid a large sum of money
 
 ce-secret-role-name-anarchist = Anarchist
 ce-secret-role-description-anarchist = The city needs no master. Empty the governor's seat, and let no one take it again.
+
+ce-secret-role-name-true-ruler = True Ruler
+ce-secret-role-description-true-ruler = This city should belong to you, and deep down you have always known it. You have the gold and the right connections. Take the governor's seat and hold on to it.
 
 # Coven
 

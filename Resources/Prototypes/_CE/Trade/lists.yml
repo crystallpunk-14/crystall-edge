@@ -14,9 +14,13 @@
     state: officer
   order: 20
   conditions:
-  - !type:HasJob
-    departments: [ CEGuard ]
-    jobs: [ CEGovernor ]
+  - !type:AnyOf
+    conditions:
+    - !type:HasJob
+      departments: [ CEGuard ]
+      jobs: [ CEGovernor ]
+    - !type:HasSecretRole
+      roles: [ TrueRuler ]
 
 - type: tradeList
   id: Engineering
@@ -26,9 +30,13 @@
     state: technician
   order: 21
   conditions:
-  - !type:HasJob
-    departments: [ CEEngineering ]
-    jobs: [ CEGovernor ]
+  - !type:AnyOf
+    conditions:
+    - !type:HasJob
+      departments: [ CEEngineering ]
+      jobs: [ CEGovernor ]
+    - !type:HasSecretRole
+      roles: [ TrueRuler ]
 
 - type: tradeList
   id: Hospital
@@ -38,9 +46,13 @@
     state: doctor
   order: 22
   conditions:
-  - !type:HasJob
-    departments: [ CEHospital ]
-    jobs: [ CEGovernor ]
+  - !type:AnyOf
+    conditions:
+    - !type:HasJob
+      departments: [ CEHospital ]
+      jobs: [ CEGovernor ]
+    - !type:HasSecretRole
+      roles: [ TrueRuler ]
 
 - type: tradeList
   id: Tavern
@@ -50,9 +62,13 @@
     state: bartender
   order: 23
   conditions:
-  - !type:HasJob
-    departments: [ CETavern ]
-    jobs: [ CEGovernor ]
+  - !type:AnyOf
+    conditions:
+    - !type:HasJob
+      departments: [ CETavern ]
+      jobs: [ CEGovernor ]
+    - !type:HasSecretRole
+      roles: [ TrueRuler ]
 
 - type: tradeList
   id: Sheriff
@@ -117,8 +133,12 @@
     state: governor
   order: 15
   conditions:
-  - !type:HasJob
-    jobs: [ CEGovernor ]
+  - !type:AnyOf
+    conditions:
+    - !type:HasJob
+      jobs: [ CEGovernor ]
+    - !type:HasSecretRole
+      roles: [ TrueRuler ]
 
 - type: tradeList
   id: Brotherhood

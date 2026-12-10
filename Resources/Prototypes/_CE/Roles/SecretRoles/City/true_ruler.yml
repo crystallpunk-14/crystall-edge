@@ -1,0 +1,36 @@
+- type: secretRole
+  id: TrueRuler
+  name: ce-secret-role-name-true-ruler
+  description: ce-secret-role-description-true-ruler
+  icon: CESecretRoleIconTrueRuler
+  gear: CETrueRulerGear
+  requirements:
+  - !type:CEAchievementRequirement
+    achievement: RoundsFinishedAlive2
+  conditions:
+  - !type:HasJob
+    jobs:
+    - CEGovernor
+    inverted: true
+  objectives: !type:EntSelector
+    id: CEObjectiveTrueRulerGovernor
+
+- type: startingGear
+  id: CETrueRulerGear
+  storage:
+    back:
+    - CECoinGold1
+    - CECoinGold1
+    - CECoinGold1
+
+- type: entity
+  id: CEObjectiveTrueRulerGovernor
+  name: Become the governor
+  description: You must be the governor by the end of the round.
+  components:
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    state: todo
+  - type: CEObjective
+  - type: CEObjectiveHolderJobCondition
+    job: CEGovernor

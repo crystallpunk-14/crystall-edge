@@ -11,7 +11,7 @@ ce-secret-role-description-cursed = Бродите по темной сторо�
 ce-secret-role-name-sheriff = Шериф
 ce-secret-role-description-sheriff = Вы — защитник этого города на пороге тьмы. Среди его жителей прячутся тёмные твари. Вычислите и уничтожьте их всех до единого.
 
-ce-secret-role-name-civilian = Мирный гражданин
+ce-secret-role-name-civilian = Житель
 ce-secret-role-description-civilian = Ничего примечательного! Вы просто хотите чтобы город выжил!
 
 ce-secret-role-name-dark-vessel = Тёмный сосуд
@@ -38,6 +38,9 @@ ce-secret-role-description-bounty-hunter = Вы получили крупную 
 
 ce-secret-role-name-anarchist = Анархист
 ce-secret-role-description-anarchist = Городу не нужен хозяин. Сделайте так, чтобы кресло губернатора опустело, и не дайте никому занять его снова.
+
+ce-secret-role-name-true-ruler = Истинный правитель
+ce-secret-role-description-true-ruler = Этот город должен принадлежать вам, и в глубине души вы это всегда знали. У вас есть золото и нужные связи. Займите кресло губернатора и удержите его.
 
 # Ковен
 

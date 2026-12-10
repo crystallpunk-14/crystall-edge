@@ -9,6 +9,7 @@
   - Civilian
   - Lover
   - Anarchist
+  - TrueRuler
   - BountyHunter
   objectives: !type:EntSelector
     id: CEObjectiveCityRestoreLucsonSphere

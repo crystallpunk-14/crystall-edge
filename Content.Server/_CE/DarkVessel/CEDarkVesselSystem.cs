@@ -97,8 +97,10 @@ public sealed partial class CEDarkVesselSystem : EntitySystem
 
         foreach (var skill in transferred)
         {
+            // The source badge is dropped on removal, so take it first.
+            var descriptor = _skill.GetDescriptor(user, skill);
             if (_skill.TryRemoveSkill(user, skill))
-                _skill.TryAddSkill(target, skill, force: true);
+                _skill.TryAddSkill(target, skill, force: true, descriptor: descriptor);
         }
 
         _secretRoles.TransferRoleBody(user, target);

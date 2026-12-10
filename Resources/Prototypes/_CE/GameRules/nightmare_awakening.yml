@@ -34,5 +34,7 @@
         max: 3
       - role: Anarchist
         max: 2
+      - role: TrueRuler
+        max: 1
       - role: Civilian
         fallback: true

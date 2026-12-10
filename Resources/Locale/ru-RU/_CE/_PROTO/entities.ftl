@@ -5156,6 +5156,9 @@ ent-CEObjectiveBrotherhoodPatronage = Помочь кое-кому выполн�
 ent-CEObjectiveBrotherhoodGovernor = Посадить своего в кресло губернатора
     .desc = Губернатором должен быть живой член братства. Протолкните своего человека или склоните на свою сторону действующего.
 
+ent-CEObjectiveTrueRulerGovernor = Стать губернатором
+    .desc = К концу раунда губернатором должны быть вы.
+
 ent-CEObjectiveAnarchistNoGovernor = Пост губернатора свободен
     .desc = Губернатора нет или он мёртв.
 
