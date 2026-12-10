@@ -8,6 +8,6 @@
   - !type:CEAchievementRequirement
     achievement: RoundsFinishedAlive5
   skills:
-  - Murkwalker
+  - MurkSoul
   - TimeSense
   - WerewolfTransformation

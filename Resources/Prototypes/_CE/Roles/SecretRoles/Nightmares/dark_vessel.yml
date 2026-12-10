@@ -1,0 +1,11 @@
+- type: secretRole
+  id: DarkVessel
+  name: ce-secret-role-name-dark-vessel
+  description: ce-secret-role-description-dark-vessel
+  icon: CESecretRoleIconDarkVessel
+  requirements:
+  - !type:CEAchievementRequirement
+    achievement: WerewolfWin
+  skills:
+  - MurkSoul
+  - VesselSwap

@@ -10,7 +10,6 @@
   - Lover
   - Anarchist
   - BountyHunter
-  - DarkVessel
   objectives: !type:EntSelector
     id: CEObjectiveCityRestoreLucsonSphere
 

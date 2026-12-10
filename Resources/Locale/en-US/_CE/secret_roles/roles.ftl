@@ -3,8 +3,8 @@
 ce-secret-role-name-werewolf = Werewolf
 ce-secret-role-description-werewolf =  Transform into a wolf under the cover of night. Hunt and kill your prey.
 
-ce-secret-role-name-murkwalker = Murkwalker
-ce-secret-role-description-murkwalker = Roam the dark side, unseen by others, setting traps and shadow bombs.
+ce-secret-role-name-cursed = Cursed
+ce-secret-role-description-cursed = Roam the dark side, unseen by others, setting traps and shadow bombs.
 
 # City
 
@@ -15,7 +15,7 @@ ce-secret-role-name-civilian = Peaceful Citizen
 ce-secret-role-description-civilian = Nothing special! You just want the city to survive.
 
 ce-secret-role-name-dark-vessel = Dark Vessel
-ce-secret-role-description-dark-vessel = You are not quite human - only a vessel the murk won't touch, and it is almost worn out. Find a fresh body, take over its life and finish what its owner started.
+ce-secret-role-description-dark-vessel = You are no human, you are darkness flowing freely between dead bodies. Use it to plunge the city into chaos and murk.
 
 ce-secret-role-name-thief = Thief
 ce-secret-role-description-thief = A city-wide threat? A great opportunity to make some money and pocket other people's valuables while everyone panics.

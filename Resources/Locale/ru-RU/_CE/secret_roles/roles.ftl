@@ -3,8 +3,8 @@
 ce-secret-role-name-werewolf = Оборотень
 ce-secret-role-description-werewolf = Превращайтесь в волка под покровом ночи. Охотьтнсь и убивайте ваших жертв.
 
-ce-secret-role-name-murkwalker = Мракоходец
-ce-secret-role-description-murkwalker = Бродите по темной стороне, незамеченным для окружающих, расставляя западни и теневые бомбы.
+ce-secret-role-name-cursed = Проклятый
+ce-secret-role-description-cursed = Бродите по темной стороне, незамеченным для окружающих, расставляя западни и теневые бомбы.
 
 # City
 
@@ -15,7 +15,7 @@ ce-secret-role-name-civilian = Мирный гражданин
 ce-secret-role-description-civilian = Ничего примечательного! Вы просто хотите чтобы город выжил!
 
 ce-secret-role-name-dark-vessel = Тёмный сосуд
-ce-secret-role-description-dark-vessel = Вы не совсем человек - лишь сосуд, которого не касается мрак, и он почти износился. Найдите новое тело, займите его жизнь и закончите то, что начал его хозяин.
+ce-secret-role-description-dark-vessel = Вы не человек, вы тьма, свободно перетекающая между мертвыми телами. Используйте это, чтобы повергнуть город в хаос и мрак.
 
 ce-secret-role-name-thief = Вор
 ce-secret-role-description-thief = Угроза городского масштаба? Отличная возможность подзаработать деньжат и прикарманить чужие ценности, пока все в панике.

@@ -403,6 +403,38 @@ public sealed partial class CESecretRoleSelectionSystem : GameRuleSystem<CESecre
     }
 
     /// <summary>
+    /// Moves the secret role of a character that changed bodies from <paramref name="oldBody"/> to
+    /// <paramref name="newBody"/>. The mind role and objectives stay where they are.
+    /// </summary>
+    public void TransferRoleBody(EntityUid oldBody, EntityUid newBody)
+    {
+        // Added fresh, so the startup re-sends every other role icon to the new body's viewer.
+        RemComp<CESecretRoleIconComponent>(newBody);
+        RemComp<CESecretRoleOriginalIconComponent>(newBody);
+
+        if (TryComp<CESecretRoleIconComponent>(oldBody, out var oldIcon))
+        {
+            var icon = EnsureComp<CESecretRoleIconComponent>(newBody);
+            icon.Role = oldIcon.Role;
+            icon.Revealed = oldIcon.Revealed;
+            Dirty(newBody, icon);
+            RemComp<CESecretRoleIconComponent>(oldBody);
+        }
+
+        if (TryComp<CESecretRoleOriginalIconComponent>(oldBody, out var oldOriginalIcon))
+        {
+            var originalIcon = EnsureComp<CESecretRoleOriginalIconComponent>(newBody);
+            originalIcon.Role = oldOriginalIcon.Role;
+            originalIcon.Revealed = oldOriginalIcon.Revealed;
+            Dirty(newBody, originalIcon);
+            RemComp<CESecretRoleOriginalIconComponent>(oldBody);
+        }
+
+        var ev = new CESecretRoleBodyChangedEvent(oldBody, newBody);
+        RaiseLocalEvent(ref ev);
+    }
+
+    /// <summary>
     /// Mirrors AntagSelectionSystem.GetActivePlayerCount: connected sessions with a live, non-ghost body.
     /// </summary>
     public int GetActivePlayerCount()
@@ -432,3 +464,9 @@ public readonly record struct CESecretRoleGrantedEvent(
     EntityUid Body,
     ProtoId<CESecretRolePrototype> Role,
     ProtoId<CESecretRolePrototype> Original);
+
+/// <summary>
+/// Broadcast when a character takes its secret role into another body, leaving the old one an empty shell.
+/// </summary>
+[ByRefEvent]
+public readonly record struct CESecretRoleBodyChangedEvent(EntityUid OldBody, EntityUid NewBody);

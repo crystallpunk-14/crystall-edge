@@ -44,6 +44,21 @@ public sealed partial class CEObjectiveDepartmentSurviveConditionSystem : Entity
         }
     }
 
+    // Only the body the character is in now counts, not the shell it has left behind.
+    [SubscribeLocalEvent]
+    private void OnRoleBodyChanged(ref CESecretRoleBodyChangedEvent args)
+    {
+        var query = EntityQueryEnumerator<CEObjectiveDepartmentSurviveConditionComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (!comp.Bodies.Remove(args.OldBody))
+                continue;
+
+            comp.Bodies.Add(args.NewBody);
+            _objectives.RefreshObjectiveProgress(uid);
+        }
+    }
+
     [SubscribeLocalEvent]
     private void OnGetProgress(Entity<CEObjectiveDepartmentSurviveConditionComponent> ent, ref CEGetObjectiveProgressEvent args)
     {

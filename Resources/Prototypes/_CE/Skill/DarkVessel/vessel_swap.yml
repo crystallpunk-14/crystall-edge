@@ -9,14 +9,16 @@
 - type: entity
   id: CEActionDarkVesselSwap
   name: Change the vessel
-  description: Leave this old body, this old vessel, and move into a new one, taking over all its objectives and abilities. Only works on the corpse of a player who held a secret role.
+  description: Leave your current body and move into a dead creature.
   categories: [ HideSpawnMenu ]
   components:
   - type: CEVisualizeRadiusTargetAction
   - type: CEVisualizeAoEZoneAction
     radius: 0.5
   - type: Action
-    useDelay: 180
+    useDelay: 600
+    startDelay: true
+    checkCanInteract: false # works without hands and while restrained
     itemIconStyle: BigAction
   - type: Sprite
     sprite: _CE/Actions/misc.rsi
@@ -34,6 +36,8 @@
   - type: CEActionTargetConditions
     conditions:
     - !type:Revivable
+      requirePlayer: false
   - type: CEDarkVesselAction
-    keptSkills:
-    - Murkwalker
+    transferredSkills:
+    - MurkSoul
+    - VesselSwap
