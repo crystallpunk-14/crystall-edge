@@ -2237,3 +2237,97 @@
   id: 1183
   time: '2026-12-09T22:54:34.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/638
+- author: TheShuEd
+  changes:
+  - message: Added the Anarchist hidden role. Keep the governor's seat empty! It only
+      appears in rounds that start with a governor.
+    type: Add
+  - message: Added the True Ruler hidden role. Become the governor by the end of the
+      round. You start with 3 extra gold coins and can buy from the governor's and
+      all department shop lists.
+    type: Add
+  - message: 'The Assassin has a new ability, Fade into Shadows: become invisible
+      for 15 seconds and deal triple melee damage to creatures. Attacking or taking
+      damage gives you away.'
+    type: Add
+  - message: 'The Brotherhood can now get a new objective: have a living member of
+      the Brotherhood as governor.'
+    type: Add
+  - message: Chromium slime now glows in the dark.
+    type: Add
+  - message: The Dark Vessel is now a Nightmare. It can move into any dead creature
+      as many times as it wants, once every 10 minutes. It stays a Dark Vessel and
+      keeps its own objectives, no longer taking over the victim's role.
+    type: Tweak
+  - message: The Thief, Recruiter and Assassin can no longer be given to the governor
+      at the start of the round.
+    type: Tweak
+  - message: The Murk Immunity skill is now called Dark Soul.
+    type: Tweak
+  - message: The Peaceful Citizen role is now called Resident.
+    type: Tweak
+  - message: Removed the Immortal hidden role.
+    type: Remove
+  - message: The Bounty Hunter role is temporarily unavailable while it is being reworked.
+    type: Remove
+  - message: The Thief and the Assassin no longer have personal objectives, only Brotherhood
+      ones.
+    type: Remove
+  - message: The Brotherhood objective to put someone in critical condition 3 times
+      has been removed.
+    type: Remove
+  - message: The Dark Vessel no longer has a personal objective.
+    type: Remove
+  - message: Objectives about keeping someone alive or getting rid of them now update
+      when the body is destroyed.
+    type: Fix
+  id: 1184
+  time: '2026-12-10T18:50:29.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/640
+- author: TheShuEd
+  changes:
+  - message: The Coven hidden faction is now available! Every member has a Dark Soul
+      and recognizes the others.
+    type: Add
+  - message: 'The Coven has two objectives: more than half of the living must carry
+      a Dark Soul, and its patron takes a side, asking to either preserve or destroy
+      the Lucson Sphere.'
+    type: Add
+  - message: Added the Soul Trader hidden role.
+    type: Add
+  - message: Added the Coven Member hidden role.
+    type: Add
+  - message: 'Every Coven member can choose one of the patron''s gifts: Shadow Step,
+      Shadow Veil (15 seconds of invisibility) or the Shadow Blade.'
+    type: Add
+  - message: Added the Coven shop list with the Coven mantle, robes and the dark altar
+      core.
+    type: Add
+  - message: Added the dark altar. A living creature that stays on it receives a Dark
+      Soul.
+    type: Add
+  - message: The Coven hood hides your face and distorts your voice.
+    type: Add
+  - message: The Tormentor hidden role is back. Make your target fail their objectives
+      while keeping them alive. You can always feel where they are.
+    type: Add
+  - message: A additional shadow market can now be found not far from the city.
+    type: Add
+  - message: Added the Brotherhood clothing set to the Brotherhood shop list.
+    type: Add
+  - message: The Werewolf is no longer permanently invisible. Shadow Step now makes
+      it invisible for 30 seconds; attacking or taking damage ends the effect.
+    type: Tweak
+  - message: The thaumaturge's mantle and hood are now the Coven mantle and hood,
+      and, together with the robes, are sold only to the Coven.
+    type: Tweak
+  - message: The green neckerchief is now sold only to the Brotherhood.
+    type: Tweak
+  - message: The "Warm Welcome" achievement is now "From Love to Hate" and also unlocks
+      the Tormentor.
+    type: Tweak
+  - message: The charging platform can no longer be moved through walls.
+    type: Fix
+  id: 1185
+  time: '2026-12-10T22:56:52.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/641
