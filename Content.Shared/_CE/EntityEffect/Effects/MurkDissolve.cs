@@ -16,6 +16,12 @@ public sealed partial class MurkDissolve : CEEntityEffectBase<MurkDissolve>
     [DataField]
     public float Amount = 0.1f;
 
+    /// <summary>
+    /// <see cref="Amount"/> becomes the level itself, ignoring dissolution modifiers.
+    /// </summary>
+    [DataField]
+    public bool Set;
+
     public override string EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
         EntityEffectGuidebookText(prototype, entSys, 1f);
 
@@ -32,6 +38,9 @@ public sealed partial class CEMurkDissolveEffectSystem : CEEntityEffectSystem<Mu
         if (ResolveEffectEntity(args.Args, args.Effect.EffectTarget) is not { } entity)
             return;
 
-        _murk.AddDissolved(entity, args.Effect.Amount * args.Args.Power);
+        if (args.Effect.Set)
+            _murk.SetDissolvedLevel(entity, args.Effect.Amount);
+        else
+            _murk.AddDissolved(entity, args.Effect.Amount * args.Args.Power);
     }
 }

@@ -21,3 +21,13 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingShirtCovenRobe2
+
+- type: tradeOffer
+  id: BuyDarkAltarCore
+  list: Coven
+  category: Tools
+  stock: 1
+  preview: CEDarkAltar
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEDarkAltarCore

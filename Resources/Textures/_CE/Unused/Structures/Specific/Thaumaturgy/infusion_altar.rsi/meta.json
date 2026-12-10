@@ -12,24 +12,6 @@
     },
     {
       "name": "pedestal_powered"
-    },
-    {
-      "name": "bed"
-    },
-    {
-      "name": "bed_powered",
-      "delays": [
-        [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
-        ]
-      ]
     }
   ]
 }
