@@ -23,7 +23,7 @@ ce-achievement-rounds-finished-alive-3-unlocks = профессия Шерифа
 
 ce-achievement-rounds-finished-alive-4-name = Охота на братство
 ce-achievement-rounds-finished-alive-4-desc = Закончите 4 раунда
-ce-achievement-rounds-finished-alive-4-unlocks = роли Братства и Охотника за головами
+ce-achievement-rounds-finished-alive-4-unlocks = роли Братства
 
 ce-achievement-rounds-finished-alive-5-name = Ночная охота
 ce-achievement-rounds-finished-alive-5-desc = Закончите 5 раундов

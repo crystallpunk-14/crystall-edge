@@ -23,7 +23,7 @@ ce-achievement-rounds-finished-alive-3-unlocks = Sheriff job
 
 ce-achievement-rounds-finished-alive-4-name = Hunt for the Brotherhood
 ce-achievement-rounds-finished-alive-4-desc = Finish 4 rounds
-ce-achievement-rounds-finished-alive-4-unlocks = Brotherhood and Bounty Hunter roles
+ce-achievement-rounds-finished-alive-4-unlocks = Brotherhood roles
 
 ce-achievement-rounds-finished-alive-5-name = Night Hunt
 ce-achievement-rounds-finished-alive-5-desc = Finish 5 rounds

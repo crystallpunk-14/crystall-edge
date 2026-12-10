@@ -13,12 +13,11 @@
   objectives: !type:AllSelector
     children:
     - id: CEObjectiveBrotherhoodSurvive
+    - id: CEObjectiveBrotherhoodPatronage
     - !type:GroupSelector
-      rolls: !type:ConstantNumberSelector
-        value: 2
       children:
       - id: CEObjectiveBrotherhoodPatronage
-      - id: CEObjectiveBrotherhoodDebt
+      - id: CEObjectiveBrotherhoodGovernor
 
 - type: entity
   id: CEObjectiveBrotherhoodSurvive
@@ -58,18 +57,14 @@
     - Nightmares # the Brotherhood lives off the city, it won't help the murk swallow it
 
 - type: entity
-  id: CEObjectiveBrotherhoodDebt
-  name: Put someone in critical condition 3 times without killing them
-  description: This person once crossed the Brotherhood. Make their life unbearable - they must end up in critical condition 3 times, yet survive to learn their lesson.
+  id: CEObjectiveBrotherhoodGovernor
+  name: Seat one of your own as governor
+  description: The governor must be a living member of the Brotherhood. Push your own person through, or win the sitting one over to your side.
   components:
   - type: Sprite
     sprite: _CE/Actions/misc.rsi
     state: todo
   - type: CEObjective
-  - type: CETargetObjective
-    title: ce-brotherhood-debt-objective-title
-  - type: CETargetPlayersObjective
-  - type: CETargetExcludeHolderDepartment
-  - type: CETargetExcludeDepartmentTargets
-  - type: CETargetCritCountCondition
-    requiredCrits: 3
+  - type: CEObjectiveJobHeldByDepartmentCondition
+    job: CEGovernor
+    department: Brotherhood

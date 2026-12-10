@@ -34,8 +34,6 @@
       - role: DarkVessel
         max: 1
         weight: 0.25
-      - role: BountyHunter
-        max: 1
       - role: Anarchist
         max: 2
       - role: Civilian
