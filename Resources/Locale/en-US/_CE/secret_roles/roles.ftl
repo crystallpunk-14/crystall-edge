@@ -3,19 +3,19 @@
 ce-secret-role-name-werewolf = Werewolf
 ce-secret-role-description-werewolf =  Transform into a wolf under the cover of night. Hunt and kill your prey.
 
-ce-secret-role-name-murkwalker = Murkwalker
-ce-secret-role-description-murkwalker = Roam the dark side, unseen by others, setting traps and shadow bombs.
+ce-secret-role-name-cursed = Cursed
+ce-secret-role-description-cursed = Roam the dark side, unseen by others, setting traps and shadow bombs.
 
 # City
 
 ce-secret-role-name-sheriff = Sheriff
 ce-secret-role-description-sheriff = You are the defender of this city on the brink of darkness. Dark creatures hide among its residents. Find them and destroy every last one.
 
-ce-secret-role-name-civilian = Peaceful Citizen
+ce-secret-role-name-civilian = Resident
 ce-secret-role-description-civilian = Nothing special! You just want the city to survive.
 
 ce-secret-role-name-dark-vessel = Dark Vessel
-ce-secret-role-description-dark-vessel = You are not quite human - only a vessel the murk won't touch, and it is almost worn out. Find a fresh body, take over its life and finish what its owner started.
+ce-secret-role-description-dark-vessel = You are no human, you are darkness flowing freely between dead bodies. Use it to plunge the city into chaos and murk.
 
 ce-secret-role-name-thief = Thief
 ce-secret-role-description-thief = A city-wide threat? A great opportunity to make some money and pocket other people's valuables while everyone panics.
@@ -36,8 +36,11 @@ ce-secret-role-name-bounty-hunter = Bounty Hunter
 ce-secret-role-description-bounty-hunter = You've been paid a large sum of money and hired to wipe out the criminal gang known as the Brotherhood in this city. Do your job.
 
 
-ce-secret-role-name-immortal = Immortal
-ce-secret-role-description-immortal = You are incredibly hard to kill. One might even say almost impossible.
+ce-secret-role-name-anarchist = Anarchist
+ce-secret-role-description-anarchist = The city needs no master. Empty the governor's seat, and let no one take it again.
+
+ce-secret-role-name-true-ruler = True Ruler
+ce-secret-role-description-true-ruler = This city should belong to you, and deep down you have always known it. You have the gold and the right connections. Take the governor's seat and hold on to it.
 
 # Coven
 

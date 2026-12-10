@@ -6,6 +6,11 @@
   requirements:
   - !type:CEAchievementRequirement
     achievement: RoundsFinishedAlive4
+  conditions:
+  - !type:HasJob
+    jobs:
+    - CEGovernor
+    inverted: true
   skills:
   - Recruitment
   objectives: !type:EntSelector

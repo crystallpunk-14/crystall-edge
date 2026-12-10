@@ -3,6 +3,7 @@
   name: ce-secret-role-name-bounty-hunter
   description: ce-secret-role-description-bounty-hunter
   icon: CESecretRoleIconBountyHunter
+  setPreference: false # hidden until the role is reworked
   gear: CEBountyHunterGear
   victoryAchievement: BountyHunterWin
   requirements:

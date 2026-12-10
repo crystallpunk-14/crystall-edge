@@ -13,8 +13,8 @@
   desc: ce-achievement-rounds-finished-alive-2-desc
   unlocks: ce-achievement-rounds-finished-alive-2-unlocks
   icon:
-    sprite: _CE/Actions/vampire.rsi
-    state: resurrection
+    sprite: _CE/Interface/Icons/SecretRoles/city.rsi
+    state: anarchist
 
 - type: achievement
   id: RoundsFinishedAlive3

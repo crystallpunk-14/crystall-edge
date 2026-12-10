@@ -8,9 +8,9 @@
   - Sheriff
   - Civilian
   - Lover
-  - Immortal
+  - Anarchist
+  - TrueRuler
   - BountyHunter
-  - DarkVessel
   objectives: !type:EntSelector
     id: CEObjectiveCityRestoreLucsonSphere
 

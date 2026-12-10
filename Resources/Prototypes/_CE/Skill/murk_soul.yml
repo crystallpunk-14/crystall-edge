@@ -1,15 +1,15 @@
 - type: skill
-  id: Murkwalker
+  id: MurkSoul
   icon:
-    sprite: _CE/Interface/Skills/murkwalker.rsi
+    sprite: _CE/Interface/Skills/murk_soul.rsi
     state: icon
   effect: !type:AddStatusEffect
-    effect: CEStatusEffectMurkwalker
+    effect: CEStatusEffectMurkSoul
 
 - type: entity
   parent: StatusEffectBase
-  id: CEStatusEffectMurkwalker
-  name: Murk Immunity
+  id: CEStatusEffectMurkSoul
+  name: Dark Soul
   description: You can safely stand in the murk without dissolving into oblivion.
   components:
   - type: CEMurkDissolvingModifier

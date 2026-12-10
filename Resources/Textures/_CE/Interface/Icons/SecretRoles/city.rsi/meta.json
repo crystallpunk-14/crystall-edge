@@ -8,7 +8,7 @@
   },
   "states": [
     {
-      "name": "bounty_hunter"
+      "name": "detective"
     },
     {
       "name": "civilian"
@@ -20,10 +20,13 @@
       "name": "priest"
     },
     {
-      "name": "immortal"
+      "name": "anarchist"
     },
     {
-      "name": "dark_vessel"
+      "name": "cursed"
+    },
+    {
+      "name": "true_ruler"
     }
   ]
 }

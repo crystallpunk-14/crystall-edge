@@ -4,7 +4,7 @@
   desc: ce-achievement-werewolf-win-desc
   unlocks: ce-achievement-werewolf-win-unlocks
   icon:
-    sprite: _CE/Interface/Skills/murkwalker.rsi
+    sprite: _CE/Interface/Skills/murk_soul.rsi
     state: icon
 
 - type: achievement

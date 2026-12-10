@@ -15,7 +15,7 @@ ce-achievement-rounds-finished-alive-1-unlocks = роль Влюблённого
 
 ce-achievement-rounds-finished-alive-2-name = Не так-то просто
 ce-achievement-rounds-finished-alive-2-desc = Закончите 2 раунда
-ce-achievement-rounds-finished-alive-2-unlocks = роль Бессмертного
+ce-achievement-rounds-finished-alive-2-unlocks = роли Анархиста и Истинного правителя
 
 ce-achievement-rounds-finished-alive-3-name = Новый закон в городе
 ce-achievement-rounds-finished-alive-3-desc = Закончите 3 раунда
@@ -23,7 +23,7 @@ ce-achievement-rounds-finished-alive-3-unlocks = профессия Шерифа
 
 ce-achievement-rounds-finished-alive-4-name = Охота на братство
 ce-achievement-rounds-finished-alive-4-desc = Закончите 4 раунда
-ce-achievement-rounds-finished-alive-4-unlocks = роли Братства и Охотника за головами
+ce-achievement-rounds-finished-alive-4-unlocks = роли Братства
 
 ce-achievement-rounds-finished-alive-5-name = Ночная охота
 ce-achievement-rounds-finished-alive-5-desc = Закончите 5 раундов

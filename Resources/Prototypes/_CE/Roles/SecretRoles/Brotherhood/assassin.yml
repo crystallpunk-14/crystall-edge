@@ -6,23 +6,10 @@
   requirements:
   - !type:CEAchievementRequirement
     achievement: RoundsFinishedAlive4
+  conditions:
+  - !type:HasJob
+    jobs:
+    - CEGovernor
+    inverted: true
   skills:
-  - MilitaryTraining
-  objectives: !type:EntSelector
-    id: CEObjectiveAssassinKill
-
-- type: entity
-  id: CEObjectiveAssassinKill
-  name: Kill someone
-  description: The contract must be fulfilled - this person has to die.
-  components:
-  - type: Sprite
-    sprite: _CE/Interface/Skills/target.rsi
-    state: target
-  - type: CEObjective
-  - type: CETargetObjective
-    title: ce-assassin-kill-objective-title
-  - type: CETargetPlayersObjective
-  - type: CETargetExcludeHolderDepartment
-  - type: CETargetExcludeDepartmentTargets
-  - type: CETargetKillCondition
+  - ShadowMeld

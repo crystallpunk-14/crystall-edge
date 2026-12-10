@@ -1,0 +1,74 @@
+- type: skill
+  id: ShadowMeld
+  icon:
+    sprite: _CE/Actions/misc.rsi
+    state: todo
+  effect: !type:AddAction
+    action: CEActionShadowMeld
+
+- type: entity
+  id: CEActionShadowMeld
+  name: Meld into the shadows
+  description: You become invisible for a short while. Your strikes from invisibility deal triple damage, but attacking and taking damage end the effect.
+  components:
+  - type: CEActionManaCost
+    manaCost: 20
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 120
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    layers:
+    - state: todo
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: ShadowMeld
+
+- type: entityEffectAnimation
+  id: ShadowMeld
+  duration: 0.1
+  lockRotation: false
+  events:
+    0:
+    - !type:ApplyStatusEffect
+      effectTarget: User
+      statusEffect: CEStatusEffectShadowMeld
+      duration: 15
+
+- type: entity
+  parent: StatusEffectBase
+  id: CEStatusEffectShadowMeld
+  name: melded into the shadows
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+  - type: Stealth
+    innate: false
+    enabledOnDeath: false
+    data:
+      minVisibility: -1
+      maxVisibility: 1 # where the fade starts
+      passiveVisibilityRate: -1 # per second: the body fades out in 1s, the distortion settles in another
+      movementVisibilityRate: 0 # moving doesn't reveal
+      shimmerFrequency: 0
+  - type: CEMeleeDamageMultiplierStatusEffect
+    multiplier: 3
+    whitelist:
+      components:
+      - MobState
+  - type: CERemoveOnMeleeSwingStatusEffect
+  - type: CERemoveOnDamageStatusEffect
+  - type: CERemoveOnMobStateChangeStatusEffect
+  - type: StatusEffectAlert
+    alert: CEShadowMeld
+
+- type: alert
+  id: CEShadowMeld
+  icons:
+  - sprite: /Textures/_CE/Actions/misc.rsi
+    state: todo
+  name: ce-alerts-shadow-meld-name
+  description: ce-alerts-shadow-meld-desc

@@ -3,19 +3,19 @@
 ce-secret-role-name-werewolf = Оборотень
 ce-secret-role-description-werewolf = Превращайтесь в волка под покровом ночи. Охотьтнсь и убивайте ваших жертв.
 
-ce-secret-role-name-murkwalker = Мракоходец
-ce-secret-role-description-murkwalker = Бродите по темной стороне, незамеченным для окружающих, расставляя западни и теневые бомбы.
+ce-secret-role-name-cursed = Проклятый
+ce-secret-role-description-cursed = Бродите по темной стороне, незамеченным для окружающих, расставляя западни и теневые бомбы.
 
 # City
 
 ce-secret-role-name-sheriff = Шериф
 ce-secret-role-description-sheriff = Вы — защитник этого города на пороге тьмы. Среди его жителей прячутся тёмные твари. Вычислите и уничтожьте их всех до единого.
 
-ce-secret-role-name-civilian = Мирный гражданин
+ce-secret-role-name-civilian = Житель
 ce-secret-role-description-civilian = Ничего примечательного! Вы просто хотите чтобы город выжил!
 
 ce-secret-role-name-dark-vessel = Тёмный сосуд
-ce-secret-role-description-dark-vessel = Вы не совсем человек - лишь сосуд, которого не касается мрак, и он почти износился. Найдите новое тело, займите его жизнь и закончите то, что начал его хозяин.
+ce-secret-role-description-dark-vessel = Вы не человек, вы тьма, свободно перетекающая между мертвыми телами. Используйте это, чтобы повергнуть город в хаос и мрак.
 
 ce-secret-role-name-thief = Вор
 ce-secret-role-description-thief = Угроза городского масштаба? Отличная возможность подзаработать деньжат и прикарманить чужие ценности, пока все в панике.
@@ -36,8 +36,11 @@ ce-secret-role-name-bounty-hunter = Охотник за головами
 ce-secret-role-description-bounty-hunter = Вы получили крупную сумму денег и заказ уничтожить преступную группировку «Братство» в этом городе. Выполняйте свою работу.
 
 
-ce-secret-role-name-immortal = Бессмертный
-ce-secret-role-description-immortal = Вас невероятно тяжело убить. Можно сказать, почти невозможно.
+ce-secret-role-name-anarchist = Анархист
+ce-secret-role-description-anarchist = Городу не нужен хозяин. Сделайте так, чтобы кресло губернатора опустело, и не дайте никому занять его снова.
+
+ce-secret-role-name-true-ruler = Истинный правитель
+ce-secret-role-description-true-ruler = Этот город должен принадлежать вам, и в глубине души вы это всегда знали. У вас есть золото и нужные связи. Займите кресло губернатора и удержите его.
 
 # Ковен
 

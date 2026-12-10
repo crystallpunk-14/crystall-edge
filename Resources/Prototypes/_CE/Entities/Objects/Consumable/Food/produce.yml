@@ -1118,6 +1118,7 @@
     layers:
       - state: base1
         map: [ "random" ]
+        shader: unshaded
   - type: RandomSprite
     available:
       - random:

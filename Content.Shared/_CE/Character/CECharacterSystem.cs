@@ -49,6 +49,13 @@ public sealed partial class CECharacterSystem : EntitySystem
         RaiseBodyStateChanged(args.Body);
     }
 
+    // A deleted body, e.g. gibbed or burned to ash, may not change mob state either.
+    [SubscribeLocalEvent]
+    private void OnBodyTerminating(Entity<CECharacterBodyComponent> ent, ref EntityTerminatingEvent args)
+    {
+        RaiseBodyStateChanged(ent);
+    }
+
     /// <summary>
     /// Moves a character into <paramref name="body"/>. A body belongs to one character only, so
     /// whoever owned it before is left without one.

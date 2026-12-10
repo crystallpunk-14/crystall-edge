@@ -11,6 +11,7 @@
       minPlayers: 10
       roles:
       - role: Werewolf
+      - role: DarkVessel
     - department: Brotherhood
       share: 0.20
       minPlayers: 5
@@ -31,12 +32,9 @@
       - role: Lover
         weight: 2
         max: 3
-      - role: DarkVessel
-        max: 1
-        weight: 0.25
-      - role: BountyHunter
-        max: 1
-      - role: Immortal
+      - role: Anarchist
+        max: 2
+      - role: TrueRuler
         max: 1
       - role: Civilian
         fallback: true

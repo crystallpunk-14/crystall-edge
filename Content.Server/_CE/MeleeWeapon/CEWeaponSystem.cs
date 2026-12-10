@@ -44,6 +44,7 @@ public sealed partial class CEWeaponSystem : CESharedWeaponSystem
 
         TryAttack(user, weapon, targets);
         ApplyArcEffects(user, weapon, targets, effectSlot, power);
+        RaiseAfterAttack(user, weapon.Owner, targets);
     }
 
     protected override List<EntityUid> ValidateArcTargets(EntityUid user, Entity<CEWeaponComponent> weapon, List<EntityUid> targets, ICommonSession? session)

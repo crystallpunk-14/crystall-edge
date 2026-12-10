@@ -1,4 +1,3 @@
-using Content.Server._CE.Objectives;
 using Content.Server._CE.Roles;
 using Content.Server.Administration.Logs;
 using Content.Server.Ghost;
@@ -6,29 +5,27 @@ using Content.Server.Mind;
 using Content.Shared._CE.Character;
 using Content.Shared._CE.DarkVessel;
 using Content.Shared._CE.EntityEffect.Conditions;
-using Content.Shared._CE.Objectives.Components;
-using Content.Shared._CE.Roles;
 using Content.Shared._CE.Skill;
+using Content.Shared._CE.Skill.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
-using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._CE.DarkVessel;
 
 /// <summary>
-/// Handles <see cref="CEDarkVesselActionEvent"/>: after a do-after next to a dead body that held a
-/// secret role, moves the performer's mind into it, takes over that secret role and heals the body,
-/// while the old body drops dead. The body's previous owner goes to limbo.
+/// Handles <see cref="CEDarkVesselActionEvent"/>: after a do-after next to a dead creature, moves the
+/// performer's mind into it and heals it, while the old body drops dead. The new body's previous
+/// owner, if it had one, goes to limbo.
 /// </summary>
 public sealed partial class CEDarkVesselSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private CECharacterSystem _character = default!;
-    [Dependency] private CEObjectiveSystem _objectives = default!;
     [Dependency] private CERevivableConditionSystem _revivable = default!;
     [Dependency] private CESecretRoleSelectionSystem _secretRoles = default!;
     [Dependency] private CESharedSkillSystem _skill = default!;
@@ -51,7 +48,9 @@ public sealed partial class CEDarkVesselSystem : EntitySystem
             return;
         }
 
-        args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager,
+        // Never marked as handled, so an interrupted attempt costs nothing: the cooldown is the one the
+        // new body's action starts with.
+        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager,
             args.Performer,
             vessel.Delay,
             new CEDarkVesselDoAfterEvent { Action = args.Action },
@@ -62,6 +61,7 @@ public sealed partial class CEDarkVesselSystem : EntitySystem
             BlockDuplicate = true,
             BreakOnMove = true,
             BreakOnDamage = true,
+            RequireCanInteract = false,
         });
     }
 
@@ -73,18 +73,16 @@ public sealed partial class CEDarkVesselSystem : EntitySystem
 
         var user = args.User;
         if (GetInvalidReason(target) is not null ||
-            !TryComp<CESecretRoleIconComponent>(target, out var targetIcon) ||
-            !TryComp<ActorComponent>(user, out var actor) ||
+            !TryComp<CEDarkVesselActionComponent>(args.Action, out var vessel) ||
             !_mind.TryGetMind(user, out var mindId, out var mind))
         {
             return;
         }
 
         args.Handled = true;
-        var role = targetIcon.Role;
 
-        // The old body's actor component drops its session as soon as the mind leaves it.
-        var session = actor.PlayerSession;
+        // Read now: moving the skills deletes the action along with the old body's copy of the skill.
+        var transferred = new List<ProtoId<CESkillPrototype>>(vessel.TransferredSkills);
 
         EvictOwner(target);
         _mind.TransferTo(mindId, target, mind: mind);
@@ -94,54 +92,28 @@ public sealed partial class CEDarkVesselSystem : EntitySystem
         _mobState.ChangeMobState(target, MobState.Alive, origin: user);
         _mobState.ChangeMobState(user, MobState.Dead);
 
-        // Skills stay on the body, so the new one keeps its own; the vessel's objectives stay too.
-        _secretRoles.TrySetSecretRole(session,
-            role,
-            out _,
-            removeSkills: false,
-            keepObjectives: true,
-            giveGear: false);
+        // Not every creature is able to do anything with a do-after on its own.
+        EnsureComp<DoAfterComponent>(target);
 
-        if (TryComp<CEDarkVesselActionComponent>(args.Action, out var vessel))
+        foreach (var skill in transferred)
         {
-            foreach (var skill in vessel.KeptSkills)
-            {
-                _skill.TryAddSkill(target, skill, force: true);
-            }
+            // The source badge is dropped on removal, so take it first.
+            var descriptor = _skill.GetDescriptor(user, skill);
+            if (_skill.TryRemoveSkill(user, skill))
+                _skill.TryAddSkill(target, skill, force: true, descriptor: descriptor);
         }
 
-        foreach (var objective in _objectives.GetOwnedObjectives(mindId))
-        {
-            if (!TryComp<CEObjectiveDarkVesselConditionComponent>(objective, out var condition))
-                continue;
-
-            condition.Done = true;
-            _objectives.RefreshObjectiveProgress(objective.AsNullable());
-        }
+        _secretRoles.TransferRoleBody(user, target);
 
         _adminLog.Add(LogType.AntagSelection,
             LogImpact.High,
-            $"{ToPrettyString(mindId):player} left the body {ToPrettyString(user)} for the body {ToPrettyString(target)}, taking over secret role {role}");
+            $"{ToPrettyString(mindId):player} left the body {ToPrettyString(user)} for the body {ToPrettyString(target)}");
     }
 
-    [SubscribeLocalEvent]
-    private void OnGetProgress(Entity<CEObjectiveDarkVesselConditionComponent> ent, ref CEGetObjectiveProgressEvent args)
-    {
-        args.Progress = ent.Comp.Done ? 1f : 0f;
-    }
-
-    // The action's Revivable target condition already covers dead/revivable/has-a-player - only the
-    // secret role is left, since role icons aren't networked to the client. Re-checked when the
-    // do-after ends, as the body may have been revived or taken in the meantime.
+    // Re-checked when the do-after ends, as the body may have been revived or taken in the meantime.
     private LocId? GetInvalidReason(EntityUid target)
     {
-        if (!_revivable.IsRevivable(target))
-            return "ce-revivable-required";
-
-        if (!HasComp<CESecretRoleIconComponent>(target))
-            return "ce-dark-vessel-no-role";
-
-        return null;
+        return _revivable.IsRevivable(target, requirePlayer: false) ? null : "ce-corpse-required";
     }
 
     /// <summary>
@@ -149,7 +121,7 @@ public sealed partial class CEDarkVesselSystem : EntitySystem
     /// </summary>
     private void EvictOwner(EntityUid body)
     {
-        if (!_mind.TryGetMind(body, out var mindId, out var mind))
+        if (!_mind.TryGetMind(body, out var mindId, out var mind) || mind.UserId is null)
             return;
 
         // A character leaves for limbo here. A mind that is only visiting a ghost still owns the body

@@ -7,6 +7,8 @@ ce-alerts-aircaught-desc = You are caught by an air current that prevents you fr
 ce-alerts-featherfall-name = Feather fall
 ce-alerts-featherfall-desc = Gravity barely affects you, letting you fall slowly and safely.
 
+ce-alerts-shadow-meld-name = In the shadows
+ce-alerts-shadow-meld-desc = You are invisible. Your next strike deals triple damage, but attacking or taking damage gives you away.
 ce-alerts-divine-shield-name = Divine shield
 ce-alerts-divine-shield-desc = A shield of light halves all damage you take.
 

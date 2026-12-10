@@ -12,8 +12,14 @@ namespace Content.Shared._CE.EntityEffect.Conditions;
 /// </summary>
 public sealed partial class Revivable : CEEntityConditionBase<Revivable>
 {
+    /// <summary>
+    /// Whether the body also has to still hold a player's mind.
+    /// </summary>
+    [DataField]
+    public bool RequirePlayer = true;
+
     public override string GetDescription(IEntityManager entityManager, IPrototypeManager prototype) =>
-        Loc.GetString("ce-revivable-required");
+        Loc.GetString(RequirePlayer ? "ce-revivable-required" : "ce-corpse-required");
 }
 
 public sealed partial class CERevivableConditionSystem : CEEntityConditionSystem<Revivable>
@@ -27,16 +33,20 @@ public sealed partial class CERevivableConditionSystem : CEEntityConditionSystem
 
     protected override void Condition(ref CEEntityConditionEvent<Revivable> args)
     {
-        args.Result = IsRevivable(args.Entity);
+        args.Result = IsRevivable(args.Entity, args.Condition.RequirePlayer);
     }
 
     /// <summary>
     /// Dead, revivable, and still holding a player's mind - the inverse of the "irrecoverable" examine state.
+    /// With <paramref name="requirePlayer"/> off, any dead body that may be brought back counts.
     /// </summary>
-    public bool IsRevivable(EntityUid uid)
+    public bool IsRevivable(EntityUid uid, bool requirePlayer = true)
     {
         if (!_mobState.IsDead(uid) || _unrevivableQuery.HasComp(uid))
             return false;
+
+        if (!requirePlayer)
+            return true;
 
         if (!_mindContainerQuery.TryComp(uid, out var container) || !container.HasMind)
             return false;
