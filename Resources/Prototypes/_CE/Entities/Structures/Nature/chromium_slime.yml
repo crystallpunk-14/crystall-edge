@@ -13,6 +13,9 @@
     layers:
     - state: world1
       map: ["random"]
+      shader: unshaded
+  - type: TileEmission
+    color: "#3b4872"
   - type: RandomSprite
     available:
     - random:
