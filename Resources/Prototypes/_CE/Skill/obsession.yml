@@ -1,0 +1,35 @@
+- type: skill
+  id: Obsession
+  icon:
+    sprite: _CE/Actions/misc.rsi
+    state: todo
+  effect: !type:AddAction
+    action: CEActionToggleObsession
+
+- type: entity
+  parent: BaseAction
+  id: CEActionToggleObsession
+  name: Obsession
+  description: You always feel where the one you despise is.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 5
+    checkCanInteract: false
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    layers:
+    - state: todo
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEToggleStatusEffectsActionEvent
+      enabled: CEStatusEffectObsession
+
+- type: entity
+  parent: StatusEffectBase
+  id: CEStatusEffectObsession
+  name: obsession
+  description: You feel where the one you despise is.
+  components:
+  - type: CEObjectiveTargetsWaypointerStatusEffect
+    waypointer: ObsessionWaypointer

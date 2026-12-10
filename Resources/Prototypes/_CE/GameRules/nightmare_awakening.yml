@@ -32,6 +32,8 @@
       - role: Lover
         weight: 2
         max: 3
+      - role: Tormentor
+        max: 2
       - role: Anarchist
         max: 2
       - role: TrueRuler
