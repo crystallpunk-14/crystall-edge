@@ -79,8 +79,7 @@ public record struct CEEntityEffectArgs(
     EntityUid? Target,
     EntityCoordinates? Position,
     float Power = 1f,
-    List<ReagentData>? Data = null,
-    bool Melee = false)
+    List<ReagentData>? Data = null)
 {
     /// <summary>
     /// Resolves which entity of these args the given <see cref="CEEffectTarget"/> refers to.

@@ -199,7 +199,7 @@ public sealed partial class CEWeaponArcAttackEffectSystem : CEEntityEffectSystem
 
             foreach (var target in targets)
             {
-                var inlineArgs = args.Args with { Target = target, Melee = weapon != null };
+                var inlineArgs = args.Args with { Target = target };
                 foreach (var effect in args.Effect.Effects)
                 {
                     effect.Effect(inlineArgs);

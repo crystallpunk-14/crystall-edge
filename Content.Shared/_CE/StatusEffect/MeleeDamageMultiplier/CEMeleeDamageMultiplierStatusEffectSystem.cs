@@ -1,4 +1,5 @@
 using Content.Shared._CE.EntityEffect.Effects;
+using Content.Shared._CE.MeleeWeapon.Components;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Whitelist;
 
@@ -12,8 +13,12 @@ public sealed partial class CEMeleeDamageMultiplierStatusEffectSystem : EntitySy
     private void OnOutgoingDamage(Entity<CEMeleeDamageMultiplierStatusEffectComponent> ent,
         ref StatusEffectRelayedEvent<CEGetOutgoingDamageEvent> args)
     {
-        if (!args.Args.Melee || _whitelist.IsWhitelistFail(ent.Comp.Whitelist, args.Args.Target))
+        // A melee hit is dealt with a CE weapon, the attacker's body included. Projectiles and spells are not.
+        if (!HasComp<CEWeaponComponent>(args.Args.Used) ||
+            _whitelist.IsWhitelistFail(ent.Comp.Whitelist, args.Args.Target))
+        {
             return;
+        }
 
         args.Args.Damage *= ent.Comp.Multiplier;
     }

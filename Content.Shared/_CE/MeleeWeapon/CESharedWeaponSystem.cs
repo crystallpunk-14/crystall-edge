@@ -184,8 +184,7 @@ public abstract partial class CESharedWeaponSystem : EntitySystem
                 1f,
                 target,
                 null,
-                power,
-                Melee: true);
+                power);
 
             foreach (var slotEffect in slotEffects)
             {
