@@ -1,0 +1,24 @@
+- type: secretRole
+  id: SoulTrader
+  name: ce-secret-role-name-soul-trader
+  description: ce-secret-role-description-soul-trader
+  icon: CESecretRoleIconSoulTrader
+  skills:
+  - SoulContract
+  objectives: !type:EntSelector
+    id: CEObjectiveSoulTraderDeals
+
+- type: entity
+  id: CEObjectiveSoulTraderDeals
+  name: Buy up souls
+  description: Close deals with people whose souls are still clean.
+  components:
+  - type: Sprite
+    sprite: _CE/Effects/dark_flame.rsi
+    state: effect
+  - type: CEObjective
+  - type: CEObjectiveSoulDealsCondition
+    title: ce-soul-trader-deals-objective-title
+    playersPerDeal: 8
+    minRequired: 2
+    maxRequired: 5

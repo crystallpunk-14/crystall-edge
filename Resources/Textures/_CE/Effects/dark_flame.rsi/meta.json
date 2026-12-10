@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Created by TheShuEd, fire sprite from Agoichi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "effect",
+      "delays": [
+        [
+          0.12,
+          0.12,
+          0.12
+        ]
+      ]
+    }
+  ]
+}

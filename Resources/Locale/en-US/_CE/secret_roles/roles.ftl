@@ -49,3 +49,9 @@ ce-secret-role-description-true-ruler = This city should belong to you, and deep
 
 ce-secret-role-name-seer = Seer
 ce-secret-role-description-seer = You gaze into souls and see the true nature of the people around you. Uncover hidden roles and use that information to achieve your goals.
+
+ce-secret-role-name-soul-trader = Soul Trader
+ce-secret-role-description-soul-trader = Buy up the priceless souls of unsuspecting townsfolk, offering them such sweet and such dangerous gifts.
+
+ce-secret-role-name-coven-member = Coven Member
+ce-secret-role-description-coven-member = You serve the patron together with the rest of the coven.

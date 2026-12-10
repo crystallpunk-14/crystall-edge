@@ -49,3 +49,9 @@ ce-secret-role-description-true-ruler = Этот город должен при�
 
 ce-secret-role-name-seer = Провидец
 ce-secret-role-description-seer = Вы глядите в души, и видите истинную суть окружающих вас людей. Раскрывайте скрытые роли, и используйте эту информацию для выполнения своих целей.
+
+ce-secret-role-name-soul-trader = Торговец душ
+ce-secret-role-description-soul-trader = Выкупайте бесценные души ничего не знающих жителей, предлагая им такие сладкие, но такие опасные дары.
+
+ce-secret-role-name-coven-member = Член ковена
+ce-secret-role-description-coven-member = Вы служите покровителю вместе с остальным ковеном.

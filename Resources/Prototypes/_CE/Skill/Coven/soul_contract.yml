@@ -1,0 +1,125 @@
+- type: skill
+  id: SoulContract
+  icon:
+    sprite: _CE/Actions/soul_contract.rsi
+    state: icon
+  effect: !type:AddAction
+    action: CEActionSoulContract
+
+- type: entity
+  parent: BaseAction
+  id: CEActionSoulContract
+  name: Soul contract
+  description: Write a contract offering one of the patron's dark spells.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _CE/Actions/soul_contract.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CESoulContractActionEvent
+  - type: CESoulContractAction
+    contract: CESoulContract
+    cooldown: 600
+    spells:
+    - PatronShadowStep
+    - PatronShadowVeil
+    - PatronShadowBlade
+    icon:
+      sprite: _CE/Actions/soul_contract.rsi
+      state: icon
+    dealIcon:
+      sprite: _CE/Effects/dark_flame.rsi
+      state: effect
+    createVfx: CEDarkFlameEffect
+    createSound:
+      path: /Audio/Magic/rumble.ogg
+    burnVfx: CEDarkFlameEffect
+    burnSound:
+      path: /Audio/Effects/inneranomaly.ogg
+    conditions:
+    - !type:HasComponents
+      components:
+      - type: CESkillStorage
+    - !type:IsMobState
+      state: Dead
+      inverted: true
+    - !type:HaveSkill
+      skill: MurkSoul
+      inverted: true
+    effects:
+    - !type:MurkDissolve
+      effectTarget: Target
+      amount: 0.95
+      set: true
+    - !type:Jitter
+      effectTarget: Target
+      duration: 5
+      amplitude: 8
+      frequency: 5
+    - !type:ApplyStatusEffect
+      effectTarget: Target
+      statusEffect: StatusEffectStunned
+      duration: 5
+    - !type:SpawnEntity
+      effectTarget: Target
+      spawns:
+      - CEWerewolfFearScreamEffect
+    - !type:PlaySound
+      effectTarget: Target
+      positional: true
+      sound:
+        path: /Audio/_CE/Effects/ritual_end.ogg
+    - !type:LearnSkill
+      skills:
+      - MurkSoul
+
+- type: entity
+  parent: CEPaper
+  id: CESoulContract
+  name: soul contract
+  description: A sheet that smells faintly of smoke. Sign it only if you want what it offers.
+  components:
+  - type: Paper
+    editingDisabled: true
+  - type: Sprite
+    sprite: _CE/Objects/Bureaucracy/paper.rsi
+    color: "#c3a9e0"
+    layers:
+    - state: paper
+    - state: paper_filled
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: CESoulContract
+
+- type: entity
+  id: CEDarkFlameEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _CE/Effects/dark_flame.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: effect
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 1.5
+  - type: CETimedDespawnFadeout
+    fadeOutStart: 0.2
+  - type: Tag
+    tags:
+    - HideContextMenu
+  - type: PointLight
+    color: "#7a2fb8"
+    radius: 3
+    energy: 4
+    netsync: false
+  - type: LightFade
+    duration: 1.5

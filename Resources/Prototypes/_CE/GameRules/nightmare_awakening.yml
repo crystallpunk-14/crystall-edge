@@ -22,12 +22,16 @@
         weight: 2
       - role: Assassin
     - department: Coven
-      share: 0.05
+      share: 0.10
       roles:
       - role: Seer
         max: 1
+      - role: SoulTrader
+        max: 1
+      - role: CovenMember
+        fallback: true
     - department: City
-      share: 0.70
+      share: 0.65
       roles:
       - role: Lover
         weight: 2

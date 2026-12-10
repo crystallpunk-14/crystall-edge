@@ -1,0 +1,5 @@
+- type: secretRole
+  id: CovenMember
+  name: ce-secret-role-name-coven-member
+  description: ce-secret-role-description-coven-member
+  icon: CESecretRoleIconCovenMember

@@ -31,3 +31,5 @@ ce-objective-city-restore-reward-book = Книга «Восстановлени�
 
 ce-lover-target-selected = Теперь ваше сердце принадлежит { $targetName }.
 ce-manual-target-invalid = Этот выбор невозможен.
+
+ce-soul-trader-deals-objective-title = Заключить сделки с душами: {$count}

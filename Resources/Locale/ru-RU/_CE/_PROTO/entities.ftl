@@ -725,10 +725,6 @@ ent-CEEffectHealingGeneric = эффект исцеления
     .desc = { "" }
     .suffix = VFX
 
-ent-CEEffectFrostConsume = { ent-CEEffectAreaHealingTelegraphy }
-    .desc = { "" }
-    .suffix = VFX
-
 ent-CEEffectManaDrain = эффект истощения маны
     .desc = { "" }
     .suffix = VFX
@@ -5301,13 +5297,6 @@ ent-CEActionSpellFeatherFall = Падение пёрышка
 ent-CEStatusEffectFeatherFall = падение пёрышка
     .desc = { "" }
 
-ent-CEActionFrostBlade = Ледяной клинок
-    .desc = Вы создаёте мощное временное оружие изо льда, наносящее высокий урон.
-
-ent-CEWeaponSwordFrostTemporary = ледяной клинок
-    .desc = Магическое оружие, сплетённое изо льда, которое скоро растает.
-    .suffix = 120 seconds
-
 ent-CEActionSpellPlantGrowth = Рост растений
     .desc = Вы направляете жизненную эссенцию в область, питая ближайшие растения энергией и ресурсами и ускоряя их рост, а также залечивая раны всех существ, попавших в цветение.
 
@@ -6512,3 +6501,29 @@ ent-CEObjectiveCovenPreserveSphere = Сохранить сферу Люксон�
 
 ent-CEObjectiveCovenDestroySphere = Уничтожить сферу Люксона
     .desc = Воля вашего покровителя считает, что вам должно принять сторону Тьмы в этом конфликте.
+
+ent-CEActionPatronShadowStep = Теневой шаг
+    .desc = Шаг сквозь разрыв реальности в видимое место неподалёку.
+
+ent-CEActionPatronShadowVeil = Теневой покров
+    .desc = Вы ненадолго становитесь невидимым. Удар или полученный урон снимают эффект.
+
+ent-CEStatusEffectPatronShadowVeil = в теневом покрове
+
+ent-CEActionPatronShadowBlade = Теневой клинок
+    .desc = Вы сплетаете из тьмы временный меч.
+
+ent-CEWeaponSwordShadowTemporary = теневой клинок
+    .desc = Меч, сотканный из тьмы. Его очертания всё время подрагивают.
+
+ent-CEActionPatronGift = Подарок покровителя
+    .desc = Выберите одно из тёмных заклинаний покровителя. Сделать это можно лишь раз.
+
+ent-CEActionSoulContract = Контракт души
+    .desc = Напишите контракт, предлагающий одно из тёмных заклинаний покровителя.
+
+ent-CESoulContract = контракт души
+    .desc = Лист, слегка пахнущий дымом. Подписывайте, только если хотите получить обещанное.
+
+ent-CEObjectiveSoulTraderDeals = Скупить души
+    .desc = Заключайте сделки с теми, чья душа ещё чиста.
