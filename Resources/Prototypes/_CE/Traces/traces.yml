@@ -55,3 +55,9 @@
   what: ce-trace-bloody-weapon
   categories: [ Race, Clothes ]
   lifetime: 1200
+
+# Ranged violence
+- type: traceKind
+  id: Shot
+  what: ce-trace-shot
+  categories: [ Race, Clothes ]

@@ -1,25 +1,22 @@
 using Content.Shared._CE.MeleeWeapon;
-using Content.Shared._CE.Traces;
 using Content.Shared.Body.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._CE.Traces;
+namespace Content.Shared._CE.Traces;
 
 /// <summary>
-/// Hidden traces of violence: a fight on the tile, a death, blood on a weapon.
-/// The visible ones (blood, drags) live in the footprint system.
+/// Hidden traces of melee violence: a fight on the tile, a death, blood on a weapon.
+/// The visible ones (blood, drags) come from the footprint events.
 /// </summary>
-public sealed partial class CETraceViolenceSystem : EntitySystem
+public sealed partial class CETraceSystem
 {
-    [Dependency] private CETraceSystem _trace = default!;
-
     [Dependency] private EntityQuery<BloodstreamComponent> _bloodstreamQuery = default!;
 
-    private static readonly ProtoId<CETraceKindPrototype> StruggleTrace = "Struggle";
-    private static readonly ProtoId<CETraceKindPrototype> DeathTrace = "Death";
-    private static readonly ProtoId<CETraceKindPrototype> BloodyWeaponTrace = "BloodyWeapon";
+    private static readonly ProtoId<CETraceKindPrototype> StruggleKind = "Struggle";
+    private static readonly ProtoId<CETraceKindPrototype> DeathKind = "Death";
+    private static readonly ProtoId<CETraceKindPrototype> BloodyWeaponKind = "BloodyWeapon";
 
     /// <summary>
     /// A hit leaves a fight on the victim's tile, with the marks of the attacker.
@@ -30,7 +27,7 @@ public sealed partial class CETraceViolenceSystem : EntitySystem
         if (args.Attacker == uid)
             return;
 
-        _trace.LeaveTraceAt(StruggleTrace, Transform(uid).Coordinates, args.Attacker);
+        LeaveTraceAt(StruggleKind, Transform(uid).Coordinates, args.Attacker);
     }
 
     /// <summary>
@@ -42,7 +39,7 @@ public sealed partial class CETraceViolenceSystem : EntitySystem
         if (args.NewMobState != MobState.Dead)
             return;
 
-        _trace.LeaveTraceAt(DeathTrace, Transform(ent).Coordinates, ent);
+        LeaveTraceAt(DeathKind, Transform(ent).Coordinates, ent);
     }
 
     /// <summary>
@@ -59,7 +56,7 @@ public sealed partial class CETraceViolenceSystem : EntitySystem
             if (target == uid || !_bloodstreamQuery.TryComp(target, out var bloodstream) || bloodstream.BleedAmount <= 0)
                 continue;
 
-            _trace.LeaveTraceOn(BloodyWeaponTrace, args.Weapon, target);
+            LeaveTraceOn(BloodyWeaponKind, args.Weapon, target);
         }
     }
 }

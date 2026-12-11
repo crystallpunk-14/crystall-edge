@@ -41,3 +41,4 @@ ce-trace-blood = Blood was spilled here.
 ce-trace-struggle = There was clearly a fight here.
 ce-trace-death = Someone parted with life here.
 ce-trace-bloody-weapon = This has spilled blood.
+ce-trace-shot = This was fired.

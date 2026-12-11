@@ -41,3 +41,4 @@ ce-trace-blood = Здесь пролилась кровь.
 ce-trace-struggle = Тут явно была драка.
 ce-trace-death = Здесь кто-то расстался с жизнью.
 ce-trace-bloody-weapon = Этим пролили кровь.
+ce-trace-shot = Из этого стреляли.

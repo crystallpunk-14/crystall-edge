@@ -1,4 +1,5 @@
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._CE.Traces;
 
@@ -39,12 +40,12 @@ public sealed partial class CETraceRecord
     /// <summary>
     /// When the record was last left or renewed.
     /// </summary>
-    [DataField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     public TimeSpan Updated;
 
     /// <summary>
     /// When the record expires. Null means it never does.
     /// </summary>
-    [DataField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     public TimeSpan? Expires;
 }

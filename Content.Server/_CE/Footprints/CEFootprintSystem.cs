@@ -1,7 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._CE.Footprints;
-using Content.Shared._CE.Traces;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Gravity;
@@ -28,7 +27,6 @@ public sealed partial class CEFootprintSystem : EntitySystem
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private CETraceSystem _trace = default!;
 
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
     [Dependency] private EntityQuery<CEFootprintComponent> _footprintQuery = default!;
@@ -40,9 +38,6 @@ public sealed partial class CEFootprintSystem : EntitySystem
     /// </summary>
     private const float MaxStepLength = 2f;
 
-    private static readonly ProtoId<CETraceKindPrototype> FootstepsTrace = "Footsteps";
-    private static readonly ProtoId<CETraceKindPrototype> DragTrace = "Drag";
-    private static readonly ProtoId<CETraceKindPrototype> BloodTrace = "Blood";
 
     [SubscribeLocalEvent]
     private void OnMove(Entity<CEFootprintOwnerComponent> ent, ref MoveEvent args)

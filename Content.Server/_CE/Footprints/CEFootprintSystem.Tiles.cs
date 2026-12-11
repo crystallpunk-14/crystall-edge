@@ -42,7 +42,8 @@ public sealed partial class CEFootprintSystem
             || !_tilePrintQuery.TryComp(print, out var tilePrint))
             return;
 
-        _trace.LeaveTraceOn(lying ? DragTrace : FootstepsTrace, print.Value, ent);
+        var leftEv = new CEFootprintLeftEvent(print.Value, lying);
+        RaiseLocalEvent(ent, ref leftEv);
 
         // Remove the oldest prints over the limit: the ones with the least lifetime left.
         var excess = _tilePrints.Count + 1 - tilePrint.MaxPerTile;
