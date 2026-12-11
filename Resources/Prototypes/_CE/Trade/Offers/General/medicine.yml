@@ -75,3 +75,14 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradMana
+
+- type: tradeOffer
+  id: BuyBradInvisibilityMixture
+  list: General
+  category: TradeMedicine
+  chance: 0.3
+  stock: 2, 4
+  name: ce-reagent-name-brad-invisibility
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradInvisibility

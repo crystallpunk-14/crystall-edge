@@ -16,5 +16,8 @@ ce-reagent-desc-brad-haste = A cheap haste mixture that tires you out very quick
 ce-reagent-name-brad-mana = Brad's mana restoration mixture
 ce-reagent-desc-brad-mana = A cheap mixture that restores mana, with the unpleasant side effect of legs feeling like cotton wool.
 
-ce-reagent-name-brad-cleansing = Brad's cleansing solution
+ce-reagent-name-brad-invisibility = Brad's invisibility mixture
+ce-reagent-desc-brad-invisibility = A cheap mixture that turns you invisible. Your legs barely drag along after it.
+
+ce-reagent-name-brad-cleansing =Brad's cleansing solution
 ce-reagent-desc-brad-cleansing = A cheap white solution that washes the dirt off and drives everything but blood out of the bloodstream.

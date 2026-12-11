@@ -123,6 +123,26 @@
         statusEffect: CEStatusEffectAlchemySlowdown
         duration: 10
 
+- type: reagent
+  id: CEBradInvisibilityMixture
+  name: ce-reagent-name-brad-invisibility
+  group: Medicine
+  desc: ce-reagent-desc-brad-invisibility
+  physicalDesc: reagent-physical-desc-opaque
+  color: "#aeb8c4"
+  pricePerUnit: 0.325
+  worksOnTheDead: true
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      ceEffects:
+      - !type:ApplyStatusEffect
+        statusEffect: CEStatusEffectAlchemyInvisibility
+        duration: 10
+      - !type:ApplyStatusEffect
+        statusEffect: CEStatusEffectAlchemySlowdown
+        duration: 10
+
 # Cleansing solution for Brad's bomb: the cleansing zone of alchemy at about half strength, as a single reagent.
 - type: reagent
   id: CEBradCleansingSolution
