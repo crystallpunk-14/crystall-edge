@@ -2,7 +2,6 @@ using Content.Shared._CE.Examine;
 using Content.Shared._CE.Traces;
 using Content.Shared.Examine;
 using Content.Shared.StatusEffectNew;
-using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -14,15 +13,19 @@ public sealed partial class CETraceExamineSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private SharedMapSystem _map = default!;
 
     [Dependency] private EntityQuery<CETraceComponent> _traceQuery = default!;
 
     private static readonly TimeSpan FreshAge = TimeSpan.FromMinutes(3);
     private static readonly TimeSpan RecentAge = TimeSpan.FromMinutes(10);
 
-    private readonly List<Entity<CETraceComponent>> _found = new();
     private readonly List<string> _texts = new();
+    private readonly List<string> _blocks = new();
+
+    /// <summary>
+    /// The color of the sense overlay marks.
+    /// </summary>
+    private const string SenseColor = "#99D4FF";
 
     [SubscribeLocalEvent]
     private void OnExamineAugment(CEExamineAugmentEvent args)
@@ -30,64 +33,45 @@ public sealed partial class CETraceExamineSystem : EntitySystem
         if (!_statusEffects.HasEffectComp<CETraceSenseStatusEffectComponent>(args.Examiner))
             return;
 
-        _found.Clear();
-        var examined = args.Examined;
-
-        if (_traceQuery.HasComp(examined))
-            CollectOnTile(examined);
-        else
-            CollectChildren(examined);
-
-        if (_found.Count == 0 || !_examine.IsInDetailsRange(args.Examiner, examined))
+        if (!_traceQuery.TryComp(args.Examined, out var trace) || !_examine.IsInDetailsRange(args.Examiner, args.Examined))
             return;
 
-        foreach (var trace in _found)
+        var now = _timing.CurTime;
+        _blocks.Clear();
+        foreach (var record in trace.Records)
         {
-            args.AddMarkup(Describe(trace));
-        }
-    }
+            // The cleanup may not have come yet.
+            if (record.Expires is { } expires && expires <= now)
+                continue;
 
-    private void CollectOnTile(EntityUid trace)
-    {
-        var xform = Transform(trace);
-        if (!xform.Anchored || !TryComp<MapGridComponent>(xform.GridUid, out var grid))
+            if (_proto.TryIndex(record.Kind, out var kind))
+                _blocks.Add(Describe(kind, record, now));
+        }
+
+        if (_blocks.Count == 0)
             return;
 
-        var tile = _map.TileIndicesFor(xform.GridUid.Value, grid, xform.Coordinates);
-        var anchored = _map.GetAnchoredEntitiesEnumerator(xform.GridUid.Value, grid, tile);
-        while (anchored.MoveNext(out var uid))
-        {
-            if (_traceQuery.TryComp(uid, out var comp))
-                _found.Add((uid.Value, comp));
-        }
+        var header = Loc.GetString("ce-trace-examine-header");
+        args.AddMarkup($"[italic][color={SenseColor}]{header}\n{string.Join("\n\n", _blocks)}[/color][/italic]");
     }
 
-    private void CollectChildren(EntityUid parent)
-    {
-        var children = Transform(parent).ChildEnumerator;
-        while (children.MoveNext(out var child))
-        {
-            if (_traceQuery.TryComp(child, out var comp))
-                _found.Add((child, comp));
-        }
-    }
-
-    private string Describe(Entity<CETraceComponent> trace)
+    private string Describe(CETraceKindPrototype kind, CETraceRecord record, TimeSpan now)
     {
         _texts.Clear();
-        foreach (var mark in trace.Comp.Marks)
+        foreach (var mark in record.Marks)
         {
             if (_proto.TryIndex(mark, out var proto))
                 _texts.Add(Loc.GetString(proto.Text));
         }
 
-        var age = Loc.GetString(GetAgeKey(_timing.CurTime - trace.Comp.Updated));
-        var what = Loc.GetString(trace.Comp.What);
+        var age = Loc.GetString(GetAgeKey(now - record.Updated));
+        var what = Loc.GetString(kind.What);
 
-        if (_texts.Count == 0)
-            return Loc.GetString("ce-trace-examine-no-marks", ("what", what), ("age", age));
+        var text = _texts.Count == 0
+            ? Loc.GetString("ce-trace-examine-no-marks", ("what", what))
+            : Loc.GetString("ce-trace-examine", ("what", what), ("marks", string.Join(" ", _texts)));
 
-        return Loc.GetString("ce-trace-examine", ("what", what), ("marks", string.Join(" ", _texts)), ("age", age));
+        return text + "\n\n" + age;
     }
 
     private static string GetAgeKey(TimeSpan age)

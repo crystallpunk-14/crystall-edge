@@ -47,27 +47,18 @@ public sealed partial class CETraceSenseOverlay : Overlay
     private const float FlickerDepth = 0.45f;
 
     /// <summary>
-    /// Half of the star width, in tiles.
-    /// </summary>
-    private const float StarSize = 0.2f;
-
-    /// <summary>
     /// Thickness of the outline, in sprite pixels.
     /// </summary>
     private const float OutlineWidth = 2f;
 
     private static readonly Color MarkColor = Color.FromHsv(new Vector4(205f / 360f, 0.4f, 1f, 1f));
 
-    private static readonly SpriteSpecifier StarSprite = new SpriteSpecifier.Rsi(new ResPath("/Textures/_CE/Effects/Traces/star.rsi"), "star");
-
     private readonly ShaderInstance _unshaded;
-    private readonly Texture _starTexture;
     private readonly ShaderInstance _outlineShader;
     private readonly List<SpriteComponent.PostShaderEntry> _outlineEntry = new();
     private readonly SharedContainerSystem _container;
     private readonly SharedTransformSystem _transform;
     private readonly SpriteSystem _sprite;
-    private readonly SharedMapSystem _map;
 
     private CEClientZLevelsSystem? _zLevels;
 
@@ -75,7 +66,6 @@ public sealed partial class CETraceSenseOverlay : Overlay
     private bool _flicker = true;
 
     // Reusable buffers, cleared every frame.
-    private readonly HashSet<(EntityUid Grid, Vector2i Tile)> _tiles = new();
     private readonly HashSet<EntityUid> _targets = new();
 
     /// <summary>
@@ -95,8 +85,6 @@ public sealed partial class CETraceSenseOverlay : Overlay
         _container = _entityManager.System<SharedContainerSystem>();
         _transform = _entityManager.System<SharedTransformSystem>();
         _sprite = _entityManager.System<SpriteSystem>();
-        _starTexture = _sprite.Frame0(StarSprite);
-        _map = _entityManager.System<SharedMapSystem>();
 
         _config.OnValueChanged(CCVars.ReducedMotion, OnReducedMotionChanged, invokeImmediately: true);
     }
@@ -161,46 +149,20 @@ public sealed partial class CETraceSenseOverlay : Overlay
 
     private void DrawMarks(in OverlayDrawArgs args)
     {
-        var handle = args.WorldHandle;
         var time = (float)_timing.RealTime.TotalSeconds;
 
-        _tiles.Clear();
         _targets.Clear();
 
+        // Every carrier, the star lying on a tile included, is outlined by its own sprite.
         var query = _entityManager.EntityQueryEnumerator<CETraceMarkerComponent, TransformComponent>();
-        while (query.MoveNext(out _, out _, out var xform))
+        while (query.MoveNext(out var uid, out _, out var xform))
         {
-            var parent = xform.ParentUid;
-
-            if (_entityManager.TryGetComponent<MapGridComponent>(parent, out var grid))
-            {
-                if (xform.MapID != args.MapId)
-                    continue;
-
-                var tile = _map.CoordinatesToTile(parent, grid, xform.Coordinates);
-                if (!_tiles.Add((parent, tile)))
-                    continue;
-
-                DrawStar(handle, parent, tile, grid.TileSize, time);
-                continue;
-            }
-
-            if (_entityManager.HasComponent<MapComponent>(parent) || xform.MapID != args.MapId)
+            if (xform.MapID != args.MapId)
                 continue;
 
-            if (IsVisible(parent) && _targets.Add(parent))
-                DrawOutline(args, parent, time);
+            if (IsVisible(uid) && _targets.Add(uid))
+                DrawOutline(args, uid, time);
         }
-    }
-
-    private void DrawStar(DrawingHandleWorld handle, EntityUid grid, Vector2i tile, ushort tileSize, float time)
-    {
-        handle.SetTransform(_transform.GetWorldMatrix(grid));
-
-        var center = (new Vector2(tile.X, tile.Y) + new Vector2(0.5f)) * tileSize;
-        var color = MarkColor.WithAlpha(GetFlicker(time));
-
-        handle.DrawTextureRect(_starTexture, Box2.CenteredAround(center, new Vector2(StarSize * 2f)), color);
     }
 
     private void DrawOutline(in OverlayDrawArgs args, EntityUid thing, float time)

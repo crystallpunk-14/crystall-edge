@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared._CE.Footprints;
+using Content.Shared._CE.Traces;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
@@ -29,6 +30,9 @@ public sealed partial class CEFootprintSystem
     // Reusable buffer for footprints of one tile, cleared before every use.
     private readonly List<Entity<CEFootprintComponent>> _tileFootprints = new();
 
+    // Trace records of the deleted footprints, waiting for the puddle that swallows them.
+    private readonly List<CETraceRecord> _tileRecords = new();
+
     /// <summary>
     /// Merges footprints into a puddle that appears on their tile.
     /// </summary>
@@ -46,6 +50,9 @@ public sealed partial class CEFootprintSystem
         var merged = DeleteFootprints();
         if (merged.Volume > FixedPoint2.Zero)
             _puddle.TryAddSolution(ent, merged, sound: false, puddleComponent: ent.Comp);
+
+        _trace.AddRecords(ent, _tileRecords);
+        _tileRecords.Clear();
     }
 
     private void PickUp(Carrier carrier, FixedPoint2 pickupVolume, Entity<PuddleComponent> puddle)
@@ -69,7 +76,7 @@ public sealed partial class CEFootprintSystem
     /// Leaves a print from the carried reagents.
     /// </summary>
     /// <returns>False if nothing was carried, so no print was left.</returns>
-    private bool LeavePrint(CEFootprintOwnerComponent owner,
+    private bool LeavePrint(Entity<CEFootprintOwnerComponent> ent,
         Carrier carrier,
         bool lying,
         Entity<MapGridComponent> grid,
@@ -77,6 +84,7 @@ public sealed partial class CEFootprintSystem
         Vector2 position,
         Angle rotation)
     {
+        var owner = ent.Comp;
         var minPrint = lying ? owner.MinBodyprintVolume : owner.MinFootprintVolume;
         var maxPrint = lying ? owner.MaxBodyprintVolume : owner.MaxFootprintVolume;
 
@@ -108,6 +116,9 @@ public sealed partial class CEFootprintSystem
 
         _solution.ForceAddSolution(printEnt.Value, printSolution);
 
+        // The print remembers who left it: the walker, or the dragged body.
+        _trace.LeaveTraceOn(lying ? DragTrace : FootstepsTrace, print.Value, ent);
+
         TryMergeIntoPuddle(grid, tile, tileCenter, print.Value.Comp.MaxTileVolume);
         return true;
     }
@@ -128,7 +139,13 @@ public sealed partial class CEFootprintSystem
             return;
 
         var merged = DeleteFootprints();
-        _puddle.TrySpillAt(tileCenter, merged, out _, sound: false);
+        _puddle.TrySpillAt(tileCenter, merged, out var puddle, sound: false);
+
+        // The puddle takes over what the prints remembered.
+        if (puddle.IsValid())
+            _trace.AddRecords(puddle, _tileRecords);
+
+        _tileRecords.Clear();
     }
 
     /// <summary>
@@ -154,8 +171,11 @@ public sealed partial class CEFootprintSystem
     private Solution DeleteFootprints()
     {
         var merged = new Solution();
+        _tileRecords.Clear();
         foreach (var footprint in _tileFootprints)
         {
+            _trace.TakeRecords(footprint, _tileRecords);
+
             if (_solution.TryGetSolution(footprint.Owner, footprint.Comp.SolutionName, out _, out var solution))
                 merged.AddSolution(solution, _proto);
 

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._CE.Footprints;
+using Content.Shared._CE.Traces;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Gravity;
@@ -27,6 +28,7 @@ public sealed partial class CEFootprintSystem : EntitySystem
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private CETraceSystem _trace = default!;
 
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
     [Dependency] private EntityQuery<CEFootprintComponent> _footprintQuery = default!;
@@ -37,6 +39,10 @@ public sealed partial class CEFootprintSystem : EntitySystem
     /// Movement longer than this in a single move is a teleport, not a step.
     /// </summary>
     private const float MaxStepLength = 2f;
+
+    private static readonly ProtoId<CETraceKindPrototype> FootstepsTrace = "Footsteps";
+    private static readonly ProtoId<CETraceKindPrototype> DragTrace = "Drag";
+    private static readonly ProtoId<CETraceKindPrototype> BloodTrace = "Blood";
 
     [SubscribeLocalEvent]
     private void OnMove(Entity<CEFootprintOwnerComponent> ent, ref MoveEvent args)
@@ -102,10 +108,10 @@ public sealed partial class CEFootprintSystem : EntitySystem
             : _transform.GetWorldRotation(xform) - _transform.GetWorldRotation(gridUid);
 
         // Reagent prints take priority, soft tiles only get a print from clean feet.
-        if (LeavePrint(ent.Comp, carrier.Value, lying, (gridUid, grid), tile, newPos, rotation))
+        if (LeavePrint(ent, carrier.Value, lying, (gridUid, grid), tile, newPos, rotation))
             return;
 
-        LeaveTilePrint(ent.Comp, carrier.Value, (gridUid, grid), tile, newPos, rotation);
+        LeaveTilePrint(ent, carrier.Value, lying, (gridUid, grid), tile, newPos, rotation);
     }
 
     /// <summary>

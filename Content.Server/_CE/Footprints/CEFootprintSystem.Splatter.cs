@@ -1,6 +1,8 @@
 using System.Numerics;
 using Content.Shared._CE.Footprints;
+using Content.Shared._CE.Traces;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
@@ -29,6 +31,15 @@ public sealed partial class CEFootprintSystem
     /// A wall between the body and the landing point shortens the throw down to this many tries.
     /// </summary>
     private const int SplatterShortenTries = 3;
+
+    /// <summary>
+    /// A puddle of someone's blood remembers whose blood it is.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnBloodSpilled(Entity<CEFootprintOwnerComponent> ent, ref CEBloodSpilledEvent args)
+    {
+        _trace.LeaveTraceOn(BloodTrace, args.Puddle, ent);
+    }
 
     /// <summary>
     /// Damage that makes the body bleed also splatters its blood away from the attacker.
@@ -131,6 +142,7 @@ public sealed partial class CEFootprintSystem
         if (TryGetPuddle(gridEnt, tile, out var puddle))
         {
             _puddle.TryAddSolution(puddle.Value, taken, sound: false);
+            _trace.LeaveTraceOn(BloodTrace, puddle.Value, bleeder);
             return true;
         }
 
@@ -146,6 +158,7 @@ public sealed partial class CEFootprintSystem
         }
 
         _solution.ForceAddSolution(printEnt.Value, taken);
+        _trace.LeaveTraceOn(BloodTrace, print.Value, bleeder);
         TryMergeIntoPuddle(gridEnt, tile, tileCenter, print.Value.Comp.MaxTileVolume);
         return true;
     }
