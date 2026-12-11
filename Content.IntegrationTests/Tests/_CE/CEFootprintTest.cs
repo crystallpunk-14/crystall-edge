@@ -7,11 +7,15 @@ using Content.Shared._CE.Footprints;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Gravity;
+using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
+using Content.Shared.Standing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
 using Robust.Shared.Map;
@@ -26,6 +30,7 @@ public sealed class CEFootprintTest
 {
     private static readonly EntProtoId Human = "CEMobHuman";
     private static readonly EntProtoId Footprint = "CEFootprint";
+    private static readonly EntProtoId Rag = "CERag";
     private static readonly ProtoId<ReagentPrototype> Blood = "Blood";
     private static readonly ProtoId<ReagentPrototype> Water = "Water";
     private const int Width = 8;
@@ -218,6 +223,125 @@ public sealed class CEFootprintTest
             }
 
             Assert.That(printedTiles, Is.GreaterThan(0), "Walking on snow left no prints");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// A body dragged out of the puddle pooled under it leaves a long smear.
+    /// </summary>
+    [Test]
+    public async Task DraggingFromPuddleLeavesLongSmear()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        var mapSystem = entMan.System<SharedMapSystem>();
+        var xformSystem = entMan.System<SharedTransformSystem>();
+        EntityUid human = default;
+
+        await server.WaitPost(() =>
+        {
+            PreparePlatform(entMan, map.Grid, roofed: true);
+            var coords = mapSystem.GridTileToLocal(map.Grid, map.Grid, new Vector2i(0, 0));
+            human = entMan.SpawnEntity(Human, coords);
+            Assert.That(entMan.System<StandingStateSystem>().Down(human));
+            entMan.System<PuddleSystem>().TrySpillAt(coords, new Solution(Blood.Id, 15), out _, false);
+        });
+
+        await server.WaitPost(() =>
+        {
+            for (var x = 0.75f; x <= Width - 0.5f; x += 0.25f)
+            {
+                xformSystem.SetCoordinates(human, new EntityCoordinates(map.Grid, x, 0.5f));
+            }
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var smeared = Enumerable.Range(1, Width - 1)
+                .Count(x => GetFootprints(entMan, map.Grid, new Vector2i(x, 0)).Count > 0);
+
+            Assert.That(smeared, Is.GreaterThanOrEqualTo(6), "The smear ended too early");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// A cutting hit splatters blood on the floor away from the attacker.
+    /// </summary>
+    [Test]
+    public async Task BleedingDamageSplattersBlood()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        var mapSystem = entMan.System<SharedMapSystem>();
+
+        await server.WaitPost(() =>
+        {
+            PreparePlatform(entMan, map.Grid, roofed: true);
+            var attacker = entMan.SpawnEntity(Human, mapSystem.GridTileToLocal(map.Grid, map.Grid, new Vector2i(2, 0)));
+            var victim = entMan.SpawnEntity(Human, mapSystem.GridTileToLocal(map.Grid, map.Grid, new Vector2i(3, 0)));
+
+            var damage = new DamageSpecifier();
+            // Well above the damage that makes a splatter certain, even after resistances.
+            damage.DamageDict.Add("Slash", 200);
+            entMan.System<DamageableSystem>().TryChangeDamage(victim, damage, origin: attacker);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var splatters = Enumerable.Range(0, Width)
+                .Sum(x => GetFootprints(entMan, map.Grid, new Vector2i(x, 0)).Count);
+
+            Assert.That(splatters, Is.GreaterThan(0), "The hit left no blood on the floor");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// Clicking the bare tile with a rag wipes every print on it.
+    /// </summary>
+    [Test]
+    public async Task ClickingTileWipesAllFootprints()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        var mapSystem = entMan.System<SharedMapSystem>();
+        var tile = new Vector2i(3, 0);
+
+        await server.WaitPost(() =>
+        {
+            PreparePlatform(entMan, map.Grid, roofed: true);
+            var coords = mapSystem.GridTileToLocal(map.Grid, map.Grid, tile);
+            SpawnFootprint(entMan, coords, 9);
+            SpawnFootprint(entMan, coords, 9);
+
+            var user = entMan.SpawnEntity(Human, coords);
+            var rag = entMan.SpawnEntity(Rag, coords);
+            var solution = entMan.System<SharedSolutionContainerSystem>();
+            Assert.That(solution.TryGetSolution(rag, "absorbed", out var absorbed));
+            solution.ForceAddSolution(absorbed!.Value, new Solution(Water.Id, 5));
+
+            var ev = new BeforeRangedInteractEvent(user, rag, null, coords, true);
+            entMan.EventBus.RaiseLocalEvent(rag, ev);
+            Assert.That(ev.Handled);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(GetFootprints(entMan, map.Grid, tile), Is.Empty);
         });
 
         await pair.CleanReturnAsync();

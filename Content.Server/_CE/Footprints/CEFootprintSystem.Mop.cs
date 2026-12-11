@@ -1,14 +1,13 @@
 using System.Numerics;
-using Content.Shared._CE.Footprints;
-using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.Storage;
 using Content.Shared.Timing;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._CE.Footprints;
 
@@ -26,93 +25,75 @@ public sealed partial class CEFootprintSystem
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
 
     /// <summary>
-    /// Mopping a footprint wipes all footprints on its tile into the absorbent.
+    /// Clicking a tile with an absorbent wipes all footprints on it, whatever exactly was clicked.
     /// </summary>
     [SubscribeLocalEvent]
-    private void OnInteractUsing(Entity<CEFootprintComponent> ent, ref InteractUsingEvent args)
+    private void OnMopTile(Entity<AbsorbentComponent> ent, ref BeforeRangedInteractEvent args)
     {
-        if (args.Handled || !TryComp<AbsorbentComponent>(args.Used, out var absorbent))
+        if (args.Handled || !args.CanReach)
+            return;
+
+        // Puddles are mopped, buckets and bags are used the usual way.
+        if (args.Target is { } target &&
+            (_puddleQuery.HasComp(target) || HasComp<RefillableSolutionComponent>(target) || HasComp<StorageComponent>(target)))
+            return;
+
+        if (_transform.GetGrid(args.ClickLocation) is not { } gridUid || !_gridQuery.TryComp(gridUid, out var grid))
+            return;
+
+        var tile = _map.TileIndicesFor(gridUid, grid, args.ClickLocation);
+        if (!CollectFootprints((gridUid, grid), tile))
             return;
 
         args.Handled = true;
 
-        if (TryComp<UseDelayComponent>(args.Used, out var useDelay) && _useDelay.IsDelayed((args.Used, useDelay)))
+        if (TryComp<UseDelayComponent>(ent, out var useDelay) && _useDelay.IsDelayed((ent.Owner, useDelay)))
             return;
 
-        if (!_solution.TryGetSolution(args.Used, absorbent.SolutionName, out var absorberEnt, out var absorberSolution))
+        if (!_solution.TryGetSolution(ent.Owner, ent.Comp.SolutionName, out var absorberEnt, out var absorberSolution))
             return;
 
-        FixedPoint2 budget;
-        ProtoId<ReagentPrototype>[] absorbentReagents = [];
-        if (absorbent.UseAbsorberSolution)
+        var water = FixedPoint2.Zero;
+        if (ent.Comp.UseAbsorberSolution)
         {
-            absorbentReagents = _puddle.GetAbsorbentReagents(absorberSolution);
-            var available = absorberSolution.GetTotalPrototypeQuantity(absorbentReagents);
-            if (available == FixedPoint2.Zero)
+            water = absorberSolution.GetTotalPrototypeQuantity(_puddle.GetAbsorbentReagents(absorberSolution));
+            if (water == FixedPoint2.Zero)
             {
-                _popup.PopupEntity(Loc.GetString("mopping-system-no-water", ("used", args.Used)), args.Used, args.User);
+                _popup.PopupEntity(Loc.GetString("mopping-system-no-water", ("used", ent.Owner)), ent, args.User);
                 return;
             }
-
-            budget = FixedPoint2.Min(absorbent.PickupAmount, available);
         }
-        else
+        else if (absorberSolution.AvailableVolume <= FixedPoint2.Zero)
         {
-            budget = FixedPoint2.Min(absorbent.PickupAmount, absorberSolution.AvailableVolume);
+            _popup.PopupEntity(Loc.GetString("mopping-system-puddle-space", ("used", ent.Owner)), ent, args.User);
+            return;
         }
 
-        var xform = Transform(ent);
-        if (xform.GridUid is not { } gridUid || !_gridQuery.TryComp(gridUid, out var grid))
-            return;
-
-        var tile = _map.TileIndicesFor(gridUid, grid, xform.Coordinates);
-        if (!CollectFootprints((gridUid, grid), tile))
-            return;
-
-        var picked = new Solution();
-        foreach (var footprint in _tileFootprints)
-        {
-            if (budget <= FixedPoint2.Zero)
-                break;
-
-            if (!_solution.TryGetSolution(footprint.Owner, footprint.Comp.SolutionName, out var printEnt, out var printSolution))
-                continue;
-
-            var taken = printSolution.SplitSolution(budget);
-            budget -= taken.Volume;
-            picked.AddSolution(taken, _proto);
-
-            if (printSolution.Volume <= FixedPoint2.Zero)
-                Del(footprint);
-            else
-                _solution.UpdateChemicals(printEnt.Value, false);
-        }
-
-        if (picked.Volume <= FixedPoint2.Zero)
-            return;
+        var picked = DeleteFootprints();
 
         // The water spent on wiping stays on the floor and dries out.
-        if (absorbent.UseAbsorberSolution)
-            absorberSolution.SplitSolutionWithOnly(picked.Volume, absorbentReagents);
+        if (ent.Comp.UseAbsorberSolution)
+        {
+            absorberSolution.SplitSolutionWithOnly(FixedPoint2.Min(picked.Volume, water),
+                _puddle.GetAbsorbentReagents(absorberSolution));
+        }
 
-        _solution.AddSolution(absorberEnt.Value, picked);
+        // Whatever doesn't fit is smeared away.
+        _solution.AddSolution(absorberEnt.Value, picked.SplitSolution(absorberSolution.AvailableVolume));
 
         // Same feedback as mopping a puddle in SharedAbsorbentSystem.
         var coords = _map.GridTileToLocal(gridUid, grid, tile);
-        _audio.PlayPvs(absorbent.PickupSound, coords);
-
-        if (_tileFootprints.TrueForAll(footprint => TerminatingOrDeleted(footprint)))
-            Spawn(absorbent.MoppedEffect, coords);
+        _audio.PlayPvs(ent.Comp.PickupSound, coords);
+        Spawn(ent.Comp.MoppedEffect, coords);
 
         if (useDelay != null)
-            _useDelay.TryResetDelay((args.Used, useDelay));
+            _useDelay.TryResetDelay((ent.Owner, useDelay));
 
         var userXform = Transform(args.User);
-        // The clicked footprint may be deleted already, so aim at its tile.
         var localPos = Vector2.Transform(_transform.ToMapCoordinates(coords).Position, _transform.GetInvWorldMatrix(userXform));
         localPos = userXform.LocalRotation.RotateVec(localPos);
 
         // The handler runs only on the server, so the user doesn't predict the lunge and needs it sent too.
-        _melee.DoLunge(args.User, args.Used, Angle.Zero, localPos, null, predicted: false);
+        _melee.DoLunge(args.User, ent, Angle.Zero, localPos, null, predicted: false);
     }
 }
