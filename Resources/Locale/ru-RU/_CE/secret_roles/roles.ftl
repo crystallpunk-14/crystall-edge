@@ -55,3 +55,6 @@ ce-secret-role-description-soul-trader = Выкупайте бесценные �
 
 ce-secret-role-name-coven-member = Член ковена
 ce-secret-role-description-coven-member = Вы служите покровителю вместе с остальным ковеном.
+
+ce-secret-role-name-detective = Детектив
+ce-secret-role-description-detective = В этом городе у каждого есть тайна. Выясните, кто есть кто.

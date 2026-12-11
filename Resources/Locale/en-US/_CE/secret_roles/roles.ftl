@@ -55,3 +55,6 @@ ce-secret-role-description-soul-trader = Buy up the priceless souls of unsuspect
 
 ce-secret-role-name-coven-member = Coven Member
 ce-secret-role-description-coven-member = You serve the patron together with the rest of the coven.
+
+ce-secret-role-name-detective = Detective
+ce-secret-role-description-detective = Everyone in this city has a secret. Find out who is who.

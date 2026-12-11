@@ -184,6 +184,8 @@
       - id: CEPaper
     - id: CEHandLabeler
     - id: CEPenFeather
+    - id: CEDeductionBoard
+      weight: 0.3
     - id: CEFoodPotato
     - id: CEFoodOnion
     - !type:GroupSelector

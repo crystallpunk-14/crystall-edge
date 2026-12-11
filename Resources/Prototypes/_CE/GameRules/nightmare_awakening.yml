@@ -42,5 +42,7 @@
         max: 2
       - role: TrueRuler
         max: 1
+      - role: Detective
+        max: 1
       - role: Civilian
         fallback: true
