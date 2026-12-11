@@ -4,6 +4,10 @@
   name: expensive shirt
   description: A white shirt with gold embroidery. Costs more than most people earn in a week.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Governor/shirt_expensive.rsi
   - type: Clothing
@@ -15,6 +19,10 @@
   name: snow-white jacket
   description: A snow-white jacket with gold details.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlue
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Governor/jacket_white.rsi
   - type: Clothing
@@ -26,6 +34,9 @@
   name: dress of purity
   description: A long white dress-robe with gold trim.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Governor/dress_purity.rsi
   - type: Clothing

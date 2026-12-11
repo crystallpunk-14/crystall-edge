@@ -4,6 +4,9 @@
   id: CEClothingShoesBase
   categories: [ ForkFiltered ]
   components:
+  - type: CETraceClothing
+    marks:
+    - FeetShoe
   - type: Clothing
     equipDelay: 1
     unequipDelay: 1

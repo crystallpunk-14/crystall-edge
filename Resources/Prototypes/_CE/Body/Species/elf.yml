@@ -154,6 +154,11 @@
   id: CEMobElf
   name: Mr. Elf
   components:
+  - type: CETraceAuthor
+    marks:
+    - RaceElf
+    bareFootMarks:
+    - FeetBare
   - type: Icon
     sprite: _CE/Mobs/Species/Elf/parts.rsi
     state: full

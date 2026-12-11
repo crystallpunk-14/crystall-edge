@@ -4,6 +4,9 @@
   name: black shirt with olive trim
   description: A black shirt with an olive collar and a green hem.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Brotherhood/black_trim.rsi
   - type: Clothing
@@ -15,6 +18,9 @@
   name: black shirt with green cuffs
   description: A plain black shirt. Only the cuffs give away a hint of green.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Brotherhood/black_cuffs.rsi
   - type: Clothing
@@ -26,6 +32,9 @@
   name: black dress with green hem
   description: A black dress with a deep green hem.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Brotherhood/dress_black.rsi
   - type: Clothing
@@ -37,6 +46,9 @@
   name: black dress with olive sash
   description: A black dress with green sleeves and an olive sash.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Brotherhood/dress_sash.rsi
   - type: Clothing
@@ -48,6 +60,9 @@
   name: black hooded robe
   description: A long black robe with a green stripe down the front and an attached hood.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Brotherhood/robe.rsi
   - type: Clothing
@@ -67,6 +82,9 @@
   name: black and green long coat
   description: A long-skirted coat in black and dark green.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Brotherhood/coat.rsi
   - type: Clothing
@@ -78,6 +96,9 @@
   name: black garb with green baldric
   description: Tight black garb crossed by a green baldric. Nothing here gets in the way of a quick movement.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Brotherhood/garb.rsi
   - type: Clothing

@@ -1,0 +1,139 @@
+- type: traceMark
+  id: RaceHuman
+  category: Race
+  text: ce-trace-mark-human
+
+- type: traceMark
+  id: RaceElf
+  category: Race
+  text: ce-trace-mark-elf
+
+- type: traceMark
+  id: RaceShort
+  category: Race
+  text: ce-trace-mark-short
+
+- type: traceMark
+  id: RaceInfernal
+  category: Race
+  text: ce-trace-mark-infernal
+
+- type: traceMark
+  id: RaceSilva
+  category: Race
+  text: ce-trace-mark-silva
+
+- type: traceMark
+  id: RaceFur
+  category: Race
+  text: ce-trace-mark-fur
+
+- type: traceMark
+  id: RaceFeathers
+  category: Race
+  text: ce-trace-mark-feathers
+
+- type: traceMark
+  id: RaceSkeleton
+  category: Race
+  text: ce-trace-mark-skeleton
+
+- type: traceMark
+  id: FeetBoot
+  category: Feet
+  text: ce-trace-mark-boot
+
+- type: traceMark
+  id: FeetShoe
+  category: Feet
+  text: ce-trace-mark-shoe
+
+- type: traceMark
+  id: FeetSandal
+  category: Feet
+  text: ce-trace-mark-sandal
+
+- type: traceMark
+  id: FeetHeel
+  category: Feet
+  text: ce-trace-mark-heel
+
+- type: traceMark
+  id: FeetBare
+  category: Feet
+  text: ce-trace-mark-bare
+
+- type: traceMark
+  id: FeetPaw
+  category: Feet
+  text: ce-trace-mark-paw
+
+- type: traceMark
+  id: FeetBird
+  category: Feet
+  text: ce-trace-mark-bird
+
+- type: traceMark
+  id: FeetWolf
+  category: Feet
+  text: ce-trace-mark-wolf
+
+- type: traceMark
+  id: ClothFibers
+  category: Clothes
+  text: ce-trace-mark-fibers
+
+- type: traceMark
+  id: ClothLeather
+  category: Clothes
+  text: ce-trace-mark-leather
+
+- type: traceMark
+  id: ClothFibersBlack
+  category: Clothes
+  text: ce-trace-mark-fibers-black
+
+- type: traceMark
+  id: ClothFibersWhite
+  category: Clothes
+  text: ce-trace-mark-fibers-white
+
+- type: traceMark
+  id: ClothFibersRed
+  category: Clothes
+  text: ce-trace-mark-fibers-red
+
+- type: traceMark
+  id: ClothFibersBlue
+  category: Clothes
+  text: ce-trace-mark-fibers-blue
+
+- type: traceMark
+  id: ClothFibersGreen
+  category: Clothes
+  text: ce-trace-mark-fibers-green
+
+- type: traceMark
+  id: ClothFibersYellow
+  category: Clothes
+  text: ce-trace-mark-fibers-yellow
+
+- type: traceMark
+  id: ClothFibersBrown
+  category: Clothes
+  text: ce-trace-mark-fibers-brown
+
+- type: traceMark
+  id: ClothFibersGray
+  category: Clothes
+  text: ce-trace-mark-fibers-gray
+
+- type: traceMark
+  id: ClothFibersPurple
+  category: Clothes
+  text: ce-trace-mark-fibers-purple
+
+- type: traceMark
+  id: ClothFibersTeal
+  category: Clothes
+  text: ce-trace-mark-fibers-teal

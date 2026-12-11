@@ -5,6 +5,9 @@
   name: barbarian cape
   description: A rugged cape favored by barbarians, often made from rough hides.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/Cape/barbarian.rsi
   - type: Clothing
@@ -17,6 +20,9 @@
   name: fur cape
   description: A warm fur cape ideal for cold climates.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/Cape/fur.rsi
   - type: Clothing
@@ -36,6 +42,9 @@
   name: fur cape variant
   description: A secondary fur cape style with a different fur pattern.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/Cape/fur2.rsi
   - type: Clothing

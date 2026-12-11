@@ -4,6 +4,9 @@
   name: aristocratic pants
   description: Aristocratic pants, fit for a noble.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Pants/Generic/aristocratic.rsi
   - type: Clothing
@@ -15,6 +18,9 @@
   name: brown pants
   description: Sturdy brown pants designed for work and travel.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Pants/Generic/brown.rsi
   - type: Clothing
@@ -26,6 +32,10 @@
   name: green pants
   description: Comfortable green pants that blend well with natural surroundings.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Pants/Generic/green.rsi
   - type: Clothing
@@ -37,6 +47,9 @@
   name: sheriff's pants
   description: Standard issue pants worn by the sheriff.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Pants/Sheriff/pants.rsi
   - type: Clothing
@@ -48,6 +61,9 @@
   name: hakama
   description: Traditional hakama trousers often worn with ceremonial outfits.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersRed
   - type: Sprite
     sprite: _CE/Clothing/Pants/Generic/hakama.rsi
   - type: Clothing
@@ -59,6 +75,9 @@
   name: hunter's pants
   description: Rugged pants favored by hunters for durability and mobility.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Pants/Generic/hunter.rsi
   - type: Clothing
@@ -70,6 +89,11 @@
   name: jester's pants
   description: Colorful and playful pants worn by jesters and performers.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersRed
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Pants/Bard/jesters.rsi
   - type: Clothing
@@ -81,6 +105,9 @@
   name: loincloth
   description: Minimalist loincloth often used in traditional or tribal attire.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Pants/Generic/loincloth.rsi
   - type: Clothing
@@ -92,6 +119,10 @@
   name: mercenary pants
   description: Tough pants built for combat and long campaigns.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Pants/Bard/mercenary.rsi
   - type: Clothing
@@ -103,6 +134,10 @@
   name: merchant's pantaloons
   description: Decorative pantaloons favored by merchants and traders.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersWhite
   - type: Sprite
     sprite: _CE/Clothing/Pants/Generic/merchants_pantaloons.rsi
   - type: Clothing
@@ -114,6 +149,9 @@
   name: engineering pants
   description: Durable pants for durable people.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Pants/Engineering/pants.rsi
   - type: Clothing
@@ -125,6 +163,9 @@
   name: medical skirt
   description: A practical skirt in hospital colors.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Pants/Hospital/skirt.rsi
   - type: Clothing

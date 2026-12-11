@@ -137,6 +137,11 @@
   id: CEMobInfernal
   name: Mr. Infernal
   components:
+  - type: CETraceAuthor
+    marks:
+    - RaceInfernal
+    bareFootMarks:
+    - FeetBare
   - type: Icon
     sprite: _CE/Mobs/Species/Infernal/parts.rsi
     state: full

@@ -5,6 +5,9 @@
   description: Pleasant to the touch material, in a comfortable loose shirt shape.
   categories: [ ForkFiltered ]
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibers
   - type: Clothing
     equipDelay: 1
     unequipDelay: 1

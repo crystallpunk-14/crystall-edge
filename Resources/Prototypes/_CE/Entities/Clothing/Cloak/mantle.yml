@@ -5,6 +5,9 @@
   name: alchemist's mantle
   description: A mantle worn by alchemists, often used to protect clothing from spills and reagents.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/mantle_alchemist.rsi
   - type: Clothing
@@ -17,6 +20,9 @@
   name: Coven mantle
   description: A Coven mantle, soaked in the murk.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Coven/mantle.rsi
   - type: Clothing

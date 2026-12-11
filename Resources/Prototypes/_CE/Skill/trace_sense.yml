@@ -1,0 +1,38 @@
+- type: skill
+  id: TraceSense
+  icon:
+    sprite: _CE/Actions/Spells/magic_vision.rsi
+    state: icon
+  effect: !type:AddAction
+    action: CEActionToggleTraceSense
+
+- type: entity
+  parent: BaseAction
+  id: CEActionToggleTraceSense
+  name: Trace sense
+  description: You focus on what was left behind. The world darkens, and traces of what happened show up.
+  components:
+  - type: Action
+    useDelay: 1
+    itemIconStyle: BigAction
+    checkCanInteract: false
+    checkConsciousness: true
+  - type: Sprite
+    sprite: _CE/Actions/Spells/magic_vision.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+    - state: toggled
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: InstantAction
+    event: !type:CEToggleStatusEffectsActionEvent
+      enabled: CEStatusEffectTraceSense
+
+- type: entity
+  parent: StatusEffectBase
+  id: CEStatusEffectTraceSense
+  name: trace sense
+  description: You see what was left behind.
+  components:
+  - type: CETraceSenseStatusEffect

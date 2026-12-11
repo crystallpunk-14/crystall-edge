@@ -5,6 +5,9 @@
   name: leather apron
   description: A heavy apron used by blacksmiths to protect against sparks and heat.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/leather_apron.rsi
   - type: Clothing
@@ -24,6 +27,9 @@
   name: cheetah skin cloak
   description: A wild cheetah skin cloak used for ceremonial dress or hunting.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/cheetah_skin.rsi
   - type: Clothing
@@ -43,6 +49,9 @@
   name: haori
   description: A traditional haori jacket used in formal and casual settings.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/haori.rsi
   - type: Clothing
@@ -55,6 +64,9 @@
   name: maid apron
   description: A neatly kept apron typically worn by maids and domestic staff.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/maid_apron.rsi
   - type: Clothing
@@ -66,6 +78,10 @@
   name: hospital warden's cloak
   description: A clean white cloak worn over the dress by the head of the hospital.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Hospital/hospital_warden_cloak.rsi
   - type: Clothing

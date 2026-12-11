@@ -5,6 +5,9 @@
   name: fur coat
   description: A luxurious fur coat made for warmth and style.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/fur_coat.rsi
   - type: Clothing
@@ -24,6 +27,9 @@
   name: brown fur coat
   description: A rugged brown fur coat for colder climates.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/fur_coat_brown.rsi
   - type: Clothing

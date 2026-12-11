@@ -4,6 +4,9 @@
   name: expensive pants
   description: White pants with gold stripes.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Pants/Governor/pants_expensive.rsi
   - type: Clothing

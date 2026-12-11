@@ -127,6 +127,11 @@
   id: CEMobHuman
   name: Mr. Human
   components:
+  - type: CETraceAuthor
+    marks:
+    - RaceHuman
+    bareFootMarks:
+    - FeetBare
   - type: Icon
     sprite: _CE/Mobs/Species/Human/parts.rsi
     state: full

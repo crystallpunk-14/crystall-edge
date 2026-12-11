@@ -4,6 +4,9 @@
   name: governor's cloak
   description: A stately white cloak with gold trim, worn by the governor.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Governor/cloak.rsi
   - type: Clothing
@@ -15,6 +18,10 @@
   name: white jacket
   description: A long white jacket with gold buttons.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Governor/jacket_white.rsi
   - type: Clothing

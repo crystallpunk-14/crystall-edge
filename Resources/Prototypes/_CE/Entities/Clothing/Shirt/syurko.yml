@@ -5,6 +5,9 @@
   name: black syurko
   description: A traditional syurko cloak in black.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Syurko/black.rsi
   - type: Clothing
@@ -17,6 +20,9 @@
   name: blue syurko
   description: A blue syurko cloak with distinct cultural patterns.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Syurko/blue.rsi
   - type: Clothing
@@ -29,6 +35,9 @@
   name: green syurko
   description: A green syurko cloak often used in ceremonial settings.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Syurko/green.rsi
   - type: Clothing
@@ -41,6 +50,10 @@
   name: sheriff's syurko
   description: A syurko styled for the sheriff's uniform.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Sheriff/syurko.rsi
   - type: Clothing
@@ -53,6 +66,10 @@
   name: red syurko
   description: A bright red syurko favored by certain regions.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersRed
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Syurko/red.rsi
   - type: Clothing
@@ -65,6 +82,9 @@
   name: white syurko
   description: A pristine white syurko, often used for ceremonies.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Syurko/white.rsi
   - type: Clothing
@@ -77,6 +97,10 @@
   name: yellow syurko
   description: A yellow syurko that stands out in parades and festivals.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBrown
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Syurko/yellow.rsi
   - type: Clothing
