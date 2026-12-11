@@ -31,6 +31,10 @@
   lockRotation: false
   events:
     0:
+    - !type:CELeaveTrace
+      effectTarget: User
+      trace: DarkMagic
+      lifetime: 580
     - !type:ApplyStatusEffect
       effectTarget: User
       statusEffect: CEStatusEffectShadowMeld

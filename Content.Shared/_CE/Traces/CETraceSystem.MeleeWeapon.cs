@@ -39,6 +39,10 @@ public sealed partial class CETraceSystem
         if (args.NewMobState != MobState.Dead)
             return;
 
+        // A body abandoned by a dark vessel has black cracks instead of a death.
+        if (_traceQuery.TryComp(ent, out var trace) && FindRecord(trace, BlackCracksKind, null) != null)
+            return;
+
         LeaveTraceAt(DeathKind, Transform(ent).Coordinates, ent);
     }
 

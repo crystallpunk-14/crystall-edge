@@ -75,3 +75,15 @@
   what: ce-trace-harvested
   categories: [ Race, Clothes ]
   lifetime: 1200
+
+# Dark magic: every source gives its own lifetime
+- type: traceKind
+  id: DarkMagic
+  what: ce-trace-dark-magic
+  categories: [ Race, Clothes ]
+  lifetime: 1000
+
+- type: traceKind
+  id: BlackCracks
+  what: ce-trace-black-cracks
+  lifetime: 1800

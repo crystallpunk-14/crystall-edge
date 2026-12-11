@@ -40,3 +40,9 @@ public sealed partial class CEDarkVesselDoAfterEvent : SimpleDoAfterEvent
     [NonSerialized]
     public EntityUid Action;
 }
+
+/// <summary>
+/// Raised on the old body just before the mind leaves it for a new vessel, while it is still alive and dressed.
+/// </summary>
+[ByRefEvent]
+public readonly record struct CEDarkVesselLeftBodyEvent(EntityUid NewBody);

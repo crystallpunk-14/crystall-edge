@@ -51,6 +51,10 @@
       skill: MurkSoul
       inverted: true
     effects:
+    - !type:CELeaveTrace
+      effectTarget: Target
+      trace: DarkMagic
+      lifetime: 1200
     - !type:MurkDissolve
       effectTarget: Target
       amount: 0.95

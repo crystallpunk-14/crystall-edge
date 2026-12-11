@@ -44,3 +44,5 @@ ce-trace-bloody-weapon = This has spilled blood.
 ce-trace-shot = This was fired.
 ce-trace-lockpicked = A lockpick has been at work here.
 ce-trace-harvested = { $subject } was harvested here.
+ce-trace-dark-magic = This place feels gray and colorless. Dark magic was used here.
+ce-trace-black-cracks = A web of black cracks surrounds the eyes of the victim.

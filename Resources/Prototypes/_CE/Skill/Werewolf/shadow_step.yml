@@ -39,6 +39,10 @@
   breakOnDamage: 1
   events:
     0:
+    - !type:CELeaveTrace
+      effectTarget: User
+      trace: DarkMagic
+      lifetime: 180
     - !type:SpawnEntity
       effectTarget: User
       spawns:

@@ -44,3 +44,5 @@ ce-trace-bloody-weapon = Этим пролили кровь.
 ce-trace-shot = Из этого стреляли.
 ce-trace-lockpicked = Здесь поработали отмычкой.
 ce-trace-harvested = Здесь было собрано { $subject }.
+ce-trace-dark-magic = Это место ощущается серым и бесцветным. Здесь использовали тёмную магию.
+ce-trace-black-cracks = Паутина чёрных трещин окружает глаза жертвы.

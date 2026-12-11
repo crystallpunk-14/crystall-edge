@@ -84,6 +84,9 @@ public sealed partial class CEDarkVesselSystem : EntitySystem
         // Read now: moving the skills deletes the action along with the old body's copy of the skill.
         var transferred = new List<ProtoId<CESkillPrototype>>(vessel.TransferredSkills);
 
+        var leftEv = new CEDarkVesselLeftBodyEvent(target);
+        RaiseLocalEvent(user, ref leftEv);
+
         EvictOwner(target);
         _mind.TransferTo(mindId, target, mind: mind);
         _character.TransferBody(user, target);
