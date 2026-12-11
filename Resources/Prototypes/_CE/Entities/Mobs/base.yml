@@ -122,7 +122,11 @@
   - type: CEMurkDissolvingAccent
   - type: CEMurkDissolving
     conversionRemoveComponents:
-    - type: MobThresholds # useless without Damageable and logs errors on mob state changes
+    - type: MobThresholds
+      thresholds: 
+        0: Alive
+        100: Critical
+        200: Dead
     - type: Damageable
     - type: SSDIndicator
     - type: MobCollision
