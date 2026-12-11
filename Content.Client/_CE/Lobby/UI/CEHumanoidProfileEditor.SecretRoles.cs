@@ -20,7 +20,7 @@ public sealed partial class CEHumanoidProfileEditor
     {
         foreach (var (roleId, prioritySelector) in _secretRolePriorities)
         {
-            var priority = Profile?.SecretRolePriorities.GetValueOrDefault(roleId, JobPriority.Low) ?? JobPriority.Low;
+            var priority = Profile?.SecretRolePriorities.GetValueOrDefault(roleId, JobPriority.Never) ?? JobPriority.Never;
             prioritySelector.Select((int)priority);
         }
     }
