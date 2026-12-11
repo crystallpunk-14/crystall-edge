@@ -291,8 +291,8 @@ public sealed class CEFootprintTest
             var victim = entMan.SpawnEntity(Human, mapSystem.GridTileToLocal(map.Grid, map.Grid, new Vector2i(3, 0)));
 
             var damage = new DamageSpecifier();
-            // Well above the damage that makes a splatter certain.
-            damage.DamageDict.Add("Slash", 40);
+            // Well above the damage that makes a splatter certain, even after resistances.
+            damage.DamageDict.Add("Slash", 200);
             entMan.System<DamageableSystem>().TryChangeDamage(victim, damage, origin: attacker);
         });
 
