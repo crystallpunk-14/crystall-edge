@@ -57,6 +57,12 @@ public sealed partial class CEFootprintOwnerComponent : Component
     [DataField]
     public FixedPoint2 PickupVolume = 5;
 
+    /// <summary>
+    /// Max volume the body soaks up from a puddle per step, while lying.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 BodyPickupVolume = 10;
+
     [DataField]
     public FixedPoint2 MinFootprintVolume = 0.5f;
 
@@ -64,10 +70,10 @@ public sealed partial class CEFootprintOwnerComponent : Component
     public FixedPoint2 MaxFootprintVolume = 1;
 
     [DataField]
-    public FixedPoint2 MinBodyprintVolume = 2;
+    public FixedPoint2 MinBodyprintVolume = 0.5f;
 
     [DataField]
-    public FixedPoint2 MaxBodyprintVolume = 5;
+    public FixedPoint2 MaxBodyprintVolume = 1.5f;
 
     /// <summary>
     /// Distance between footprints. One footprint sprite contains a pair of steps.
@@ -83,6 +89,52 @@ public sealed partial class CEFootprintOwnerComponent : Component
     /// </summary>
     [DataField]
     public float MaxAlpha = 0.8f;
+
+    /// <summary>
+    /// Damage of a bleeding hit at which a blood splatter is certain. The chance grows linearly from zero.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 SplatterFullChanceDamage = 20;
+
+    /// <summary>
+    /// Blood taken per splatter: the bleeding added by the hit, clamped to these limits.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 MinSplatterVolume = 1;
+
+    [DataField]
+    public FixedPoint2 MaxSplatterVolume = 3;
+
+    /// <summary>
+    /// How far from the body a splatter lands, in tiles.
+    /// </summary>
+    [DataField]
+    public float MinSplatterDistance = 0.3f;
+
+    [DataField]
+    public float MaxSplatterDistance = 1.2f;
+
+    /// <summary>
+    /// The RSI the splatter states are picked from. The art is expected to spray south.
+    /// </summary>
+    [DataField]
+    public ResPath SplatterSprite = new("_CE/Decals/blood.rsi");
+
+    [DataField]
+    public List<string> SplatterStates = new()
+    {
+        "splatter1", "splatter2", "splatter3", "splatter4", "splatter5",
+        "splatter6", "splatter7", "splatter8", "splatter9", "splatter10",
+    };
+
+    [DataField]
+    public EntProtoId SplatterProto = "CEBloodSplatter";
+
+    /// <summary>
+    /// Splash effects flying towards the splatter, one is picked at random.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> SplatterVfx = new() { "CEBloodHitEffect1", "CEBloodHitEffect2", "CEBloodHitEffect3" };
 
     /// <summary>
     /// Distance travelled since the last print.

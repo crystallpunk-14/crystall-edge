@@ -77,6 +77,10 @@ public sealed partial class CEFootprintSystem : EntitySystem
             return;
 
         var lying = _standing.IsDown(ent.Owner);
+        var tile = _map.TileIndicesFor(gridUid, grid, args.NewPosition);
+
+        if (lying)
+            SoakOnLeave(ent, (gridUid, grid), _map.TileIndicesFor(gridUid, grid, args.OldPosition), tile);
 
         ent.Comp.Distance += length;
         if (ent.Comp.Distance < (lying ? ent.Comp.BodyDistance : ent.Comp.FootDistance))
@@ -87,11 +91,9 @@ public sealed partial class CEFootprintSystem : EntitySystem
         if (!TryGetCarrier(ent, lying, out var carrier))
             return;
 
-        var tile = _map.TileIndicesFor(gridUid, grid, args.NewPosition);
-
         if (TryGetPuddle((gridUid, grid), tile, out var puddle))
         {
-            PickUp(carrier.Value, ent.Comp.PickupVolume, puddle.Value);
+            PickUp(carrier.Value, lying ? ent.Comp.BodyPickupVolume : ent.Comp.PickupVolume, puddle.Value);
             return;
         }
 
@@ -104,6 +106,18 @@ public sealed partial class CEFootprintSystem : EntitySystem
             return;
 
         LeaveTilePrint(ent.Comp, carrier.Value, (gridUid, grid), tile, newPos, rotation);
+    }
+
+    /// <summary>
+    /// A body soaks the puddle it is dragged out of: one pooled under it would otherwise leave it clean.
+    /// </summary>
+    private void SoakOnLeave(Entity<CEFootprintOwnerComponent> ent, Entity<MapGridComponent> grid, Vector2i oldTile, Vector2i newTile)
+    {
+        if (oldTile == newTile || !TryGetPuddle(grid, oldTile, out var puddle))
+            return;
+
+        if (TryGetCarrier(ent, true, out var carrier))
+            PickUp(carrier.Value, ent.Comp.BodyPickupVolume, puddle.Value);
     }
 
     private bool TryGetCarrier(Entity<CEFootprintOwnerComponent> ent, bool lying, [NotNullWhen(true)] out Carrier? carrier)

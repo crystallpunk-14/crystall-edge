@@ -1,12 +1,15 @@
 using System.Numerics;
 using Content.Shared._CE.Footprints;
 using Content.Shared.Body.Components;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Smoking;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
 namespace Content.Server._CE.Footprints;
@@ -18,6 +21,7 @@ public sealed partial class CEFootprintSystem
 {
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     [Dependency] private EntityQuery<BloodstreamComponent> _bloodstreamQuery = default!;
 
@@ -25,6 +29,49 @@ public sealed partial class CEFootprintSystem
     /// A wall between the body and the landing point shortens the throw down to this many tries.
     /// </summary>
     private const int SplatterShortenTries = 3;
+
+    /// <summary>
+    /// Damage that makes the body bleed also splatters its blood away from the attacker.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnDamageChanged(Entity<CEFootprintOwnerComponent> ent, ref DamageChangedEvent args)
+    {
+        if (args.DamageDelta is null || !args.DamageIncreased)
+            return;
+
+        if (!_bloodstreamQuery.TryComp(ent, out var bloodstream) ||
+            !_proto.Resolve(bloodstream.DamageBleedModifiers, out var modifiers))
+            return;
+
+        // Same math as the bleeding itself, see SharedBloodstreamSystem.
+        var damage = DamageSpecifier.GetPositive(args.DamageDelta);
+        var bleed = DamageSpecifier.ApplyModifierSet(damage, modifiers).GetTotal();
+        if (bleed <= FixedPoint2.Zero || ent.Comp.SplatterStates.Count == 0)
+            return;
+
+        var chance = damage.GetTotal().Float() / ent.Comp.SplatterFullChanceDamage.Float();
+        if (!_random.Prob(Math.Clamp(chance, 0f, 1f)))
+            return;
+
+        var direction = _random.NextAngle();
+        if (args.Origin is { } origin && origin != ent.Owner && Exists(origin))
+        {
+            var away = _transform.GetWorldPosition(ent) - _transform.GetWorldPosition(origin);
+            if (away.LengthSquared() > 0f)
+                direction = away.ToWorldAngle();
+        }
+
+        TrySplatterBlood(ent,
+            direction,
+            _random.NextFloat(ent.Comp.MinSplatterDistance, ent.Comp.MaxSplatterDistance),
+            FixedPoint2.Clamp(bleed, ent.Comp.MinSplatterVolume, ent.Comp.MaxSplatterVolume),
+            ent.Comp.SplatterProto,
+            new SpriteSpecifier.Rsi(ent.Comp.SplatterSprite, _random.Pick(ent.Comp.SplatterStates)),
+            direction,
+            ent.Comp.MaxAlpha,
+            ent.Comp.SplatterVfx.Count > 0 ? _random.Pick(ent.Comp.SplatterVfx) : default(EntProtoId?),
+            0.5f);
+    }
 
     /// <summary>
     /// Takes up to <paramref name="volume"/> of blood from <paramref name="bleeder"/> and throws it
