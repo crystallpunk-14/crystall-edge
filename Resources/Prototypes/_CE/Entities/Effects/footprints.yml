@@ -39,6 +39,7 @@
   components:
   - type: Transform
     anchored: true
+  - type: Clickable
   - type: Sprite
     drawdepth: ThickPipe
     layers:

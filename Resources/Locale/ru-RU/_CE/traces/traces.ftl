@@ -27,9 +27,17 @@ ce-trace-mark-fibers-purple = Вы замечаете фиолетовые во�
 ce-trace-mark-fibers-teal = Вы замечаете бирюзовые волокна ткани.
 ce-trace-mark-leather = Вы замечаете кусочки кожи.
 
-ce-trace-examine = { $what } { $marks } ({ $age })
-ce-trace-examine-no-marks = { $what } ({ $age })
+ce-trace-examine = { $what } { $marks }
+ce-trace-examine-header = Детективное чутье:
+ce-trace-examine-no-marks = { $what }
 
-ce-trace-age-fresh = свежий след
-ce-trace-age-recent = недавний след
-ce-trace-age-old = старый след
+ce-trace-age-fresh = Это было только что
+ce-trace-age-recent = Это было недавно
+ce-trace-age-old = Это было давно
+
+ce-trace-footsteps = Здесь кто-то ходил.
+ce-trace-drag = Здесь волокли тело.
+ce-trace-blood = Здесь пролилась кровь.
+ce-trace-struggle = Тут явно была драка.
+ce-trace-death = Здесь кто-то расстался с жизнью.
+ce-trace-bloody-weapon = Этим пролили кровь.

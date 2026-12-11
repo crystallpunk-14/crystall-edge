@@ -1,5 +1,6 @@
 using Content.Shared._CE.Traces;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._CE.EntityEffect.Effects;
 
@@ -11,10 +12,10 @@ namespace Content.Shared._CE.EntityEffect.Effects;
 public sealed partial class CELeaveTrace : CEEntityEffectBase<CELeaveTrace>
 {
     /// <summary>
-    /// The trace kind: an entity prototype with <see cref="Traces.CETraceComponent"/>.
+    /// The trace kind.
     /// </summary>
     [DataField(required: true)]
-    public EntProtoId Trace;
+    public ProtoId<CETraceKindPrototype> Trace;
 
     /// <summary>
     /// Hang the trace on the target entity instead of the floor under it.
@@ -29,29 +30,31 @@ public sealed partial class CELeaveTrace : CEEntityEffectBase<CELeaveTrace>
     public CEEffectTarget Author = CEEffectTarget.User;
 
     /// <summary>
-    /// Overrides the lifetime of the trace kind, in seconds.
+    /// Overrides how long the trace kind lasts.
     /// </summary>
     [DataField]
-    public float? Lifetime;
+    public TimeSpan? Lifetime;
 }
 
 public sealed partial class CELeaveTraceEffectSystem : CEEntityEffectSystem<CELeaveTrace>
 {
     [Dependency] private CETraceSystem _trace = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     protected override void Effect(ref CEEntityEffectEvent<CELeaveTrace> args)
     {
         var author = ResolveEffectEntity(args.Args, args.Effect.Author);
+        var expires = args.Effect.Lifetime == null ? null : _timing.CurTime + args.Effect.Lifetime;
 
         if (args.Effect.Attach)
         {
             if (ResolveEffectEntity(args.Args, args.Effect.EffectTarget) is { } parent)
-                _trace.LeaveTraceOn(args.Effect.Trace, parent, author, args.Effect.Lifetime);
+                _trace.LeaveTraceOn(args.Effect.Trace, parent, author, expires);
 
             return;
         }
 
         if (TryResolveEffectCoordinates(args.Args, args.Effect.EffectTarget, out var coords))
-            _trace.LeaveTraceAt(args.Effect.Trace, coords, author, args.Effect.Lifetime);
+            _trace.LeaveTraceAt(args.Effect.Trace, coords, author, expires);
     }
 }

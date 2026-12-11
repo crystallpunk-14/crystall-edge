@@ -27,9 +27,17 @@ ce-trace-mark-fibers-purple = You notice purple cloth fibers.
 ce-trace-mark-fibers-teal = You notice teal cloth fibers.
 ce-trace-mark-leather = You notice bits of leather.
 
-ce-trace-examine = { $what } { $marks } ({ $age })
-ce-trace-examine-no-marks = { $what } ({ $age })
+ce-trace-examine = { $what } { $marks }
+ce-trace-examine-header = Detective sense:
+ce-trace-examine-no-marks = { $what }
 
-ce-trace-age-fresh = a fresh trace
-ce-trace-age-recent = a recent trace
-ce-trace-age-old = an old trace
+ce-trace-age-fresh = This was just now
+ce-trace-age-recent = This was recently
+ce-trace-age-old = This was long ago
+
+ce-trace-footsteps = Someone walked here.
+ce-trace-drag = A body was dragged here.
+ce-trace-blood = Blood was spilled here.
+ce-trace-struggle = There was clearly a fight here.
+ce-trace-death = Someone parted with life here.
+ce-trace-bloody-weapon = This has spilled blood.

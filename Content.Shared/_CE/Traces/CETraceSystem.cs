@@ -3,7 +3,6 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._CE.Traces;
@@ -19,68 +18,206 @@ public sealed partial class CETraceSystem : EntitySystem
 
     [Dependency] private EntityQuery<CETraceComponent> _traceQuery = default!;
     [Dependency] private EntityQuery<CETraceAuthorComponent> _authorQuery = default!;
-    [Dependency] private EntityQuery<TimedDespawnComponent> _despawnQuery = default!;
-    [Dependency] private EntityQuery<MetaDataComponent> _metaQuery = default!;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
 
+    private static readonly EntProtoId TileCarrierProto = "CETraceTile";
+
+    private static readonly TimeSpan SweepInterval = TimeSpan.FromSeconds(10);
+
+    private TimeSpan _nextSweep;
+
     // Reusable buffers, cleared before every use.
+    private readonly List<Entity<CETraceComponent>> _expired = new();
     private readonly List<ProtoId<CETraceMarkPrototype>> _marks = new();
     private readonly List<CETraceMarkCategory> _categories = new();
 
+    public override void Update(float frameTime)
+    {
+        if (_net.IsClient || _timing.CurTime < _nextSweep)
+            return;
+
+        _nextSweep = _timing.CurTime + SweepInterval;
+        RemoveExpired();
+    }
+
     /// <summary>
-    /// Leaves a trace.
+    /// Leaves a trace of the kind on the floor tile: on its invisible carrier, created if the tile has none.
     /// </summary>
-    public Entity<CETraceComponent>? LeaveTraceAt(EntProtoId kind, EntityCoordinates coords, EntityUid? author, float? lifetime = null)
+    public void LeaveTraceAt(ProtoId<CETraceKindPrototype> kind, EntityCoordinates coords, EntityUid? author, TimeSpan? expires = null)
     {
         if (_net.IsClient)
-            return null;
+            return;
 
         var map = _transform.ToMapCoordinates(coords);
         if (!TryGetGrid(coords, map, out var grid))
-            return null;
+            return;
 
         var tile = _map.CoordinatesToTile(grid, grid, coords);
 
-        var trace = FindOnTile(grid, tile, kind);
-        var isNew = trace == null;
-        trace ??= SpawnTrace(kind, _map.GridTileToLocal(grid, grid, tile));
-        if (trace == null)
-            return null;
+        var carrier = FindTileCarrier(grid, tile) ?? SpawnTileCarrier(_map.GridTileToLocal(grid, grid, tile));
+        if (carrier == null)
+            return;
 
-        Refresh(trace.Value, author, lifetime, isNew);
-        return trace;
+        LeaveTraceOn(kind, carrier.Value, author, expires);
     }
 
     /// <summary>
-    /// Leaves a trace on entity.
+    /// Leaves a trace of the kind on the entity itself: a stain, a puddle, a weapon, a person.
     /// </summary>
-    public Entity<CETraceComponent>? LeaveTraceOn(EntProtoId kind, EntityUid parent, EntityUid? author, float? lifetime = null)
+    public void LeaveTraceOn(ProtoId<CETraceKindPrototype> kind, EntityUid carrier, EntityUid? author, TimeSpan? expires = null)
     {
         if (_net.IsClient)
-            return null;
+            return;
 
-        var trace = FindOn(parent, kind);
-        var isNew = trace == null;
-        if (trace == null)
+        if (!_proto.TryIndex(kind, out var proto))
         {
-            trace = SpawnTrace(kind, Transform(parent).Coordinates);
-            if (trace == null)
-                return null;
-
-            _transform.SetParent(trace.Value, parent);
+            Log.Error($"Unknown trace kind {kind}");
+            return;
         }
 
-        Refresh(trace.Value, author, lifetime, isNew);
-        return trace;
+        var comp = EnsureComp<CETraceComponent>(carrier);
+        EnsureComp<CETraceMarkerComponent>(carrier);
+
+        expires ??= proto.Lifetime == null ? null : _timing.CurTime + proto.Lifetime.Value;
+
+        var record = FindRecord(comp, kind);
+        if (record == null)
+        {
+            record = new CETraceRecord { Kind = kind, Expires = expires };
+            comp.Records.Add(record);
+        }
+        else if (record.Expires != null)
+        {
+            // A repeat without an end makes an expiring record permanent, and an expiry never shrinks.
+            record.Expires = expires == null ? null : TimeSpan.FromTicks(Math.Max(record.Expires.Value.Ticks, expires.Value.Ticks));
+        }
+
+        record.Updated = _timing.CurTime;
+
+        if (author != null && TryPickMark(author.Value, proto.Categories, out var mark))
+            AddMark(record, mark, proto.MaxMarks);
     }
 
     /// <summary>
-    /// Removes the trace.
+    /// Removes the record of the kind from the carrier.
     /// </summary>
-    public void RemoveTraceFrom(EntProtoId kind, EntityUid parent)
+    public void RemoveTraceFrom(ProtoId<CETraceKindPrototype> kind, EntityUid carrier)
     {
-        if (FindOn(parent, kind) is { } trace)
-            QueueDel(trace);
+        if (_net.IsClient || !_traceQuery.TryComp(carrier, out var comp))
+            return;
+
+        for (var i = comp.Records.Count - 1; i >= 0; i--)
+        {
+            if (comp.Records[i].Kind == kind)
+                comp.Records.RemoveAt(i);
+        }
+
+        CleanIfEmpty((carrier, comp));
+    }
+
+    /// <summary>
+    /// Copies the records of the carrier to the end of <paramref name="into"/>, for a carrier that is about to be deleted.
+    /// </summary>
+    public void TakeRecords(EntityUid carrier, List<CETraceRecord> into)
+    {
+        if (_traceQuery.TryComp(carrier, out var comp))
+            into.AddRange(comp.Records);
+    }
+
+    /// <summary>
+    /// Merges the records into the carrier: the same kind piles its marks up, a new kind is added.
+    /// </summary>
+    public void AddRecords(EntityUid carrier, List<CETraceRecord> records)
+    {
+        if (_net.IsClient || records.Count == 0)
+            return;
+
+        var comp = EnsureComp<CETraceComponent>(carrier);
+        EnsureComp<CETraceMarkerComponent>(carrier);
+
+        foreach (var incoming in records)
+        {
+            var record = FindRecord(comp, incoming.Kind);
+            if (record == null)
+            {
+                comp.Records.Add(incoming);
+                continue;
+            }
+
+            var maxMarks = _proto.TryIndex(incoming.Kind, out var proto) ? proto.MaxMarks : 3;
+
+            // The fresher marks go last.
+            if (incoming.Updated >= record.Updated)
+            {
+                foreach (var mark in incoming.Marks)
+                {
+                    AddMark(record, mark, maxMarks);
+                }
+
+                record.Updated = incoming.Updated;
+            }
+            else
+            {
+                var merged = new List<ProtoId<CETraceMarkPrototype>>(incoming.Marks);
+                foreach (var mark in record.Marks)
+                {
+                    merged.Remove(mark);
+                    merged.Add(mark);
+                }
+
+                record.Marks.Clear();
+                record.Marks.AddRange(merged);
+                TrimMarks(record, maxMarks);
+            }
+
+            record.Expires = record.Expires == null || incoming.Expires == null
+                ? null
+                : TimeSpan.FromTicks(Math.Max(record.Expires.Value.Ticks, incoming.Expires.Value.Ticks));
+        }
+    }
+
+    /// <summary>
+    /// Drops expired records. A carrier left without records loses its trace components, or is deleted if it is only a carrier.
+    /// </summary>
+    public void RemoveExpired()
+    {
+        var now = _timing.CurTime;
+
+        _expired.Clear();
+        var query = EntityQueryEnumerator<CETraceComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            for (var i = comp.Records.Count - 1; i >= 0; i--)
+            {
+                if (comp.Records[i].Expires is { } expires && expires <= now)
+                    comp.Records.RemoveAt(i);
+            }
+
+            if (comp.Records.Count == 0)
+                _expired.Add((uid, comp));
+        }
+
+        foreach (var carrier in _expired)
+        {
+            CleanIfEmpty(carrier);
+        }
+
+        _expired.Clear();
+    }
+
+    private void CleanIfEmpty(Entity<CETraceComponent> carrier)
+    {
+        if (carrier.Comp.Records.Count > 0)
+            return;
+
+        if (carrier.Comp.DeleteWhenEmpty)
+        {
+            QueueDel(carrier);
+            return;
+        }
+
+        RemComp<CETraceMarkerComponent>(carrier);
+        RemComp<CETraceComponent>(carrier);
     }
 
     /// <summary>
@@ -138,80 +275,54 @@ public sealed partial class CETraceSystem : EntitySystem
         return true;
     }
 
-    private void Refresh(Entity<CETraceComponent> trace, EntityUid? author, float? lifetime, bool isNew)
+    private static CETraceRecord? FindRecord(CETraceComponent comp, ProtoId<CETraceKindPrototype> kind)
     {
-        trace.Comp.Updated = _timing.CurTime;
-
-        if (author != null && TryPickMark(author.Value, trace.Comp.Categories, out var mark))
+        foreach (var record in comp.Records)
         {
-            // The newest mark goes last; a repeat of an old one moves it back to the end.
-            trace.Comp.Marks.Remove(mark);
-            trace.Comp.Marks.Add(mark);
-
-            while (trace.Comp.Marks.Count > trace.Comp.MaxMarks)
-            {
-                trace.Comp.Marks.RemoveAt(0);
-            }
+            if (record.Kind == kind)
+                return record;
         }
 
-        var newLifetime = lifetime ?? trace.Comp.Lifetime;
-
-        if (isNew)
-        {
-            if (newLifetime != null)
-                AddComp(trace, new TimedDespawnComponent { Lifetime = newLifetime.Value });
-
-            return;
-        }
-
-        // A trace that never expires stays that way, and a repeat without a lifetime makes an expiring one permanent.
-        if (!_despawnQuery.TryComp(trace, out var despawn))
-            return;
-
-        if (newLifetime == null)
-            RemComp<TimedDespawnComponent>(trace);
-        else
-            despawn.Lifetime = Math.Max(despawn.Lifetime, newLifetime.Value);
+        return null;
     }
 
-    private Entity<CETraceComponent>? SpawnTrace(EntProtoId kind, EntityCoordinates coords)
+    private static void AddMark(CETraceRecord record, ProtoId<CETraceMarkPrototype> mark, int maxMarks)
     {
-        var uid = Spawn(kind, coords);
-        if (_traceQuery.TryComp(uid, out var comp))
-            return (uid, comp);
+        // The newest mark goes last; a repeat of an old one moves it back to the end.
+        record.Marks.Remove(mark);
+        record.Marks.Add(mark);
+        TrimMarks(record, maxMarks);
+    }
 
-        Log.Error($"{ToPrettyString(uid)} is not a trace kind: no {nameof(CETraceComponent)}");
+    private static void TrimMarks(CETraceRecord record, int maxMarks)
+    {
+        while (record.Marks.Count > maxMarks)
+        {
+            record.Marks.RemoveAt(0);
+        }
+    }
+
+    private EntityUid? SpawnTileCarrier(EntityCoordinates coords)
+    {
+        var uid = Spawn(TileCarrierProto, coords);
+        if (_traceQuery.HasComp(uid))
+            return uid;
+
+        Log.Error($"{ToPrettyString(uid)} is not a trace carrier: no {nameof(CETraceComponent)}");
         Del(uid);
         return null;
     }
 
-    private Entity<CETraceComponent>? FindOnTile(Entity<MapGridComponent> grid, Vector2i tile, EntProtoId kind)
+    private EntityUid? FindTileCarrier(Entity<MapGridComponent> grid, Vector2i tile)
     {
         var anchored = _map.GetAnchoredEntitiesEnumerator(grid, grid, tile);
         while (anchored.MoveNext(out var uid))
         {
-            if (_traceQuery.TryComp(uid, out var comp) && IsKind(uid.Value, kind))
-                return (uid.Value, comp);
+            if (_traceQuery.TryComp(uid, out var comp) && comp.DeleteWhenEmpty)
+                return uid;
         }
 
         return null;
-    }
-
-    private Entity<CETraceComponent>? FindOn(EntityUid parent, EntProtoId kind)
-    {
-        var children = Transform(parent).ChildEnumerator;
-        while (children.MoveNext(out var child))
-        {
-            if (_traceQuery.TryComp(child, out var comp) && IsKind(child, kind))
-                return (child, comp);
-        }
-
-        return null;
-    }
-
-    private bool IsKind(EntityUid uid, EntProtoId kind)
-    {
-        return _metaQuery.TryComp(uid, out var meta) && meta.EntityPrototype?.ID == kind.Id;
     }
 
     private bool TryGetGrid(EntityCoordinates coords, MapCoordinates map, out Entity<MapGridComponent> grid)
