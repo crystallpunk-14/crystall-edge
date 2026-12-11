@@ -33,6 +33,3 @@ ce-trace-examine-no-marks = { $what } ({ $age })
 ce-trace-age-fresh = a fresh trace
 ce-trace-age-recent = a recent trace
 ce-trace-age-old = an old trace
-
-ce-trace-test-what = A test trace.
-ce-trace-test-what-attached = A test trace on a thing.

@@ -33,6 +33,3 @@ ce-trace-examine-no-marks = { $what } ({ $age })
 ce-trace-age-fresh = свежий след
 ce-trace-age-recent = недавний след
 ce-trace-age-old = старый след
-
-ce-trace-test-what = Тестовый след.
-ce-trace-test-what-attached = Тестовый след на вещи.

@@ -63,3 +63,11 @@
   id: CEDarkSide
   kind: source
   path: "/Textures/_CE/Shaders/dark_side.swsl"
+
+- type: shader
+  id: CETraceOutline
+  kind: source
+  path: "/Textures/_CE/Shaders/trace_outline.swsl"
+  params:
+    outline_width: 1.0
+    outline_color: "#ffffffff"
