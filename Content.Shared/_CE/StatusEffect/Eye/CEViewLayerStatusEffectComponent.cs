@@ -1,6 +1,6 @@
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
-namespace Content.Shared._CE.StatusEffect.ViewLayer;
+namespace Content.Shared._CE.StatusEffect.Eye;
 
 /// <summary>
 /// Adds visibility layers to what the affected entity's eyes see.

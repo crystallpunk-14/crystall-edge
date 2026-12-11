@@ -1,9 +1,9 @@
-using Content.Shared._CE.StatusEffect.ViewLayer;
+using Content.Shared._CE.StatusEffect.Eye;
 using Content.Shared.Eye;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 
-namespace Content.Server._CE.StatusEffect.ViewLayer;
+namespace Content.Server._CE.StatusEffect.Eye;
 
 public sealed partial class CEViewLayerStatusEffectSystem : EntitySystem
 {
