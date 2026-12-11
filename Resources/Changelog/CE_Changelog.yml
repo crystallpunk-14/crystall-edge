@@ -2331,3 +2331,24 @@
   id: 1185
   time: '2026-12-10T22:56:52.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/641
+- author: TheShuEd
+  changes:
+  - message: Added the Detective hidden role. Keep a dossier on the residents and
+      work out who has which hidden role.
+    type: Add
+  - message: Added the deduction board, an item for noting who is who.
+    type: Add
+  - message: Added an invisibility zone to alchemy.
+    type: Add
+  - message: Added Brad's invisibility mixture. Rarely available in the shop.
+    type: Add
+  - message: Hidden roles are now opt-in. You only get the roles you enabled in the
+      character editor.
+    type: Tweak
+  - message: Pressure plates and relays are much cheaper.
+    type: Tweak
+  - message: The energy blast of the sheriff's mace now only affects creatures.
+    type: Fix
+  id: 1186
+  time: '2026-12-11T15:29:17.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/642
