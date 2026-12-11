@@ -2352,3 +2352,12 @@
   id: 1186
   time: '2026-12-11T15:29:17.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/642
+- author: TheShuEd
+  changes:
+  - message: Taking damage can now cause blood to spatter
+    type: Add
+  - message: The length of the drag marks left by the bodies has increased significantly
+    type: Tweak
+  id: 1187
+  time: '2026-12-11T19:22:56.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/643
