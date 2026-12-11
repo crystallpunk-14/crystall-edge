@@ -17,6 +17,7 @@
   - type: PhysicalComposition
     materialComposition:
       CEIron: 2
+      CEBrass: 1
   - type: CEPlaceable
     prototype: CERelay
     delay: 0.2
