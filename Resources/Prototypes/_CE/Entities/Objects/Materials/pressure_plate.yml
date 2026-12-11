@@ -16,8 +16,7 @@
     count: 1
   - type: PhysicalComposition
     materialComposition:
-      CEIron: 5
-      CEBrass: 1
+      CEIron: 2
   - type: CEPlaceable
     prototype: CEPressurePlate
     delay: 0.2

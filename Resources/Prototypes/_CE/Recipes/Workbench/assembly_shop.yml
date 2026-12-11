@@ -953,7 +953,7 @@
     stack: CEBrassRod
     count: 1
   result: CEPressurePlateItem
-  resultCount: 2
+  resultCount: 5
 
 - type: workbenchRecipe
   id: Relay
@@ -968,7 +968,7 @@
     stack: CEBrassRod
     count: 2
   result: CERelayItem
-  resultCount: 2
+  resultCount: 5
 
 - type: workbenchRecipe
   id: RelayNC
@@ -983,7 +983,7 @@
     stack: CEBrassRod
     count: 2
   result: CERelayNCItem
-  resultCount: 2
+  resultCount: 5
 
 - type: workbenchRecipe
   id: Isolator
