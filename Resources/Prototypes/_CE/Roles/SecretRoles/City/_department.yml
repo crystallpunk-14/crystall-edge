@@ -12,6 +12,8 @@
   - Anarchist
   - TrueRuler
   - BountyHunter
+  - Cursed
+  - Detective
   objectives: !type:EntSelector
     id: CEObjectiveCityRestoreLucsonSphere
 

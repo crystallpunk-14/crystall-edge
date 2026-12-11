@@ -224,11 +224,46 @@ public sealed class CESecretRoleSelectionTest : GameTest
         });
     }
 
+    /// <summary>
+    /// A player who never touched the secret role preferences only receives the overflow role.
+    /// </summary>
+    [Test]
+    public async Task UntouchedPreferencesGetOnlyOverflow()
+    {
+        var server = Pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var secretRoles = entMan.System<CESecretRoleSelectionSystem>();
+
+        var dummies = await server.AddDummySessions(PlayerCount);
+
+        await server.WaitAssertion(() =>
+        {
+            var ruleEnt = entMan.SpawnEntity(RuleProtoId, MapCoordinates.Nullspace);
+            var ruleComp = entMan.GetComponent<CESecretRoleSelectionComponent>(ruleEnt);
+            var profiles = new Dictionary<NetUserId, HumanoidCharacterProfile>();
+            foreach (var session in dummies)
+                profiles[session.UserId] = HumanoidCharacterProfile.Random();
+
+            var counts = CountRoles(secretRoles.DecideSecretRoles((ruleEnt, ruleComp), dummies, profiles));
+
+            Assert.That(counts.GetValueOrDefault(Fallback), Is.EqualTo(PlayerCount));
+
+            entMan.DeleteEntity(ruleEnt);
+        });
+    }
+
     private static Dictionary<NetUserId, HumanoidCharacterProfile> MakeProfiles(ICommonSession[] sessions)
     {
         var profiles = new Dictionary<NetUserId, HumanoidCharacterProfile>();
         foreach (var session in sessions)
-            profiles[session.UserId] = HumanoidCharacterProfile.Random();
+        {
+            // Secret roles are opt-in, so every dummy asks for all of them.
+            profiles[session.UserId] = HumanoidCharacterProfile.Random()
+                .WithSecretRolePriority(Alpha, JobPriority.Low)
+                .WithSecretRolePriority(Beta, JobPriority.Low)
+                .WithSecretRolePriority(Gamma, JobPriority.Low)
+                .WithSecretRolePriority(Fallback, JobPriority.Low);
+        }
 
         return profiles;
     }

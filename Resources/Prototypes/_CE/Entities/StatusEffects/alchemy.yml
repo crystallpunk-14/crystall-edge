@@ -83,6 +83,20 @@
     walk: 1.2
     sprint: 1.3
 
+# Invisibility of the alchemy zone. Unlike the shadow skills, moving gives away a silhouette.
+- type: entity
+  parent: CEStatusEffectShadowInvisibilityBase
+  id: CEStatusEffectAlchemyInvisibility
+  name: invisibility
+  components:
+  - type: Stealth
+    data:
+      minVisibility: -1
+      maxVisibility: 0.3 # the most that moving can reveal
+      passiveVisibilityRate: -0.5 # per second
+      movementVisibilityRate: 0.3 # per tile moved
+      shimmerFrequency: 0
+
 # Drowsiness of the alchemy zone, upstream status marked as cleansable
 - type: entity
   parent: StatusEffectDrowsiness

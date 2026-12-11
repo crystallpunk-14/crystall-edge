@@ -1,0 +1,23 @@
+- type: secretRole
+  id: Detective
+  name: ce-secret-role-name-detective
+  description: ce-secret-role-description-detective
+  icon: CESecretRoleIconDetective
+  requirements:
+  - !type:CEAchievementRequirement
+    achievement: RoundsFinishedAlive2
+  skills:
+  - DeductionBoard
+  objectives: !type:EntSelector
+    id: CEObjectiveUntangleIntrigue
+
+- type: entity
+  id: CEObjectiveUntangleIntrigue
+  name: Untangle the web of intrigue
+  description: Mark who is who on your deduction board. A right guess is worth 1 point, a wrong one takes 2 away. You need a point for every third resident, checked when the round ends.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Bureaucracy/deduction_board.rsi
+    state: icon
+  - type: CEObjective
+  - type: CEObjectiveDeductionCondition

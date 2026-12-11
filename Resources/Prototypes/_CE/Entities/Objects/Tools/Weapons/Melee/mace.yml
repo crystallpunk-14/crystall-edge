@@ -186,6 +186,9 @@
     - !type:AreaEffect
       range: 1.5
       affectCaster: true
+      whitelist:
+        components:
+        - MobState
       effects:
       - !type:Damage
         damage:

@@ -52,6 +52,12 @@ public sealed partial class CESecretRolePrototype : IPrototype, IInheritingProto
     public bool SetPreference = true;
 
     /// <summary>
+    /// Should this role be a column of the deduction board?
+    /// </summary>
+    [DataField]
+    public bool ShowOnDeductionBoard = true;
+
+    /// <summary>
     /// Requirements to select this role in the character editor.
     /// </summary>
     [DataField]

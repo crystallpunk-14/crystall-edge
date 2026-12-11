@@ -86,6 +86,16 @@
     statusEffect: CEStatusEffectMurkResistance
     duration: 15
 
+- type: alchemyZone
+  id: Invisibility
+  name: ce-alchemy-zone-invisibility
+  color: "#c8d6e5"
+  weight: 0.75
+  effects:
+  - !type:ApplyStatusEffect
+    statusEffect: CEStatusEffectAlchemyInvisibility
+    duration: 10
+
 # --- Mana ---
 
 - type: alchemyZone

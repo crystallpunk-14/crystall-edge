@@ -161,14 +161,6 @@
   priority: 87
 
 - type: workbenchRecipeCategory
-  id: TradeDresses
-  name: ce-trade-category-dresses
-  icon:
-    sprite: /Textures/_CE/Interface/Icons/categories.rsi
-    state: clothing
-  priority: 86
-
-- type: workbenchRecipeCategory
   id: TradePants
   name: ce-trade-category-pants
   icon:

@@ -164,7 +164,8 @@ public sealed partial class CEMurkDissolvingSystem : EntitySystem
             _sprite.SetPostShader(entity.Comp, new SpriteComponent.PostShaderArgs(ContentPostShaderIds.CEMurkDissolving, shader)
             {
                 RaiseShaderEvent = true,
-                After = ContentPostShaderIds.AfterBaseEffects,
+                Before = CEMurkShaderOrder.Before,
+                After = CEMurkShaderOrder.After,
             });
         }
         else if (hasShader)

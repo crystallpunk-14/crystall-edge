@@ -1,0 +1,24 @@
+- type: skill
+  id: DeductionBoard
+  icon:
+    sprite: _CE/Objects/Bureaucracy/deduction_board.rsi
+    state: icon
+  effect: !type:AddAction
+    action: CEActionDeductionBoard
+
+- type: entity
+  parent: BaseAction
+  id: CEActionDeductionBoard
+  name: Deduction board
+  description: Go through everything you have learned about the residents.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    checkCanInteract: false
+  - type: Sprite
+    sprite: _CE/Objects/Bureaucracy/deduction_board.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEOpenDeductionBoardActionEvent

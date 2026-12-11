@@ -91,6 +91,21 @@
         Quantity: 10
 
 - type: entity
+  id: CEAlchemyInjectorBradInvisibility
+  parent: CEAlchemyInjector
+  suffix: Brad invisibility
+  components:
+  - type: Label
+    localizedLabel: ce-reagent-name-brad-invisibility
+  - type: Solution
+    id: injector
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: CEBradInvisibilityMixture
+        Quantity: 10
+
+- type: entity
   id: CEVialSkullBloodHuman
   parent: CEVialSkull
   suffix: Human blood

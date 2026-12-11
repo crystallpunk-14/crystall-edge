@@ -564,7 +564,7 @@ namespace Content.Shared.Preferences
 
             foreach (var (key, value) in dictionary)
             {
-                // Never is stored, a missing role counts as Low.
+                // A missing role counts as Never.
                 if (value != JobPriority.High)
                     continue;
 
@@ -847,7 +847,7 @@ namespace Content.Shared.Preferences
 
             // CrystallEdge: validate secret role priorities, independent "one High" enforcement
             var secretRolePriorities = new Dictionary<ProtoId<CESecretRolePrototype>, JobPriority>(SecretRolePriorities
-                // Never is kept, a missing secret role counts as Low.
+                // A missing secret role counts as Never.
                 .Where(p => prototypeManager.HasIndex<CESecretRolePrototype>(p.Key)
                             && p.Value is >= JobPriority.Never and <= JobPriority.High));
 

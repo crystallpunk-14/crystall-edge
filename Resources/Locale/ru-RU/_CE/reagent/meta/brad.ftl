@@ -16,5 +16,8 @@ ce-reagent-desc-brad-haste = Дешёвая ускоряющая микстур�
 ce-reagent-name-brad-mana = Манавосстанавливающая микстура Брада
 ce-reagent-desc-brad-mana = Дешёвая микстура, восстанавливающая ману, с неприятными побочными эффектами ватных ног.
 
-ce-reagent-name-brad-cleansing = Очищающий раствор Брада
+ce-reagent-name-brad-invisibility = Микстура невидимости Брада
+ce-reagent-desc-brad-invisibility = Дешёвая микстура, делающая невидимым. Ноги после неё еле волочатся.
+
+ce-reagent-name-brad-cleansing =Очищающий раствор Брада
 ce-reagent-desc-brad-cleansing = Дешёвый белый раствор, который смывает грязь и выводит из крови всё, кроме самой крови.

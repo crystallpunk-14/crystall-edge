@@ -53,3 +53,11 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEBookEmpty
+
+- type: tradeOffer
+  id: BuyDeductionBoard
+  list: General
+  category: TradeChancellery
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEDeductionBoard

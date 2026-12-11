@@ -9,7 +9,7 @@
 - type: entity
   id: CEActionShadowMeld
   name: Meld into the shadows
-  description: You become invisible for a short while. Your strikes from invisibility deal triple damage, but attacking and taking damage end the effect.
+  description: You become invisible for a short while. Your next melee strikes from invisibility deal triple damage, but attacking and taking damage end the effect.
   components:
   - type: CEActionManaCost
     manaCost: 20

@@ -18,6 +18,8 @@
   id: BuyBradCleansingBomb
   list: General
   category: TradeMedicine
+  chance: 0.5
+  stock: 1, 2
   reward:
   - !type:CETradeSpawnReward
     proto: CEVialAlchemyBombBradCleansing
@@ -27,6 +29,7 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-healing
+  stock: 3, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradHealing
@@ -36,6 +39,7 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-burn
+  stock: 3, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradBurn
@@ -45,6 +49,7 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-blood
+  stock: 3, 5
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradBlood
@@ -54,6 +59,8 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-stamina
+  chance: 0.5
+  stock: 1, 4
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradStamina
@@ -63,6 +70,8 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-haste
+  chance: 0.5
+  stock: 1, 4
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradHaste
@@ -72,6 +81,20 @@
   list: General
   category: TradeMedicine
   name: ce-reagent-name-brad-mana
+  chance: 0.5
+  stock: 1, 4
   reward:
   - !type:CETradeSpawnReward
     proto: CEAlchemyInjectorBradMana
+
+- type: tradeOffer
+  id: BuyBradInvisibilityMixture
+  list: General
+  category: TradeMedicine
+  chance: 0.3
+  stock: 1, 4
+  bonus: 10
+  name: ce-reagent-name-brad-invisibility
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEAlchemyInjectorBradInvisibility

@@ -1,0 +1,21 @@
+- type: entity
+  parent: BaseItem
+  id: CEDeductionBoard
+  categories: [ ForkFiltered ]
+  name: deduction board
+  description: A board with a list of residents. Cross out who they are not, tick who they are. Anyone holding it sees the same marks.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Bureaucracy/deduction_board.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: CEDeductionBoard
+  - type: ActivatableUI
+    key: enum.CEDeductionBoardUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CEDeductionBoardUiKey.Key:
+        type: CEDeductionBoardBoundUserInterface
+  - type: StaticPrice
+    price: 15

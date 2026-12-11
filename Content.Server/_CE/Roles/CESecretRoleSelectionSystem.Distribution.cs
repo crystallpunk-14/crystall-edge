@@ -177,7 +177,7 @@ public sealed partial class CESecretRoleSelectionSystem
 
     private JobPriority GetBestPriority(Entity<CESecretRoleSelectionComponent> rule, HumanoidCharacterProfile profile)
     {
-        var best = JobPriority.Low;
+        var best = JobPriority.Never;
         foreach (var department in rule.Comp.Departments)
         {
             foreach (var entry in department.Roles)
@@ -191,10 +191,10 @@ public sealed partial class CESecretRoleSelectionSystem
         return best;
     }
 
-    // A role the player never touched is allowed at the lowest priority.
+    // Secret roles are opt-in: a role the player never touched is not drawn.
     private static JobPriority GetPriority(HumanoidCharacterProfile profile, ProtoId<CESecretRolePrototype> role)
     {
-        return profile.SecretRolePriorities.GetValueOrDefault(role, JobPriority.Low);
+        return profile.SecretRolePriorities.GetValueOrDefault(role, JobPriority.Never);
     }
 
     private static float GetPriorityMultiplier(JobPriority priority)

@@ -55,7 +55,8 @@ public sealed partial class CEMurkShadowStatusEffectSystem : EntitySystem
             shader.SetParameter("dissolve", 1f);
             _sprite.SetPostShader(entity.Comp, new SpriteComponent.PostShaderArgs(ContentPostShaderIds.CEMurkShadow, shader)
             {
-                After = ContentPostShaderIds.AfterBaseEffects,
+                Before = CEMurkShaderOrder.Before,
+                After = CEMurkShaderOrder.After,
             });
         }
         else if (hasShader)
