@@ -7,7 +7,6 @@
   membersRecognizeEachOther: true
   roles:
   - Werewolf
-  - Cursed
   - DarkVessel
   objectives: !type:EntSelector
     id: CEObjectiveNightmareSphereCollapse
