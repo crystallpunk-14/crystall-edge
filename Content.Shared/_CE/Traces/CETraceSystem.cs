@@ -43,7 +43,7 @@ public sealed partial class CETraceSystem : EntitySystem
     /// <summary>
     /// Leaves a trace of the kind on the floor tile: on its invisible carrier, created if the tile has none.
     /// </summary>
-    public void LeaveTraceAt(ProtoId<CETraceKindPrototype> kind, EntityCoordinates coords, EntityUid? author, TimeSpan? expires = null)
+    public void LeaveTraceAt(ProtoId<CETraceKindPrototype> kind, EntityCoordinates coords, EntityUid? author, TimeSpan? expires = null, string? subject = null)
     {
         if (_net.IsClient)
             return;
@@ -58,13 +58,13 @@ public sealed partial class CETraceSystem : EntitySystem
         if (carrier == null)
             return;
 
-        LeaveTraceOn(kind, carrier.Value, author, expires);
+        LeaveTraceOn(kind, carrier.Value, author, expires, subject);
     }
 
     /// <summary>
     /// Leaves a trace of the kind on the entity itself: a stain, a puddle, a weapon, a person.
     /// </summary>
-    public void LeaveTraceOn(ProtoId<CETraceKindPrototype> kind, EntityUid carrier, EntityUid? author, TimeSpan? expires = null)
+    public void LeaveTraceOn(ProtoId<CETraceKindPrototype> kind, EntityUid carrier, EntityUid? author, TimeSpan? expires = null, string? subject = null)
     {
         if (_net.IsClient)
             return;
@@ -80,10 +80,10 @@ public sealed partial class CETraceSystem : EntitySystem
 
         expires ??= proto.Lifetime == null ? null : _timing.CurTime + proto.Lifetime.Value;
 
-        var record = FindRecord(comp, kind);
+        var record = FindRecord(comp, kind, subject);
         if (record == null)
         {
-            record = new CETraceRecord { Kind = kind, Expires = expires };
+            record = new CETraceRecord { Kind = kind, Subject = subject, Expires = expires };
             comp.Records.Add(record);
         }
         else if (record.Expires != null)
@@ -137,7 +137,7 @@ public sealed partial class CETraceSystem : EntitySystem
 
         foreach (var incoming in records)
         {
-            var record = FindRecord(comp, incoming.Kind);
+            var record = FindRecord(comp, incoming.Kind, incoming.Subject);
             if (record == null)
             {
                 comp.Records.Add(incoming);
@@ -275,11 +275,11 @@ public sealed partial class CETraceSystem : EntitySystem
         return true;
     }
 
-    private static CETraceRecord? FindRecord(CETraceComponent comp, ProtoId<CETraceKindPrototype> kind)
+    private static CETraceRecord? FindRecord(CETraceComponent comp, ProtoId<CETraceKindPrototype> kind, string? subject)
     {
         foreach (var record in comp.Records)
         {
-            if (record.Kind == kind)
+            if (record.Kind == kind && record.Subject == subject)
                 return record;
         }
 

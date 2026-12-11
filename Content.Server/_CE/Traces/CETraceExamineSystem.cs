@@ -65,7 +65,7 @@ public sealed partial class CETraceExamineSystem : EntitySystem
         }
 
         var age = Loc.GetString(GetAgeKey(now - record.Updated));
-        var what = Loc.GetString(kind.What);
+        var what = Loc.GetString(kind.What, ("subject", record.Subject ?? string.Empty));
 
         var text = _texts.Count == 0
             ? Loc.GetString("ce-trace-examine-no-marks", ("what", what))

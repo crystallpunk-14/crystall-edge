@@ -32,6 +32,12 @@ public sealed partial class CETraceRecord
     public ProtoId<CETraceKindPrototype> Kind;
 
     /// <summary>
+    /// What the trace is about, for kinds whose text names something.
+    /// </summary>
+    [DataField]
+    public string? Subject;
+
+    /// <summary>
     /// The last marks collected, oldest first.
     /// </summary>
     [DataField]

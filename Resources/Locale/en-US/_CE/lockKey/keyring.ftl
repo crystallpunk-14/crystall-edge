@@ -9,7 +9,6 @@ ce-lock-verb-use-key-text-close = Close the lock with {$item}
 ce-lock-verb-use-key-message = Use {$item} to lock or unlock the lock.
 
 ce-lock-examine-lock-slot = {$lock} is hanging here.
-ce-lock-examine-lock-lockpicked = {$lock} looks shabby.
 
 ce-lock-examine-key = The {$item} has prongs of the following shape:
 

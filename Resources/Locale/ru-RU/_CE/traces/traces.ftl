@@ -42,3 +42,5 @@ ce-trace-struggle = Тут явно была драка.
 ce-trace-death = Здесь кто-то расстался с жизнью.
 ce-trace-bloody-weapon = Этим пролили кровь.
 ce-trace-shot = Из этого стреляли.
+ce-trace-lockpicked = Здесь поработали отмычкой.
+ce-trace-harvested = Здесь было собрано { $subject }.

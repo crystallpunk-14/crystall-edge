@@ -9,7 +9,6 @@ ce-lock-verb-use-key-text-close = Закрыть замок при помощи 
 ce-lock-verb-use-key-message = Использовать {$item} чтобы заблокировать или разблокировать замок.
 
 ce-lock-examine-lock-slot = Здесь висит {$lock}
-ce-lock-examine-lock-lockpicked = {$lock} выглядит потрепанным.
 
 ce-lock-examine-key = {$item} имеет зубцы следующей формы:
 

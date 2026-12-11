@@ -82,8 +82,18 @@ public abstract partial class CESharedLockKeySystem
             ent.Comp.LockPickStatus++;
 
             // On unlock the window closes and resets; if unlocking failed, start over.
-            if (ent.Comp.LockPickStatus >= ent.Comp.Shape.Count && !_lock.TryUnlock(ent, args.User))
-                ent.Comp.LockPickStatus = 0;
+            if (ent.Comp.LockPickStatus >= ent.Comp.Shape.Count)
+            {
+                if (_lock.TryUnlock(ent, args.User))
+                {
+                    var pickedEv = new CELockpickedEvent(args.User);
+                    RaiseLocalEvent(ent, ref pickedEv);
+                }
+                else
+                {
+                    ent.Comp.LockPickStatus = 0;
+                }
+            }
 
             DirtyField(ent, ent.Comp, nameof(CELockComponent.LockPickStatus));
             return;
@@ -184,3 +194,9 @@ public sealed partial class CELockpickHackDoAfterEvent : DoAfterEvent
 
     public override DoAfterEvent Clone() => this;
 }
+
+/// <summary>
+/// Raised on a lock that was just opened with a lockpick.
+/// </summary>
+[ByRefEvent]
+public readonly record struct CELockpickedEvent(EntityUid User);

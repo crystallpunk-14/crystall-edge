@@ -61,3 +61,17 @@
   id: Shot
   what: ce-trace-shot
   categories: [ Race, Clothes ]
+
+# Burglary
+- type: traceKind
+  id: Lockpicked
+  what: ce-trace-lockpicked
+  categories: [ Race, Clothes ]
+  lifetime: 1800
+
+# Farming
+- type: traceKind
+  id: Harvested
+  what: ce-trace-harvested
+  categories: [ Race, Clothes ]
+  lifetime: 1200
