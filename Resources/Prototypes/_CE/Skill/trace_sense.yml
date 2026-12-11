@@ -35,6 +35,7 @@
   name: trace sense
   description: You see what was left behind.
   components:
+  - type: CETraceSenseStatusEffect
   - type: CEViewLayerStatusEffect
     layers:
     - CETrace

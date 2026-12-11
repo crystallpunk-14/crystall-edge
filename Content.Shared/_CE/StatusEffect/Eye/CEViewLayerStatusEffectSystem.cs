@@ -1,25 +1,43 @@
-using Content.Shared._CE.StatusEffect.Eye;
 using Content.Shared.Eye;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 
-namespace Content.Server._CE.StatusEffect.Eye;
+namespace Content.Shared._CE.StatusEffect.Eye;
 
 public sealed partial class CEViewLayerStatusEffectSystem : EntitySystem
 {
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
-    [SubscribeLocalEvent]
-    private void OnGetVisMask(Entity<StatusEffectContainerComponent> ent, ref GetVisMaskEvent args)
+    /// <summary>
+    /// The visibility layers the entity currently sees through its status effects.
+    /// </summary>
+    public int GetViewLayers(Entity<StatusEffectContainerComponent?> ent)
     {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return 0;
+
         var layers = 0;
-        foreach (var effect in _statusEffects.EnumerateStatusEffects<CEViewLayerStatusEffectComponent>((uid, container)))
+        foreach (var effect in _statusEffects.EnumerateStatusEffects<CEViewLayerStatusEffectComponent>(ent))
         {
             layers |= effect.Comp2.Layers;
         }
 
-        args.VisibilityMask |= layers;
+        return layers;
+    }
+
+    /// <summary>
+    /// Whether the entity currently sees all of the given visibility layers through its status effects.
+    /// </summary>
+    public bool HasViewLayers(Entity<StatusEffectContainerComponent?> ent, int layers)
+    {
+        return (GetViewLayers(ent) & layers) == layers;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnGetVisMask(Entity<StatusEffectContainerComponent> ent, ref GetVisMaskEvent args)
+    {
+        args.VisibilityMask |= GetViewLayers((ent.Owner, ent.Comp));
     }
 
     [SubscribeLocalEvent]
