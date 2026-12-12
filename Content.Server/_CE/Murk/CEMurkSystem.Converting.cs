@@ -6,7 +6,6 @@ using Content.Shared.CombatMode;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Mobs.Systems;
 
 namespace Content.Server._CE.Murk;
 
@@ -15,7 +14,6 @@ public sealed partial class CEMurkSystem
     [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
 
     [SubscribeLocalEvent]

@@ -1,5 +1,6 @@
 using Content.Shared._CE.Murk.Components;
 using Content.Shared.Alert;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Rejuvenate;
 using Content.Shared.StatusEffectNew;
@@ -13,6 +14,7 @@ public abstract partial class CESharedMurkSystem
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] protected MobStateSystem _mobState = default!;
 
     [SubscribeLocalEvent]
     private void OnDissolvingRejuvenate(Entity<CEMurkDissolvingComponent> ent, ref RejuvenateEvent args)
@@ -53,6 +55,10 @@ public abstract partial class CESharedMurkSystem
                 : InMurk(uid, xform)
                     ? dissolving.DissolvingSpeed
                     : -dissolving.RestoringSpeed;
+
+            // The critical and the dead don't recover on their own.
+            if (speed < 0f && _mobState.IsIncapacitated(uid))
+                continue;
 
             AddDissolved((uid, dissolving), speed * (float)dissolving.Frequency.TotalSeconds, !outside);
         }

@@ -1,0 +1,23 @@
+- type: stack
+  id: CEWallmountGarlandBright
+  name: ce-stack-garland-bright
+  spawn: CEWallmountGarlandBrightItem
+  maxCount: 10
+
+- type: stack
+  id: CEWallmountGarlandRedGold
+  name: ce-stack-garland-red-gold
+  spawn: CEWallmountGarlandRedGoldItem
+  maxCount: 10
+
+- type: stack
+  id: CEWallmountGarlandBlueWhite
+  name: ce-stack-garland-blue-white
+  spawn: CEWallmountGarlandBlueWhiteItem
+  maxCount: 10
+
+- type: stack
+  id: CEWallmountGarlandGreenGold
+  name: ce-stack-garland-green-gold
+  spawn: CEWallmountGarlandGreenGoldItem
+  maxCount: 10

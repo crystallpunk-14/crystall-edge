@@ -1399,6 +1399,66 @@
   resultCount: 2
 
 - type: workbenchRecipe
+  id: GarlandBright
+  parent: BaseAssemblyShopRecipe
+  category: Decoration
+  craftTime: 1.0
+  requirements:
+  - !type:StackResource
+    stack: CEGlass
+    count: 1
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 1
+  result: CEWallmountGarlandBrightItem
+  resultCount: 2
+
+- type: workbenchRecipe
+  id: GarlandRedGold
+  parent: BaseAssemblyShopRecipe
+  category: Decoration
+  craftTime: 1.0
+  requirements:
+  - !type:StackResource
+    stack: CEGlass
+    count: 1
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 1
+  result: CEWallmountGarlandRedGoldItem
+  resultCount: 2
+
+- type: workbenchRecipe
+  id: GarlandBlueWhite
+  parent: BaseAssemblyShopRecipe
+  category: Decoration
+  craftTime: 1.0
+  requirements:
+  - !type:StackResource
+    stack: CEGlass
+    count: 1
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 1
+  result: CEWallmountGarlandBlueWhiteItem
+  resultCount: 2
+
+- type: workbenchRecipe
+  id: GarlandGreenGold
+  parent: BaseAssemblyShopRecipe
+  category: Decoration
+  craftTime: 1.0
+  requirements:
+  - !type:StackResource
+    stack: CEGlass
+    count: 1
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 1
+  result: CEWallmountGarlandGreenGoldItem
+  resultCount: 2
+
+- type: workbenchRecipe
   id: AlchemyBomb
   parent: BaseAssemblyShopRecipe
   category: Tools
