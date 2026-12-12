@@ -1,0 +1,71 @@
+- type: constructionGraph
+  id: CEWallmountGarlandBright
+  start: start
+  graph:
+    - node: start
+
+    - node: placed
+      entity: CEWallmountGarlandBright
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: CEWallmountGarlandBrightItem
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Prying
+              doAfter: 1
+
+- type: constructionGraph
+  id: CEWallmountGarlandRedGold
+  start: start
+  graph:
+    - node: start
+
+    - node: placed
+      entity: CEWallmountGarlandRedGold
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: CEWallmountGarlandRedGoldItem
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Prying
+              doAfter: 1
+
+- type: constructionGraph
+  id: CEWallmountGarlandBlueWhite
+  start: start
+  graph:
+    - node: start
+
+    - node: placed
+      entity: CEWallmountGarlandBlueWhite
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: CEWallmountGarlandBlueWhiteItem
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Prying
+              doAfter: 1
+
+- type: constructionGraph
+  id: CEWallmountGarlandGreenGold
+  start: start
+  graph:
+    - node: start
+
+    - node: placed
+      entity: CEWallmountGarlandGreenGold
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: CEWallmountGarlandGreenGoldItem
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Prying
+              doAfter: 1

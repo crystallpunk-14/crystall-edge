@@ -1,103 +1,247 @@
 - type: entity
+  parent: CEBaseWallmount
   id: CEWallmauntGarlandBase
   abstract: true
-  parent:
-  - CEBaseWallmount
   categories: [ ForkFiltered ]
   name: crystals garland
   description: Carefully crafted sparkling crystals tied on a string. For a festive attitude.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount
   components:
   - type: Sprite
     sprite: _CE/Structures/Decoration/garland_wallmount.rsi
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,0.35,0.4,0.5"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
   - type: Damageable
-    damageModifierSet: Glass
+    damageModifierSet: Metallic
   - type: Injurable
-    damageContainer: Inorganic
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
-      - trigger:
-            !type:DamageTrigger
-            damage: 10
-        behaviors:
-          - !type:PlaySoundBehavior
-            sound:
-              collection: GlassBreak
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors: #excess damage, don't spawn entities.
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+    - trigger:
+        !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEScrapIron1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+  - type: SyncSprite # all garlands blink in step
   - type: PointLight
     radius: 1.5
-    energy: 1
-  - type: MeleeSound
-    soundGroups:
-      Brute:
-        collection: GlassSmash
+    energy: 2.0
+    softness: 0.9
+  - type: PlacementReplacement
+    key: lights
 
 - type: entity
   parent: CEWallmauntGarlandBase
-  id: CEWallmountGarlandRed
-  suffix: Red
+  id: CEWallmountGarlandBright
+  suffix: Bright
   components:
   - type: Sprite
     layers:
     - state: string
-    - state: crystals
+    - state: off1
+      color: "#ff2222"
+    - state: off2
+      color: "#16e04a"
+    - state: off3
+      color: "#2266ff"
+    - state: off4
+      color: "#ff2fa0"
+    - state: on1
+      color: "#ff2222"
       shader: unshaded
-      color: "#ff3d0b"
+    - state: on2
+      color: "#16e04a"
+      shader: unshaded
+    - state: on3
+      color: "#2266ff"
+      shader: unshaded
+    - state: on4
+      color: "#ff2fa0"
+      shader: unshaded
+    - state: glow1
+      color: "#ff2222"
+      shader: unshaded
+    - state: glow2
+      color: "#16e04a"
+      shader: unshaded
+    - state: glow3
+      color: "#2266ff"
+      shader: unshaded
+    - state: glow4
+      color: "#ff2fa0"
+      shader: unshaded
   - type: PointLight
-    color: "#ff3d0b"
+    color: "#ffe3b0"
+  - type: Construction
+    graph: CEWallmountGarlandBright
+    node: placed
 
 - type: entity
   parent: CEWallmauntGarlandBase
-  id: CEWallmountGarlandYellow
-  suffix: Yellow
+  id: CEWallmountGarlandRedGold
+  suffix: Red, Gold
   components:
   - type: Sprite
     layers:
     - state: string
-    - state: crystals
+    - state: off1
+      color: "#ff2222"
+    - state: off2
+      color: "#ffb81c"
+    - state: off3
+      color: "#ff2222"
+    - state: off4
+      color: "#ffb81c"
+    - state: on1
+      color: "#ff2222"
       shader: unshaded
-      color: "#ffe269"
+    - state: on2
+      color: "#ffb81c"
+      shader: unshaded
+    - state: on3
+      color: "#ff2222"
+      shader: unshaded
+    - state: on4
+      color: "#ffb81c"
+      shader: unshaded
+    - state: glow1
+      color: "#ff2222"
+      shader: unshaded
+    - state: glow2
+      color: "#ffb81c"
+      shader: unshaded
+    - state: glow3
+      color: "#ff2222"
+      shader: unshaded
+    - state: glow4
+      color: "#ffb81c"
+      shader: unshaded
   - type: PointLight
-    color: "#ffe269"
+    color: "#ff9a30"
+  - type: Construction
+    graph: CEWallmountGarlandRedGold
+    node: placed
 
 - type: entity
   parent: CEWallmauntGarlandBase
-  id: CEWallmountGarlandGreen
-  suffix: Green
+  id: CEWallmountGarlandBlueWhite
+  suffix: Blue, White
   components:
   - type: Sprite
     layers:
     - state: string
-    - state: crystals
+    - state: off1
+      color: "#2266ff"
+    - state: off2
+      color: "#eaf6ff"
+    - state: off3
+      color: "#2266ff"
+    - state: off4
+      color: "#eaf6ff"
+    - state: on1
+      color: "#2266ff"
       shader: unshaded
-      color: "#30be81"
+    - state: on2
+      color: "#eaf6ff"
+      shader: unshaded
+    - state: on3
+      color: "#2266ff"
+      shader: unshaded
+    - state: on4
+      color: "#eaf6ff"
+      shader: unshaded
+    - state: glow1
+      color: "#2266ff"
+      shader: unshaded
+    - state: glow2
+      color: "#eaf6ff"
+      shader: unshaded
+    - state: glow3
+      color: "#2266ff"
+      shader: unshaded
+    - state: glow4
+      color: "#eaf6ff"
+      shader: unshaded
   - type: PointLight
-    color: "#30be81"
+    color: "#8cb8ff"
+  - type: Construction
+    graph: CEWallmountGarlandBlueWhite
+    node: placed
 
 - type: entity
   parent: CEWallmauntGarlandBase
-  id: CEWallmountGarlandPurple
-  suffix: Purple
+  id: CEWallmountGarlandGreenGold
+  suffix: Green, Gold
   components:
   - type: Sprite
     layers:
     - state: string
-    - state: crystals
+    - state: off1
+      color: "#16e04a"
+    - state: off2
+      color: "#ffb81c"
+    - state: off3
+      color: "#16e04a"
+    - state: off4
+      color: "#ffb81c"
+    - state: on1
+      color: "#16e04a"
       shader: unshaded
-      color: "#a878d1"
-  - type: PointLight
-    color: "#a878d1"
-
-- type: entity
-  parent: CEWallmauntGarlandBase
-  id: CEWallmountGarlandBlue
-  suffix: Blue
-  components:
-  - type: Sprite
-    layers:
-    - state: string
-    - state: crystals
+    - state: on2
+      color: "#ffb81c"
       shader: unshaded
-      color: "#5eabeb"
+    - state: on3
+      color: "#16e04a"
+      shader: unshaded
+    - state: on4
+      color: "#ffb81c"
+      shader: unshaded
+    - state: glow1
+      color: "#16e04a"
+      shader: unshaded
+    - state: glow2
+      color: "#ffb81c"
+      shader: unshaded
+    - state: glow3
+      color: "#16e04a"
+      shader: unshaded
+    - state: glow4
+      color: "#ffb81c"
+      shader: unshaded
   - type: PointLight
-    color: "#5eabeb"
+    color: "#b8e040"
+  - type: Construction
+    graph: CEWallmountGarlandGreenGold
+    node: placed

@@ -1,0 +1,125 @@
+- type: entity
+  parent: CEWallLightItemBase
+  id: CEWallmountGarlandItemBase
+  abstract: true
+  name: crystals garland
+  description: Sparkling crystals tied on a string. Can be hung on a wall, where it glows and blinks.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Decorations/garland.rsi
+
+- type: entity
+  parent: CEWallmountGarlandItemBase
+  id: CEWallmountGarlandBrightItem
+  suffix: Bright
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - state: light1
+      color: "#ff2222"
+    - state: light2
+      color: "#16e04a"
+    - state: light3
+      color: "#2266ff"
+    - state: light4
+      color: "#ff2fa0"
+  - type: Stack
+    stackType: CEWallmountGarlandBright
+  - type: CEPlaceable
+    prototype: CEWallmountGarlandBright
+
+- type: entity
+  parent: CEWallmountGarlandItemBase
+  id: CEWallmountGarlandRedGoldItem
+  suffix: Red, Gold
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - state: light1
+      color: "#ff2222"
+    - state: light2
+      color: "#ffb81c"
+    - state: light3
+      color: "#ff2222"
+    - state: light4
+      color: "#ffb81c"
+  - type: Stack
+    stackType: CEWallmountGarlandRedGold
+  - type: CEPlaceable
+    prototype: CEWallmountGarlandRedGold
+
+- type: entity
+  parent: CEWallmountGarlandItemBase
+  id: CEWallmountGarlandBlueWhiteItem
+  suffix: Blue, White
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - state: light1
+      color: "#2266ff"
+    - state: light2
+      color: "#eaf6ff"
+    - state: light3
+      color: "#2266ff"
+    - state: light4
+      color: "#eaf6ff"
+  - type: Stack
+    stackType: CEWallmountGarlandBlueWhite
+  - type: CEPlaceable
+    prototype: CEWallmountGarlandBlueWhite
+
+- type: entity
+  parent: CEWallmountGarlandItemBase
+  id: CEWallmountGarlandGreenGoldItem
+  suffix: Green, Gold
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - state: light1
+      color: "#16e04a"
+    - state: light2
+      color: "#ffb81c"
+    - state: light3
+      color: "#16e04a"
+    - state: light4
+      color: "#ffb81c"
+  - type: Stack
+    stackType: CEWallmountGarlandGreenGold
+  - type: CEPlaceable
+    prototype: CEWallmountGarlandGreenGold
+
+- type: entity
+  parent: CEWallmountGarlandBrightItem
+  id: CEWallmountGarlandBrightItem10
+  suffix: Bright 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: CEWallmountGarlandRedGoldItem
+  id: CEWallmountGarlandRedGoldItem10
+  suffix: Red, Gold 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: CEWallmountGarlandBlueWhiteItem
+  id: CEWallmountGarlandBlueWhiteItem10
+  suffix: Blue, White 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: CEWallmountGarlandGreenGoldItem
+  id: CEWallmountGarlandGreenGoldItem10
+  suffix: Green, Gold 10
+  components:
+  - type: Stack
+    count: 10

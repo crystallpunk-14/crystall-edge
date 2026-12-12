@@ -15,6 +15,38 @@
     proto: CECandelabra
 
 - type: tradeOffer
+  id: BuyGarlandBright
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallmountGarlandBrightItem
+
+- type: tradeOffer
+  id: BuyGarlandRedGold
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallmountGarlandRedGoldItem
+
+- type: tradeOffer
+  id: BuyGarlandBlueWhite
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallmountGarlandBlueWhiteItem
+
+- type: tradeOffer
+  id: BuyGarlandGreenGold
+  list: General
+  category: Decoration
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEWallmountGarlandGreenGoldItem
+
+- type: tradeOffer
   id: BuyMannequinHumanMale
   list: General
   category: Decoration
