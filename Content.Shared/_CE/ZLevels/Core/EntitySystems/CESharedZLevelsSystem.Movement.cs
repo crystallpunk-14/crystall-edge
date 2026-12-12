@@ -58,6 +58,36 @@ public abstract partial class CESharedZLevelsSystem
         }
     }
 
+    [SubscribeLocalEvent]
+    private void OnHighGroundAnchorChanged(Entity<CEZLevelHighGroundComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        if (args.Anchored || args.Transform.MapUid is not { } map)
+            return;
+
+        var worldPos = _transform.GetWorldPosition(args.Transform);
+        MarkBodiesDirty(map, worldPos);
+
+        // Bodies standing on top of it are already one level above.
+        if (TryMapUp(map, out var mapAbove))
+            MarkBodiesDirty(mapAbove, worldPos);
+    }
+
+    /// <summary>
+    /// Makes bodies around the tile centered on <paramref name="worldPos"/> recompute their ground on the next z-physics step.
+    /// </summary>
+    private void MarkBodiesDirty(EntityUid map, Vector2 worldPos)
+    {
+        if (!_mapQuery.TryComp(map, out var mapComp))
+            return;
+
+        var aabb = Box2.CenteredAround(worldPos, Vector2.One);
+        foreach (var uid in _lookup.GetEntitiesIntersecting(mapComp.MapId, aabb, LookupFlags.Uncontained))
+        {
+            if (ZPhysicsQuery.HasComp(uid) && !_dirtyMovementBodies.Contains(uid))
+                _dirtyMovementBodies.Add(uid);
+        }
+    }
+
     private void RequestCacheMovement(Entity<CEZPhysicsComponent> entity, bool force = true)
     {
         var tile = _transform.GetGridOrMapTilePosition(entity);
@@ -127,6 +157,9 @@ public abstract partial class CESharedZLevelsSystem
             while (query.MoveNext(out var uid))
             {
                 if (!_zHighGroundQuery.TryComp(uid, out var heightComp))
+                    continue;
+
+                if (EntityManager.IsQueuedForDeletion(uid.Value))
                     continue;
 
                 var dir = Transform(uid.Value).LocalRotation.GetCardinalDir();
