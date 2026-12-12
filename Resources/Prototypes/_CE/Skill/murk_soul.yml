@@ -10,7 +10,16 @@
   parent: StatusEffectBase
   id: CEStatusEffectMurkSoul
   name: Dark Soul
-  description: You can safely stand in the murk without dissolving into oblivion.
+  description: You can safely stand in the murk without dissolving into oblivion. But in critical condition or death, you slowly dissolve into the murk wherever you are.
   components:
   - type: CEMurkDissolvingModifier
     dissolvingModifier: 0
+  - type: CEStatusEffectApplyEntityEffect
+    effects:
+    - !type:ConditionalEffectGroup
+      conditions:
+      - !type:Incapacitated
+      effects:
+      - !type:MurkDissolve
+        amount: 0.00833 # 2 minutes to dissolve
+        ignoreModifiers: true
