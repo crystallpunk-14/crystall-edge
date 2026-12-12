@@ -10,6 +10,7 @@
   components:
   - type: Climbing
   - type: CanMoveInAir
+  - type: StandingState
   - type: CEAnimationController
   - type: CEIdleAnimation
     animation:
@@ -123,7 +124,7 @@
   - type: CEMurkDissolving
     conversionRemoveComponents:
     - type: MobThresholds
-      thresholds: 
+      thresholds:
         0: Alive
         100: Critical
         200: Dead
