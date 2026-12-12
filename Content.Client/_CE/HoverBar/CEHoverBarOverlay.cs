@@ -1,11 +1,16 @@
 using System.Numerics;
 using Content.Client.Gameplay;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Interaction;
+using Content.Shared.Stealth;
+using Content.Shared.Stealth.Components;
+using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.State;
+using Robust.Shared.Containers;
 using Robust.Shared.Enums;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -15,6 +20,7 @@ namespace Content.Client._CE.HoverBar;
 /// <summary>
 /// Draws the bars collected by <see cref="CECollectHoverBarsEvent"/> above the entity under the cursor.
 /// Bars fade in on hover and out after it; fills move smoothly and leave a white impact trail behind.
+/// Entities the viewer can't see (stealth, container, hidden sprite) show no bars.
 /// </summary>
 public sealed partial class CEHoverBarOverlay : Overlay
 {
@@ -52,6 +58,8 @@ public sealed partial class CEHoverBarOverlay : Overlay
 
     private readonly SharedTransformSystem _transform;
     private readonly SharedInteractionSystem _interaction;
+    private readonly SharedContainerSystem _container;
+    private readonly StealthSystem _stealth;
 
     private readonly Texture? _background;
     private readonly Texture? _fill;
@@ -130,6 +138,8 @@ public sealed partial class CEHoverBarOverlay : Overlay
 
         _transform = _entityManager.System<SharedTransformSystem>();
         _interaction = _entityManager.System<SharedInteractionSystem>();
+        _container = _entityManager.System<SharedContainerSystem>();
+        _stealth = _entityManager.System<StealthSystem>();
 
         if (!_resourceCache.TryGetResource<RSIResource>(new ResPath(RsiPath), out var rsi))
             return;
@@ -173,7 +183,16 @@ public sealed partial class CEHoverBarOverlay : Overlay
 
         foreach (var (uid, entry) in _fades)
         {
-            if (uid != hovered)
+            if (!_entityManager.TryGetComponent<TransformComponent>(uid, out var xform) || xform.MapID != args.MapId)
+            {
+                _toRemove.Add(uid);
+                continue;
+            }
+
+            // A hidden target loses its linger: the bars fade out and only a new hover brings them back
+            if (!CanSee(uid))
+                entry.Linger = 0f;
+            else if (uid != hovered)
                 entry.Linger -= frameTime;
 
             var fadeTarget = entry.Linger > 0f ? 1f : 0f;
@@ -182,12 +201,6 @@ public sealed partial class CEHoverBarOverlay : Overlay
                 : MathF.Max(fadeTarget, entry.Alpha - fadeStep);
 
             if (entry.Alpha <= 0f && fadeTarget <= 0f)
-            {
-                _toRemove.Add(uid);
-                continue;
-            }
-
-            if (!_entityManager.TryGetComponent<TransformComponent>(uid, out var xform) || xform.MapID != args.MapId)
             {
                 _toRemove.Add(uid);
                 continue;
@@ -258,6 +271,26 @@ public sealed partial class CEHoverBarOverlay : Overlay
         var region = new UIBox2(_fill!.Width * from, 0f, _fill.Width * to, _fill.Height);
         handle.DrawTextureRectRegion(_fill, dest, region, color.WithAlpha(color.A * alpha));
         return to;
+    }
+
+    /// <summary>
+    /// Whether the local player may see bars of the target. Own bars and ghost viewers are never restricted.
+    /// </summary>
+    private bool CanSee(EntityUid target)
+    {
+        var viewer = _player.LocalEntity;
+        if (viewer == target || _entityManager.HasComponent<GhostComponent>(viewer))
+            return true;
+
+        if (_container.IsEntityOrParentInContainer(target))
+            return false;
+
+        if (_entityManager.TryGetComponent<SpriteComponent>(target, out var sprite) && !sprite.Visible)
+            return false;
+
+        // Same threshold as examine
+        return !_entityManager.TryGetComponent<InStealthComponent>(target, out var stealth)
+               || _stealth.GetVisibility(target, stealth) > stealth.Data.ExamineThreshold;
     }
 
     private void CollectBars(EntityUid target, FadeEntry entry)
