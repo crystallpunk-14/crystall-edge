@@ -77,7 +77,8 @@ public abstract partial class CESharedZLevelsSystem
     /// </summary>
     private void MarkBodiesDirty(EntityUid map, Vector2 worldPos)
     {
-        if (!_mapQuery.TryComp(map, out var mapComp))
+        // A map being torn down has already lost its broadphase, and nothing on it needs to fall.
+        if (TerminatingOrDeleted(map) || !_mapQuery.TryComp(map, out var mapComp))
             return;
 
         var aabb = Box2.CenteredAround(worldPos, Vector2.One);
