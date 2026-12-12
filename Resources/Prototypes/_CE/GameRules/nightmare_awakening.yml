@@ -44,5 +44,8 @@
         max: 1
       - role: Detective
         max: 1
+      - role: Cursed
+        weight: 0.3
+        max: 3
       - role: Civilian
         fallback: true

@@ -3,6 +3,5 @@
   name: ce-secret-role-name-cursed
   description: ce-secret-role-description-cursed
   icon: CESecretRoleIconCursed
-  setPreference: false
   skills:
   - MurkSoul
