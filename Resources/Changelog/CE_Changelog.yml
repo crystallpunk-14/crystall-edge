@@ -2361,3 +2361,17 @@
   id: 1187
   time: '2026-12-11T19:22:56.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/643
+- author: TheShuEd
+  changes:
+  - message: Added cursed secret role. Just have dark soul from roundstart.
+    type: Add
+  - message: You can now craft and build garlands, and they're fully integrated into
+      the game.
+    type: Add
+  - message: 'The Dark Soul skill now has a negative effect: if a player is critically
+      injured or dead, they begin to fade into the darkness, which makes their chances
+      of being saved from death much lower.'
+    type: Tweak
+  id: 1188
+  time: '2026-12-12T12:12:37.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/646
