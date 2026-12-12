@@ -2375,3 +2375,14 @@
   id: 1188
   time: '2026-12-12T12:12:37.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/646
+- author: TheShuEd
+  changes:
+  - message: Falling items still knock down whoever they land on, but no longer damage
+      them.
+    type: Tweak
+  - message: You can no longer see the health\mana\stamina bars of invisible or hidden
+      creatures.
+    type: Fix
+  id: 1189
+  time: '2026-12-12T19:51:02.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/647
