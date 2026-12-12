@@ -8,6 +8,8 @@ using Content.Shared._CE.ResourceManager;
 using Content.Shared._CE.Trade;
 using Content.Shared._CE.Trade.Components;
 using Content.Shared._CE.Trade.Rewards;
+using Content.Shared.Administration.Logs;
+using Content.Shared.Database;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -41,6 +43,7 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
 
     [Dependency] private EntityQuery<StackComponent> _stackQuery = default!;
     [Dependency] private EntityQuery<StorageComponent> _storageQuery = default!;
@@ -177,6 +180,12 @@ public sealed partial class CETradeSystem : CESharedTradeSystem
         var money = GetTotal(receivePrice, done) + change;
         if (money > 0)
             Deliver(_currency.GenerateMoney(money, _transform.ToCoordinates(mapCoords)).ToList(), user, mapCoords, coords);
+
+        var received = string.Join(", ", reward.Select(r => r.GetName(Proto)));
+        var taken = string.Join(", ", cost.Select(r => r.GetRequirementTitle(Proto)));
+        _adminLog.Add(LogType.StorePurchase,
+            LogImpact.Low,
+            $"{ToPrettyString(user):player} traded {done} time(s) with {ToPrettyString(source):entity}: paid {GetTotal(payPrice, done)} coins and [{taken}], received {GetTotal(receivePrice, done)} coins and [{received}]");
 
         var ev = new CETradeCompletedEvent(user, source, GetTotal(payPrice, done), GetTotal(receivePrice, done));
         RaiseLocalEvent(ref ev);

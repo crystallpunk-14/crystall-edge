@@ -10,6 +10,7 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Effects;
+using Content.Shared.Item;
 using Content.Shared.Stunnable;
 using Robust.Shared.Analyzers;
 using Robust.Shared.Configuration;
@@ -81,6 +82,10 @@ public sealed partial class CEZLevelDamageSystem : EntitySystem
 
         var victimDamageModifier = 1f;
         var victimStunModifier = 1f;
+
+        // Items knock down whoever they land on, but never hurt them
+        if (HasComp<ItemComponent>(ent))
+            otherDamage = 0;
 
         foreach (var victim in entitiesAround)
         {

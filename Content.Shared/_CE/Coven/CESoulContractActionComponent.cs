@@ -8,9 +8,9 @@ namespace Content.Shared._CE.Coven;
 
 /// <summary>
 /// An action that first writes a contract offering a spell, and then, while that contract exists,
-/// burns it to close the deal with whoever signed it.
+/// burns it to close the deal with whoever signed it. The action's use delay starts once the contract is gone.
 /// </summary>
-[RegisterComponent, AutoGenerateComponentPause]
+[RegisterComponent]
 public sealed partial class CESoulContractActionComponent : Component
 {
     [DataField(required: true)]
@@ -18,12 +18,6 @@ public sealed partial class CESoulContractActionComponent : Component
 
     [DataField(required: true)]
     public EntProtoId Contract;
-
-    /// <summary>
-    /// Time between two contracts, counted from the moment one is written. Closing the deal is not held back by it.
-    /// </summary>
-    [DataField]
-    public TimeSpan Cooldown = TimeSpan.FromMinutes(10);
 
     /// <summary>
     /// A signer must pass all of these to take part in the deal. The first one who does gets it.
@@ -66,7 +60,4 @@ public sealed partial class CESoulContractActionComponent : Component
 
     [DataField]
     public EntityUid? ActiveContract;
-
-    [DataField, AutoPausedField]
-    public TimeSpan NextContractTime = TimeSpan.Zero;
 }

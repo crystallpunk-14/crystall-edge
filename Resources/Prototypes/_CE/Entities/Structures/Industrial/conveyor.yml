@@ -17,7 +17,7 @@
   - type: Sprite
     sprite: _CE/Structures/Industrial/Conveyor/floor.rsi
     state: base
-    drawdepth: WallTops
+    drawdepth: HighFloorObjects
   - type: Physics
     bodyType: Static
   - type: PlaceableSurface

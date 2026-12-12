@@ -14,6 +14,7 @@
   components:
   - type: Action
     itemIconStyle: BigAction
+    useDelay: 600
   - type: Sprite
     sprite: _CE/Actions/soul_contract.rsi
     layers:
@@ -23,7 +24,6 @@
     event: !type:CESoulContractActionEvent
   - type: CESoulContractAction
     contract: CESoulContract
-    cooldown: 600
     spells:
     - PatronShadowStep
     - PatronShadowVeil

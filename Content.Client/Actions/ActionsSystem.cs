@@ -363,11 +363,6 @@ namespace Content.Client.Actions
             if (args.Handled)
                 return;
 
-            args.Handled = true;
-
-            if (args.Input.EntityUid is not { Valid: true } entity)
-                return;
-
             // let world target component handle it
             var (uid, comp) = ent;
             if (comp.Event is not {} ev)
@@ -375,6 +370,11 @@ namespace Content.Client.Actions
                 DebugTools.Assert(HasComp<WorldTargetActionComponent>(ent), $"Action {ToPrettyString(ent)} requires WorldTargetActionComponent for entity-world targeting");
                 return;
             }
+
+            args.Handled = true; // CrystallEdge: moved below the check above, this handler may run before the world target one
+
+            if (args.Input.EntityUid is not { Valid: true } entity)
+                return;
 
             var action = args.Action;
             var user = args.User;
