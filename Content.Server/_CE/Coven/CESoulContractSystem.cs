@@ -5,13 +5,11 @@ using Content.Shared._CE.EntityEffect;
 using Content.Shared._CE.Paper;
 using Content.Shared._CE.Skill;
 using Content.Shared.Actions;
-using Content.Shared.Actions.Events;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
 using Content.Shared.Paper;
 using Content.Shared.StationRecords;
 using Robust.Server.Audio;
-using Robust.Shared.Timing;
 
 namespace Content.Server._CE.Coven;
 
@@ -20,7 +18,6 @@ namespace Content.Server._CE.Coven;
 /// </summary>
 public sealed partial class CESoulContractSystem : EntitySystem
 {
-    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private CECrewManifestSystem _manifest = default!;
     [Dependency] private CEObjectiveSoulDealsConditionSystem _deals = default!;
@@ -38,33 +35,26 @@ public sealed partial class CESoulContractSystem : EntitySystem
         if (args.Handled || !TryComp<CESoulContractActionComponent>(args.Action, out var comp))
             return;
 
-        args.Handled = true;
-
+        // Only a closed deal counts as a use and starts the cooldown, merely opening the menu does not.
         if (comp.ActiveContract is { } contract && !TerminatingOrDeleted(contract))
         {
+            args.Handled = true;
             CloseDeal(args.Performer, (args.Action, comp), contract);
             return;
         }
 
-        if (_timing.CurTime >= comp.NextContractTime)
-            _choice.OpenChoice(args.Performer, args.Action, comp.Spells);
-    }
-
-    // Performing an action resets its cooldown after the handler, wiping the one set while closing a deal.
-    [SubscribeLocalEvent]
-    private void OnPerformed(Entity<CESoulContractActionComponent> ent, ref ActionPerformedEvent args)
-    {
-        if (ent.Comp.ActiveContract is null)
-            ShowCooldown(ent);
+        _choice.OpenChoice(args.Performer, args.Action, comp.Spells);
     }
 
     [SubscribeLocalEvent]
     private void OnSpellChosen(Entity<CESoulContractActionComponent> ent, ref CESpellChosenEvent args)
     {
         var comp = ent.Comp;
+        // The menu may have been left open since before the last deal.
         if (!comp.Spells.Contains(args.Spell) ||
             comp.ActiveContract is not null ||
-            _timing.CurTime < comp.NextContractTime)
+            _actions.GetAction(ent.Owner) is not { } action ||
+            _actions.IsCooldownActive(action.Comp))
         {
             return;
         }
@@ -78,7 +68,6 @@ public sealed partial class CESoulContractSystem : EntitySystem
         _hands.PickupOrDrop(args.User, paper);
 
         comp.ActiveContract = paper;
-        comp.NextContractTime = _timing.CurTime + comp.Cooldown;
         _metaData.SetEntityName(ent, Loc.GetString(comp.DealName));
         _metaData.SetEntityDescription(ent, Loc.GetString(comp.DealDescription));
         _actions.SetIcon(ent.Owner, comp.DealIcon);
@@ -101,6 +90,7 @@ public sealed partial class CESoulContractSystem : EntitySystem
         }
 
         ResetAction((action, comp));
+        _actions.StartUseDelay(action);
     }
 
     private void CloseDeal(EntityUid trader, Entity<CESoulContractActionComponent> action, EntityUid paper)
@@ -187,16 +177,5 @@ public sealed partial class CESoulContractSystem : EntitySystem
         }
 
         _actions.SetIcon(action.Owner, action.Comp.Icon);
-        ShowCooldown(action);
-    }
-
-    private void ShowCooldown(Entity<CESoulContractActionComponent> action)
-    {
-        if (action.Comp.NextContractTime <= _timing.CurTime)
-            return;
-
-        _actions.SetCooldown(action.Owner,
-            action.Comp.NextContractTime - action.Comp.Cooldown,
-            action.Comp.NextContractTime);
     }
 }
