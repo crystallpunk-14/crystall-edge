@@ -2,6 +2,8 @@ using System.Linq;
 using Content.Server._CE.Currency;
 using Content.Shared._CE.Trade;
 using Content.Shared._CE.Trade.Components;
+using Content.Shared.Administration.Logs;
+using Content.Shared.Database;
 using Content.Shared.Destructible;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -20,6 +22,7 @@ public sealed partial class CEShowcaseSystem : CESharedShowcaseSystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
 
     [Dependency] private EntityQuery<CEShowcaseDisplayComponent> _displayQuery = default!;
     [Dependency] private EntityQuery<CEShowcaseComponent> _showcaseQuery = default!;
@@ -82,6 +85,11 @@ public sealed partial class CEShowcaseSystem : CESharedShowcaseSystem
         Dirty(showcase, comp);
 
         Container.Remove(item, container, force: true);
+
+        // Logged before delivery: a stack may merge into the buyer's and stop existing.
+        _adminLog.Add(LogType.StorePurchase,
+            LogImpact.Low,
+            $"{ToPrettyString(user):player} bought {ToPrettyString(item):entity} for {price} coins from {ToPrettyString(showcase):entity}");
 
         _audio.PlayPvs(comp.TradeSound, showcase);
         var position = _transform.GetMapCoordinates(showcase);
