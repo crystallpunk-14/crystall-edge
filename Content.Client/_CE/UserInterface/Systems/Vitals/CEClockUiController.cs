@@ -6,6 +6,7 @@ using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Shared._CE.DayCycle;
 using JetBrains.Annotations;
 using Robust.Client.Player;
+using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
@@ -20,8 +21,8 @@ public sealed partial class CEClockUiController : UIController
 {
     [Dependency] private IPlayerManager _player = default!;
 
-    private CEDayCycleSystem? _dayCycle;
-    private CETimeSenseHudSystem? _timeSense;
+    [UISystemDependency] private readonly CEDayCycleSystem? _dayCycle = default;
+    [UISystemDependency] private readonly CETimeSenseHudSystem? _timeSense = default;
     private CEClockUI? _clock;
 
     private string? _tooltip;
@@ -92,10 +93,8 @@ public sealed partial class CEClockUiController : UIController
         if (_clock == null)
             return;
 
-        _dayCycle ??= EntityManager.System<CEDayCycleSystem>();
-        _timeSense ??= EntityManager.System<CETimeSenseHudSystem>();
-
-        if (!_timeSense.IsActive
+        if (_dayCycle == null
+            || _timeSense is not { IsActive: true }
             || _player.LocalEntity is not { } player
             || EntityManager.GetComponent<TransformComponent>(player).MapUid is not { } map
             || !_dayCycle.TryGetDayProgress(map, out var progress))

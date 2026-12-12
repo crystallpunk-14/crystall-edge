@@ -10,7 +10,7 @@
     anchored: true
   - type: Clickable
   - type: Sprite
-    drawdepth: ThickPipe
+    drawdepth: FloorObjects
     layers:
     - sprite: _CE/Effects/Footprints/feet.rsi
       state: human
@@ -41,7 +41,7 @@
     anchored: true
   - type: Clickable
   - type: Sprite
-    drawdepth: ThickPipe
+    drawdepth: FloorObjects
     layers:
     - sprite: _CE/Effects/Footprints/feet.rsi
       state: human
@@ -62,7 +62,7 @@
   description: Someone bled here. A lot.
   components:
   - type: Sprite
-    drawdepth: ThickPipe
+    drawdepth: FloorObjects
     layers:
     - sprite: _CE/Decals/blood.rsi
       state: splatter1

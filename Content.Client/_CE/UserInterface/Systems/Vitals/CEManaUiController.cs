@@ -1,11 +1,12 @@
 using Content.Client._CE.UserInterface.Screens;
 using Content.Client._CE.UserInterface.Systems.Vitals.Widgets;
+using Content.Client.Power.EntitySystems;
 using Content.Client.UserInterface.Screens;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Shared.Power.Components;
-using Content.Shared.Power.EntitySystems;
 using JetBrains.Annotations;
 using Robust.Client.Player;
+using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
@@ -17,7 +18,7 @@ public sealed partial class CEManaUiController : UIController
 {
     [Dependency] private IPlayerManager _player = default!;
 
-    private SharedBatterySystem? _battery;
+    [UISystemDependency] private readonly BatterySystem? _battery = default;
     private CEManaUI? _manaBar;
 
     public override void Initialize()
@@ -89,9 +90,7 @@ public sealed partial class CEManaUiController : UIController
 
     private void UpdateMana(EntityUid uid, BatteryComponent? container = null)
     {
-        _battery ??= EntityManager.System<SharedBatterySystem>();
-
-        if (_manaBar == null)
+        if (_manaBar == null || _battery == null)
             return;
 
         if (_player.LocalEntity is not { } local || uid != local)
