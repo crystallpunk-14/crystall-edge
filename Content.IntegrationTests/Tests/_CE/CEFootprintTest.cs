@@ -125,6 +125,9 @@ public sealed class CEFootprintTest
             puddleSystem.TrySpillAt(coords, new Solution(Water.Id, 5), out _, false);
         });
 
+        // Swallowed footprints are only queued for deletion.
+        await server.WaitRunTicks(1);
+
         await server.WaitAssertion(() =>
         {
             Assert.That(GetFootprints(entMan, map.Grid, tile), Is.Empty);
@@ -338,6 +341,9 @@ public sealed class CEFootprintTest
             entMan.EventBus.RaiseLocalEvent(rag, ev);
             Assert.That(ev.Handled);
         });
+
+        // Swallowed footprints are only queued for deletion.
+        await server.WaitRunTicks(1);
 
         await server.WaitAssertion(() =>
         {

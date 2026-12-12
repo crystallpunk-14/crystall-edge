@@ -44,7 +44,7 @@ public sealed partial class CEFootprintSystem
             return;
 
         var prints = new List<Entity<CEFootprintComponent>>(_tileFootprints);
-        var merged = DeleteFootprints(defer: true);
+        var merged = DeleteFootprints();
         if (merged.Volume > FixedPoint2.Zero)
             _puddle.TryAddSolution(ent, merged, sound: false, puddleComponent: ent.Comp);
 
@@ -135,28 +135,21 @@ public sealed partial class CEFootprintSystem
             return;
 
         // The puddle appearing must not take the prints a second time: they are queued for deletion first,
-        // and still exist to tell the puddle about themselves.
+        // and still exist until the end of the tick to tell the puddle about themselves.
         var prints = new List<Entity<CEFootprintComponent>>(_tileFootprints);
-        var merged = DeleteFootprints(defer: true);
+        var merged = DeleteFootprints();
         _puddle.TrySpillAt(tileCenter, merged, out var puddle, sound: false);
 
-        RaiseMerged(prints, puddle);
+        if (puddle.IsValid())
+            RaiseMerged(prints, puddle);
     }
 
-    /// <summary>
-    /// Tells the prints that went into the puddle about it, then deletes them.
-    /// </summary>
     private void RaiseMerged(List<Entity<CEFootprintComponent>> prints, EntityUid puddle)
     {
         foreach (var print in prints)
         {
-            if (puddle.IsValid())
-            {
-                var ev = new CEFootprintMergedEvent(puddle);
-                RaiseLocalEvent(print, ref ev);
-            }
-
-            Del(print);
+            var ev = new CEFootprintMergedEvent(puddle);
+            RaiseLocalEvent(print, ref ev);
         }
     }
 
@@ -178,10 +171,9 @@ public sealed partial class CEFootprintSystem
     }
 
     /// <summary>
-    /// Deletes everything in <see cref="_tileFootprints"/> and returns their reagents. A deferred deletion only queues
-    /// them, so they stay readable but are skipped by the next collection; the caller deletes them.
+    /// Queues everything in <see cref="_tileFootprints"/> for deletion and returns their reagents.
     /// </summary>
-    private Solution DeleteFootprints(bool defer = false)
+    private Solution DeleteFootprints()
     {
         var merged = new Solution();
         foreach (var footprint in _tileFootprints)
@@ -189,10 +181,7 @@ public sealed partial class CEFootprintSystem
             if (_solution.TryGetSolution(footprint.Owner, footprint.Comp.SolutionName, out _, out var solution))
                 merged.AddSolution(solution, _proto);
 
-            if (defer)
-                QueueDel(footprint);
-            else
-                Del(footprint);
+            QueueDel(footprint);
         }
 
         _tileFootprints.Clear();
