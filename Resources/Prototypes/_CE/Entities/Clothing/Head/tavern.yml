@@ -4,6 +4,10 @@
   name: bartender's beret
   description: A neat beret worn by tavern bartenders.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersGreen
   - type: Sprite
     sprite: _CE/Clothing/Head/Tavern/bartender_beret.rsi
   - type: Clothing
@@ -15,6 +19,10 @@
   name: chef's beret
   description: A soft beret that keeps hair out of the soup.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersWhite
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Head/Tavern/chef_beret.rsi
   - type: Clothing
@@ -26,6 +34,10 @@
   name: chef's hat
   description: A tall white hat. The taller it is, the better the cook, or so they say.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersWhite
   - type: Sprite
     sprite: _CE/Clothing/Head/Tavern/chef_hat1.rsi
   - type: Clothing
@@ -37,6 +49,10 @@
   name: chef's cap
   description: A practical kitchen cap worn by tavern cooks.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersWhite
   - type: Sprite
     sprite: _CE/Clothing/Head/Tavern/chef_hat2.rsi
   - type: Clothing
@@ -48,6 +64,10 @@
   name: tavernmaster's bowler
   description: No! That's not a leprechaun!
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersGreen
   - type: Sprite
     sprite: _CE/Clothing/Head/Tavern/tavernmaster.rsi
   - type: Clothing

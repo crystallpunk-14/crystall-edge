@@ -4,6 +4,9 @@
   name: sheriff's helmet
   description: A sturdy helmet worn by the sheriff for protection in dangerous situations.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Head/Sheriff/Helmets/basic.rsi
   - type: Clothing
@@ -15,6 +18,9 @@
   name: sheriff's corinthian helmet
   description: An ornate corinthian-style helmet worn by the sheriff. Its classical design commands respect and authority.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Head/Sheriff/Helmets/corinthian.rsi
   - type: Clothing
@@ -31,6 +37,9 @@
   name: brass insulator
   description: A simple but effective magical energy insulator for the head. Not the most robust protection, but it works great for shielding against excess magical energy.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersRed
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/brass_insulator.rsi
   - type: Clothing

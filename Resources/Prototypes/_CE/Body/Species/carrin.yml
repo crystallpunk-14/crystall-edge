@@ -220,6 +220,11 @@
   id: CEMobCarrin
   name: Mr. Birb
   components:
+  - type: CETraceAuthor
+    marks:
+    - RaceFeathers
+    bareFootMarks:
+    - FeetBird
   - type: CEFootprintOwner
     footSprite:
       sprite: _CE/Effects/Footprints/feet.rsi

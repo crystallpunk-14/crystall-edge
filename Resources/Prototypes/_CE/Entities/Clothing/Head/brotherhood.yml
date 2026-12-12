@@ -4,6 +4,9 @@
   name: black hat with green band
   description: A wide-brimmed black hat with a green band. Good for keeping your eyes in the shade.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Head/Brotherhood/hat.rsi
   - type: Clothing
@@ -16,6 +19,9 @@
   description: A deep black hood attached to a robe.
   categories: [ HideSpawnMenu ]
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Head/Brotherhood/hood.rsi
   - type: Clothing

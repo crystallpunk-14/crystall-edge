@@ -83,6 +83,11 @@
   id: CEMobSkeleton
   name: Mr. Skeleton
   components:
+  - type: CETraceAuthor
+    marks:
+    - RaceSkeleton
+    bareFootMarks:
+    - FeetBare
   - type: Icon
     sprite: _CE/Mobs/Species/Skeleton/parts.rsi
     state: full

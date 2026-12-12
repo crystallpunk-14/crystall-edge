@@ -4,6 +4,9 @@
   name: black shirt
   description: A classic black shirt suitable for any occasion.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/black.rsi
   - type: Clothing
@@ -15,6 +18,9 @@
   name: blue shirt
   description: A comfortable blue shirt perfect for casual wear.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/blue.rsi
   - type: Clothing
@@ -26,6 +32,9 @@
   name: blue shirt with collar
   description: A professional blue shirt featuring a distinctive collar design.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/blue_collar.rsi
   - type: Clothing
@@ -37,6 +46,9 @@
   name: blue and green shirt
   description: A vibrant shirt combining blue and green colors in an attractive pattern.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/blue_green.rsi
   - type: Clothing
@@ -48,6 +60,10 @@
   name: gray shirt
   description: A neutral gray shirt that goes well with anything.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/gray.rsi
   - type: Clothing
@@ -59,6 +75,9 @@
   name: green and yellow shirt
   description: A lively shirt featuring green and yellow colors.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/green_yellow.rsi
   - type: Clothing
@@ -70,6 +89,10 @@
   name: jester's attire
   description: A colorful and whimsical shirt worn by jesters and entertainers.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersRed
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Bard/jesters_attire.rsi
   - type: Clothing
@@ -81,6 +104,9 @@
   name: mercenary shirt
   description: A rugged shirt worn by freelance mercenaries and soldiers of fortune.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Bard/mercenary.rsi
   - type: Clothing
@@ -92,6 +118,9 @@
   name: open blue shirt
   description: A casual blue shirt with an open style for relaxed wear.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/open_blue.rsi
   - type: Clothing
@@ -103,6 +132,9 @@
   name: open red shirt
   description: A bold red shirt with an open design for a confident look.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersRed
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/open_red.rsi
   - type: Clothing
@@ -114,6 +146,9 @@
   name: open yellow shirt
   description: A bright yellow shirt with an open style for a cheerful appearance.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/open_yellow.rsi
   - type: Clothing
@@ -125,6 +160,10 @@
   name: purple shirt
   description: An elegant purple shirt that stands out in any crowd.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersPurple
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/purple.rsi
   - type: Clothing
@@ -136,6 +175,9 @@
   name: red shirt
   description: A striking red shirt that makes a bold statement.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersRed
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/red.rsi
   - type: Clothing
@@ -147,6 +189,10 @@
   name: white shirt
   description: A clean and classic white shirt suitable for formal occasions.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersWhite
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/white.rsi
   - type: Clothing
@@ -158,6 +204,10 @@
   name: white and brown shirt
   description: A sophisticated shirt combining white and brown earth tones.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/white_brown.rsi
   - type: Clothing
@@ -169,6 +219,9 @@
   name: white shirt with collar
   description: A professional white shirt featuring a prominent collar design.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/white_collar.rsi
   - type: Clothing
@@ -180,6 +233,9 @@
   name: yellow shirt
   description: A bright and cheerful yellow shirt that radiates positivity.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/yellow.rsi
   - type: Clothing
@@ -191,6 +247,9 @@
   name: yellow shirt with collar
   description: A vibrant yellow shirt featuring an elegant collar design.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/yellow_collar.rsi
   - type: Clothing
@@ -202,6 +261,9 @@
   name: sheriff's shirt
   description: The shirt worn by the sheriff, in a single, strict style.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Sheriff/shirt.rsi
   - type: Clothing
@@ -213,6 +275,10 @@
   name: merchant's shirt
   description: Mysterious merchants, who had not been seen for hundreds of years, wore exactly this type of clothing.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Generic/Shirt/merchant.rsi
   - type: Clothing
@@ -224,6 +290,9 @@
   name: engineering jacket
   description: A durable engineering jacket designed for practical use in technical environments.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Engineering/jacket.rsi
   - type: Clothing
@@ -235,6 +304,9 @@
   name: engineering shirt
   description: A durable engineering shirt designed for practical use in technical environments.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Engineering/shirt.rsi
   - type: Clothing
@@ -246,6 +318,9 @@
   name: Coven robe
   description: A long Coven robe.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Coven/robe.rsi
   - type: Clothing
@@ -257,6 +332,9 @@
   name: Coven robe
   description: A long Coven robe.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Coven/robe2.rsi
   - type: Clothing
@@ -268,6 +346,9 @@
   name: white medical shirt
   description: A plain white shirt, easy to keep clean.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Hospital/shirt_white.rsi
   - type: Clothing
@@ -279,6 +360,9 @@
   name: green collar shirt
   description: A green shirt with a high collar.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersTeal
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Hospital/shirt_green_collar.rsi
   - type: Clothing
@@ -290,6 +374,9 @@
   name: open teal shirt
   description: A teal shirt with an open collar.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersTeal
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Hospital/shirt_open_teal.rsi
   - type: Clothing
@@ -301,6 +388,10 @@
   name: open green shirt
   description: A green shirt with an open collar.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
+    - ClothFibersTeal
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Hospital/shirt_open_green.rsi
   - type: Clothing
@@ -312,6 +403,9 @@
   name: white and teal shirt
   description: A white shirt with teal trim.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Shirt/Hospital/shirt_white_teal.rsi
   - type: Clothing

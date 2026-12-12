@@ -45,6 +45,10 @@
   breakOnDamage: 1
   events:
     0:
+    - !type:CELeaveTrace
+      effectTarget: User
+      trace: DarkMagic
+      lifetime: 300
     - !type:SpawnEntity
       effectTarget: User
       spawns:
@@ -93,6 +97,10 @@
   lockRotation: false
   events:
     0:
+    - !type:CELeaveTrace
+      effectTarget: User
+      trace: DarkMagic
+      lifetime: 180
     - !type:ApplyStatusEffect
       effectTarget: User
       statusEffect: CEStatusEffectPatronShadowVeil
@@ -145,6 +153,10 @@
   lockRotation: true
   events:
     0:
+    - !type:CELeaveTrace
+      effectTarget: User
+      trace: DarkMagic
+      lifetime: 300
     - !type:SpawnEntity
       reparent: true
       effectTarget: User

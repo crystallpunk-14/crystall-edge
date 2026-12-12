@@ -23,8 +23,9 @@ public sealed partial class CEFootprintSystem
     /// <summary>
     /// Leaves a temporary print on soft tiles (snow, sand) with <see cref="ContentTileDefinition.CEFootprintColor"/>.
     /// </summary>
-    private void LeaveTilePrint(CEFootprintOwnerComponent owner,
+    private void LeaveTilePrint(Entity<CEFootprintOwnerComponent> ent,
         Carrier carrier,
+        bool lying,
         Entity<MapGridComponent> grid,
         Vector2i tile,
         Vector2 position,
@@ -37,9 +38,12 @@ public sealed partial class CEFootprintSystem
         // Collect the old ones before spawning, so the new print is never the one removed.
         CollectTilePrints(grid, tile);
 
-        if (!TrySpawnPrint(owner.TileFootprintProto, carrier.Sprite, color, grid, tile, position, rotation, out var print, out _)
+        if (!TrySpawnPrint(ent.Comp.TileFootprintProto, carrier.Sprite, color, grid, tile, position, rotation, out var print, out _)
             || !_tilePrintQuery.TryComp(print, out var tilePrint))
             return;
+
+        var leftEv = new CEFootprintLeftEvent(print.Value, lying);
+        RaiseLocalEvent(ent, ref leftEv);
 
         // Remove the oldest prints over the limit: the ones with the least lifetime left.
         var excess = _tilePrints.Count + 1 - tilePrint.MaxPerTile;

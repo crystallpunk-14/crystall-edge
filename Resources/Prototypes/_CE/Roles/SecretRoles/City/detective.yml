@@ -8,6 +8,7 @@
     achievement: RoundsFinishedAlive2
   skills:
   - DeductionBoard
+  - TraceSense
   objectives: !type:EntSelector
     id: CEObjectiveUntangleIntrigue
 

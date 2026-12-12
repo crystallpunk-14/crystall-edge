@@ -52,5 +52,9 @@
       - CEShadowStepEffect
     - !type:Uncuff
       effectTarget: User
+    - !type:CELeaveTrace
+      effectTarget: User
+      trace: DarkMagic
+      lifetime: 1800
     - !type:CEPolymorph
       polymorphPrototype: CEWerewolfPolymorph

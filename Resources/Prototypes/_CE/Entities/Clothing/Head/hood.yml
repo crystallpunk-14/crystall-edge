@@ -5,6 +5,9 @@
   description: The hood of the Coven mantle. You can't make out the face.
   categories: [ HideSpawnMenu ]
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Head/Coven/hood.rsi
   - type: Clothing

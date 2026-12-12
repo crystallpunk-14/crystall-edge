@@ -1,0 +1,89 @@
+# The invisible carrier lying on a floor tile. Holds the records of every kind left on the tile, and is seen by the trace sense only.
+- type: entity
+  id: CETraceTile
+  name: trace
+  description: ""
+  categories: [ ForkFiltered, HideSpawnMenu ]
+  save: false
+  components:
+  - type: Visibility
+    layer: 32 # VisibilityFlags.CETrace
+  - type: Transform
+    anchored: true
+  - type: Clickable
+    bounds:
+      all: "-0.3,-0.3,0.3,0.3"
+  - type: Sprite
+    sprite: _CE/Effects/Traces/star.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: star
+  - type: CETrace
+    deleteWhenEmpty: true
+  - type: CETraceMarker
+
+# Visible stains carry these records inside.
+- type: traceKind
+  id: Footsteps
+  what: ce-trace-footsteps
+  categories: [ Race, Feet ]
+
+- type: traceKind
+  id: Drag
+  what: ce-trace-drag
+  categories: [ Race, Clothes ]
+
+- type: traceKind
+  id: Blood
+  what: ce-trace-blood
+  categories: [ Race, Clothes ]
+
+# Violence
+- type: traceKind
+  id: Struggle
+  what: ce-trace-struggle
+  categories: [ Race, Feet, Clothes ]
+  lifetime: 900
+
+- type: traceKind
+  id: Death
+  what: ce-trace-death
+  categories: [ Race ]
+
+- type: traceKind
+  id: BloodyWeapon
+  what: ce-trace-bloody-weapon
+  categories: [ Race, Clothes ]
+  lifetime: 1200
+
+# Ranged violence
+- type: traceKind
+  id: Shot
+  what: ce-trace-shot
+  categories: [ Race, Clothes ]
+
+# Burglary
+- type: traceKind
+  id: Lockpicked
+  what: ce-trace-lockpicked
+  categories: [ Race, Clothes ]
+  lifetime: 1800
+
+# Farming
+- type: traceKind
+  id: Harvested
+  what: ce-trace-harvested
+  categories: [ Race, Clothes ]
+  lifetime: 1200
+
+# Dark magic: every source gives its own lifetime
+- type: traceKind
+  id: DarkMagic
+  what: ce-trace-dark-magic
+  categories: [ Race, Clothes ]
+  lifetime: 1000
+
+- type: traceKind
+  id: BlackCracks
+  what: ce-trace-black-cracks
+  lifetime: 1800

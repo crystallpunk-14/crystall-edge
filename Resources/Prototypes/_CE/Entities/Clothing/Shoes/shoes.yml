@@ -26,6 +26,9 @@
   name: sandals
   description: Sandals made of rough leather and metal fastenings
   components:
+  - type: CETraceClothing
+    marks:
+    - FeetSandal
   - type: Sprite
     sprite: _CE/Clothing/Shoes/Generic/sandals.rsi
   - type: Clothing
@@ -43,6 +46,9 @@
   name: long leather boots
   description: the perfect tool for kicking left and right
   components:
+  - type: CETraceClothing
+    marks:
+    - FeetBoot
   - type: Sprite
     sprite: _CE/Clothing/Shoes/Generic/long_leather_boots.rsi
   - type: Clothing
@@ -93,6 +99,9 @@
   name: heels
   description: Elegant high-heeled shoes.
   components:
+  - type: CETraceClothing
+    marks:
+    - FeetHeel
   - type: Sprite
     sprite: _CE/Clothing/Shoes/Generic/heels.rsi
   - type: Clothing

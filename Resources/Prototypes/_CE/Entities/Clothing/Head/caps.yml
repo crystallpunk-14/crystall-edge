@@ -4,6 +4,9 @@
   name: sheriff's cap
   description: Standard issue cap worn by the sheriff.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlue
   - type: Sprite
     sprite: _CE/Clothing/Head/Sheriff/cap.rsi
   - type: Clothing
@@ -15,6 +18,9 @@
   name: orderly's cap
   description: A neat cap worn by hospital orderlies.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Head/Hospital/orderly_cap.rsi
   - type: Clothing

@@ -13,6 +13,7 @@ namespace Content.Shared.Eye
         Admin = 1 << 3, // Reserved for admins in stealth mode and admin tools.
         //CE zone
         CEMagicVision = 1 << 4, //CrystallEdge: entities only visible with thaumaturgical/magic vision
+        CETrace = 1 << 5, //CrystallEdge: traces, only visible with the trace sense
         //CE zone end
     }
 }

@@ -4,6 +4,9 @@
   name: amanita helmet
   description: A peculiar helmet shaped like an amanita mushroom.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersRed
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/amanita_helmet.rsi
   - type: Clothing
@@ -18,6 +21,9 @@
   name: bowler hat
   description: A classic bowler hat that exudes sophistication and old-world charm.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/bowler_hat.rsi
   - type: Clothing
@@ -29,6 +35,9 @@
   name: golden bowler hat
   description: An exquisite golden bowler hat that speaks of wealth and prestige. A symbol of high society.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/bowler_golden_hat.rsi
   - type: Clothing
@@ -40,6 +49,10 @@
   name: christmas hat
   description: A festive holiday hat that brings joy and Christmas spirit wherever you go.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersWhite
   - type: Sprite
     sprite: _CE/Clothing/Head/Townfolk/christmas_hat.rsi
   - type: Clothing
@@ -51,6 +64,10 @@
   name: jester's cap
   description: A colorful and whimsical jester's cap complete with bells. Perfect for entertaining crowds or confusing enemies.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersRed
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Head/Bard/jesters_cap.rsi
   - type: Clothing
@@ -62,6 +79,10 @@
   name: kasa hat
   description: A traditional wide-brimmed straw hat that provides excellent protection from sun and rain.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersYellow
+    - ClothFibersBrown
   - type: Sprite
     sprite: _CE/Clothing/Head/Townfolk/kasa_hat.rsi
   - type: Clothing
@@ -76,6 +97,9 @@
   name: straw hat
   description: A simple but practical straw hat perfect for working outdoors or casual wear.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersYellow
   - type: Sprite
     sprite: _CE/Clothing/Head/Townfolk/straw_hat.rsi
   - type: Clothing
@@ -90,6 +114,10 @@
   name: wreath
   description: A decorative wreath that can be worn as a crown. Made from woven branches and leaves.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersYellow
+    - ClothFibersRed
   - type: Sprite
     sprite: _CE/Clothing/Head/Townfolk/wreath.rsi
   - type: Clothing
@@ -101,6 +129,9 @@
   name: leather bowler hat
   description: It looks sturdy enough to withstand a couple of stone falls on the forehead. But that's not certain.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Head/Engineering/bowler_leather_hat.rsi
   - type: Clothing
@@ -118,6 +149,10 @@
   name: nurse's cap
   description: A starched white cap worn by the head of the hospital.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
+    - ClothFibersWhite
   - type: Sprite
     sprite: _CE/Clothing/Head/Hospital/nurse_hat.rsi
   - type: Clothing
@@ -129,6 +164,9 @@
   name: head mirror
   description: A concave mirror strapped to the forehead to focus light on whatever the physician is examining.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersTeal
   - type: Sprite
     sprite: _CE/Clothing/Head/Hospital/mirror_hat.rsi
   - type: Clothing

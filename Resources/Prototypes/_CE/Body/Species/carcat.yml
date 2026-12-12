@@ -238,6 +238,11 @@
   id: CEMobCarcat
   name: Mr. Cat
   components:
+  - type: CETraceAuthor
+    marks:
+    - RaceFur
+    bareFootMarks:
+    - FeetPaw
   - type: CEFootprintOwner
     footSprite:
       sprite: _CE/Effects/Footprints/feet.rsi

@@ -105,7 +105,12 @@ public abstract partial class CESharedFarmingSystem
         HarvestWhole(ent, plant);
 
         if (_net.IsServer)
+        {
+            var harvestedEv = new CEPlantHarvestedEvent(args.User);
+            RaiseLocalEvent(ent, ref harvestedEv);
+
             QueueDel(ent);
+        }
     }
 
     /// <summary>
@@ -120,3 +125,9 @@ public abstract partial class CESharedFarmingSystem
         }
     }
 }
+
+/// <summary>
+/// Raised on a plant that was harvested whole, just before it is deleted.
+/// </summary>
+[ByRefEvent]
+public readonly record struct CEPlantHarvestedEvent(EntityUid User);

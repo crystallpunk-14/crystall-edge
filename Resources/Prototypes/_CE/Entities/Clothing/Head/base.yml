@@ -4,6 +4,9 @@
   id: CEClothingHeadBase
   categories: [ ForkFiltered ]
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibers
   - type: Clothing
     equipDelay: 0.3
     unequipDelay: 0.3

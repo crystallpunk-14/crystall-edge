@@ -5,6 +5,9 @@
   name: alchemist's raincoat
   description: A protective raincoat used by alchemists to shield reagents from the weather.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/Raincoat/alchemist.rsi
   - type: Clothing
@@ -17,6 +20,9 @@
   name: green raincoat
   description: A waterproof green raincoat for everyday use.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/Raincoat/green.rsi
   - type: Clothing
@@ -29,6 +35,9 @@
   name: sheriff's raincoat
   description: A reinforced raincoat issued to the sheriff for weather protection while on duty.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersBlack
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Sheriff/raincoat.rsi
   - type: Clothing
@@ -41,6 +50,9 @@
   name: white raincoat
   description: A crisp white raincoat commonly used by professionals requiring a clean appearance.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Cloak/Generic/Raincoat/white.rsi
   - type: Clothing

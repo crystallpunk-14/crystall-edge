@@ -38,6 +38,7 @@ public sealed partial class CEFootprintSystem : EntitySystem
     /// </summary>
     private const float MaxStepLength = 2f;
 
+
     [SubscribeLocalEvent]
     private void OnMove(Entity<CEFootprintOwnerComponent> ent, ref MoveEvent args)
     {
@@ -102,10 +103,10 @@ public sealed partial class CEFootprintSystem : EntitySystem
             : _transform.GetWorldRotation(xform) - _transform.GetWorldRotation(gridUid);
 
         // Reagent prints take priority, soft tiles only get a print from clean feet.
-        if (LeavePrint(ent.Comp, carrier.Value, lying, (gridUid, grid), tile, newPos, rotation))
+        if (LeavePrint(ent, carrier.Value, lying, (gridUid, grid), tile, newPos, rotation))
             return;
 
-        LeaveTilePrint(ent.Comp, carrier.Value, (gridUid, grid), tile, newPos, rotation);
+        LeaveTilePrint(ent, carrier.Value, lying, (gridUid, grid), tile, newPos, rotation);
     }
 
     /// <summary>

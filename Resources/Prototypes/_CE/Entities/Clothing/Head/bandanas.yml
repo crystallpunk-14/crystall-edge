@@ -4,6 +4,9 @@
   name: alchemist's bandana
   description: Hides your hair from chemical fumes
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothFibersGray
   - type: Sprite
     sprite: _CE/Clothing/Head/Generic/bandana_alchemist.rsi
   - type: Clothing

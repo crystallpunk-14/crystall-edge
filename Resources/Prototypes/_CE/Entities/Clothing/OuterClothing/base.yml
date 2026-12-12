@@ -5,6 +5,9 @@
   categories: [ ForkFiltered ]
   description: Armor or something important to wear.
   components:
+  - type: CETraceClothing
+    marks:
+    - ClothLeather
   - type: Clothing
     equipDelay: 2.5
     unequipDelay: 1.5

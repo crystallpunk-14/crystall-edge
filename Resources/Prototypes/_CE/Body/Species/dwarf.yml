@@ -103,6 +103,11 @@
   id: CEMobDwarf
   name: Mr. Dwarf
   components:
+  - type: CETraceAuthor
+    marks:
+    - RaceShort
+    bareFootMarks:
+    - FeetBare
   - type: Icon
     sprite: _CE/Mobs/Species/Dwarf/parts.rsi
     state: full

@@ -1,0 +1,23 @@
+light_mode unshaded;
+
+uniform highp float outline_width; // in sprite pixels
+uniform highp vec4 outline_color;
+
+void fragment() {
+	highp vec2 ps = TEXTURE_PIXEL_SIZE * outline_width;
+	highp float own = texture2D(TEXTURE, UV).a;
+	highp float maxa = own;
+
+	// Eight neighbours around the pixel; only alpha is queried.
+	maxa = max(maxa, texture2D(TEXTURE, UV + vec2(0.0, -1.0) * ps).a);
+	maxa = max(maxa, texture2D(TEXTURE, UV + vec2(0.0, 1.0) * ps).a);
+	maxa = max(maxa, texture2D(TEXTURE, UV + vec2(-1.0, 0.0) * ps).a);
+	maxa = max(maxa, texture2D(TEXTURE, UV + vec2(1.0, 0.0) * ps).a);
+	maxa = max(maxa, texture2D(TEXTURE, UV + vec2(-1.0, -1.0) * ps).a);
+	maxa = max(maxa, texture2D(TEXTURE, UV + vec2(1.0, -1.0) * ps).a);
+	maxa = max(maxa, texture2D(TEXTURE, UV + vec2(-1.0, 1.0) * ps).a);
+	maxa = max(maxa, texture2D(TEXTURE, UV + vec2(1.0, 1.0) * ps).a);
+
+	highp float ring = max(maxa - own, 0.0) * outline_color.a;
+	COLOR = vec4(outline_color.rgb * ring, ring);
+}

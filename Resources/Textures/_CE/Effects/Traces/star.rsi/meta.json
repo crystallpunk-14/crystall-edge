@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "Created by TheShuEd",
+  "size": {
+    "x": 17,
+    "y": 17
+  },
+  "states": [
+    {
+      "name": "star"
+    }
+  ]
+}

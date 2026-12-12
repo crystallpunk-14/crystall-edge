@@ -131,6 +131,8 @@ public sealed partial class CEFootprintSystem
         if (TryGetPuddle(gridEnt, tile, out var puddle))
         {
             _puddle.TryAddSolution(puddle.Value, taken, sound: false);
+            var puddleEv = new CEBloodStainedEvent(puddle.Value);
+            RaiseLocalEvent(bleeder, ref puddleEv);
             return true;
         }
 
@@ -146,6 +148,8 @@ public sealed partial class CEFootprintSystem
         }
 
         _solution.ForceAddSolution(printEnt.Value, taken);
+        var printEv = new CEBloodStainedEvent(print.Value);
+        RaiseLocalEvent(bleeder, ref printEv);
         TryMergeIntoPuddle(gridEnt, tile, tileCenter, print.Value.Comp.MaxTileVolume);
         return true;
     }

@@ -43,9 +43,12 @@ public sealed partial class CEFootprintSystem
         if (!CollectFootprints((gridUid, grid), tile))
             return;
 
+        var prints = new List<Entity<CEFootprintComponent>>(_tileFootprints);
         var merged = DeleteFootprints();
         if (merged.Volume > FixedPoint2.Zero)
             _puddle.TryAddSolution(ent, merged, sound: false, puddleComponent: ent.Comp);
+
+        RaiseMerged(prints, ent);
     }
 
     private void PickUp(Carrier carrier, FixedPoint2 pickupVolume, Entity<PuddleComponent> puddle)
@@ -69,7 +72,7 @@ public sealed partial class CEFootprintSystem
     /// Leaves a print from the carried reagents.
     /// </summary>
     /// <returns>False if nothing was carried, so no print was left.</returns>
-    private bool LeavePrint(CEFootprintOwnerComponent owner,
+    private bool LeavePrint(Entity<CEFootprintOwnerComponent> ent,
         Carrier carrier,
         bool lying,
         Entity<MapGridComponent> grid,
@@ -77,6 +80,7 @@ public sealed partial class CEFootprintSystem
         Vector2 position,
         Angle rotation)
     {
+        var owner = ent.Comp;
         var minPrint = lying ? owner.MinBodyprintVolume : owner.MinFootprintVolume;
         var maxPrint = lying ? owner.MaxBodyprintVolume : owner.MaxFootprintVolume;
 
@@ -108,6 +112,9 @@ public sealed partial class CEFootprintSystem
 
         _solution.ForceAddSolution(printEnt.Value, printSolution);
 
+        var leftEv = new CEFootprintLeftEvent(print.Value, lying);
+        RaiseLocalEvent(ent, ref leftEv);
+
         TryMergeIntoPuddle(grid, tile, tileCenter, print.Value.Comp.MaxTileVolume);
         return true;
     }
@@ -127,8 +134,23 @@ public sealed partial class CEFootprintSystem
         if (total < maxTileVolume)
             return;
 
+        // The puddle appearing must not take the prints a second time: they are queued for deletion first,
+        // and still exist until the end of the tick to tell the puddle about themselves.
+        var prints = new List<Entity<CEFootprintComponent>>(_tileFootprints);
         var merged = DeleteFootprints();
-        _puddle.TrySpillAt(tileCenter, merged, out _, sound: false);
+        _puddle.TrySpillAt(tileCenter, merged, out var puddle, sound: false);
+
+        if (puddle.IsValid())
+            RaiseMerged(prints, puddle);
+    }
+
+    private void RaiseMerged(List<Entity<CEFootprintComponent>> prints, EntityUid puddle)
+    {
+        foreach (var print in prints)
+        {
+            var ev = new CEFootprintMergedEvent(puddle);
+            RaiseLocalEvent(print, ref ev);
+        }
     }
 
     /// <summary>
@@ -141,7 +163,7 @@ public sealed partial class CEFootprintSystem
         var anchored = _map.GetAnchoredEntitiesEnumerator(grid, grid, tile);
         while (anchored.MoveNext(out var uid))
         {
-            if (_footprintQuery.TryComp(uid, out var footprint))
+            if (_footprintQuery.TryComp(uid, out var footprint) && !EntityManager.IsQueuedForDeletion(uid.Value))
                 _tileFootprints.Add((uid.Value, footprint));
         }
 
@@ -149,7 +171,7 @@ public sealed partial class CEFootprintSystem
     }
 
     /// <summary>
-    /// Deletes everything in <see cref="_tileFootprints"/> and returns their reagents.
+    /// Queues everything in <see cref="_tileFootprints"/> for deletion and returns their reagents.
     /// </summary>
     private Solution DeleteFootprints()
     {
@@ -159,7 +181,7 @@ public sealed partial class CEFootprintSystem
             if (_solution.TryGetSolution(footprint.Owner, footprint.Comp.SolutionName, out _, out var solution))
                 merged.AddSolution(solution, _proto);
 
-            Del(footprint);
+            QueueDel(footprint);
         }
 
         _tileFootprints.Clear();

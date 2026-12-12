@@ -502,7 +502,14 @@ public sealed partial class BloodstreamSystem : EntitySystem
 
         if (tempSolution.Volume > ent.Comp.BleedPuddleThreshold)
         {
-            _puddle.TrySpillAt(ent.Owner, tempSolution, out _, sound: false);
+            // CrystallEdge: the puddle remembers whose blood it is (detective traces)
+            _puddle.TrySpillAt(ent.Owner, tempSolution, out var spilled, sound: false);
+            if (spilled.IsValid())
+            {
+                var spilledEv = new CEBloodSpilledEvent(spilled);
+                RaiseLocalEvent(ent.Owner, ref spilledEv);
+            }
+            // CrystallEdge end
 
             tempSolution.RemoveAllSolution();
         }
@@ -561,7 +568,14 @@ public sealed partial class BloodstreamSystem : EntitySystem
             _solutionContainer.RemoveAllSolution(ent.Comp.TemporarySolution.Value);
         }
 
-        _puddle.TrySpillAt(ent, tempSol, out _);
+        // CrystallEdge: the puddle remembers whose blood it is (detective traces)
+        _puddle.TrySpillAt(ent, tempSol, out var spilled);
+        if (spilled.IsValid())
+        {
+            var spilledEv = new CEBloodSpilledEvent(spilled);
+            RaiseLocalEvent(ent.Owner, ref spilledEv);
+        }
+        // CrystallEdge end
     }
 
     /// <summary>
@@ -674,3 +688,8 @@ public sealed partial class BloodstreamSystem : EntitySystem
         _metabolizer.UpdateMetabolicMultiplier(target);
     }
 }
+
+// CrystallEdge: raised on a bleeding body when its blood has been spilled into a puddle (detective traces)
+[ByRefEvent]
+public readonly record struct CEBloodSpilledEvent(EntityUid Puddle);
+// CrystallEdge end
