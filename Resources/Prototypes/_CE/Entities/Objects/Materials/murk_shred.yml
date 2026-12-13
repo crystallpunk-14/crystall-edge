@@ -1,0 +1,25 @@
+- type: entity
+  id: CEMurkShred
+  parent: BaseItem
+  name: murk shred
+  description: A cold, restless scrap torn from a creature of darkness. It can be ground into liquid murk.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _CE/Objects/Materials/stone_heart.rsi
+    layers:
+    - state: base
+      color: "#3a2152"
+  - type: StaticPrice
+    price: 10
+  - type: Solution
+    id: shred
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: CELiquidMurk
+        Quantity: 5
+  - type: Extractable
+    grindableSolutionName: shred

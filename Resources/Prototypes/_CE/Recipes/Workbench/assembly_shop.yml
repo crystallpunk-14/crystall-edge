@@ -1475,3 +1475,22 @@
     count: 1
   result: CEVialAlchemyBomb
   resultCount: 1
+
+- type: workbenchRecipe
+  id: MachineCoreReagentSprayer
+  parent: BaseAssemblyShopRecipe
+  category: MachineCore
+  craftTime: 2.0
+  requirements:
+  - !type:StackResource
+    stack: CEBrassBar
+    count: 2
+  - !type:StackResource
+    stack: CEBrassSheet
+    count: 3
+  - !type:StackResource
+    stack: CEIronRod
+    count: 5
+  result: CEMachineCoreReagentSprayer
+  preview: CEReagentSprayer
+  resultCount: 1

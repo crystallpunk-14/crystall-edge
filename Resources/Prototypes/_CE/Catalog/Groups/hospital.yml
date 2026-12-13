@@ -25,6 +25,8 @@
       amount: 2
     - id: CEVialAlchemyBomb
       amount: 2
+    - id: CEClothingMaskFiltering
+      amount: 2
     - id: CEDropper
       amount: 4
     - id: CEAlchemyInjector

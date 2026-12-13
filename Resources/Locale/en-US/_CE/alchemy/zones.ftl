@@ -18,3 +18,4 @@ ce-alchemy-zone-invisibility = Invisibility
 ce-alchemy-zone-seeing-rainbow = Hallucinations
 ce-alchemy-zone-cleansing = Cleansing
 ce-alchemy-zone-fertilizing = Fertilizing
+ce-alchemy-zone-poison-darkness = Poison: darkness

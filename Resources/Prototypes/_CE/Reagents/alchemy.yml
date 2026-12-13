@@ -114,3 +114,20 @@
             Poison: 10
         interruptDoAfters: false
         colorFlash: false
+
+- type: reagent
+  id: CELiquidMurk
+  name: ce-reagent-name-liquid-murk
+  group: Toxins
+  desc: ce-reagent-desc-liquid-murk
+  flavor: bitter
+  physicalDesc: reagent-physical-desc-opaque
+  color: "#2a1840"
+  pricePerUnit: 1
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      ceEffects:
+      # 20 units fully dissolve, minus whatever is restored meanwhile. Dark souls are immune
+      - !type:MurkDissolve
+        amount: 0.025
