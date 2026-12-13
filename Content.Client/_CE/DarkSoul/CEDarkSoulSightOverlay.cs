@@ -11,18 +11,12 @@ public sealed class CEDarkSoulSightOverlay : CESenseOverlay
 
     protected override void CollectTargets(MapId mapId, HashSet<EntityUid> targets)
     {
-        var query = EntityManager.EntityQueryEnumerator<CEDarkSoulComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var xform))
+        var query = EntityManager.EntityQueryEnumerator<CEDarkSoulStatusEffectComponent, StatusEffectComponent>();
+        while (query.MoveNext(out _, out _, out var effect))
         {
-            // A soul held by a status effect belongs to whoever the effect is applied to.
-            if (!EntityManager.TryGetComponent<StatusEffectComponent>(uid, out var effect))
-            {
-                if (xform.MapID == mapId)
-                    targets.Add(uid);
-            }
-            else if (effect.AppliedTo is { } body
-                     && EntityManager.TryGetComponent<TransformComponent>(body, out var bodyXform)
-                     && bodyXform.MapID == mapId)
+            if (effect.AppliedTo is { } body
+                && EntityManager.TryGetComponent<TransformComponent>(body, out var xform)
+                && xform.MapID == mapId)
             {
                 targets.Add(body);
             }
