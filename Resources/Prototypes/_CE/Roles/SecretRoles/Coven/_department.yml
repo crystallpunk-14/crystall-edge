@@ -12,6 +12,7 @@
   skills:
   - MurkSoul
   - PatronGift
+  - DarkSight
   objectives: !type:AllSelector
     children:
     - !type:EntSelector
