@@ -209,6 +209,6 @@ public abstract partial class CESenseOverlay : Overlay
         if (!EntityManager.TryGetComponent<SpriteComponent>(thing, out var sprite) || !sprite.Visible)
             return false;
 
-        return !EntityManager.TryGetComponent<StealthComponent>(thing, out var stealth) || !stealth.Enabled;
+        return !EntityManager.HasComponent<InStealthComponent>(thing);
     }
 }
