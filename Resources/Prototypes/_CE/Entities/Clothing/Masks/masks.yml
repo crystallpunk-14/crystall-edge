@@ -96,3 +96,17 @@
     sprite: _CE/Clothing/Masks/Generic/mime_mask.rsi
   - type: Clothing
     sprite: _CE/Clothing/Masks/Generic/mime_mask.rsi
+
+- type: entity
+  parent: CEClothingMaskBase
+  id: CEClothingMaskFiltering
+  name: filtering mask
+  description: A tight mask with a packed filter. No vapor or smoke gets through it.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Masks/Hospital/filtering_mask.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Masks/Hospital/filtering_mask.rsi
+  - type: CESmokeImmunity
+  - type: StaticPrice
+    price: 30

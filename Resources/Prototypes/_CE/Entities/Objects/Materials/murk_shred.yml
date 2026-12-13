@@ -8,10 +8,18 @@
   - type: Item
     size: Tiny
   - type: Sprite
-    sprite: _CE/Objects/Materials/stone_heart.rsi
+    sprite: _CE/Objects/Materials/murk_shred.rsi
     layers:
-    - state: base
-      color: "#3a2152"
+    - state: icon
+      map: ["random"]
+  - type: Appearance
+  - type: RandomSprite
+    available:
+    - random:
+        icon: ""
+        icon2: ""
+        icon3: ""
+        icon4: ""
   - type: StaticPrice
     price: 10
   - type: Solution
