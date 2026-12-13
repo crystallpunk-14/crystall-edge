@@ -1,0 +1,57 @@
+- type: entity
+  id: CEReagentSprayer
+  parent:
+  - CEConstructibleMachine
+  - CEBaseMachinePowered
+  - BaseMachine
+  name: reagent sprayer
+  description: While powered, releases its tank as clouds of vapor, portion by portion.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: CEPackable
+    result: CEMachineCoreReagentSprayer
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Climbable
+  - type: Clickable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _CE/Structures/Industrial/reagent_sprayer.rsi
+    layers:
+    - state: liq-1
+      map: [ "enum.SolutionContainerLayers.Fill" ]
+      visible: false
+    - state: base
+  - type: Icon
+    sprite: _CE/Structures/Industrial/reagent_sprayer.rsi
+    state: base
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 5
+    fillBaseName: liq-
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 100
+  - type: RefillableSolution
+    solution: tank
+  - type: DrainableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
+  - type: CEReagentSprayer

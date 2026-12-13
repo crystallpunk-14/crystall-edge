@@ -124,6 +124,10 @@
   physicalDesc: reagent-physical-desc-opaque
   color: "#2a1840"
   pricePerUnit: 1
+  alchemyEffects:
+  - !type:Rotate
+    degreesPerUnit: 3
+    maxDegrees: 30
   metabolisms:
     Bloodstream:
       metabolismRate: 0.5

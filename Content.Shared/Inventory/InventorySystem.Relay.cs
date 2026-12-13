@@ -1,3 +1,4 @@
+using Content.Shared._CE.Smoke;
 using Content.Shared._CE.DayCycle;
 using Content.Shared._CE.MagicEnergy.Components;
 using Content.Shared._CE.MagicVision.Events;
@@ -59,6 +60,7 @@ public partial class InventorySystem
         SubscribeLocalEvent<InventoryComponent, CEGetZVelocityEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, CERefreshVelocityRaiseEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, CECheckMagicVisionEvent>(RelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, CESmokeExposureAttemptEvent>(RelayInventoryEvent); //CrystallEdge: filtering mask
         SubscribeLocalEvent<InventoryComponent, CERefreshWaypointersEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, CECollectTraceMarksEvent>(RelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, RefreshEquipmentHudEvent<CETimeSenseComponent>>(RefRelayInventoryEvent);

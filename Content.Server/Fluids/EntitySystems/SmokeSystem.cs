@@ -1,3 +1,4 @@
+using Content.Shared._CE.Smoke;
 using Content.Server.Administration.Logs;
 using Content.Server.Body.Systems;
 using Content.Server.Spreader;
@@ -253,6 +254,13 @@ public sealed partial class SmokeSystem : EntitySystem
     {
         if (!Resolve(smokeUid, ref component))
             return;
+
+        // CrystallEdge: filtering mask protects from clouds
+        var exposureAttempt = new CESmokeExposureAttemptEvent();
+        RaiseLocalEvent(entity, exposureAttempt);
+        if (exposureAttempt.Cancelled)
+            return;
+        // CrystallEdge end
 
         if (!TryComp<BloodstreamComponent>(entity, out var bloodstream))
             return;
