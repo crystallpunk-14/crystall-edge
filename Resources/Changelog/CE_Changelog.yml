@@ -2386,3 +2386,23 @@
   id: 1189
   time: '2026-12-12T19:51:02.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/647
+- author: TheShuEd
+  changes:
+  - message: Shadow Eaters now drop murk shreds. Grind them in a mortar to get liquid
+      murk.
+    type: Add
+  - message: Added liquid murk, which dissolves anyone without a Dark Soul who absorbs
+      it. It is also sometimes sold at the market.
+    type: Add
+  - message: Added a darkness poison zone to alchemy, a far stronger version of the
+      same effect.
+    type: Add
+  - message: Added the reagent sprayer, a powered machine that releases its contents
+      as clouds.
+    type: Add
+  - message: Added the filtering mask, which protects from all vapor clouds and foam.
+      The hospital has some and can buy more, and it rarely appears at the market.
+    type: Add
+  id: 1190
+  time: '2026-12-13T18:42:22.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/648
