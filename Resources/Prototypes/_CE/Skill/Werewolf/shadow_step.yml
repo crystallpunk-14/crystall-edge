@@ -79,14 +79,3 @@
   parent: CEStatusEffectShadowInvisibilityBase
   id: CEStatusEffectShadowStep
   name: in the shadows
-  components:
-  - type: StatusEffectAlert
-    alert: CEShadowStep
-
-- type: alert
-  id: CEShadowStep
-  icons:
-  - sprite: /Textures/_CE/Actions/werewolf.rsi
-    state: step
-  name: ce-alerts-shadow-step-name
-  description: ce-alerts-shadow-step-desc
