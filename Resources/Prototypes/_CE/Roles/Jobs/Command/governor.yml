@@ -39,6 +39,7 @@
 - type: entity
   id: CEKeyRingGovernor
   parent: CEBaseKeyRing
+  name: governor's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

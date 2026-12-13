@@ -4980,7 +4980,7 @@ ent-CEWalletFilledTownfolk = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEKeyRingGovernor = { ent-CEBaseKeyRing }
+ent-CEKeyRingGovernor = набор ключей губернатора
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5000,7 +5000,7 @@ ent-CEBedsideTableFilledBrigadier = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Brigadier
 
-ent-CEKeyRingBrigadier = { ent-CEBaseKeyRing }
+ent-CEKeyRingBrigadier = набор ключей бригадира
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5028,7 +5028,7 @@ ent-CEBedsideTableFilledGuildmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Guildmaster
 
-ent-CEKeyRingGuildmaster = { ent-CEBaseKeyRing }
+ent-CEKeyRingGuildmaster = набор ключей гильдмастера
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5052,7 +5052,7 @@ ent-CEBedsideTableFilledHospitalWarden = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Hospital Warden
 
-ent-CEKeyRingHospitalWarden = { ent-CEBaseKeyRing }
+ent-CEKeyRingHospitalWarden = набор ключей главврача
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5068,7 +5068,7 @@ ent-CEWalletFilledSheriff = { ent-CEWallet }
     .desc = { ent-CEWallet.desc }
     .suffix = Пусто
 
-ent-CEKeyRingSheriff = { ent-CEBaseKeyRing }
+ent-CEKeyRingSheriff = набор ключей шерифа
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 
@@ -5132,7 +5132,7 @@ ent-CEBedsideTableFilledTavernmaster = { ent-CEBedsideTableWooden }
     .desc = { ent-CEBedsideTableWooden.desc }
     .suffix = Filled, Tavernmaster
 
-ent-CEKeyRingTavernmaster = { ent-CEBaseKeyRing }
+ent-CEKeyRingTavernmaster = набор ключей трактирщика
     .desc = { ent-CEBaseKeyRing.desc }
     .suffix = Пусто
 

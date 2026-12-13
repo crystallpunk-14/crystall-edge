@@ -110,3 +110,12 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingGlovesWhite
+
+- type: tradeOffer
+  id: BuyKeyRingGovernor
+  list: Governor
+  category: Tools
+  bonus: 20
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEKeyRingGovernor

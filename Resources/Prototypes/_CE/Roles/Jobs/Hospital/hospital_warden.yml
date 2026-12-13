@@ -71,6 +71,7 @@
 - type: entity
   id: CEKeyRingHospitalWarden
   parent: CEBaseKeyRing
+  name: hospital warden's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

@@ -59,6 +59,7 @@
 - type: entity
   id: CEKeyRingTavernmaster
   parent: CEBaseKeyRing
+  name: tavernmaster's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

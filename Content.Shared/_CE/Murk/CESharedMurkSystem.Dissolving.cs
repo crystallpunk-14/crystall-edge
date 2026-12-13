@@ -67,7 +67,7 @@ public abstract partial class CESharedMurkSystem
     /// <summary>
     /// Shifts the dissolution level of an entity by <paramref name="delta"/> (negative restores it).
     /// </summary>
-    public void AddDissolved(Entity<CEMurkDissolvingComponent?> ent, float delta, bool applyModifiers = true)
+    public void AddDissolved(Entity<CEMurkDissolvingComponent?> ent, float delta, bool applyModifiers = true, float maxLevel = 1f)
     {
         if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.Converted)
             return;
@@ -76,7 +76,8 @@ public abstract partial class CESharedMurkSystem
             delta *= delta >= 0f ? GetDissolvingModifier(ent) : GetRestoringModifier(ent);
 
         var status = EnsureComp<CEMurkDissolvingStatusComponent>(ent);
-        SetDissolved(ent, status, Math.Clamp(status.Dissolved + delta, 0f, 1f));
+        var max = Math.Clamp(MathF.Max(status.Dissolved, maxLevel), 0f, 1f);
+        SetDissolved(ent, status, Math.Clamp(status.Dissolved + delta, 0f, max));
     }
 
     /// <summary>

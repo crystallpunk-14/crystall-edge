@@ -132,6 +132,7 @@
     Bloodstream:
       metabolismRate: 0.5
       ceEffects:
-      # 20 units fully dissolve, minus whatever is restored meanwhile. Dark souls are immune
+      # 7.5 units reach the limit, minus whatever is restored meanwhile. Dark souls are immune
       - !type:MurkDissolve
-        amount: 0.025
+        amount: 0.05
+        maxLevel: 0.75

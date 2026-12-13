@@ -14,3 +14,12 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingCloakGuildmaster
+
+- type: tradeOffer
+  id: BuyKeyRingGuildmaster
+  list: Guildmaster
+  category: Tools
+  bonus: 20
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEKeyRingGuildmaster

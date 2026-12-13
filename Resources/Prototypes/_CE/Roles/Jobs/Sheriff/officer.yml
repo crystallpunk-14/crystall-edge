@@ -39,4 +39,5 @@
   components:
   - type: StorageFill
     contents:
+    - id: CEKeySheriffHall
     - id: CEKeySheriffStaff

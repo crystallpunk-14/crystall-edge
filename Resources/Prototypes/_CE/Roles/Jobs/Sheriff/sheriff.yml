@@ -40,6 +40,7 @@
 - type: entity
   id: CEKeyRingSheriff
   parent: CEBaseKeyRing
+  name: sheriff's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

@@ -28,6 +28,12 @@ public sealed partial class MurkDissolve : CEEntityEffectBase<MurkDissolve>
     [DataField]
     public bool IgnoreModifiers;
 
+    /// <summary>
+    /// Adding cannot raise the level above this. A level already higher stays as it is.
+    /// </summary>
+    [DataField]
+    public float MaxLevel = 1f;
+
     public override string EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
         EntityEffectGuidebookText(prototype, entSys, 1f);
 
@@ -47,6 +53,6 @@ public sealed partial class CEMurkDissolveEffectSystem : CEEntityEffectSystem<Mu
         if (args.Effect.Set)
             _murk.SetDissolvedLevel(entity, args.Effect.Amount);
         else
-            _murk.AddDissolved(entity, args.Effect.Amount * args.Args.Power, !args.Effect.IgnoreModifiers);
+            _murk.AddDissolved(entity, args.Effect.Amount * args.Args.Power, !args.Effect.IgnoreModifiers, args.Effect.MaxLevel);
     }
 }

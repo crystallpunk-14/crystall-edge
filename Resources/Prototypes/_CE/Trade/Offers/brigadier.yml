@@ -15,3 +15,12 @@
   reward:
   - !type:CETradeSpawnReward
     proto: CEKeyRingTechnician
+
+- type: tradeOffer
+  id: BuyKeyRingBrigadier
+  list: Brigadier
+  category: Tools
+  bonus: 20
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEKeyRingBrigadier

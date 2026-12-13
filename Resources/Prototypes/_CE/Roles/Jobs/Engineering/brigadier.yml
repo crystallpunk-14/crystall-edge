@@ -64,6 +64,7 @@
 - type: entity
   id: CEKeyRingBrigadier
   parent: CEBaseKeyRing
+  name: brigadier's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill

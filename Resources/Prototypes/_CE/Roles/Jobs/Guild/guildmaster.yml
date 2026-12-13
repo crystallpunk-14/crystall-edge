@@ -56,6 +56,7 @@
 - type: entity
   id: CEKeyRingGuildmaster
   parent: CEBaseKeyRing
+  name: guildmaster's key set
   categories: [ HideSpawnMenu ]
   components:
   - type: StorageFill
