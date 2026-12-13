@@ -21,3 +21,13 @@
   - type: CERemoveOnDamageStatusEffect
   - type: CERemoveOnMobStateChangeStatusEffect
   - type: CEDarkSideVisionStatusEffect
+  - type: StatusEffectAlert
+    alert: CEInvisibility
+
+- type: alert
+  id: CEInvisibility
+  icons:
+  - sprite: /Textures/_CE/Actions/Spells/shadow_veil.rsi
+    state: icon
+  name: ce-alerts-invisibility-name
+  description: ce-alerts-invisibility-desc

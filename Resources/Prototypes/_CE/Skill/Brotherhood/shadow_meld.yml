@@ -56,7 +56,7 @@
 - type: alert
   id: CEShadowMeld
   icons:
-  - sprite: /Textures/_CE/Actions/misc.rsi
-    state: todo
+  - sprite: /Textures/_CE/Actions/Spells/shadow_veil.rsi
+    state: icon
   name: ce-alerts-shadow-meld-name
   description: ce-alerts-shadow-meld-desc

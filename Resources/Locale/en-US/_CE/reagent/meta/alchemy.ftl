@@ -15,3 +15,6 @@ ce-reagent-desc-chromium-slime = A rare substance found in water streams. It inv
 
 ce-reagent-name-lumishroom-sap = lumishroom sap
 ce-reagent-desc-lumishroom-sap = A faintly shimmering slurry extracted from lumishroom. Often used by alchemists as a means of concentrating solutions.
+
+ce-reagent-name-liquid-murk = liquid murk
+ce-reagent-desc-liquid-murk = Murk squeezed into a liquid. It eats away at anyone whose soul is not already dark.

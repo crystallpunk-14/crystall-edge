@@ -1,0 +1,38 @@
+- type: skill
+  id: DarkSight
+  icon:
+    sprite: _CE/Actions/Spells/dark_sight.rsi
+    state: icon
+  effect: !type:AddAction
+    action: CEActionToggleDarkSight
+
+- type: entity
+  parent: BaseAction
+  id: CEActionToggleDarkSight
+  name: Dark sight
+  description: You are more sensitive to the murk, and can tell apart people with dark souls.
+  components:
+  - type: Action
+    useDelay: 1
+    itemIconStyle: BigAction
+    checkCanInteract: false
+    checkConsciousness: true
+  - type: Sprite
+    sprite: _CE/Actions/Spells/dark_sight.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+    - state: toggled
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: InstantAction
+    event: !type:CEToggleStatusEffectsActionEvent
+      enabled: CEStatusEffectDarkSight
+
+- type: entity
+  parent: StatusEffectBase
+  id: CEStatusEffectDarkSight
+  name: dark sight
+  description: You see who carries a dark soul.
+  components:
+  - type: CEDarkSoulSightStatusEffect

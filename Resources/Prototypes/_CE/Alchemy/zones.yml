@@ -255,3 +255,12 @@
     - !type:ChangeMana
       amount: 5
 
+- type: alchemyZone
+  id: PoisonDarkness
+  name: ce-alchemy-zone-poison-darkness
+  color: "#3a2152"
+  weight: 1
+  dangerous: true
+  effects:
+  - !type:MurkDissolve
+    amount: 0.05

@@ -5205,6 +5205,12 @@ ent-CEActionToggleMagicVision = Магическое зрение
 ent-CEStatusEffectMagicVision = магическое зрение
     .desc = Вы видите скрытый мир магии.
 
+ent-CEActionToggleDarkSight = Темное зрение
+    .desc = Вы более чувствительны к мраку, и способны различать людей с темными душами.
+
+ent-CEStatusEffectDarkSight = темное зрение
+    .desc = Вы видите, кто носит в себе тёмную душу.
+
 ent-CEActionManaControl = Контроль маны
     .desc = Переключение между восстановлением и расходом маны.
 

@@ -10,8 +10,8 @@ ce-alerts-featherfall-desc = Gravity barely affects you, letting you fall slowly
 ce-alerts-shadow-meld-name = In the shadows
 ce-alerts-shadow-meld-desc = You are invisible. Your next strike deals triple damage, but attacking or taking damage gives you away.
 
-ce-alerts-shadow-step-name = In the shadows
-ce-alerts-shadow-step-desc = You are invisible. Attacking or taking damage gives you away.
+ce-alerts-invisibility-name = Invisible
+ce-alerts-invisibility-desc = You are invisible. Attacking or taking damage gives you away.
 
 ce-alerts-divine-shield-name = Divine shield
 ce-alerts-divine-shield-desc = A shield of light halves all damage you take.

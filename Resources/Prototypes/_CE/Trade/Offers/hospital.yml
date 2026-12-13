@@ -7,6 +7,14 @@
     proto: CEClothingEyesAlchemyGlasses
 
 - type: tradeOffer
+  id: BuyClothingMaskFiltering
+  list: Hospital
+  category: Tools
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEClothingMaskFiltering
+
+- type: tradeOffer
   id: BuyClothingHeadBeretDoctor
   list: Hospital
   category: Clothing

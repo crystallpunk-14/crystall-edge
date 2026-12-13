@@ -317,3 +317,13 @@
     prototype: CERevivalTable
   - type: StaticPrice
     price: 300
+
+- type: entity
+  id: CEMachineCoreReagentSprayer
+  parent: CEBaseMachineCore
+  suffix: reagent sprayer
+  components:
+  - type: CEPlaceable
+    prototype: CEReagentSprayer
+  - type: StaticPrice
+    price: 150

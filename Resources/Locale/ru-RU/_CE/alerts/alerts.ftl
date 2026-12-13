@@ -10,8 +10,8 @@ ce-alerts-featherfall-desc = Гравитация почти не действу
 ce-alerts-shadow-meld-name = В тенях
 ce-alerts-shadow-meld-desc = Вы невидимы. Следующий удар нанесёт тройной урон, но атака или полученный урон выдадут вас.
 
-ce-alerts-shadow-step-name = В тенях
-ce-alerts-shadow-step-desc = Вы невидимы. Атака или полученный урон выдадут вас.
+ce-alerts-invisibility-name = Невидимость
+ce-alerts-invisibility-desc = Вы невидимы. Атака или полученный урон выдадут вас.
 
 ce-alerts-divine-shield-name = Защитный барьер
 ce-alerts-divine-shield-desc = Щит света вдвое снижает любой получаемый вами урон.

@@ -18,3 +18,4 @@ ce-alchemy-zone-invisibility = Невидимость
 ce-alchemy-zone-seeing-rainbow = Галлюцинации
 ce-alchemy-zone-cleansing = Очищение
 ce-alchemy-zone-fertilizing = Удобрение
+ce-alchemy-zone-poison-darkness = Яд: тьма

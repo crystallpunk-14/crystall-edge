@@ -28,6 +28,7 @@
     - PatronShadowStep
     - PatronShadowVeil
     - PatronShadowBlade
+    - DarkSight
     icon:
       sprite: _CE/Actions/soul_contract.rsi
       state: icon

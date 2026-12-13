@@ -72,3 +72,15 @@
       reagents:
       - ReagentId: CELumishroomSap
         Quantity: 10
+
+- type: entity
+  id: CEVialSmallLiquidMurk
+  parent: CEVialSmall
+  suffix: Liquid murk
+  components:
+  - type: Solution
+    id: vial
+    solution:
+      reagents:
+      - ReagentId: CELiquidMurk
+        Quantity: 10

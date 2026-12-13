@@ -15,3 +15,6 @@ ce-reagent-desc-chromium-slime = Редкая субстанция, котору
 
 ce-reagent-name-lumishroom-sap = сок люмигриба
 ce-reagent-desc-lumishroom-sap = Слабо мерцающая жижа, добытая из люмигриба. Часто используется алхимиками, как средство концентрации растворов.
+
+ce-reagent-name-liquid-murk = жидкий мрак
+ce-reagent-desc-liquid-murk = Сам мрак в жидкой форме. Выпей, если хочешь стать тенью.

@@ -40,6 +40,17 @@
     proto: CEVialSmallLumishroomSap
 
 - type: tradeOffer
+  id: BuyLiquidMurk
+  list: General
+  category: TradeReagents
+  name: ce-reagent-name-liquid-murk
+  chance: 0.3
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEVialSmallLiquidMurk
+
+- type: tradeOffer
   id: BuyStoneHeartReagent
   list: General
   category: TradeReagents

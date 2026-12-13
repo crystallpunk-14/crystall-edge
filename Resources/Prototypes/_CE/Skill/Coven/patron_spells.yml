@@ -66,8 +66,8 @@
 - type: skill
   id: PatronShadowVeil
   icon:
-    sprite: _CE/Actions/misc.rsi
-    state: todo
+    sprite: _CE/Actions/Spells/shadow_veil.rsi
+    state: icon
   effect: !type:AddAction
     action: CEActionPatronShadowVeil
 
@@ -83,9 +83,9 @@
     itemIconStyle: BigAction
     useDelay: 120
   - type: Sprite
-    sprite: _CE/Actions/misc.rsi
+    sprite: _CE/Actions/Spells/shadow_veil.rsi
     layers:
-    - state: todo
+    - state: icon
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CEInstantActionAnimationEvent
@@ -110,9 +110,6 @@
   parent: CEStatusEffectShadowInvisibilityBase
   id: CEStatusEffectPatronShadowVeil
   name: veiled in shadows
-  components:
-  - type: StatusEffectAlert
-    alert: CEShadowMeld
 
 #MARK: Shadow blade
 - type: skill
