@@ -17,13 +17,12 @@ We welcome any support from the community in the development of the game! Join o
 
 [More detailed instructions on building the project.](https://docs.spacestation14.com/en/general-development/setup.html)
 
-## Licensing/Attribution
+## Licensing
 
-These are just the most important points, Please read [Legal.md](https://github.com/crystallpunk-14/crystalledge/blob/master/Legal.md) for the specifics around licensing/attribution/copyright.
-- Unless specified otherwise, all Source Code, inside any _CE or CE folders, fall under the terms specified in LICENSE_CE.TXT (all right reserved) with Exhibit B enforced and the CrystallEdge CLA. All assets/content in those folders falls under CC-BY-SA 4.0 unless otherwise specified.
-- Any content from SpaceWizards/SpaceStation14 without specified licensing of any code is licensed under MIT (LICENSE.txt). Any Space Wizards content licensed under CC-BY-SA 3.0 to Space Wizards Federation & Contributors.
-- You may not use CrystallEdge code in other projects without specific permission from the CrystallEdge author (TheShuEd)
-
-## Forking CrystallEdge
-
-You cannot create forks of CrystallEdge to open your own public servers. You can copy a build for educational purposes, code research and contributing to the main build.
+- CrystallEdge code in `_CE` folders is proprietary (see LICENSE_CE.TXT) starting from commit
+  0b1e29a4cd223ca86f95e6a699b2088d3660777f (16 July 2026).
+- Versions of the repository before that commit were published under the MIT license
+  (LICENSE.TXT) and remain available under it.
+- Code from Space Station 14 is licensed under MIT (LICENSE.TXT).
+- Assets are licensed as specified in their metadata files.
+- Contributions require signing the CLA (CLA.md).
