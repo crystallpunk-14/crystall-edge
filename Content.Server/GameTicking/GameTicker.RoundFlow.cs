@@ -2,6 +2,7 @@ using Content.Server._CE.Humanoid;
 using Content.Server._CE.JoinRestrictions;
 using System.Linq;
 using System.Numerics;
+using System.Text;
 using Content.Server._CE.Roles;
 using Content.Server.Announcements;
 using Content.Server.Discord;
@@ -546,6 +547,8 @@ namespace Content.Server.GameTicking
             var textEv = new RoundEndTextAppendEvent();
             RaiseLocalEvent(textEv);
 
+            var ceSummary = CEBuildRoundEndSummary(); // CrystallEdge: structured round end window
+
             var roundEndText = $"{text}\n{textEv.Text}";
 
             //Get the timespan of the round.
@@ -621,6 +624,8 @@ namespace Content.Server.GameTicking
                     playerEndRoundInfo.SecretRole = secretRole;
                     playerEndRoundInfo.OriginalSecretRole = originalSecretRole;
                 }
+
+                CEFillRoundEndPlayerInfo(mindId, mind, ceSummary, ref playerEndRoundInfo);
                 // CrystallEdge end
 
                 listOfPlayerInfo.Add(playerEndRoundInfo);
@@ -637,11 +642,11 @@ namespace Content.Server.GameTicking
                 RoundId,
                 listOfPlayerInfoFinal.Length,
                 listOfPlayerInfoFinal,
+                ceSummary.Factions.ToArray(), // CrystallEdge: structured round end window
                 sound
             );
             RaiseNetworkEvent(roundEndMessageEvent);
             RaiseLocalEvent(roundEndMessageEvent);
-            RoundEndSummarySendToDiscord(roundEndMessageEvent); //CrystallEdge
 
             _replayRoundPlayerInfo = listOfPlayerInfoFinal;
             _replayRoundText = roundEndText;
@@ -1017,12 +1022,13 @@ namespace Content.Server.GameTicking
     /// </summary>
     public sealed class RoundEndTextAppendEvent
     {
+        private readonly StringBuilder _text = new();
         private bool _doNewLine;
 
         /// <summary>
         ///     Text to display in the round end summary screen.
         /// </summary>
-        public string Text { get; private set; } = string.Empty;
+        public string Text => _text.ToString();
 
         /// <summary>
         ///     Invoke this method to add text to the round end summary screen.
@@ -1031,9 +1037,9 @@ namespace Content.Server.GameTicking
         public void AddLine(string text)
         {
             if (_doNewLine)
-                Text += "\n";
+                _text.Append('\n');
 
-            Text += text;
+            _text.Append(text);
             _doNewLine = true;
         }
     }

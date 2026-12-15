@@ -1,3 +1,4 @@
+using Content.Client._CE.RoundEnd;
 using Content.Client.GameTicking.Managers;
 using Content.Shared.GameTicking;
 using Content.Shared.Input;
@@ -15,7 +16,7 @@ public sealed partial class RoundEndSummaryUIController : UIController,
 {
     [Dependency] private IInputManager _input = default!;
 
-    private RoundEndSummaryWindow? _window;
+    private CERoundEndSummaryWindow? _window; // CrystallEdge: was RoundEndSummaryWindow
 
     private void ToggleScoreboardWindow(ICommonSession? session = null)
     {
@@ -39,8 +40,13 @@ public sealed partial class RoundEndSummaryUIController : UIController,
         if (_window?.RoundId == message.RoundId)
             return;
 
-        _window = new RoundEndSummaryWindow(message.GamemodeTitle, message.RoundEndText,
-            message.RoundDuration, message.RoundId, message.AllPlayersEndInfo);
+        // CrystallEdge: own round end window
+        _window = new CERoundEndSummaryWindow();
+        _window.Populate(message.GamemodeTitle, message.RoundEndText,
+            message.RoundDuration, message.RoundId, message.Factions, message.AllPlayersEndInfo);
+        _window.OpenCenteredRight();
+        _window.MoveToFront();
+        // CrystallEdge end
     }
 
     public void OnSystemLoaded(ClientGameTicker system)

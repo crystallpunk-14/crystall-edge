@@ -326,4 +326,4 @@
   - type: CEPlaceable
     prototype: CEReagentSprayer
   - type: StaticPrice
-    price: 150
+    price: 50
