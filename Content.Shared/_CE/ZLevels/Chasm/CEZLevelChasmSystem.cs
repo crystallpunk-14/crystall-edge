@@ -9,6 +9,7 @@ using Content.Shared.Chasm;
 using Robust.Shared.Analyzers;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._CE.ZLevels.Chasm;
@@ -16,6 +17,7 @@ namespace Content.Shared._CE.ZLevels.Chasm;
 public sealed partial class CEZLevelChasmSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
 
@@ -35,7 +37,9 @@ public sealed partial class CEZLevelChasmSystem : EntitySystem
         if (attempt.Cancelled)
             return;
 
-        _audio.PlayPredicted(FallingSound, Transform(player).Coordinates, player);
+        if (_net.IsServer)
+            _audio.PlayPvs(FallingSound, Transform(player).Coordinates);
+
         var falling = AddComp<ChasmFallingComponent>(player);
         falling.NextDeletionTime = _timing.CurTime + falling.DeletionTime;
         _blocker.UpdateCanMove(player);
