@@ -547,6 +547,8 @@ namespace Content.Server.GameTicking
             var textEv = new RoundEndTextAppendEvent();
             RaiseLocalEvent(textEv);
 
+            var ceSummary = CEBuildRoundEndSummary(); // CrystallEdge: structured round end window
+
             var roundEndText = $"{text}\n{textEv.Text}";
 
             //Get the timespan of the round.
@@ -622,6 +624,8 @@ namespace Content.Server.GameTicking
                     playerEndRoundInfo.SecretRole = secretRole;
                     playerEndRoundInfo.OriginalSecretRole = originalSecretRole;
                 }
+
+                CEFillRoundEndPlayerInfo(mindId, mind, ceSummary, ref playerEndRoundInfo);
                 // CrystallEdge end
 
                 listOfPlayerInfo.Add(playerEndRoundInfo);
@@ -638,11 +642,11 @@ namespace Content.Server.GameTicking
                 RoundId,
                 listOfPlayerInfoFinal.Length,
                 listOfPlayerInfoFinal,
+                ceSummary.Factions.ToArray(), // CrystallEdge: structured round end window
                 sound
             );
             RaiseNetworkEvent(roundEndMessageEvent);
             RaiseLocalEvent(roundEndMessageEvent);
-            RoundEndSummarySendToDiscord(roundEndMessageEvent); //CrystallEdge
 
             _replayRoundPlayerInfo = listOfPlayerInfoFinal;
             _replayRoundText = roundEndText;

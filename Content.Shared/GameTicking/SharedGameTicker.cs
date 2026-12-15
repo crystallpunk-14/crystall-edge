@@ -1,3 +1,5 @@
+using Content.Shared._CE.Character;
+using Content.Shared._CE.RoundEnd;
 using Content.Shared._CE.Roles;
 using Content.Shared.Roles;
 using Robust.Shared.Network;
@@ -211,6 +213,21 @@ namespace Content.Shared.GameTicking
             /// The first secret role the player was granted - equal to <see cref="SecretRole"/> unless it changed.
             /// </summary>
             public ProtoId<CESecretRolePrototype>? OriginalSecretRole;
+
+            /// <summary>
+            /// The faction the player ended the round in, or null if they were not in any.
+            /// </summary>
+            public ProtoId<CESecretDepartmentPrototype>? Faction;
+
+            /// <summary>
+            /// What became of the player's character, or null if they never had one (observers).
+            /// </summary>
+            public CECharacterStatus? Status;
+
+            /// <summary>
+            /// The player's personal objectives. Null when there are none.
+            /// </summary>
+            public CERoundEndObjective[]? Objectives;
             // CrystallEdge end
         }
 
@@ -220,6 +237,11 @@ namespace Content.Shared.GameTicking
         public int RoundId { get; }
         public int PlayerCount { get; }
         public RoundEndPlayerInfo[] AllPlayersEndInfo { get; }
+
+        /// <summary>
+        /// The factions of the round with their objectives, ordered from the most to the least important.
+        /// </summary>
+        public CERoundEndFaction[] Factions { get; } // CrystallEdge: structured round end window
 
         /// <summary>
         /// Sound gets networked due to how entity lifecycle works between client / server and to avoid clipping.
@@ -233,8 +255,10 @@ namespace Content.Shared.GameTicking
             int roundId,
             int playerCount,
             RoundEndPlayerInfo[] allPlayersEndInfo,
+            CERoundEndFaction[] factions, // CrystallEdge: structured round end window
             ResolvedSoundSpecifier? restartSound)
         {
+            Factions = factions; // CrystallEdge
             GamemodeTitle = gamemodeTitle;
             RoundEndText = roundEndText;
             RoundDuration = roundDuration;

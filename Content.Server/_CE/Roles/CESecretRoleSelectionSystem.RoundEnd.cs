@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.GameTicking;
 using Content.Shared._CE.Objectives.Components;
+using Content.Shared._CE.RoundEnd;
 using Content.Shared._CE.Roles;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mind;
@@ -41,78 +42,58 @@ public sealed partial class CESecretRoleSelectionSystem
             _roleIcon.RevealAllRoleIcons();
     }
 
-    // GameRuleSystem<T> already subscribes to RoundEndTextAppendEvent and dispatches to this
-    // virtual method - a second raw SubscribeLocalEvent here would throw on duplicate
-    // subscription, unlike ES's ESSecretIdentitySystem which isn't a GameRuleSystem<T> itself.
-    protected override void AppendRoundEndText(EntityUid uid,
-        CESecretRoleSelectionComponent component,
-        GameRuleComponent gameRule,
-        ref RoundEndTextAppendEvent args)
+    /// <summary>
+    /// Describes the factions of the round for the round end window: each faction's shared objectives
+    /// and every member's faction and personal objectives.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnBuildRoundEndSummary(CEBuildRoundEndSummaryEvent args)
     {
-        base.AppendRoundEndText(uid, component, gameRule, ref args);
-
-        var departments = GetActiveDepartments();
-        if (departments.Count == 0)
+        var rules = QueryAllRules();
+        if (!rules.MoveNext(out _, out var component, out _))
             return;
 
-        args.AddLine(Loc.GetString("ce-roundend-secret-role-factions-header"));
-        foreach (var (department, _) in departments)
+        foreach (var (department, members) in GetActiveDepartments())
         {
-            args.AddLine(Loc.GetString("ce-roundend-secret-role-department-list",
-                ("name", Loc.GetString(department.Name)),
-                ("color", department.Color)));
+            var departmentId = new ProtoId<CESecretDepartmentPrototype>(department.ID);
+            var shared = new List<CERoundEndObjective>();
 
             if (component.DepartmentObjectiveHolders.TryGetValue(department.ID, out var holderUid))
             {
                 foreach (var objective in _objectives.GetObjectives(holderUid))
                 {
-                    _objectives.RefreshObjectiveProgress(objective.AsNullable());
-
-                    args.AddLine(Loc.GetString("ce-roundend-secret-role-objective-fmt",
-                        ("text", _objectives.GetObjectiveString(objective.AsNullable()))));
+                    shared.Add(MakeRoundEndObjective(objective.AsNullable()));
                 }
             }
 
-            args.AddLine(string.Empty);
-        }
+            args.Factions.Add(new CERoundEndFaction(departmentId, shared.ToArray()));
 
-        args.AddLine(Loc.GetString("ce-roundend-secret-role-player-summary-header"));
-        foreach (var (department, members) in departments)
-        {
-            args.AddLine(Loc.GetString("ce-roundend-secret-role-player-group",
-                ("name", Loc.GetString(department.Name)),
-                ("color", department.Color)));
-
-            foreach (var (mindId, mind, role, originalRole) in members)
+            foreach (var (mindId, _, _, _) in members)
             {
-                var username = mind.OriginalOwnerUserId != null
-                    ? _playerManager.GetPlayerData(mind.OriginalOwnerUserId.Value).UserName
-                    : Loc.GetString("generic-unknown-title");
+                var personal = new List<CERoundEndObjective>();
+                var owned = CompOrNull<CEObjectiveHolderComponent>(mindId)?.OwnedObjectives ?? [];
 
-                var characterName = mind.CharacterName ?? Loc.GetString("generic-unknown-title");
-
-                var objectives = CompOrNull<CEObjectiveHolderComponent>(mindId)?.OwnedObjectives ?? [];
-
-                args.AddLine(Loc.GetString("ce-roundend-secret-role-player-summary",
-                    ("name", characterName),
-                    ("username", username),
-                    ("role", _roleIcon.GetRolesMarkup(originalRole, role.ID)),
-                    ("objCount", objectives.Count)));
-
-                foreach (var objectiveUid in objectives)
+                foreach (var objectiveUid in owned)
                 {
                     if (!TryComp<CEObjectiveComponent>(objectiveUid, out var objectiveComp))
                         continue;
 
-                    _objectives.RefreshObjectiveProgress((objectiveUid, objectiveComp));
-
-                    args.AddLine(Loc.GetString("ce-roundend-secret-role-player-objective-fmt",
-                        ("text", _objectives.GetObjectiveString((objectiveUid, objectiveComp)))));
+                    personal.Add(MakeRoundEndObjective((objectiveUid, objectiveComp)));
                 }
-            }
 
-            args.AddLine(string.Empty);
+                args.SetPlayer(mindId, departmentId, personal.ToArray());
+            }
         }
+    }
+
+    private CERoundEndObjective MakeRoundEndObjective(Entity<CEObjectiveComponent?> objective)
+    {
+        _objectives.RefreshObjectiveProgress(objective);
+
+        return new CERoundEndObjective(
+            Name(objective),
+            _objectives.GetProgress(objective),
+            _objectives.IsCompleted(objective));
     }
 
     /// <summary>
