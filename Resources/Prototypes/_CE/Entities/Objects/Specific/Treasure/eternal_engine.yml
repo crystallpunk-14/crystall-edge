@@ -1,0 +1,70 @@
+- type: entity
+  id: CEEternalEngine
+  parent:
+  - CEBaseMachineBigPipeConnectable
+  - CEConstructibleMachine
+  - BaseMachine
+  name: eternal engine
+  suffix: Treasure
+  description: Two energies endlessly flow into one another inside the vessel. It needs no fuel and never stops.
+  categories: [ ForkFiltered, DoNotMap ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Specific/Treasure/eternal_engine.rsi
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - state: base
+    - state: energy
+      shader: unshaded
+    - state: glass
+    - state: top
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      power:
+        !type:CableNode
+        nodeGroupID: HVPower
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: PowerSupplier
+    supplyRate: 20
+    supplyRampRate: 1
+    supplyRampTolerance: 10
+  - type: CEPowerMonitoringDevice
+    group: Generator
+    loadNode: output
+    sprite: _CE/Structures/Specific/Treasure/eternal_engine.rsi
+    state: base
+  - type: PointLight
+    radius: 2.5
+    energy: 2
+    color: "#6a5cd8"
+    castShadows: false
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: StaticPrice
+    price: 500
+  - type: Destructible
+    generateOverkillThreshold: false # heavy hits must still explode and leave the frame
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEEffectExplosion:
+            min: 1
+            max: 1
+          CEMachineFrameDestroyed:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
