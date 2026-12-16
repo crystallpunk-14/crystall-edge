@@ -31,3 +31,8 @@
         Quantity: 5
   - type: Extractable
     grindableSolutionName: shred
+  - type: Edible
+    solution: shred
+  - type: CEFoodTag
+    tags:
+    - MurkShred

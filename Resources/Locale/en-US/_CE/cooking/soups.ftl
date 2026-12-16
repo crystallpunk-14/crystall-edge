@@ -46,8 +46,32 @@ ce-porridge-recipe-pumpkin-desc = Creamy oat porridge blended with pumpkin.
 ce-soup-recipe-lumishroom-cream-name = glow cream soup
 ce-soup-recipe-lumishroom-cream-desc = A thick purée of glowing mushrooms. Juicy, with chewy, heady bits that make your teeth glow green.
 
+ce-soup-recipe-mrakovukha-name = mrakovukha
+ce-soup-recipe-mrakovukha-desc = Fly agarics and murk threads, stewed in rum. Stare into the bowl for too long and the bowl starts staring back.
+
 ce-soup-recipe-fly-agaric-name = fly agaric stew
 ce-soup-recipe-fly-agaric-desc = Very pretty, and very poisonous. Give the chef your regards and never come back to this tavern.
 
 ce-soup-recipe-fly-agaric-lumishroom-name = not just fly agaric stew
 ce-soup-recipe-fly-agaric-lumishroom-desc = Very pretty and it glows, but the fly agaric bits make no secret of how poisonous it is. On the bright side, thanks to the lumishrooms you'll die drunk and merry!
+
+ce-soup-recipe-chanterelle-name = chanterelle soup
+ce-soup-recipe-chanterelle-desc = Ginger caps in a thick mushroom broth. Smells like a forest after rain.
+
+ce-soup-recipe-chanterelle-cheese-name = cheesy mushroom soup
+ce-soup-recipe-chanterelle-cheese-desc = Chanterelles drowned in melted cheese. It stretches from the spoon all the way to your mouth.
+
+ce-soup-recipe-kharcho-name = kharcho
+ce-soup-recipe-kharcho-desc = A thick, red and angry meat soup. Warms you down to your heels.
+
+ce-soup-recipe-fish-name = ukha
+ce-soup-recipe-fish-desc = Clear flem soup with potatoes. Fishermen swear it tastes better by a campfire.
+
+ce-soup-recipe-gazpacho-name = gazpacho
+ce-soup-recipe-gazpacho-desc = Tomato soup with cucumber and garlic. It is meant to be eaten cold, but who is going to stop you.
+
+ce-soup-recipe-frog-name = swamp chowder
+ce-soup-recipe-frog-desc = Frog legs in garlic broth. If you listen closely, something croaks.
+
+ce-soup-recipe-blue-cheese-name = blue cheese cream
+ce-soup-recipe-blue-cheese-desc = A delicate soup with mold. The mold is noble, it said so itself.

@@ -46,8 +46,32 @@ ce-porridge-recipe-pumpkin-desc = Нежная каша с тыквенным п
 ce-soup-recipe-lumishroom-cream-name = свето-крем суп
 ce-soup-recipe-lumishroom-cream-desc = Густой суп-пюре из светящихся грибов. Сочно, с жилистыми пьянящими кусочками, от которых ваши зубы начинают светиться зелёным.
 
+ce-soup-recipe-mrakovukha-name = мраковуха
+ce-soup-recipe-mrakovukha-desc = Мухоморы и нитки мрака, томлёные в роме. Если смотреть в миску слишком долго, миска начинает смотреть в ответ.
+
 ce-soup-recipe-fly-agaric-name = мухоморная похлёбка
 ce-soup-recipe-fly-agaric-desc = Очень красиво, но очень ядовито. Передайте шеф-повару своё почтение и больше не ходите в эту таверну.
 
 ce-soup-recipe-fly-agaric-lumishroom-name = не только мухоморная похлёбка
 ce-soup-recipe-fly-agaric-lumishroom-desc = Очень красиво, светится, но кусочки мухомора так и говорят о ядовитости этого блюда. Зато, благодаря люмигрибам, съев это, вы умрёте пьяными и весёлыми!
+
+ce-soup-recipe-chanterelle-name = лисичковый суп
+ce-soup-recipe-chanterelle-desc = Рыжие шляпки в густом грибном наваре. Пахнет лесом после дождя.
+
+ce-soup-recipe-chanterelle-cheese-name = грибница с сыром
+ce-soup-recipe-chanterelle-cheese-desc = Лисички, утопленные в расплавленном сыре. Тянется за ложкой до самого рта.
+
+ce-soup-recipe-kharcho-name = харчо
+ce-soup-recipe-kharcho-desc = Густой, красный и злой суп с мясом. Согревает до самых пяток.
+
+ce-soup-recipe-fish-name = уха
+ce-soup-recipe-fish-desc = Прозрачная уха из флема с картошкой. Рыбаки клянутся, что у костра она вкуснее.
+
+ce-soup-recipe-gazpacho-name = гаспачо
+ce-soup-recipe-gazpacho-desc = Томатный суп с огурцом и чесноком. Его положено есть холодным, но кто вам запретит.
+
+ce-soup-recipe-frog-name = болотная похлёбка
+ce-soup-recipe-frog-desc = Лягушачьи лапки в чесночном бульоне. Если прислушаться, что-то квакает.
+
+ce-soup-recipe-blue-cheese-name = крем из голубого сыра
+ce-soup-recipe-blue-cheese-desc = Нежный суп с плесенью. Плесень благородная, она сама так сказала.

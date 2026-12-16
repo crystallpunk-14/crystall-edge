@@ -94,5 +94,33 @@
   name: ce-cooking-tag-fly-agaric
 
 - type: foodTag
+  id: MurkShred
+  name: ce-cooking-tag-murk-shred
+
+- type: foodTag
   id: Lumishroom
   name: ce-cooking-tag-lumishroom
+
+- type: foodTag
+  id: Tomato
+  name: ce-cooking-tag-tomato
+
+- type: foodTag
+  id: Chanterelle
+  name: ce-cooking-tag-chanterelle
+
+- type: foodTag
+  id: Fish
+  name: ce-cooking-tag-fish
+
+- type: foodTag
+  id: Rabbit
+  name: ce-cooking-tag-rabbit
+
+- type: foodTag
+  id: Frog
+  name: ce-cooking-tag-frog
+
+- type: foodTag
+  id: BlueCheese
+  name: ce-cooking-tag-blue-cheese

@@ -130,6 +130,7 @@
     price: 20
   - type: CEFoodTag
     tags:
+    - BlueCheese
     - Cheese
 
 - type: entity
@@ -167,6 +168,7 @@
     price: 4
   - type: CEFoodTag
     tags:
+    - BlueCheese
     - Cheese
 
 - type: entity
@@ -200,6 +202,7 @@
     price: 1
   - type: CEFoodTag
     tags:
+    - BlueCheese
     - Cheese
 
 # Aged Cheese (100% more food)

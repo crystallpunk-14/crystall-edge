@@ -24,4 +24,12 @@ ce-cooking-tag-carrot = Морковь
 ce-cooking-tag-cucumber = Огурец
 
 ce-cooking-tag-fly-agaric = Мухомор
+ce-cooking-tag-murk-shred = Нитки мрака
 ce-cooking-tag-lumishroom = Люмигриб
+
+ce-cooking-tag-tomato = Помидор
+ce-cooking-tag-chanterelle = Лисичка
+ce-cooking-tag-fish = Рыба
+ce-cooking-tag-rabbit = Крольчатина
+ce-cooking-tag-frog = Лягушатина
+ce-cooking-tag-blue-cheese = Голубой сыр

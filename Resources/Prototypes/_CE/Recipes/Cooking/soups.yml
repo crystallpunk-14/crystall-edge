@@ -321,6 +321,27 @@
     tags:
     - Salad
 
+- type: cookingRecipe
+  id: Mrakovukha
+  foodType: Soup
+  foodData:
+    name: ce-soup-recipe-mrakovukha-name
+    desc: ce-soup-recipe-mrakovukha-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
+      state: murk
+  requirements:
+  - !type:ReagentRequired
+    amount: 20
+    reagents:
+    - Rum
+  - !type:TagRequired
+    tags:
+    - FlyAgaric
+  - !type:TagRequired
+    tags:
+    - MurkShred
+
 # 4 req
 
 - type: cookingRecipe
@@ -371,6 +392,155 @@
     tags:
     - Salad
 
+- type: cookingRecipe
+  id: ChanterelleSoup
+  foodType: Soup
+  foodData:
+    name: ce-soup-recipe-chanterelle-name
+    desc: ce-soup-recipe-chanterelle-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
+      state: chanterelle
+  requirements:
+  - !type:ReagentRequired
+    amount: 20
+    reagents:
+    - Water
+  - !type:TagRequired
+    tags:
+    - Chanterelle
+
+- type: cookingRecipe
+  id: ChanterelleCheeseSoup
+  foodType: Soup
+  foodData:
+    name: ce-soup-recipe-chanterelle-cheese-name
+    desc: ce-soup-recipe-chanterelle-cheese-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
+      state: chanterelle_cheese
+  requirements:
+  - !type:ReagentRequired
+    amount: 20
+    reagents:
+    - Water
+  - !type:TagRequired
+    tags:
+    - Chanterelle
+  - !type:TagRequired
+    tags:
+    - Cheese
+
+- type: cookingRecipe
+  id: Kharcho
+  foodType: Soup
+  foodData:
+    name: ce-soup-recipe-kharcho-name
+    desc: ce-soup-recipe-kharcho-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
+      state: kharcho
+  requirements:
+  - !type:ReagentRequired
+    amount: 20
+    reagents:
+    - Water
+  - !type:TagRequired
+    tags:
+    - Meat
+  - !type:TagRequired
+    tags:
+    - Tomato
+  - !type:TagRequired
+    tags:
+    - Pepper
+
+- type: cookingRecipe
+  id: FishSoup
+  foodType: Soup
+  foodData:
+    name: ce-soup-recipe-fish-name
+    desc: ce-soup-recipe-fish-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
+      state: fish
+  requirements:
+  - !type:ReagentRequired
+    amount: 20
+    reagents:
+    - Water
+  - !type:TagRequired
+    tags:
+    - Fish
+  - !type:TagRequired
+    tags:
+    - Potato
+
+- type: cookingRecipe
+  id: Gazpacho
+  foodType: Soup
+  foodData:
+    name: ce-soup-recipe-gazpacho-name
+    desc: ce-soup-recipe-gazpacho-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
+      state: gazpacho
+  requirements:
+  - !type:ReagentRequired
+    amount: 20
+    reagents:
+    - Water
+  - !type:TagRequired
+    tags:
+    - Tomato
+  - !type:TagRequired
+    tags:
+    - Cucumber
+  - !type:TagRequired
+    tags:
+    - Garlic
+
+- type: cookingRecipe
+  id: FrogSoup
+  foodType: Soup
+  foodData:
+    name: ce-soup-recipe-frog-name
+    desc: ce-soup-recipe-frog-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
+      state: frog
+  requirements:
+  - !type:ReagentRequired
+    amount: 20
+    reagents:
+    - Water
+  - !type:TagRequired
+    tags:
+    - Frog
+  - !type:TagRequired
+    tags:
+    - Garlic
+
+- type: cookingRecipe
+  id: BlueCheeseSoup
+  foodType: Soup
+  foodData:
+    name: ce-soup-recipe-blue-cheese-name
+    desc: ce-soup-recipe-blue-cheese-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
+      state: blue_cheese
+  requirements:
+  - !type:ReagentRequired
+    amount: 20
+    reagents:
+    - Water
+  - !type:TagRequired
+    tags:
+    - BlueCheese
+  - !type:TagRequired
+    tags:
+    - Garlic
+
 # Unused soup.rsi states lacking recipes:
-# - fish
-# - kharcho
+# - chicken
