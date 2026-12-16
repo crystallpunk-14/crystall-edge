@@ -1,0 +1,34 @@
+- type: entity
+  parent: CEBaseVial
+  id: CEBottomlessVessel
+  name: bottomless vessel
+  suffix: Treasure
+  description: An ancient amphora that slowly makes more of whatever is poured into it. Just never drink the last drop.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Specific/Treasure/bottomless_vessel.rsi
+    layers:
+    - state: vial
+    - state: liq-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: reinforcement
+    - state: label
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,1
+    sprite: _CE/Objects/Specific/Treasure/bottomless_vessel.rsi
+  - type: Solution
+    id: vial
+    solution:
+      maxVol: 50
+  - type: SolutionContainerVisuals
+    maxFillLevels: 5
+    fillBaseName: liq-
+  - type: CESolutionReplication
+    amount: 1
+    interval: 10
