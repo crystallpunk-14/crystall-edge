@@ -33,7 +33,7 @@
       components:
       - MobState
     event: !type:CEDarkVesselActionEvent
-  - type: CEActionTargetConditions
+  - type: CEActionEntityCondition
     conditions:
     - !type:Revivable
       requirePlayer: false

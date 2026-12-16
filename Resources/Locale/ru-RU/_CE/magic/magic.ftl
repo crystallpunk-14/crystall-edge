@@ -47,3 +47,8 @@ ce-magic-skillpointcost = Стоимость ресурса "{$name}": [color=#e
 ce-magic-spell-skillpoint-not-enough = Не хватает {$count} ресурса(ов) "{$name}"!
 
 ce-magic-spell-target-no-mind = У цели должна быть душа!
+
+ce-entity-condition-is-down = Нужно лежать.
+ce-entity-condition-is-down-inverted = Нельзя использовать лёжа.
+ce-entity-condition-parent-is-grid-inverted = Нужно находиться внутри чего-то.
+ce-entity-condition-parent-is-grid = Отсюда это использовать нельзя.

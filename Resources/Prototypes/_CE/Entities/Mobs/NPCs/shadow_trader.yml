@@ -224,7 +224,7 @@
       - CETradeTable
     event: !type:CEEntityTargetActionAnimationEvent
       animation: RestockTradeTable
-  - type: CEActionTargetConditions
+  - type: CEActionEntityCondition
     conditions:
     - !type:TradeTableHasFreeSlot
 
@@ -271,7 +271,7 @@
       - CETradeTable
     event: !type:CEEntityTargetActionAnimationEvent
       animation: ClearTradeTable
-  - type: CEActionTargetConditions
+  - type: CEActionEntityCondition
     conditions:
     - !type:TradeTableHasOffer
 

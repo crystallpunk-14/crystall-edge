@@ -90,17 +90,16 @@ public abstract partial class CESharedActionSystem
     }
 
     [SubscribeLocalEvent]
-    private void OnTargetConditionsValidate(Entity<CEActionTargetConditionsComponent> ent, ref ActionValidateEvent args)
+    private void OnEntityConditionValidate(Entity<CEActionEntityConditionComponent> ent, ref ActionValidateEvent args)
     {
         if (args.Invalid)
             return;
 
         var target = GetEntity(args.Input.EntityTarget) is { Valid: true } entityTarget ? entityTarget : (EntityUid?) null;
         var position = GetCoordinates(args.Input.EntityCoordinatesTarget);
-        if (target is null && position is null)
-            return;
+        var used = _actionQuery.CompOrNull(ent)?.Container;
 
-        var effectArgs = new CEEntityEffectArgs(EntityManager, args.User, null, Angle.Zero, 1f, target, position);
+        var effectArgs = new CEEntityEffectArgs(EntityManager, args.User, used, Angle.Zero, 1f, target, position);
         foreach (var condition in ent.Comp.Conditions)
         {
             if (condition.Passes(effectArgs))

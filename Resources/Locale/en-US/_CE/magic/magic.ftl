@@ -47,3 +47,8 @@ ce-magic-skillpointcost = Resource costs "{$name}": [color=#eba834]{$count}[/col
 ce-magic-spell-skillpoint-not-enough = There are {$count} resources of "{$name}" missing!
 
 ce-magic-spell-target-no-mind = The target must have a soul!
+
+ce-entity-condition-is-down = You must be lying down.
+ce-entity-condition-is-down-inverted = You can't do this while lying down.
+ce-entity-condition-parent-is-grid-inverted = You must be inside or attached to something.
+ce-entity-condition-parent-is-grid = You can't do this from here.
