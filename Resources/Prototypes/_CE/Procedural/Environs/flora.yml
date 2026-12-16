@@ -181,3 +181,13 @@
       - CESnowDeepDeep
       - CEMycelium
       - CEMyceliumLight
+
+# Lone tentacles of darkness over every level, as often as shadow eaters.
+- type: environsModifier
+  id: DarkTentacles
+  steps:
+  - !type:Scatter
+    phase: Population
+    entity: CEPlantDarkTentacleRandom
+    per: 300
+    perStdDev: 10

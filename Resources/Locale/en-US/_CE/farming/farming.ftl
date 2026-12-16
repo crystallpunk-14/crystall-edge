@@ -20,3 +20,5 @@ ce-planter-wrong-soil = This soil doesn't suit the plant.
 ce-planter-blocked = The head has to be freed first.
 ce-planter-planting-on-you = {$user} is planting something on your head!
 ce-planter-examine = Growing here: [color=yellow]{$plant}[/color].
+
+ce-farming-producing-examine-need-murk = The plant [color=red]needs the murk[/color].

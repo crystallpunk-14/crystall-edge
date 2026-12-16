@@ -95,3 +95,10 @@
   spawn: CESeedEnergyIvy
   icon: { sprite: _CE/Objects/Consumable/Food/energy_ivy.rsi, state: seeds }
   maxCount: 10
+
+- type: stack
+  id: CESeedDarkTentacle
+  name: ce-stack-dark-tentacle-seeds
+  spawn: CESeedDarkTentacle
+  icon: { sprite: _CE/Objects/Specific/Treasure/dark_seed.rsi, state: seeds }
+  maxCount: 10

@@ -49,6 +49,19 @@ public sealed partial class CEFarmingSystem
     }
 
     [SubscribeLocalEvent]
+    private void OnTakeEnergyFromCondition(Entity<CEPlantEnergyFromConditionComponent> ent, ref CEPlantUpdateEvent args)
+    {
+        var conditionArgs = PlantConditionArgs(ent);
+        foreach (var condition in ent.Comp.Conditions)
+        {
+            if (!condition.Passes(conditionArgs))
+                return;
+        }
+
+        AffectEnergy(args.Plant, ent.Comp.Energy);
+    }
+
+    [SubscribeLocalEvent]
     private void OnPlantMetabolizing(Entity<CEPlantMetabolizerComponent> ent, ref CEPlantUpdateEvent args)
     {
         if (!_solutionContainer.TryGetSolution(args.Plant.Owner, ent.Comp.Solution, out var soln, out _))

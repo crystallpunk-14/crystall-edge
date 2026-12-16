@@ -1,0 +1,26 @@
+- type: skill
+  id: DarkTentacleSoul
+  icon:
+    sprite: _CE/Interface/Skills/murk_soul.rsi
+    state: icon
+  effect: !type:AddStatusEffect
+    effect: CEStatusEffectDarkTentacleSoul
+
+# A dark soul of its own, so it comes and goes without touching a MurkSoul from another source.
+- type: entity
+  parent: CEStatusEffectMurkSoul
+  id: CEStatusEffectDarkTentacleSoul
+  description: The tentacle of darkness shares its soul with you. You can safely stand in the murk and other tentacles leave you alone. But in critical condition or death, you slowly dissolve into the murk wherever you are.
+  components:
+  - type: CEStatusEffectApplyEntityEffect
+    effects:
+    - !type:ConditionalEffectGroup
+      conditions:
+      - !type:Incapacitated
+      - !type:HaveSkill # the real dark soul already dissolves, don't do it twice as fast
+        skill: MurkSoul
+        inverted: true
+      effects:
+      - !type:MurkDissolve
+        amount: 0.00833 # 2 minutes to dissolve
+        ignoreModifiers: true

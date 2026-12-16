@@ -1,3 +1,4 @@
+using Content.Shared._CE.EntityEffect;
 using Content.Shared._CE.Farming.Components;
 using Content.Shared.Examine;
 using Content.Shared.Rounding;
@@ -67,6 +68,31 @@ public abstract partial class CESharedFarmingSystem
 
             args.PushMarkup($"[color=yellow]{produceName}:[/color] {produceCount}/{entry.MaxProduce}");
         }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnEnergyConditionExamine(Entity<CEPlantEnergyFromConditionComponent> ent, ref ExaminedEvent args)
+    {
+        var conditionArgs = PlantConditionArgs(ent);
+        foreach (var condition in ent.Comp.Conditions)
+        {
+            if (condition.Passes(conditionArgs))
+                continue;
+
+            args.PushMarkup(Loc.GetString(ent.Comp.FailExamine));
+            return;
+        }
+    }
+
+    protected CEEntityEffectArgs PlantConditionArgs(EntityUid plant)
+    {
+        return new CEEntityEffectArgs(EntityManager,
+            Source: plant,
+            Used: null,
+            Angle: default,
+            Speed: 1f,
+            Target: plant,
+            Position: null);
     }
 
     [SubscribeLocalEvent]
