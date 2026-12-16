@@ -1,5 +1,6 @@
 ce-stack-wheat-seeds = wheat seeds
 ce-stack-pumpkin-seeds = pumpkin seeds
+ce-stack-watermelon-seeds = watermelon seeds
 ce-stack-cabbage-seeds = cabbage seeds
 ce-stack-cucumber-seeds = cucumber seeds
 ce-stack-tomato-seeds = tomato seeds

@@ -13,6 +13,13 @@
   maxCount: 10
 
 - type: stack
+  id: CESeedWatermelon
+  name: ce-stack-watermelon-seeds
+  spawn: CESeedWatermelon
+  icon: { sprite: _CE/Objects/Consumable/Food/watermelon.rsi, state: seeds }
+  maxCount: 10
+
+- type: stack
   id: CESeedCabbage
   name: ce-stack-cabbage-seeds
   spawn: CESeedCabbage

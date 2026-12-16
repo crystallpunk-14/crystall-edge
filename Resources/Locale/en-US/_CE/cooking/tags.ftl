@@ -11,6 +11,7 @@ ce-cooking-tag-meat-pig = Pork
 ce-cooking-tag-meat-leg = Leg meat
 ce-cooking-tag-cheese = Cheese
 ce-cooking-tag-pumpkin = Pumpkin
+ce-cooking-tag-watermelon = Watermelon
 ce-cooking-tag-dough = Dough
 ce-cooking-tag-potato = Potato
 ce-cooking-tag-cabbage = Cabbage

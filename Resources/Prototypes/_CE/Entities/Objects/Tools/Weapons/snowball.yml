@@ -41,6 +41,11 @@
       params:
         variation: 0.250
         volume: 15
+  - type: TriggerOnThrowDoHit # break on the first entity hit, the throw fixture is not hard
+  - type: DamageOnTrigger
+    damage:
+      types:
+        Blunt: 1
   - type: Construction
     graph: CESnowball
     node: ball

@@ -50,6 +50,10 @@
   name: ce-cooking-tag-pumpkin
 
 - type: foodTag
+  id: Watermelon
+  name: ce-cooking-tag-watermelon
+
+- type: foodTag
   id: Dough
   name: ce-cooking-tag-dough
 
