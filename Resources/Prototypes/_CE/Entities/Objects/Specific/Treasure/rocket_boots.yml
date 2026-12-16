@@ -1,0 +1,99 @@
+- type: entity
+  parent: CEClothingShoesBase
+  id: CEClothingShoesRocket
+  name: rocket boots
+  suffix: Treasure
+  description: Boots that turn your mana into a burst of flame under your heels.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shoes/Generic/rocket.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shoes/Generic/rocket.rsi
+  - type: ActionGrant
+    actions:
+    - CEActionRocketJump
+  - type: ItemActionGrant
+    activeIfWorn: true
+
+- type: entity
+  id: CEActionRocketJump
+  name: Rocket jump
+  description: A burst of flame throws you upwards. Works in mid-air and stops your fall.
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEActionManaCost
+    manaCost: 15
+  - type: CEActionEntityCondition
+    conditions:
+    - !type:IsDown
+      conditionTarget: User
+      inverted: true
+    - !type:ParentIsGrid
+      conditionTarget: User
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 1.5
+    raiseOnUser: true
+  - type: Sprite
+    sprite: _CE/Clothing/Shoes/Generic/rocket.rsi
+    layers:
+    - state: action
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: RocketJump
+
+- type: entityEffectAnimation
+  id: RocketJump
+  movementSpeed: 0.6
+  duration: 0.8
+  events:
+    0:
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0
+        scale: 1, 1
+      - time: 0.1
+        scale: 1.2, 0.8
+      - time: 0.25
+        scale: 0.85, 1.2
+      - time: 0.4
+        scale: 1, 1
+    0.1:
+    - !type:AddZVelocity
+      effectTarget: User
+      speed: 3
+      resetFall: true
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEFireWhooshEffect
+      - CEDustTileEffect
+    0.3:
+    - !type:AddZVelocity
+      effectTarget: User
+      speed: 2
+      resetFall: true
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEFireWhooshEffect
+    0.5:
+    - !type:AddZVelocity
+      effectTarget: User
+      speed: 2
+      resetFall: true
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEFireWhooshEffect
+    0.7:
+    - !type:AddZVelocity
+      effectTarget: User
+      speed: 1
+      resetFall: true
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEFireWhooshEffect

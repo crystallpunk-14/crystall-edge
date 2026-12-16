@@ -504,6 +504,7 @@
     loot:
       CESeedTomato: 1
   - type: Destructible
+    generateOverkillThreshold: false # wall impact damage scales with speed and would destroy it silently
     thresholds:
     - trigger:
         !type:DamageTrigger
@@ -532,6 +533,7 @@
         Blunt: 1
   - type: CEFoodTag
     tags:
+    - Tomato
     - Vegetable
 
 - type: entity
@@ -564,6 +566,7 @@
         Quantity: 0.9
   - type: CEFoodTag
     tags:
+    - Tomato
     - Vegetable
 
 - type: entity
@@ -1034,6 +1037,9 @@
       reagents:
       - ReagentId: CENutriment
         Quantity: 3.47
+  - type: CEFoodTag
+    tags:
+    - Chanterelle
   - type: CEPlaceable
     prototype: CEPlantChanterelle
   - type: Temperature

@@ -247,7 +247,7 @@
       - CEMurkDissolvingStatus
     event: !type:CEEntityTargetActionAnimationEvent
       animation: ShadowEaterDevour
-  - type: CEActionTargetConditions
+  - type: CEActionEntityCondition
     conditions:
     - !type:MurkDissolved
 

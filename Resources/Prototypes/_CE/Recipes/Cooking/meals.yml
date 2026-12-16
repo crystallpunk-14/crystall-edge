@@ -419,10 +419,138 @@
     tags:
     - Cheese
 
-# Unused meal sprites lacking ingredients/tags:
-# - beef_rice
-# - beef_rice_greens
-# - fish_cakes
-# - fish_potato_tomato
-# - omurice-like
-# - potato_wedges_chicken
+- type: cookingRecipe
+  id: MeatGrain
+  foodType: Meal
+  foodData:
+    name: ce-meal-recipe-meat-grain-name
+    desc: ce-meal-recipe-meat-grain-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Meals/food.rsi
+      state: beef_rice
+  requirements:
+  - !type:TagRequired
+    tags:
+    - Meat
+  - !type:TagRequired
+    tags:
+    - Wheat
+
+- type: cookingRecipe
+  id: MeatGrainGreens
+  foodType: Meal
+  foodData:
+    name: ce-meal-recipe-meat-grain-greens-name
+    desc: ce-meal-recipe-meat-grain-greens-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Meals/food.rsi
+      state: beef_rice_greens
+  requirements:
+  - !type:TagRequired
+    tags:
+    - Meat
+  - !type:TagRequired
+    tags:
+    - Wheat
+  - !type:TagRequired
+    tags:
+    - Cabbage
+
+- type: cookingRecipe
+  id: FishCakes
+  foodType: Meal
+  foodData:
+    name: ce-meal-recipe-fish-cakes-name
+    desc: ce-meal-recipe-fish-cakes-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Meals/food.rsi
+      state: fish_cakes
+  requirements:
+  - !type:TagRequired
+    tags:
+    - Fish
+  - !type:TagRequired
+    tags:
+    - Egg
+  # Breaks the complexity tie with other two-ingredient meat recipes
+  - !type:TagBlocked
+    tags:
+    - Dough
+
+- type: cookingRecipe
+  id: FishPotatoTomato
+  foodType: Meal
+  foodData:
+    name: ce-meal-recipe-fish-potato-tomato-name
+    desc: ce-meal-recipe-fish-potato-tomato-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Meals/food.rsi
+      state: fish_potato_tomato
+  requirements:
+  - !type:TagRequired
+    tags:
+    - Fish
+  - !type:TagRequired
+    tags:
+    - Potato
+  - !type:TagRequired
+    tags:
+    - Tomato
+
+- type: cookingRecipe
+  id: Omurice
+  foodType: Meal
+  foodData:
+    name: ce-meal-recipe-omurice-name
+    desc: ce-meal-recipe-omurice-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Meals/food.rsi
+      state: omurice-like
+  requirements:
+  - !type:TagRequired
+    tags:
+    - Egg
+  - !type:TagRequired
+    tags:
+    - Wheat
+  - !type:TagRequired
+    tags:
+    - Tomato
+
+- type: cookingRecipe
+  id: RabbitWedges
+  foodType: Meal
+  foodData:
+    name: ce-meal-recipe-rabbit-wedges-name
+    desc: ce-meal-recipe-rabbit-wedges-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Meals/food.rsi
+      state: potato_wedges_chicken
+  requirements:
+  - !type:TagRequired
+    tags:
+    - Rabbit
+  - !type:TagRequired
+    tags:
+    - Potato
+  # Breaks the complexity tie with other two-ingredient meat recipes
+  - !type:TagBlocked
+    tags:
+    - Dough
+
+- type: cookingRecipe
+  id: PotatoChanterelle
+  foodType: Meal
+  foodData:
+    name: ce-meal-recipe-potato-chanterelle-name
+    desc: ce-meal-recipe-potato-chanterelle-desc
+    visuals:
+    - sprite: _CE/Objects/Consumable/Food/Meals/food.rsi
+      state: potato_chanterelle
+  requirements:
+  - !type:TagRequired
+    tags:
+    - Potato
+  - !type:TagRequired
+    tags:
+    - Chanterelle

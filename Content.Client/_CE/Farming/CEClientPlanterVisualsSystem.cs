@@ -6,6 +6,7 @@ using Content.Shared.Clothing;
 using Content.Shared.Item;
 using Robust.Client.GameObjects;
 using Robust.Shared.Containers;
+using Robust.Shared.Utility;
 
 namespace Content.Client._CE.Farming;
 
@@ -23,6 +24,13 @@ public sealed partial class CEClientPlanterVisualsSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void OnPlantVisualsUpdated(Entity<CEPlantPottedComponent> ent, ref CEPlantVisualsUpdatedEvent args)
+    {
+        Refresh(ent);
+    }
+
+    // A visualizer may have hidden or shown layers of the plant
+    [SubscribeLocalEvent(after: [typeof(GenericVisualizerSystem)])]
+    private void OnPottedAppearance(Entity<CEPlantPottedComponent> ent, ref AppearanceChangeEvent args)
     {
         Refresh(ent);
     }
@@ -52,7 +60,8 @@ public sealed partial class CEClientPlanterVisualsSystem : EntitySystem
             return;
 
         // The displacement maps expect the plant sprite centered on the layer, so its ground offsets are ignored
-        AddPlantLayers(ent, visuals.Offset, false, args.Layers);
+        var rsiOverride = CompOrNull<CEPlantHeadPatternComponent>(ent)?.Sprite;
+        AddPlantLayers(ent, visuals.Offset, false, args.Layers, rsiOverride);
     }
 
     [SubscribeLocalEvent]
@@ -124,7 +133,8 @@ public sealed partial class CEClientPlanterVisualsSystem : EntitySystem
         EntityUid plant,
         Vector2 offset,
         bool keepGroundOffsets,
-        List<(string, PrototypeLayerData)> result)
+        List<(string, PrototypeLayerData)> result,
+        ResPath? rsiOverride = null)
     {
         if (!TryComp<SpriteComponent>(plant, out var sprite) || sprite.BaseRSI is not { } rsi)
             return;
@@ -144,7 +154,7 @@ public sealed partial class CEClientPlanterVisualsSystem : EntitySystem
 
             result.Add((LayerPrefix + index, new PrototypeLayerData
             {
-                RsiPath = rsi.Path.ToString(),
+                RsiPath = (rsiOverride ?? rsi.Path).ToString(),
                 State = state,
                 Shader = layer.ShaderPrototype?.Id,
                 Color = layer.Color,

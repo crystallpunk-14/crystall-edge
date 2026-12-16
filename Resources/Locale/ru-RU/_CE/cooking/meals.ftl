@@ -69,3 +69,24 @@ ce-meal-recipe-carrot-salad-desc = Сочная тёртая морковь, п�
 
 ce-meal-recipe-corn-pepper-meat-name = Жаркое с кукурузой и перцем
 ce-meal-recipe-corn-pepper-meat-desc = Аппетитное жаркое из кукурузы, болгарского перца и сочного мяса.
+
+ce-meal-recipe-meat-grain-name = мясо с крупой
+ce-meal-recipe-meat-grain-desc = Тушёное мясо и рассыпчатая крупа. Еда, после которой можно идти работать.
+
+ce-meal-recipe-meat-grain-greens-name = мясо с крупой и капустой
+ce-meal-recipe-meat-grain-greens-desc = То же мясо с крупой, но повар вспомнил про овощи.
+
+ce-meal-recipe-fish-cakes-name = рыбные котлеты
+ce-meal-recipe-fish-cakes-desc = Румяные котлеты из флема. Без костей, скорее всего.
+
+ce-meal-recipe-fish-potato-tomato-name = рыба с картошкой и помидорами
+ce-meal-recipe-fish-potato-tomato-desc = Флем, запечённый с картошкой под помидорами. Портовая классика.
+
+ce-meal-recipe-omurice-name = омурайс
+ce-meal-recipe-omurice-desc = Крупа, спрятанная под омлетом и томатом. Вскрывать осторожно.
+
+ce-meal-recipe-rabbit-wedges-name = кролик с картошкой дольками
+ce-meal-recipe-rabbit-wedges-desc = Жареная крольчатина с золотистой картошкой. Ещё утром он прыгал.
+
+ce-meal-recipe-potato-chanterelle-name = картошка с лисичками
+ce-meal-recipe-potato-chanterelle-desc = Жареная картошка с лисичками. За такой ужин прощают многое.

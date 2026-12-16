@@ -26,10 +26,10 @@ public sealed partial class CEPinpointerSystem : EntitySystem
 
             pinpointer.NextUpdate = now + pinpointer.UpdateInterval;
 
-            if (now >= pinpointer.NextSearch)
+            if (pinpointer.Whitelist != null && now >= pinpointer.NextSearch)
             {
                 pinpointer.NextSearch = now + pinpointer.SearchInterval;
-                pinpointer.Target = FindTarget((uid, pinpointer));
+                pinpointer.Target = FindTarget((uid, pinpointer), pinpointer.Whitelist);
             }
 
             UpdateDirection((uid, pinpointer));
@@ -66,9 +66,9 @@ public sealed partial class CEPinpointerSystem : EntitySystem
         Dirty(ent);
     }
 
-    private EntityUid? FindTarget(Entity<CEPinpointerComponent> ent)
+    private EntityUid? FindTarget(Entity<CEPinpointerComponent> ent, EntityWhitelist whitelist)
     {
-        var components = ent.Comp.Whitelist.Components;
+        var components = whitelist.Components;
         if (components == null || components.Length == 0)
         {
             Log.Error($"{ToPrettyString(ent)} pinpointer whitelist has no components to search targets by");
@@ -81,7 +81,7 @@ public sealed partial class CEPinpointerSystem : EntitySystem
         var closestDist = float.MaxValue;
         foreach (var (candidate, _) in EntityManager.GetAllComponents(reg.Type))
         {
-            if (!_whitelist.IsValid(ent.Comp.Whitelist, candidate))
+            if (!_whitelist.IsValid(whitelist, candidate))
                 continue;
 
             if (!TryGetPlanarDirection(ent, candidate, out var dir))

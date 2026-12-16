@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-4.0",
-    "copyright": "Created by prazat911, trash by TheShuEd, chicken, corn cucumber, fish, kharcho, porridge and variants by iowaku (Discord)",
+    "copyright": "Created by prazat911, chanterelle, chanterelle_cheese, gazpacho, frog, blue_cheese composed by TheShuEd from existing food sprites, murkscht composed by TheShuEd from flyagaric, kharcho and murk_shred, trash by TheShuEd, chicken, corn cucumber, fish, kharcho, porridge and variants by iowaku (Discord)",
     "size": {
         "x": 32,
         "y": 32
@@ -27,6 +27,25 @@
         },
         {
             "name": "meat2"
+        },
+        {
+            "name": "murkscht",
+            "delays": [[0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24]]
+        },
+        {
+            "name": "chanterelle"
+        },
+        {
+            "name": "chanterelle_cheese"
+        },
+        {
+            "name": "gazpacho"
+        },
+        {
+            "name": "frog"
+        },
+        {
+            "name": "blue_cheese"
         },
         {
             "name": "mole"

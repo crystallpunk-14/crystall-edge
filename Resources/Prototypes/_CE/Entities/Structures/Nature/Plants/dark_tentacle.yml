@@ -1,0 +1,286 @@
+- type: entity
+  id: CEPlantDarkTentacle
+  parent:
+  - CEPlantBase
+  - CEPlantBaseHeadSingle
+  - CEPlantBaseGrowingMedium
+  name: tentacle of darkness
+  description: A shadow that has taken root. It sways even when there is no wind.
+  components:
+  - type: CEPlant
+    soilResourceGathering:
+      CEGrass: 0.2
+      CEGrassLight: 0.2
+      CEGrassTall: 0.2
+      CEGrassAutumn: 0.2
+      CEGrassAutumnLight: 0.2
+      CEGrassAutumnTall: 0.2
+      CEDirt: 0.2
+      CEDirtSeedbed: 0.2
+      CESnow: 0.2
+      CESnowDeep: 0.2
+      CESnowDeepDeep: 0.2
+      CEMycelium: 0.2
+      CEMyceliumLight: 0.2
+  - type: Physics
+    canCollide: true # splash attacks and projectiles can't find it otherwise
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 185
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: CEPlantGrowing
+    resourceCost: 0 # the murk is all it needs, no water
+  - type: CEPlantUproot
+    enabled: false
+  - type: CEPlantEnergyFromCondition
+    failExamine: ce-farming-producing-examine-need-murk
+    conditions:
+    - !type:InMurk
+  - type: CEPlantHeadPattern
+    pattern: single
+    sprite: /Textures/_CE/Structures/Nature/Farm/dark_tentacle_head.rsi
+  - type: CEPlantVisuals
+    growthSteps: 3
+    readyVariations: 1
+  - type: Sprite
+    snapCardinals: false
+    noRot: true
+    drawdepth: Mobs
+    offset: 0, 1.5
+    sprite: _CE/Structures/Nature/Farm/dark_tentacle.rsi
+    layers:
+    - state: grow-1
+      map: ["enum.PlantVisualLayers.Base"]
+  - type: GenericVisualizer
+    visuals:
+      enum.CEAnimationAppearanceVisuals.Key:
+        enum.PlantVisualLayers.Base:
+          lash: { visible: false }
+          default: { visible: true }
+  - type: CEPlantGrownComponents
+    components:
+    - type: CEPlantGrantSkills # only works on a planter that can know skills, such as a Silva
+      skills:
+      - DarkTentacleSoul
+    - type: CEGOAPEyesPerceptor
+      visionRadius: 4
+      updateInterval: 0.5
+      components:
+      - type: MobState
+    - type: CEGOAPRangeToTargetSensor
+      entries:
+      - conditionKey: EnemyNear
+        target: Enemy
+        range: 1.5
+    - type: CEGOAP
+      targets:
+        Enemy: !type:CEGOAPSelectorNearestKnown
+          conditions:
+          - !type:Incapacitated
+            inverted: true
+          - !type:HasComponents
+            inverted: true
+            components:
+            - type: CEMurkedSoulSpeech
+          - !type:HasStatusEffectComponents
+            inverted: true
+            components:
+            - type: CEDarkSoulStatusEffect
+      goals:
+      # Never satisfied: keeps lashing while there is an enemy in range.
+      - desiredState:
+          EnemyDead: true
+        preconditions:
+          EnemyNear: true
+        priority: 1
+      actions:
+      - !type:CEGOAPUseAction
+        actionPrototype: CEActionDarkTentacleLash
+        preconditions:
+          EnemyNear: true
+        effects:
+          EnemyDead: true
+        cost: 1
+  - type: Destructible
+    generateOverkillThreshold: false
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 15
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEShadowStepEffect:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 25 # must equal the CEPlantBase threshold: thresholds are merged with the parent ones by trigger
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEShadowStepEffect:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# Already grown, for mapping and world generation
+- type: entity
+  id: CEPlantDarkTentacleGrown
+  parent: CEPlantDarkTentacle
+  suffix: Grown
+  components:
+  - type: CEPlant
+    growthLevel: 1
+  - type: Destructible
+    generateOverkillThreshold: false
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 15
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEShadowStepEffect:
+            min: 1
+            max: 1
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMurkShred:
+            min: 1
+            max: 1
+    - trigger:
+        !type:DamageTrigger
+        damage: 25 # must equal the CEPlantBase threshold: thresholds are merged with the parent ones by trigger
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEShadowStepEffect:
+            min: 1
+            max: 1
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMurkShred:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# Wild, for world generation: spawns at any stage and grows up in the murk
+- type: entity
+  id: CEPlantDarkTentacleRandom
+  parent: CEPlantDarkTentacleGrown
+  suffix: Random growth
+  components:
+  - type: CEPlant
+    growthLevel: 0
+    randomGrowthLevel: true
+    soilResourceGathering: {} # roots in any floor, or it deletes itself on cave stone
+
+- type: entity
+  id: CEActionDarkTentacleLash
+  name: lash
+  description: A circular strike of a tentacle of darkness.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 4.7 # the animation plus 3 seconds of rest
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: DarkTentacleLash
+
+- type: entityEffectAnimation
+  id: DarkTentacleLash
+  movementSpeed: 1
+  duration: 1.72
+  events:
+    0:
+    - !type:SetTimedAppearance
+      key: lash
+      duration: 1.72
+    - !type:SpawnEntity
+      effectTarget: User
+      attached: true
+      spawns:
+      - CEDarkTentacleLashEffect
+    0.74:
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/_CE/Effects/Weapon/slash_wooden1.ogg
+        params:
+          pitch: 0.6
+          variation: 0.1
+    0.9:
+    - !type:AreaEffect
+      effectTarget: User
+      range: 2
+      effects:
+      - !type:ConditionalEffectGroup
+        conditions:
+        - !type:HasComponents
+          components:
+          - type: MobState
+        - !type:IsMobState
+          state: Dead
+          inverted: true
+        - !type:HasComponents
+          inverted: true
+          components:
+          - type: CEMurkedSoulSpeech
+        - !type:HasStatusEffectComponents
+          inverted: true
+          components:
+          - type: CEDarkSoulStatusEffect
+        effects:
+        - !type:SpawnEntity
+          attached: true # follows the victim while they are thrown away
+          spawns:
+          - CEShadowStepEffect
+        - !type:Damage
+          damage:
+            types:
+              Blunt: 12
+        - !type:ThrowFrom
+          origin: User
+          distance: 2.5
+        - !type:MurkDissolve
+          amount: 0.1
+
+- type: entity
+  id: CEDarkTentacleLashEffect
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    sprite: _CE/Effects/dark_tentacle_lash.rsi
+    noRot: true
+    drawdepth: Mobs
+    offset: 0, 0.5
+    layers:
+    - state: lash
+  - type: Tag
+    tags:
+    - HideContextMenu
+  - type: TimedDespawn
+    lifetime: 1.72

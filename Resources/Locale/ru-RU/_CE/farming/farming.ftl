@@ -20,3 +20,5 @@ ce-planter-wrong-soil = Эта почва не подходит растению
 ce-planter-blocked = Сначала нужно освободить голову.
 ce-planter-planting-on-you = {$user} сажает вам на голову растение!
 ce-planter-examine = Здесь растёт: [color=yellow]{$plant}[/color].
+
+ce-farming-producing-examine-need-murk = Растению [color=red]нужен мрак[/color].

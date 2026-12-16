@@ -259,6 +259,7 @@
       transformTo: CEFoodMeatFrogLegCooked
   - type: CEFoodTag
     tags:
+    - Frog
     - Meat
     - MeatLeg
 
@@ -285,6 +286,7 @@
       transformTo: CEAsh1
   - type: CEFoodTag
     tags:
+    - Frog
     - Meat
     - MeatLeg
 
@@ -491,6 +493,7 @@
       transformTo: CEFoodMeatRabbitCooked
   - type: CEFoodTag
     tags:
+    - Rabbit
     - Meat
 
 - type: entity
@@ -522,6 +525,7 @@
       transformTo: CEAsh1
   - type: CEFoodTag
     tags:
+    - Rabbit
     - Meat
 
 # Pig and Boar Meat
@@ -1015,6 +1019,7 @@
       transformTo: CEFoodMeatFlemHeadCooked
   - type: CEFoodTag
     tags:
+    - Fish
     - Meat
     - MeatMonster
 
@@ -1039,6 +1044,7 @@
       transformTo: CEAsh1
   - type: CEFoodTag
     tags:
+    - Fish
     - Meat
     - MeatMonster
 
@@ -1077,6 +1083,7 @@
       transformTo: CEFoodMeatFlemTorsoCooked
   - type: CEFoodTag
     tags:
+    - Fish
     - Meat
     - MeatMonster
 
@@ -1105,6 +1112,7 @@
       transformTo: CEAsh1
   - type: CEFoodTag
     tags:
+    - Fish
     - Meat
     - MeatMonster
 
@@ -1138,6 +1146,7 @@
       transformTo: CEFoodMeatFlemTorsoCookedCut
   - type: CEFoodTag
     tags:
+    - Fish
     - Meat
     - MeatSlice
     - MeatMonster
@@ -1164,6 +1173,7 @@
       transformTo: CEAsh1
   - type: CEFoodTag
     tags:
+    - Fish
     - Meat
     - MeatSlice
     - MeatMonster
@@ -1199,6 +1209,7 @@
       transformTo: CEFoodMeatFlemLegCooked
   - type: CEFoodTag
     tags:
+    - Fish
     - Meat
     - MeatLeg
     - MeatMonster
@@ -1225,6 +1236,7 @@
       transformTo: CEAsh1
   - type: CEFoodTag
     tags:
+    - Fish
     - Meat
     - MeatLeg
     - MeatMonster

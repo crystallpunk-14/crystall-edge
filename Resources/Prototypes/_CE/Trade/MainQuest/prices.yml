@@ -105,6 +105,30 @@
     count: 20
 
 - type: mainQuestPrice
+  id: MainQuestKharcho
+  department: CETavern
+  cost:
+  - !type:FoodResource
+    recipe: Kharcho
+    count: 30
+
+- type: mainQuestPrice
+  id: MainQuestGazpacho
+  department: CETavern
+  cost:
+  - !type:FoodResource
+    recipe: Gazpacho
+    count: 30
+
+- type: mainQuestPrice
+  id: MainQuestMurkscht
+  department: CETavern
+  cost:
+  - !type:FoodResource
+    recipe: Murkscht
+    count: 30
+
+- type: mainQuestPrice
   id: MainQuestEnergyIvySeeds
   department: CETavern
   cost:

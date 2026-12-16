@@ -35,7 +35,7 @@
       - MobState
     event: !type:CEEntityTargetActionAnimationEvent
       animation: Resurrection
-  - type: CEActionTargetConditions
+  - type: CEActionEntityCondition
     conditions:
     - !type:Revivable
 

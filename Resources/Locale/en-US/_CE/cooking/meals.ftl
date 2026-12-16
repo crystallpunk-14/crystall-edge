@@ -69,3 +69,24 @@ ce-meal-recipe-carrot-salad-desc = Juicy grated carrot seasoned with garlic. Swe
 
 ce-meal-recipe-corn-pepper-meat-name = Corn & Pepper Stir-Fry
 ce-meal-recipe-corn-pepper-meat-desc = A hearty stir-fry featuring corn, bell pepper and savory meat.
+
+ce-meal-recipe-meat-grain-name = meat and grain
+ce-meal-recipe-meat-grain-desc = Stewed meat and fluffy grain. The kind of food you can go and work after.
+
+ce-meal-recipe-meat-grain-greens-name = meat with grain and cabbage
+ce-meal-recipe-meat-grain-greens-desc = The same meat and grain, except the cook remembered vegetables exist.
+
+ce-meal-recipe-fish-cakes-name = fish cakes
+ce-meal-recipe-fish-cakes-desc = Golden flem cakes. Boneless, most likely.
+
+ce-meal-recipe-fish-potato-tomato-name = fish with potatoes and tomatoes
+ce-meal-recipe-fish-potato-tomato-desc = Flem baked with potatoes under tomatoes. A harbor classic.
+
+ce-meal-recipe-omurice-name = omurice
+ce-meal-recipe-omurice-desc = Grain hidden under an omelette and tomato. Open with care.
+
+ce-meal-recipe-rabbit-wedges-name = rabbit with potato wedges
+ce-meal-recipe-rabbit-wedges-desc = Roast rabbit with golden potatoes. Only this morning it was hopping.
+
+ce-meal-recipe-potato-chanterelle-name = potatoes with chanterelles
+ce-meal-recipe-potato-chanterelle-desc = Fried potatoes with chanterelles. A dinner like this gets a lot forgiven.

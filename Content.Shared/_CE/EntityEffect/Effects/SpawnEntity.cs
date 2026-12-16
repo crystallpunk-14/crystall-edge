@@ -14,6 +14,12 @@ public sealed partial class SpawnEntity : CEEntityEffectBase<SpawnEntity>
     [DataField]
     public bool Reparent;
 
+    /// <summary>
+    /// Spawns as a child of the entity the coordinates are relative to, so it moves along with it.
+    /// </summary>
+    [DataField]
+    public bool Attached;
+
     [DataField]
     public Vector2 Offset = new(0, 0);
 
@@ -49,7 +55,9 @@ public sealed partial class CESpawnEntityEffectSystem : CEEntityEffectSystem<Spa
         var rotatedOffset = args.Args.Angle.RotateVec(args.Effect.Offset);
         foreach (var spawn in args.Effect.Spawns)
         {
-            var spawned = SpawnAtPosition(spawn, coords.Offset(rotatedOffset));
+            var spawned = args.Effect.Attached
+                ? SpawnAttachedTo(spawn, coords.Offset(rotatedOffset))
+                : SpawnAtPosition(spawn, coords.Offset(rotatedOffset));
 
             if (args.Effect.Reparent && args.Args.Target != null)
                 _transform.SetParent(spawned, args.Args.Target.Value);

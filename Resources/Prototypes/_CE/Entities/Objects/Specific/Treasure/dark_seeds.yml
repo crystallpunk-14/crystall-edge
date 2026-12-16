@@ -1,0 +1,15 @@
+- type: entity
+  id: CESeedDarkTentacle
+  parent: CEBaseSeed
+  name: seeds of darkness
+  suffix: Treasure, 30
+  description: Cold black seeds. They only sprout where the murk can reach them.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Specific/Treasure/dark_seed.rsi
+  - type: CEPlaceable
+    prototype: CEPlantDarkTentacle
+  - type: Stack
+    stackType: CESeedDarkTentacle
+    count: 30

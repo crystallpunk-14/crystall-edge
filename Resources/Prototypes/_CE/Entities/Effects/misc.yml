@@ -333,11 +333,11 @@
           variation: 0.05
     - !type:ShockWaveVFX
     - !type:AreaEffect
-      minRange: 1.5
+      minRange: 0
       range: 4
       effects:
       - !type:ThrowFrom
-        distance: 1
+        distance: 2
     - !type:AreaEffect
       minRange: 1.5
       range: 6
@@ -347,8 +347,8 @@
       - !type:Damage
         damage:
           types:
-            Blunt: 10
-            Heat: 5
+            Blunt: 40
+            Heat: 40
 
 - type: entity
   id: CEAlchemyTransmuteVFX

@@ -24,4 +24,12 @@ ce-cooking-tag-carrot = Carrot
 ce-cooking-tag-cucumber = Cucumber
 
 ce-cooking-tag-fly-agaric = Fly agaric
+ce-cooking-tag-murk-shred = Murk threads
 ce-cooking-tag-lumishroom = Lumishroom
+
+ce-cooking-tag-tomato = Tomato
+ce-cooking-tag-chanterelle = Chanterelle
+ce-cooking-tag-fish = Fish
+ce-cooking-tag-rabbit = Rabbit meat
+ce-cooking-tag-frog = Frog meat
+ce-cooking-tag-blue-cheese = Blue cheese
