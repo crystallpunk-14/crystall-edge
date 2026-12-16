@@ -1,0 +1,22 @@
+- type: entity
+  id: CEBloodCompass
+  parent: BaseItem
+  name: blood compass
+  suffix: Treasure
+  description: A dark iron compass with ruby thorns. Dip it in blood, and the compass will show you the way to its owner.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Item
+    size: Tiny
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    noRot: true
+    sprite: _CE/Objects/Specific/Treasure/blood_compass.rsi
+    layers:
+    - state: case
+    - state: arrow
+      map: [ "enum.CEPinpointerLayers.Needle" ]
+  - type: CEPinpointer
+    needlePivot: 0.015625, 0.015625
+  - type: CEBloodPinpointer

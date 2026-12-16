@@ -15,9 +15,10 @@ public sealed partial class CEPinpointerComponent : Component
 {
     /// <summary>
     /// Entities the needle can point to. Must contain at least one component - it is used to enumerate candidates.
+    /// Without a whitelist the pinpointer doesn't search on its own and waits for another system to set the target.
     /// </summary>
-    [DataField(required: true)]
-    public EntityWhitelist Whitelist = new();
+    [DataField]
+    public EntityWhitelist? Whitelist;
 
     /// <summary>
     /// Closer than this the needle doesn't know where to point.
@@ -43,7 +44,7 @@ public sealed partial class CEPinpointerComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextUpdate = TimeSpan.Zero;
 
-    [ViewVariables]
+    [DataField]
     public EntityUid? Target;
 
     [ViewVariables, AutoNetworkedField]
