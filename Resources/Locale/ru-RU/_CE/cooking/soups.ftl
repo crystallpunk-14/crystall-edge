@@ -46,8 +46,8 @@ ce-porridge-recipe-pumpkin-desc = Нежная каша с тыквенным п
 ce-soup-recipe-lumishroom-cream-name = свето-крем суп
 ce-soup-recipe-lumishroom-cream-desc = Густой суп-пюре из светящихся грибов. Сочно, с жилистыми пьянящими кусочками, от которых ваши зубы начинают светиться зелёным.
 
-ce-soup-recipe-mrakovukha-name = мраковуха
-ce-soup-recipe-mrakovukha-desc = Мухоморы и нитки мрака, томлёные в роме. Если смотреть в миску слишком долго, миска начинает смотреть в ответ.
+ce-soup-recipe-murkscht-name = мраковуха
+ce-soup-recipe-murkscht-desc = Мухоморы и нитки мрака, томлёные в роме. Если смотреть в миску слишком долго, миска начинает смотреть в ответ.
 
 ce-soup-recipe-fly-agaric-name = мухоморная похлёбка
 ce-soup-recipe-fly-agaric-desc = Очень красиво, но очень ядовито. Передайте шеф-повару своё почтение и больше не ходите в эту таверну.

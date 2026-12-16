@@ -46,8 +46,8 @@ ce-porridge-recipe-pumpkin-desc = Creamy oat porridge blended with pumpkin.
 ce-soup-recipe-lumishroom-cream-name = glow cream soup
 ce-soup-recipe-lumishroom-cream-desc = A thick purée of glowing mushrooms. Juicy, with chewy, heady bits that make your teeth glow green.
 
-ce-soup-recipe-mrakovukha-name = mrakovukha
-ce-soup-recipe-mrakovukha-desc = Fly agarics and murk threads, stewed in rum. Stare into the bowl for too long and the bowl starts staring back.
+ce-soup-recipe-murkscht-name = murkscht
+ce-soup-recipe-murkscht-desc = Fly agarics and murk threads, stewed in rum. Stare into the bowl for too long and the bowl starts staring back.
 
 ce-soup-recipe-fly-agaric-name = fly agaric stew
 ce-soup-recipe-fly-agaric-desc = Very pretty, and very poisonous. Give the chef your regards and never come back to this tavern.

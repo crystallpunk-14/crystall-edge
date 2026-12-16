@@ -322,14 +322,14 @@
     - Salad
 
 - type: cookingRecipe
-  id: Mrakovukha
+  id: Murkscht
   foodType: Soup
   foodData:
-    name: ce-soup-recipe-mrakovukha-name
-    desc: ce-soup-recipe-mrakovukha-desc
+    name: ce-soup-recipe-murkscht-name
+    desc: ce-soup-recipe-murkscht-desc
     visuals:
     - sprite: _CE/Objects/Consumable/Food/Soups/food.rsi
-      state: murk
+      state: murkscht
   requirements:
   - !type:ReagentRequired
     amount: 20
