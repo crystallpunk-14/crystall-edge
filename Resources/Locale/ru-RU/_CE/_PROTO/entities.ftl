@@ -3007,10 +3007,6 @@ ent-CEBowlWooden = деревянная чаша
 ent-CEBowlIron = железная чаша
     .desc = { ent-CEBowlBase.desc }
 
-ent-CEBowlIronTreasure = железная чаша с сокровищами
-    .desc = { ent-CEBowlBase.desc }
-    .suffix = Theft Target
-
 ent-CEPlateBase = { "" }
     .desc = Это ваша тарелка для вкусного приёма пищи!
 

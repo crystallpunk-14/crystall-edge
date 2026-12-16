@@ -1,0 +1,38 @@
+- type: entity
+  parent: CECrayonBase
+  id: CECrayonRainbow
+  name: magic rainbow crayon
+  suffix: Treasure
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Sprite
+    layers:
+    - state: handle
+    - state: crayon
+      color: white
+      shader: unshaded
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: handle-inhand-left
+      - state: crayon-inhand-left
+        color: white
+        shader: unshaded
+      right:
+      - state: handle-inhand-right
+      - state: crayon-inhand-right
+        color: white
+        shader: unshaded
+  - type: Crayon
+    color: Red
+    selectableColor: true
+    deleteEmpty: false
+  - type: AutoRecharge
+    rechargeDuration: 5
+  - type: PointLight
+    radius: 1.5
+    energy: 1
+  - type: RgbLightController
+    layers: [ 1 ]
+  - type: StaticPrice
+    price: 200

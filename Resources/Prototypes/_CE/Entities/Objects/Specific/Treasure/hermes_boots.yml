@@ -1,0 +1,71 @@
+- type: entity
+  parent: CEClothingShoesBase
+  id: CEClothingShoesHermes
+  name: hermes boots
+  suffix: Treasure
+  description: Winged boots that turn your mana into a burst of speed.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shoes/Generic/speedboots.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shoes/Generic/speedboots.rsi
+  - type: ActionGrant
+    actions:
+    - CEActionHermesRush
+  - type: ItemActionGrant
+    activeIfWorn: true
+
+- type: entity
+  id: CEActionHermesRush
+  name: Hermes rush
+  description: Speeds you up for a few seconds.
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEActionManaCost
+    manaCost: 15
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 6
+    raiseOnUser: true
+  - type: Sprite
+    sprite: _CE/Clothing/Shoes/Generic/speedboots.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: HermesRush
+
+- type: entityEffectAnimation
+  id: HermesRush
+  movementSpeed: 1
+  duration: 0.2
+  events:
+    0:
+    - !type:ApplyStatusEffect
+      effectTarget: User
+      statusEffect: CEStatusEffectHermesRush
+      duration: 5
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: CEStatusEffectHermesRush
+  name: hermes rush
+  categories: [ ForkFiltered ]
+  components:
+  - type: CESpeedModifyStatusEffect
+    walk: 1.3
+    sprint: 1.3
+  - type: CEStatusEffectApplyEntityEffect
+    frequency: 0.15
+    effects:
+    - !type:SpawnEntity
+      spawns:
+      - CEDustEffect
+    - !type:PlaySound
+      sound: !type:SoundCollectionSpecifier
+        collection: FootstepSpurs
+        params:
+          volume: 30
+          pitch: 1.4

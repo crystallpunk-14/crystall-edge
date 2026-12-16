@@ -1,0 +1,152 @@
+- type: entity
+  parent: CEWeaponBowCombat
+  id: CEWeaponBowIce
+  name: ice bow
+  suffix: Treasure
+  description: A magic bow that freezes arrows out of your mana.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Specific/Treasure/ice_bow.rsi
+  - type: Clothing
+    sprite: _CE/Objects/Specific/Treasure/ice_bow.rsi
+  - type: ActionGrant
+    actions:
+    - CEActionIceArrow
+  - type: ItemActionGrant
+
+- type: entity
+  id: CEActionIceArrow
+  name: Ice arrow
+  description: Freezes an arrow in your free hand. It will melt in a few minutes.
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEActionManaCost
+    manaCost: 7
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 5
+    raiseOnUser: true
+  - type: Sprite
+    sprite: _CE/Objects/Specific/Treasure/ice_arrow.rsi
+    layers:
+    - state: action
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: IceArrowCreate
+
+- type: entityEffectAnimation
+  id: IceArrowCreate
+  movementSpeed: 0.3
+  duration: 1.5
+  breakOnDamage: 1
+  events:
+    0:
+    - !type:SpawnEntity
+      attached: true
+      effectTarget: User
+      spawns:
+      - CEEffectFrostConsume
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/ice_burst.ogg
+        params:
+          pitch: 1.6
+    0.6:
+    - !type:SpawnInHandEntity
+      effectTarget: User
+      spawns:
+      - CEArrowIce
+
+- type: entity
+  parent: BaseArrow
+  id: CEArrowIce
+  name: ice arrow
+  description: A sharp arrow of magical ice. It will melt soon.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Specific/Treasure/ice_arrow.rsi
+    layers:
+    - state: icon
+    - state: solution1
+      map: [ "enum.SolutionContainerLayers.Fill" ]
+      visible: false
+  - type: Item
+    storedRotation: 0
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+        density: 5
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.1,0.1,0.1"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: EmbeddableProjectile
+    removalTime: 1
+  - type: Tag
+    tags:
+    - CEArrow
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 15
+        Cold: 5
+  - type: CEProjectile
+    hitEffects:
+    - !type:ApplyStatusEffect
+      statusEffect: CEStatusEffectAlchemySlowdown
+      duration: 3
+  - type: Damageable
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 10
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: TimedDespawn
+    lifetime: 240
+  - type: CETimedDespawnFadeout
+    fadeOutStart: 0.8
+
+- type: entity
+  id: CEEffectFrostConsume
+  name: frost consume
+  suffix: VFX
+  categories: [ ForkFiltered, HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CE/Effects/ice_consume.rsi
+    layers:
+    - state: effect
+      shader: unshaded
+  - type: PointLight
+    color: "#159fee"
+    radius: 1.5
+  - type: TimedDespawn
+    lifetime: 2.4
+  - type: Tag
+    tags:
+    - HideContextMenu

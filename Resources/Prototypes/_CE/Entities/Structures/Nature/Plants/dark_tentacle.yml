@@ -22,6 +22,19 @@
       CESnowDeepDeep: 0.2
       CEMycelium: 0.2
       CEMyceliumLight: 0.2
+  - type: Physics
+    canCollide: true # splash attacks and projectiles can't find it otherwise
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 185
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
   - type: CEPlantGrowing
     resourceCost: 0 # the murk is all it needs, no water
   - type: CEPlantUproot
@@ -103,12 +116,24 @@
         damageType: Heat
         damage: 15
       behaviors:
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEShadowStepEffect:
+            min: 1
+            max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 25 # must equal the CEPlantBase threshold: thresholds are merged with the parent ones by trigger
       behaviors:
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEShadowStepEffect:
+            min: 1
+            max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
@@ -131,6 +156,12 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
       - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEShadowStepEffect:
+            min: 1
+            max: 1
+      - !type:SpawnEntitiesBehavior
         spawn:
           CEMurkShred:
             min: 1
@@ -139,6 +170,12 @@
         !type:DamageTrigger
         damage: 25 # must equal the CEPlantBase threshold: thresholds are merged with the parent ones by trigger
       behaviors:
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          CEShadowStepEffect:
+            min: 1
+            max: 1
       - !type:SpawnEntitiesBehavior
         spawn:
           CEMurkShred:
@@ -216,6 +253,10 @@
           components:
           - type: CEDarkSoulStatusEffect
         effects:
+        - !type:SpawnEntity
+          attached: true # follows the victim while they are thrown away
+          spawns:
+          - CEShadowStepEffect
         - !type:Damage
           damage:
             types:
