@@ -52,6 +52,7 @@
   - type: Damageable
   - type: Injurable
   - type: Destructible
+    generateOverkillThreshold: false # wall impact damage scales with speed and would destroy it silently
     thresholds:
     - trigger:
         !type:DamageTrigger

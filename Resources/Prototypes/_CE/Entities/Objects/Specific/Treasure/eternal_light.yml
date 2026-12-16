@@ -1,0 +1,67 @@
+- type: entity
+  parent:
+  - BaseItem
+  - ItemHeftyBase
+  id: CEEternalLight
+  name: eternal light
+  suffix: Treasure
+  description: A glass sphere with a light inside that never fades. The murk retreats from it.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _CE/Objects/Specific/Treasure/eternal_light.rsi
+    layers:
+    - state: glass
+    - state: liquid
+      shader: unshaded
+      color: "#b7b7c6"
+  - type: Item
+    size: Tiny
+  - type: CEMurkSource
+    intensity: -2
+  - type: PointLight
+    radius: 2.5
+    energy: 2
+    color: "#eef2f5"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 5
+        hard: true
+        mask:
+        - ItemMask
+  - type: LandAtCursor
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 0.1
+    damage:
+      types:
+        Blunt: 3
+  - type: TriggerOnThrowDoHit # break on the first entity hit, the throw fixture is not hard
+  - type: DamageOnTrigger
+    damage:
+      types:
+        Blunt: 1
+  - type: Damageable
+  - type: Injurable
+  - type: Destructible
+    generateOverkillThreshold: false # wall impact damage scales with speed and would destroy it silently
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+          params:
+            volume: 4
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEGlassShard: { min: 2, max: 2 }
+        transferForensics: true
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
