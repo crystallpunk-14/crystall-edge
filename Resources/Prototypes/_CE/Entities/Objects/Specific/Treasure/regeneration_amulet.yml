@@ -1,0 +1,52 @@
+- type: entity
+  id: CERegenerationAmulet
+  parent: BaseItem
+  name: regeneration amulet
+  suffix: Treasure
+  description: A warm amulet with a scarlet core. Worn on the belt, it slowly closes the wounds of its wearer for as long as they live.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _CE/Objects/Specific/Treasure/regeneration_amulet.rsi
+    layers:
+    - state: icon
+    - state: unshaded
+      shader: unshaded
+  - type: CEStatusEffectClothing
+    statusEffect: CEStatusEffectAmuletRegeneration
+  - type: Clothing
+    equipDelay: 1 # the first heal tick fires on equip, a short delay would reward re-equipping
+    unequipDelay: 0.25
+    quickEquip: false
+    equipWhileMoving: true
+    slots:
+    - BELT
+  - type: StaticPrice
+    price: 300
+
+- type: entity
+  parent: StatusEffectBase
+  id: CEStatusEffectAmuletRegeneration
+  name: regeneration
+  components:
+  - type: CEStatusEffectApplyEntityEffect
+    frequency: 1
+    effects:
+    - !type:ConditionalEffectGroup
+      conditions:
+      - !type:IsMobState
+        state: Dead
+        inverted: true
+      effects:
+      - !type:HealEvenly # ~10 per minute for each damaged group
+        groups:
+          Brute: 0.17
+          Burn: 0.17
+          Airloss: 0.17
+          Toxin: 0.17
+          Genetic: 0.17
+          Metaphysical: 0.17
+      - !type:ModifyBleeding
+        amount: -0.17

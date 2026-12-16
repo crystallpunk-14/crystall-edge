@@ -10,16 +10,6 @@
     proto: CEVoiceDistortionAmulet
 
 - type: tradeOffer
-  id: BuyManaStorageAmulet
-  list: General
-  category: TradeAccessories
-  chance: 0.25
-  stock: 1
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEManaStorageAmulet
-
-- type: tradeOffer
   id: BuyClothingWristwatch
   list: General
   category: TradeAccessories
