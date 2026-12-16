@@ -1336,6 +1336,9 @@ ent-CEFoodCabbageSlice = капустный лист
 ent-CEFoodPumpkinSlice = ломтик тыквы
     .desc = Нарезанная тыква, готовая к приготовлению или употреблению в сыром виде.
 
+ent-CEFoodWatermelonSlice = долька арбуза
+    .desc = Сладкая красная мякоть, усыпанная косточками. Можно съесть, а можно выковырять семена ножом.
+
 ent-CEFoodCucumberSlice = ломтик огурца
     .desc = Огурец, нарезанный ровно, всё ещё такой же зелёный и водянистый.
 
@@ -2390,6 +2393,14 @@ ent-CESeedPumpkin = семена тыквы
 ent-CESeedPumpkin10 = { ent-CESeedPumpkin }
     .desc = { ent-CESeedPumpkin.desc }
     .suffix = 30
+
+ent-CESeedWatermelon = семена арбуза
+    .desc = Семена арбуза. Говорят, если проглотить одно, арбуз вырастет прямо в животе.
+    .suffix = 1
+
+ent-CESeedWatermelon10 = { ent-CESeedWatermelon }
+    .desc = { ent-CESeedWatermelon.desc }
+    .suffix = 10
 
 ent-CESeedCabbage = семена капусты
     .desc = О нет, моя капуста!
@@ -5984,6 +5995,9 @@ ent-CEFoodCabbage = капуста
 ent-CEFoodPumpkin = тыква
     .desc = Большая, классная тыква.
 
+ent-CEFoodWatermelon = арбуз
+    .desc = Тяжёлая полосатая ягода. Постучи — звучит спелым.
+
 ent-CEFoodPotato = картофель
     .desc = Симпатичный картофель.
 
@@ -6480,6 +6494,9 @@ ent-CEPlantPotato = картофель
 
 ent-CEPlantPumpkin = тыква
     .desc = Легенды гласят, что есть тыквенный король, который смотрит в вашу душу сквозь кроны деревьев.
+
+ent-CEPlantWatermelon = арбуз
+    .desc = Длинные плети стелются по земле, старательно пряча тяжёлое полосатое сокровище.
 
 ent-CEPlantSilverNeedle = silver needle
     .desc = Blue sharp shoots breaking through the snow, with bright orange berries. The ability of this plant to survive even in regions with severe frosts is simply amazing.

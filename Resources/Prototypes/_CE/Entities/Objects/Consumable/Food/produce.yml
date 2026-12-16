@@ -232,6 +232,114 @@
     - Pumpkin
 
 - type: entity
+  id: CEFoodWatermelon
+  parent: [FoodInjectableBase, BaseSlicingRefinableFood]
+  categories: [ ForkFiltered ]
+  name: watermelon
+  description: A heavy striped berry. Knock on it, it sounds ripe.
+  components:
+  - type: Item
+    size: Normal
+  - type: FlavorProfile
+    flavors:
+      - watermelon
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/watermelon.rsi
+    layers:
+      - state: base1
+        map: [ "random" ]
+  - type: RandomSprite
+    available:
+      - random:
+          base1: ""
+          base2: ""
+          base3: ""
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: CENutriment
+        Quantity: 12
+  - type: ToolRefinable
+    refineTime: 2
+    refineResult:
+    - id: CEFoodWatermelonSlice
+      amount: 4
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 5
+  - type: TriggerOnThrowDoHit # break on the first entity hit
+  - type: DamageOnTrigger
+    damage:
+      types:
+        Blunt: 10
+  - type: DamageOnLand # break on hitting the ground
+    damage:
+      types:
+        Blunt: 10
+  - type: Damageable
+  - type: Injurable
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEFoodWatermelonSlice: { min: 4, max: 4 }
+  - type: CEFoodTag
+    tags:
+    - Fruits
+    - Watermelon
+
+- type: entity
+  id: CEFoodWatermelonSlice
+  parent: FoodInjectableBase
+  categories: [ ForkFiltered ]
+  name: watermelon slice
+  description: Sweet red flesh studded with seeds. Eat it, or pick the seeds out with a knife.
+  components:
+  - type: Item
+    size: Tiny
+  - type: FlavorProfile
+    flavors:
+      - watermelon
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/watermelon.rsi
+    layers:
+      - state: slice1
+        map: [ "random" ]
+  - type: RandomSprite
+    available:
+      - random:
+          slice1: ""
+          slice2: ""
+          slice3: ""
+          slice4: ""
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 7.5 # 1/4 watermelon
+      reagents:
+      - ReagentId: CENutriment
+        Quantity: 3
+  - type: ToolRefinable
+    refineTime: 1
+    refineResult: # 1-2 seeds; maxAmount is exclusive, so the second seed is a separate roll
+    - id: CESeedWatermelon
+    - id: CESeedWatermelon
+      prob: 0.5
+  - type: CEFoodTag
+    tags:
+    - Fruits
+    - Watermelon
+
+- type: entity
   id: CEFoodPotato
   parent: [ FoodInjectableBase, CEBasePlantable ]
   categories: [ ForkFiltered ]

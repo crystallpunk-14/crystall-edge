@@ -81,6 +81,7 @@
       children:
       - id: CESeedWheat10
       - id: CESeedPumpkin10
+      - id: CESeedWatermelon10
       - id: CESeedCabbage10
       - id: CESeedCucumber10
       - id: CESeedTomato10

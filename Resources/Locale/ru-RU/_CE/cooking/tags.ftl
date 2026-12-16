@@ -11,6 +11,7 @@ ce-cooking-tag-meat-pig = Свинина
 ce-cooking-tag-meat-leg = Ножка мяса
 ce-cooking-tag-cheese = Сыр
 ce-cooking-tag-pumpkin = Тыква
+ce-cooking-tag-watermelon = Арбуз
 ce-cooking-tag-dough = Тесто
 ce-cooking-tag-potato = Картофель
 ce-cooking-tag-cabbage = Капуста

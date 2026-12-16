@@ -81,6 +81,28 @@
     count: 10
 
 - type: entity
+  id: CESeedWatermelon
+  name: watermelon seeds
+  description: Watermelon seeds. They say if you swallow one, a watermelon will grow inside you.
+  parent: CEBaseSeed
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/watermelon.rsi
+  - type: CEPlaceable
+    prototype: CEPlantWatermelon
+  - type: Stack
+    stackType: CESeedWatermelon
+
+- type: entity
+  id: CESeedWatermelon10
+  parent: CESeedWatermelon
+  suffix: 10
+  components:
+  - type: Stack
+    stackType: CESeedWatermelon
+    count: 10
+
+- type: entity
   id: CESeedCabbage
   name: cabbage seeds
   description: Oh, no, my cabbage!

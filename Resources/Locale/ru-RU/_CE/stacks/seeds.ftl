@@ -1,5 +1,6 @@
 ce-stack-wheat-seeds = семена пшеницы
 ce-stack-pumpkin-seeds = семена тыквы
+ce-stack-watermelon-seeds = семена арбуза
 ce-stack-cabbage-seeds = семена капусты
 ce-stack-cucumber-seeds = семена огурца
 ce-stack-tomato-seeds = семена помидора

@@ -15,6 +15,14 @@
     proto: CESeedPumpkin
 
 - type: tradeOffer
+  id: BuySeedWatermelon
+  list: General
+  category: TradeGarden
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CESeedWatermelon
+
+- type: tradeOffer
   id: BuySeedCabbage
   list: General
   category: TradeGarden

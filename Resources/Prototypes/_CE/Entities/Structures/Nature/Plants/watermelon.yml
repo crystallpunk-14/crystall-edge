@@ -1,0 +1,28 @@
+- type: entity
+  id: CEPlantWatermelon
+  parent:
+  - CEPlantBase
+  - CEPlantBaseHeadField
+  - CEPlantBaseSolarEnergy
+  - CEPlantBaseSingleHarvest
+  - CEPlantBaseFloralDelicateType
+  - CEPlantBaseGrowingSlow
+  - CEPlantBaseMetabolizerMedium
+  - CEPlantBaseMetabolizerWater
+  name: watermelon
+  description: Long vines crawl over the soil, carefully hiding the heavy striped treasure.
+  components:
+  - type: CEPlantVisuals
+    growthSteps: 4
+  - type: Sprite
+    sprite: _CE/Structures/Nature/Farm/watermelon.rsi
+    layers:
+    - state: liq-1
+      sprite: _CE/Structures/Nature/Farm/watered.rsi
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: grow-1
+      map: ["enum.PlantVisualLayers.Base"]
+  - type: CEPlantAdditionalProduceOnInteract
+    produce:
+      CEFoodWatermelon: 2
