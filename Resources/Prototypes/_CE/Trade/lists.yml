@@ -71,6 +71,22 @@
       roles: [ TrueRuler ]
 
 - type: tradeList
+  id: Adventurers
+  name: ce-trade-list-adventurers
+  icon:
+    sprite: /Textures/_CE/Interface/Icons/Jobs/guild.rsi
+    state: adventurer
+  order: 24
+  conditions:
+  - !type:AnyOf
+    conditions:
+    - !type:HasJob
+      departments: [ CEGuild ]
+      jobs: [ CEGovernor ]
+    - !type:HasSecretRole
+      roles: [ TrueRuler ]
+
+- type: tradeList
   id: Sheriff
   name: ce-trade-list-sheriff
   icon:
