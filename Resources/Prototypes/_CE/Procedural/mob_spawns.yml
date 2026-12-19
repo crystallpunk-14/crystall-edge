@@ -30,8 +30,9 @@
   id: OreSpiderBase
   parent: OreCreatureBase
   abstract: true
+  weight: 0.5
   cost: 2
-  maxPack: 3
+  maxPack: 1
 
 - type: mobSpawn
   id: OreSpiderCoal
