@@ -119,16 +119,6 @@
     proto: CEClothingHeadTriangularLeatherGolden
 
 - type: tradeOffer
-  id: BuyClothingHeadAmanitaHelmet
-  list: General
-  category: TradeHats
-  chance: 0.1
-  stock: 1
-  reward:
-  - !type:CETradeSpawnReward
-    proto: CEClothingHeadAmanitaHelmet
-
-- type: tradeOffer
   id: BuyClothingHeadBeretGuild
   list: General
   category: TradeHats

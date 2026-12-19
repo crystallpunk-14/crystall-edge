@@ -183,6 +183,18 @@ public abstract partial class CESharedMurkSystem : EntitySystem
         Dirty(source);
     }
 
+    public void SetSourceActive(Entity<CEMurkSourceComponent> source, bool active)
+    {
+        source.Comp.Active = active;
+        Dirty(source);
+    }
+
+    public void SetBoundaryActive(Entity<CEMurkBoundaryComponent> boundary, bool active)
+    {
+        boundary.Comp.Active = active;
+        Dirty(boundary);
+    }
+
     /// <summary>
     /// Sets a <see cref="CEMurkLusconSphereComponent"/>'s state, dirties it, and raises
     /// <see cref="CEMurkSphereStateChangedEvent"/> (directed and broadcast) so listeners (e.g. round objectives) can react.

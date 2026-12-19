@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Created by prazat911 (Discord) resprite by jaraten",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "myconid",
+      "directions": 4
+    },
+    {
+      "name": "dead"
+    },
+    {
+      "name": "head"
+    }
+  ]
+}

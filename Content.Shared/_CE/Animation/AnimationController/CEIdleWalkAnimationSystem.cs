@@ -1,3 +1,5 @@
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Robust.Shared.Analyzers;
@@ -18,11 +20,18 @@ internal sealed partial class CEMovementStateComponent : Component
 public sealed partial class CEIdleWalkAnimationSystem : EntitySystem
 {
     [Dependency] private CEAnimationControllerSystem _controller = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     private const float MovingThresholdSq = 0.04f; // 0.2 m/s
 
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<CEAnimationControllerComponent> ent, ref MapInitEvent args)
+    {
+        _controller.RefreshVisuals((ent, ent.Comp));
+    }
+
+    [SubscribeLocalEvent]
+    private void OnMobStateChanged(Entity<CEAnimationControllerComponent> ent, ref MobStateChangedEvent args)
     {
         _controller.RefreshVisuals((ent, ent.Comp));
     }
@@ -75,6 +84,10 @@ public sealed partial class CEIdleWalkAnimationSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnIdleAnimation(Entity<CEIdleAnimationComponent> ent, ref CECalculateCurrentAnimationEvent args)
     {
+        // A corpse stays still.
+        if (_mobState.IsDead(ent))
+            return;
+
         if (ent.Comp.Animation is { } anim)
             args.Set(anim, 0);
     }
@@ -93,6 +106,10 @@ public sealed partial class CEIdleWalkAnimationSystem : EntitySystem
     private void OnWalkAnimation(Entity<CEWalkingAnimationComponent> ent, ref CECalculateCurrentAnimationEvent args)
     {
         if (!TryComp<CEMovementStateComponent>(ent, out var movementComp) || !movementComp.IsMoving)
+            return;
+
+        // A dragged or pushed corpse doesn't walk.
+        if (_mobState.IsDead(ent))
             return;
 
         if (ent.Comp.Animation is { } anim)

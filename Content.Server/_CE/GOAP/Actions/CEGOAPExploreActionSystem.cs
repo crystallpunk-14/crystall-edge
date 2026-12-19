@@ -2,6 +2,9 @@ using System.Numerics;
 using Content.Server._CE.GOAP.Steering;
 using Content.Shared._CE.GOAP;
 using Content.Shared._CE.GOAP.Components;
+using Content.Shared._CE.EntityEffect;
+using Content.Shared.Maps;
+using Content.Shared.Physics;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -37,6 +40,18 @@ public sealed partial class CEGOAPExploreAction : CEGOAPActionBase<CEGOAPExplore
     /// </summary>
     [DataField]
     public float MaxIdleTime = 2f;
+
+    /// <summary>
+    /// How close to the destination counts as arrived.
+    /// </summary>
+    [DataField]
+    public float ArriveRange = 1.5f;
+
+    /// <summary>
+    /// Destinations are picked among the tiles passing all of them. With no such tile in reach, any tile will do.
+    /// </summary>
+    [DataField]
+    public List<CEEntityCondition> Conditions = new();
 }
 
 public sealed partial class CEGOAPExploreActionSystem : CEGOAPActionSystem<CEGOAPExploreAction>
@@ -44,12 +59,14 @@ public sealed partial class CEGOAPExploreActionSystem : CEGOAPActionSystem<CEGOA
     [Dependency] private CEGOAPSteeringSystem _steering = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TurfSystem _turf = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
 
     private readonly Dictionary<EntityUid, TimeSpan> _idleUntil = new();
+    private readonly List<Vector2> _preferred = new();
 
     protected override void OnActionStartup(
         Entity<CEGOAPComponent> ent,
@@ -58,7 +75,7 @@ public sealed partial class CEGOAPExploreActionSystem : CEGOAPActionSystem<CEGOA
         if (!_xformQuery.TryGetComponent(ent, out var xform))
             return;
 
-        var destination = PickDestination(xform, args.Action);
+        var destination = PickPreferredDestination(ent, xform, args.Action) ?? PickDestination(xform, args.Action);
         if (destination == null)
             return;
 
@@ -67,7 +84,7 @@ public sealed partial class CEGOAPExploreActionSystem : CEGOAPActionSystem<CEGOA
         var localPos = Vector2.Transform(destination.Value, invMatrix);
         var coords = new EntityCoordinates(xform.ParentUid, localPos);
 
-        _steering.Navigate(ent, coords, 1.5f);
+        _steering.Navigate(ent, coords, args.Action.ArriveRange);
     }
 
     protected override void OnActionUpdate(
@@ -106,6 +123,45 @@ public sealed partial class CEGOAPExploreActionSystem : CEGOAPActionSystem<CEGOA
     {
         _idleUntil.Remove(ent);
         _steering.Stop(ent.Owner);
+    }
+
+    /// <summary>
+    /// Returns the world position of a random walkable tile within radius that passes the action's conditions.
+    /// </summary>
+    private Vector2? PickPreferredDestination(EntityUid agent, TransformComponent xform, CEGOAPExploreAction action)
+    {
+        if (action.Conditions.Count == 0)
+            return null;
+
+        var worldPos = _transform.GetWorldPosition(xform);
+        if (!_mapSystem.TryFindGridAt(new MapCoordinates(worldPos, xform.MapID), out var gridUid, out var grid))
+            return null;
+
+        _preferred.Clear();
+        foreach (var tile in _mapSystem.GetTilesIntersecting(gridUid, grid, new Circle(worldPos, action.ExploreRadius)))
+        {
+            // Not "anything anchored": water and other floors to walk on are anchored entities too.
+            if (_turf.IsTileBlocked(tile, CollisionGroup.MobMask))
+                continue;
+
+            var coords = _mapSystem.GridTileToLocal(gridUid, grid, tile.GridIndices);
+            if (Passes(agent, coords, action.Conditions))
+                _preferred.Add(_transform.ToMapCoordinates(coords).Position);
+        }
+
+        return _preferred.Count > 0 ? _random.Pick(_preferred) : null;
+    }
+
+    private bool Passes(EntityUid agent, EntityCoordinates position, List<CEEntityCondition> conditions)
+    {
+        var args = new CEEntityEffectArgs(EntityManager, agent, null, Angle.Zero, 0f, null, position);
+        foreach (var condition in conditions)
+        {
+            if (!condition.Passes(args))
+                return false;
+        }
+
+        return true;
     }
 
     /// <summary>

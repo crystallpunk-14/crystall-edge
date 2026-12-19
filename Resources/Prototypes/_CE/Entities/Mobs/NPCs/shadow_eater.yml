@@ -10,7 +10,7 @@
   components:
   - type: NpcFactionMember
     factions:
-    - CEHostileEveryone
+    - CEMonsters
   - type: Sprite
     drawdepth: Mobs
     sprite: _CE/Mobs/shadow_eater.rsi
@@ -64,13 +64,14 @@
     - trigger:
         !type:CEMobDeadTrigger
       behaviors:
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          CEMurkShred: { min: 0, max: 1 }
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: CEDestructionEffect
     effects:
+    - !type:SpawnEntityTable
+      table: !type:EntSelector
+        id: CEMurkShred
+        prob: 0.3
     - !type:SpawnEntity
       effectTarget: User
       spawns:

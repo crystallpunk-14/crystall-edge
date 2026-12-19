@@ -8,6 +8,9 @@
 - type: GOAPCondition
   id: EnemyNear
 
+- type: GOAPCondition
+  id: HasEnemy
+
 # Exploring
 - type: GOAPCondition
   id: Exploring

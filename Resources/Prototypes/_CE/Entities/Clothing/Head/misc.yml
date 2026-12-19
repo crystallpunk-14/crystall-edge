@@ -11,6 +11,8 @@
     sprite: _CE/Clothing/Head/Generic/amanita_helmet.rsi
   - type: Clothing
     sprite: _CE/Clothing/Head/Generic/amanita_helmet.rsi
+  - type: CEStatusEffectClothing
+    statusEffect: CEStatusEffectPoisonImmunity
   - type: ToolRefinable
     refineResult:
     - id: CEFoodAgaric
@@ -171,3 +173,19 @@
     sprite: _CE/Clothing/Head/Hospital/mirror_hat.rsi
   - type: Clothing
     sprite: _CE/Clothing/Head/Hospital/mirror_hat.rsi
+
+- type: entity
+  parent: CEClothingHeadBase
+  id: CEClothingHeadFlem
+  name: flem hat
+  description: Honestly looks quite stylish.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Generic/flem_hat.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Generic/flem_hat.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - HeadTop
+    - HeadSide

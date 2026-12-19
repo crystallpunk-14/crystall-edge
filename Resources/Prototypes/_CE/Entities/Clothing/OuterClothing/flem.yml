@@ -1,0 +1,10 @@
+- type: entity
+  parent: CEClothingOuterClothingBase
+  id: CEClothingOuterClothingFlem
+  name: flem costume
+  description: Seems to be hollow. Just your size.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/OuterClothing/Generic/flem_costume.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/OuterClothing/Generic/flem_costume.rsi

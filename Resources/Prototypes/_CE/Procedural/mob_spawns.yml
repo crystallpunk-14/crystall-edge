@@ -6,6 +6,45 @@
   weight: 0.5
   maxPack: 5
 
+# Walking mushrooms: only on mycelium. Never aware of players: knowing one would mean fighting it.
+- type: mobSpawn
+  id: Myconid
+  entity: CEMobMyconid
+  maxPack: 3
+  awareChance: 0
+  conditions:
+  - !type:TileIs
+    tiles:
+    - CEMycelium
+    - CEMyceliumLight
+
+- type: mobSpawn
+  id: MyconidLumishroom
+  parent: Myconid
+  entity: CEMobMyconidLumishroom
+  weight: 0.25
+  maxPack: 1
+  cost: 0.5
+  conditions: # replaces the parent's list, so mycelium is repeated
+  - !type:Roofed
+  - !type:TileIs
+    tiles:
+    - CEMycelium
+    - CEMyceliumLight
+
+# Fish on legs: only in water.
+- type: mobSpawn
+  id: Flem
+  entity: CEMobFlem
+  weight: 1
+  maxPack: 6
+  awareChance: 0
+  conditions:
+  - !type:TileHasEntity
+    entities:
+    - CEWaterFloorEntity
+    - FloorWaterEntity
+
 # Living stone: only on bare ground under a roof, mostly the caves.
 - type: mobSpawn
   id: OreCreatureBase
@@ -22,7 +61,7 @@
   id: OreCrabGold
   parent: OreCreatureBase
   entity: CEMobOreCrabGold
-  weight: 3
+  weight: 0.5
   minPack: 2
   maxPack: 4
 

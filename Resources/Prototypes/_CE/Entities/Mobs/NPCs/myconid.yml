@@ -1,0 +1,335 @@
+# Walking fly agaric: its corpse can be sliced with a blade or beaten apart for mushrooms.
+- type: entity
+  parent:
+  - CEMobSimple
+  - CEMobCombat
+  - CEMobGOAPBase
+  - BaseSlicingRefinable
+  id: CEMobMyconidBase
+  abstract: true
+  name: myconid
+  description: A mushroom on little legs. Poisonous.
+  categories: [ ForkFiltered ]
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      40: Dead
+  - type: CEGOAP
+    behaviors:
+    - Skirmisher
+    - MyceliumExplorer
+    targets:
+      Enemy: !type:CEGOAPSelectorNearestKnown
+        conditions:
+        - !type:InEnemyFaction
+        - !type:Incapacitated
+          inverted: true
+  # Peaceful until it, or a fellow monster in sight, gets hit
+  # Its memory holds only attackers: the eyes look for nothing, so it never starts a fight
+  - type: CEGOAPEyesPerceptor
+    components: []
+  - type: CEGOAPPainPerceptor
+    memoryDuration: 30
+    allyRange: 8
+  - type: NpcFactionMember
+    factions:
+    - CEMonsters
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _CE/Mobs/myconid.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: myconid
+    - map: ["sprout"]
+      state: head
+      visible: false
+  # Only the cap shows while it sprouts. The body is hidden by color:
+  # DamageStateVisuals turns the base layer's visibility back on.
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CEAnimationAppearanceVisuals.Key:
+        enum.DamageStateVisualLayers.Base:
+          sprout: { color: "#ffffff00" }
+          default: { color: "#ffffff" }
+        sprout:
+          sprout: { visible: true }
+          default: { visible: false }
+  - type: CESpawnAnimation
+    animation: MyconidSprout
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: myconid
+      Dead:
+        Base: dead
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 2
+  # Waddles, rocking from side to side
+  - type: CEWalkingAnimation
+    animation:
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.2
+        rotation: -12
+        easing: QuadOut
+      - time: 0.6
+        rotation: 12
+        easing: QuadInOut
+      - time: 0.8
+        rotation: 0
+        easing: QuadIn
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0
+      - time: 0.2
+        offset: 0, 0.05
+        easing: QuadOut
+      - time: 0.4
+        offset: 0, 0
+        easing: QuadIn
+      - time: 0.6
+        offset: 0, 0.05
+        easing: QuadOut
+      - time: 0.8
+        offset: 0, 0
+        easing: QuadIn
+  - type: CEInnateSkills
+    skills:
+    - PoisonImmunity # its own cloud must not harm it
+  - type: ToolRefinable # only works on the corpse; the loot drops on its destruction
+    refineResult: []
+  - type: CEDestructionEffect
+    effects:
+    - !type:SpawnEntityTable
+      table: !type:AllSelector
+        children:
+        - id: CEFoodAgaric
+          amount: !type:RangeNumberSelector
+            range: 1, 2
+        - id: CEClothingHeadAmanitaHelmet
+          prob: 0.025
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: gib
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+#MARK: Fly agaric myconid
+
+- type: entity
+  parent: CEMobMyconidBase
+  id: CEMobMyconid
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEGOAP
+    actions:
+    - !type:CEGOAPUseAction
+      actionPrototype: CEActionMyconidPoisonCloud
+      target: Enemy
+      range: 1.5
+      effects:
+        EnemyDead: true
+      cost: 1
+
+#MARK: Poison cloud
+
+# The Silva cloud, recharging much faster.
+- type: entity
+  parent: CEActionPoisonCloud
+  id: CEActionMyconidPoisonCloud
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  components:
+  - type: Action
+    useDelay: 20
+
+#MARK: Sprouting
+
+# The cap swells out of the soil, then the whole myconid hops out.
+- type: entityEffectAnimation
+  id: MyconidSprout
+  movementSpeed: 0
+  duration: 2.4
+  events:
+    0:
+    - !type:SetTimedAppearance
+      key: sprout
+      duration: 1.5
+    - !type:UserAnimation
+      colorAnimation:
+      - time: 0
+        color: "#ffffff00"
+      - time: 1.2
+        color: "#ffffff"
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/plant_rustle.ogg
+        params:
+          variation: 0.1
+    1.5:
+    - !type:UserAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0, -0.3
+      - time: 0.25
+        offset: 0, 0.6
+        easing: QuadOut
+      - time: 0.45
+        offset: 0, 0
+        easing: QuadIn
+      - time: 0.6
+        offset: 0, 0.15
+        easing: QuadOut
+      - time: 0.75
+        offset: 0, 0
+        easing: QuadIn
+      scaleAnimation:
+      - time: 0
+        scale: 1.2, 0.7
+      - time: 0.15
+        scale: 0.8, 1.25
+        easing: QuadOut
+      - time: 0.45
+        scale: 1.25, 0.75
+        easing: QuadIn
+      - time: 0.75
+        scale: 1, 1
+        easing: QuadOut
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.25
+        rotation: -15
+        easing: QuadOut
+      - time: 0.45
+        rotation: 10
+        easing: QuadInOut
+      - time: 0.6
+        rotation: -5
+        easing: QuadInOut
+      - time: 0.75
+        rotation: 0
+        easing: QuadInOut
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEDustTileEffect
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/pop_high.ogg
+        params:
+          variation: 0.1
+
+#MARK: Lumishroom myconid
+
+# Same creature, but glowing, and its cloud gets you drunk.
+- type: entity
+  parent: CEMobMyconidBase
+  id: CEMobMyconidLumishroom
+  name: lumishroom myconid
+  description: A glowing mushroom on little legs. Smells of strong drink.
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEGOAP
+    actions:
+    - !type:CEGOAPUseAction
+      actionPrototype: CEActionMyconidLumishroomCloud
+      target: Enemy
+      range: 1.5
+      effects:
+        EnemyDead: true
+      cost: 1
+  - type: Sprite
+    sprite: _CE/Mobs/myconid_lumishroom.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: lumishroom
+    - map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      state: lumishroom_cap
+      shader: unshaded
+    - map: ["sprout"]
+      state: head
+      shader: unshaded
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.CEAnimationAppearanceVisuals.Key:
+        enum.DamageStateVisualLayers.Base:
+          sprout: { color: "#ffffff00" }
+          default: { color: "#ffffff" }
+        enum.DamageStateVisualLayers.BaseUnshaded:
+          sprout: { color: "#ffffff00" }
+          default: { color: "#ffffff" }
+        sprout:
+          sprout: { visible: true }
+          default: { visible: false }
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: lumishroom
+        BaseUnshaded: lumishroom_cap
+      Dead:
+        Base: dead
+        BaseUnshaded: dead_cap
+  - type: PointLight
+    color: "#36c98f"
+    radius: 2
+    energy: 1.5
+    castShadows: false
+  - type: CEDestructionEffect
+    effects:
+    - !type:SpawnEntityTable
+      table: !type:AllSelector
+        children:
+        - id: CEFoodLumishroom
+          amount: !type:RangeNumberSelector
+            range: 1, 2
+
+- type: entity
+  parent: CEActionMyconidPoisonCloud
+  id: CEActionMyconidLumishroomCloud
+  name: Lumishroom cloud
+  description: You release a cloud of lumishroom sap around yourself.
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Nature/Farm/lumishroom.rsi
+    layers:
+    - state: grown-1
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: MyconidLumishroomCloud
+
+- type: entityEffectAnimation
+  id: MyconidLumishroomCloud
+  movementSpeed: 1
+  duration: 0.4
+  events:
+    0:
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0
+        scale: 1, 1
+      - time: 0.2
+        scale: 1.2, 0.8
+      - time: 0.3
+        scale: 1.2, 0.8
+      - time: 0.4
+        scale: 1, 1
+    0.3:
+    - !type:ReagentCloud
+      effectTarget: User
+      reagents:
+      - ReagentId: CELumishroomSap
+        Quantity: 10

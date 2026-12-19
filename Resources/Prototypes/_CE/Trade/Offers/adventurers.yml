@@ -1,6 +1,6 @@
 - type: tradeOffer
   id: BuyWeaponSkimitarIron
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -8,7 +8,7 @@
 
 - type: tradeOffer
   id: BuyWeaponRapierIron
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -16,7 +16,7 @@
 
 - type: tradeOffer
   id: BuyWeaponSpearIron
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -24,7 +24,7 @@
 
 - type: tradeOffer
   id: BuyWeaponStaffWooden
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -32,7 +32,7 @@
 
 - type: tradeOffer
   id: BuyWeaponSwordIron
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -40,7 +40,7 @@
 
 - type: tradeOffer
   id: BuyWeaponTwoHandedSwordIron
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -48,7 +48,7 @@
 
 - type: tradeOffer
   id: BuyWeaponWarAxeIron
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -56,7 +56,7 @@
 
 - type: tradeOffer
   id: BuyWeaponBowCombat
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -64,7 +64,7 @@
 
 - type: tradeOffer
   id: BuyWeaponLightCrossbow
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -72,7 +72,7 @@
 
 - type: tradeOffer
   id: BuyArrowIron
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -80,7 +80,7 @@
 
 - type: tradeOffer
   id: BuyCrossboltIron
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
@@ -88,8 +88,18 @@
 
 - type: tradeOffer
   id: BuyClothingBeltQuiver
-  list: General
+  list: Adventurers
   category: Weapon
   reward:
   - !type:CETradeSpawnReward
     proto: CEClothingBeltQuiver
+
+- type: tradeOffer
+  id: BuyMachineCoreMurkShieldGenerator
+  list: Adventurers
+  category: Tools
+  chance: 0.75
+  stock: 1, 2
+  reward:
+  - !type:CETradeSpawnReward
+    proto: CEMachineCoreMurkShieldGenerator
