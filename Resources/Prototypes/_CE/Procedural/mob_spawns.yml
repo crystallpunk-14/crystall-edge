@@ -1,0 +1,44 @@
+# Mobs the spawn director brings around players outside the city; a station lists the ones it uses.
+
+- type: mobSpawn
+  id: ShadowEater
+  entity: CEMobShadowEater
+  weight: 2
+  maxPack: 2
+
+# Living stone: only on bare ground under a roof, mostly the caves.
+- type: mobSpawn
+  id: OreCreatureBase
+  abstract: true
+  masks:
+  - !type:RoofedMask
+  - !type:TileMask
+    tiles:
+    - CEStone
+    - CEDirt
+    - CECobblestone
+
+- type: mobSpawn
+  id: OreCrabGold
+  parent: OreCreatureBase
+  entity: CEMobOreCrabGold
+  weight: 3
+  minPack: 2
+  maxPack: 4
+
+- type: mobSpawn
+  id: OreSpiderBase
+  parent: OreCreatureBase
+  abstract: true
+  cost: 2
+  maxPack: 3
+
+- type: mobSpawn
+  id: OreSpiderCoal
+  parent: OreSpiderBase
+  entity: CEMobOreSpiderCoal
+
+- type: mobSpawn
+  id: OreSpiderGold
+  parent: OreSpiderBase
+  entity: CEMobOreSpiderGold
