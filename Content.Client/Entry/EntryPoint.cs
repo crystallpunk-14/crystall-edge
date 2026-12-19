@@ -144,6 +144,7 @@ namespace Content.Client.Entry
             // CrystallEdge
             _prototypeManager.RegisterIgnore("environsMap");
             _prototypeManager.RegisterIgnore("environsModifier");
+            _prototypeManager.RegisterIgnore("mobSpawn"); // CrystallEdge: server-only CE prototype
             // CrystallEdge end
 
             _componentFactory.GenerateNetIds();
