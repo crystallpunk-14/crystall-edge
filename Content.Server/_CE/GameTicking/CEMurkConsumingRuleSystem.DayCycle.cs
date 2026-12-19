@@ -9,7 +9,7 @@ public sealed partial class CEMurkConsumingRuleSystem
     [Dependency] private CEDayCycleSystem _dayCycle = default!;
 
     /// <summary>
-    /// Moves the safe zone with the time of day: it opens up to the sphere's murk boundary after dawn
+    /// Moves the safe zone with the time of day: it opens towards the sphere's murk boundary after dawn
     /// and closes back to its night size by sunset.
     /// </summary>
     private void UpdateDayCycleZone(
@@ -28,14 +28,14 @@ public sealed partial class CEMurkConsumingRuleSystem
             && _dayCycle.TryGetDaylightProgress(map, out var daylight))
         {
             // Source intensity is negative: it dispels the murk.
-            target = MathHelper.Lerp(target, -boundary.Radius, GetDayOpening(component, daylight));
+            target = MathHelper.Lerp(target, -boundary.Radius, component.DayMaxOpening * GetDayOpening(component, daylight));
         }
 
         SetIntensity(source, target, component.IntensityWriteThreshold);
     }
 
     /// <summary>
-    /// How far the safe zone is open, 0 (night size) to 1 (murk boundary), at the given share of the daylight.
+    /// How far the safe zone is open, 0 (night size) to 1 (day size), at the given share of the daylight.
     /// </summary>
     private static float GetDayOpening(CEMurkConsumingRuleComponent component, float daylight)
     {

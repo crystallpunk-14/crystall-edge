@@ -85,7 +85,7 @@ public sealed partial class CEMurkConsumingRuleComponent : Component
 
     /// <summary>
     /// Share of the daylight (0 is dawn, 1 is sunset) by which the safe zone has grown from its night size
-    /// to the sphere's murk boundary.
+    /// to its day size.
     /// </summary>
     [DataField]
     public float DayExpandEnd = 0.2f;
@@ -95,6 +95,12 @@ public sealed partial class CEMurkConsumingRuleComponent : Component
     /// </summary>
     [DataField]
     public float DayShrinkStart = 0.5f;
+
+    /// <summary>
+    /// How far the safe zone opens by day, as a share of the way from its night size to the sphere's murk boundary.
+    /// </summary>
+    [DataField]
+    public float DayMaxOpening = 0.5f;
 
     /// <summary>
     /// How long the safe zone takes to close in from its current size once the ritual starts.
