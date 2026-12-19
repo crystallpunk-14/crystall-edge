@@ -10,9 +10,9 @@
 - type: mobSpawn
   id: OreCreatureBase
   abstract: true
-  masks:
-  - !type:RoofedMask
-  - !type:TileMask
+  conditions:
+  - !type:Roofed
+  - !type:TileIs
     tiles:
     - CEStone
     - CEDirt

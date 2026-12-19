@@ -1,4 +1,4 @@
-using Content.Server._CE.Procedural.Environs.Masks;
+using Content.Shared._CE.EntityEffect;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
@@ -48,8 +48,8 @@ public sealed partial class CEMobSpawnPrototype : IPrototype, IInheritingPrototy
     public float AwareChance = 0.5f;
 
     /// <summary>
-    /// All of them must pass on the spawn cell. Only masks implementing <see cref="ICEWorldMask"/> work here.
+    /// All of them must pass on the spawn position.
     /// </summary>
     [DataField]
-    public List<CEEnvironsMask> Masks = new();
+    public List<CEEntityCondition> Conditions = new();
 }
