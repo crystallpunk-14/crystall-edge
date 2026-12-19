@@ -1,0 +1,112 @@
+# Walking fly agaric: its corpse can be sliced with a blade or beaten apart for mushrooms.
+- type: entity
+  parent:
+  - CEMobSimple
+  - CEMobCombat
+  - CEMobGOAPBase
+  - BaseSlicingRefinable
+  id: CEMobMyconid
+  name: myconid
+  description: A mushroom on little legs. Poisonous.
+  categories: [ ForkFiltered ]
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      40: Dead
+  - type: CEGOAP
+    behaviors:
+    - Explorer
+  - type: NpcFactionMember
+    factions:
+    - CEMonsters
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _CE/Mobs/myconid.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: myconid
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: myconid
+      Dead:
+        Base: dead
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 2
+  # Base idle sway; the zero rotation straightens the sprite after a tilted step.
+  - type: CEIdleAnimation
+    animation:
+      scaleAnimation:
+      - time: 0
+        scale: 1.01, 0.99
+      - time: 2
+        scale: 0.99, 1.01
+      - time: 4
+        scale: 1.01, 0.99
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0
+      - time: 2
+        offset: 0, 0.01
+      - time: 4
+        offset: 0, 0
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 4
+        rotation: 0
+  # Waddles, rocking from side to side
+  - type: CEWalkingAnimation
+    animation:
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.2
+        rotation: -12
+        easing: QuadOut
+      - time: 0.6
+        rotation: 12
+        easing: QuadInOut
+      - time: 0.8
+        rotation: 0
+        easing: QuadIn
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0
+      - time: 0.2
+        offset: 0, 0.05
+        easing: QuadOut
+      - time: 0.4
+        offset: 0, 0
+        easing: QuadIn
+      - time: 0.6
+        offset: 0, 0.05
+        easing: QuadOut
+      - time: 0.8
+        offset: 0, 0
+        easing: QuadIn
+  - type: CEInnateSkills
+    skills:
+    - PoisonImmunity # its own cloud must not harm it
+  - type: ToolRefinable # only works on the corpse
+    refineResult:
+    - id: CEFoodAgaric
+      amount: 1
+      maxAmount: 2
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: gib
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEFoodAgaric:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

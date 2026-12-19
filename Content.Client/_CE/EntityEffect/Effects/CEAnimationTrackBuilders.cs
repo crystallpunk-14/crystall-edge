@@ -228,7 +228,7 @@ internal static class CEAnimationTrackBuilders
         if (data.ScaleAnimation.Count > 0)
             max = Math.Max(max, data.ScaleAnimation[^1].Time);
 
-        return (max > 0f ? max + 0.1f : 0.1f) * speedMult;
+        return (max > 0f ? max : 0.1f) * speedMult;
     }
 
     // ── Per-channel duration overloads ────────────────────────────────────────

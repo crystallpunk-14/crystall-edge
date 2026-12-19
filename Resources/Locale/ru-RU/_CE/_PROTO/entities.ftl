@@ -5923,6 +5923,9 @@ ent-CEMobOreSpiderBase = ore spider
 ent-CEMobRat = крыса
     .desc = Маленький неприятный грызун.
 
+ent-CEMobMyconid = миконид
+    .desc = Гриб на ножках. Ядовитый
+
 ent-CEMobShadowEaterBase = shadow eater
     .desc = A being of darkness that feeds on the shadows of living creatures.
 
