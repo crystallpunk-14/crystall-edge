@@ -226,6 +226,9 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
         var query = EntityQueryEnumerator<CEMobSpawnSuppressorComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var suppressor, out var xform))
         {
+            if (!suppressor.Enabled)
+                continue;
+
             // Murk sources are spheres across z-levels as well, so their projection fits here.
             if (!_murk.TryProjectSource(map, (uid, xform), suppressor.Radius, out var radius))
                 continue;

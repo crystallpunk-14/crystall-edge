@@ -8,4 +8,7 @@ public sealed partial class CEMobSpawnSuppressorComponent : Component
 {
     [DataField(required: true)]
     public float Radius;
+
+    [DataField]
+    public bool Enabled = true;
 }

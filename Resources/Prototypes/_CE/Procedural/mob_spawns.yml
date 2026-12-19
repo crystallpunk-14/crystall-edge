@@ -22,7 +22,7 @@
   id: OreCrabGold
   parent: OreCreatureBase
   entity: CEMobOreCrabGold
-  weight: 3
+  weight: 0.5
   minPack: 2
   maxPack: 4
 

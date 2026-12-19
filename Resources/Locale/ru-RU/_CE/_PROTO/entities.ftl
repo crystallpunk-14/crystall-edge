@@ -2226,6 +2226,10 @@ ent-CEMachineCoreRecycler = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = переработчик
 
+ent-CEMachineCoreMurkShieldGenerator = { ent-CEBaseMachineCore }
+    .desc = { ent-CEBaseMachineCore.desc }
+    .suffix = генератор щита мрака
+
 ent-CEMachineCoreDrill = { ent-CEBaseMachineCore }
     .desc = { ent-CEBaseMachineCore.desc }
     .suffix = бур
@@ -6396,6 +6400,9 @@ ent-CECharger = энергозарядная станция
 
 ent-CEDispenser = dispenser
     .desc = While powered, throws the items from its storage forward one by one.
+
+ent-CEMurkShieldGenerator = генератор щита мрака
+    .desc = Пока запитан, не подпускает мрак и порождённых им тварей на несколько шагов вокруг.
 
 ent-CEDrill = стационарная дрель
     .desc = Большая промышленная дрель, способная разрушить что угодно при постоянной подаче энергии. Она была разработана имперскими инженерами для добычи особо твёрдых рудных залежей.
