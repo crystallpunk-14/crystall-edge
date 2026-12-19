@@ -45,7 +45,7 @@ public sealed partial class CEMobSpawnPrototype : IPrototype, IInheritingPrototy
     /// Chance that a pack appears already knowing where the players are.
     /// </summary>
     [DataField]
-    public float AwareChance = 0.5f;
+    public float AwareChance = 1f;
 
     /// <summary>
     /// All of them must pass on the spawn position.

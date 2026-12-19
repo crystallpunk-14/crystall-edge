@@ -63,12 +63,14 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
     }
 
     /// <summary>
-    /// Spawns one pack around <paramref name="center"/> on its z-level. Returns how many mobs found a place.
+    /// Spawns a pack of <paramref name="size"/> mobs around <paramref name="center"/> on its z-level. Returns how many
+    /// found a place.
     /// </summary>
     public int SpawnPack(
         Entity<CEStationMobSpawnComponent> station,
         CEMobSpawnPrototype spawn,
-        EntityCoordinates center)
+        EntityCoordinates center,
+        int size)
     {
         if (_transform.GetGrid(center) is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var gridComp))
             return 0;
@@ -76,12 +78,11 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
         var grid = new Entity<MapGridComponent>(gridUid, gridComp);
         var players = GetPlayers();
         var origin = _transform.ToMapCoordinates(center).Position;
-        var size = _random.Next(spawn.MinPack, spawn.MaxPack + 1);
 
         if (!TryFindPosition(station, spawn, grid, players, origin, station.Comp.MinDistance, station.Comp.MaxDistance, out var first))
             return 0;
 
-        Spawn(spawn.Entity, first);
+        SpawnMob(spawn, first);
         var spawned = 1;
         var anchor = _transform.ToMapCoordinates(first).Position;
 
@@ -90,11 +91,16 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
             if (!TryFindPosition(station, spawn, grid, players, anchor, 0f, station.Comp.PackSpread, out var coords))
                 continue;
 
-            Spawn(spawn.Entity, coords);
+            SpawnMob(spawn, coords);
             spawned++;
         }
 
         return spawned;
+    }
+
+    private void SpawnMob(CEMobSpawnPrototype spawn, EntityCoordinates coords)
+    {
+        EnsureComp<CESpawnedMobComponent>(Spawn(spawn.Entity, coords));
     }
 
     /// <summary>
@@ -104,7 +110,7 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
         Entity<CEStationMobSpawnComponent> station,
         CEMobSpawnPrototype spawn,
         Entity<MapGridComponent> grid,
-        List<(EntityUid Map, Vector2 Position)> players,
+        List<(EntityUid Uid, EntityUid Map, Vector2 Position)> players,
         Vector2 origin,
         float minDistance,
         float maxDistance,
@@ -137,28 +143,28 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
         return false;
     }
 
-    private List<(EntityUid Map, Vector2 Position)> GetPlayers()
+    private List<(EntityUid Uid, EntityUid Map, Vector2 Position)> GetPlayers()
     {
-        var players = new List<(EntityUid Map, Vector2 Position)>();
+        var players = new List<(EntityUid Uid, EntityUid Map, Vector2 Position)>();
         var query = EntityQueryEnumerator<ActorComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var xform))
         {
             if (HasComp<GhostComponent>(uid) || _mobState.IsDead(uid) || xform.MapUid is not { } map)
                 continue;
 
-            players.Add((map, _transform.GetWorldPosition(xform)));
+            players.Add((uid, map, _transform.GetWorldPosition(xform)));
         }
 
         return players;
     }
 
     private bool PlayerTooClose(
-        List<(EntityUid Map, Vector2 Position)> players,
+        List<(EntityUid Uid, EntityUid Map, Vector2 Position)> players,
         EntityUid map,
         Vector2 position,
         float distance)
     {
-        foreach (var (playerMap, playerPosition) in players)
+        foreach (var (_, playerMap, playerPosition) in players)
         {
             if (Vector2.DistanceSquared(position, playerPosition) >= distance * distance)
                 continue;
