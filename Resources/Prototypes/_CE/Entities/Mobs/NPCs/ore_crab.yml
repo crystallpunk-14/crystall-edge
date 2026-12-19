@@ -26,7 +26,7 @@
     - Explorer
   - type: NpcFactionMember
     factions:
-    - CEStoneCrabs
+    - CEMonsters
   - type: Sprite
     drawdepth: Mobs
     sprite: _CE/Mobs/orecrab.rsi
@@ -128,7 +128,7 @@
       cost: 0.5
   - type: NpcFactionMember
     factions:
-    - CEStoneCrabs
+    - CEMonsters
   - type: Sprite
     drawdepth: Mobs
     sprite: _CE/Mobs/orecrabspider.rsi

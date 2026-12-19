@@ -10,7 +10,7 @@
   components:
   - type: NpcFactionMember
     factions:
-    - CEHostileEveryone
+    - CEMonsters
   - type: Sprite
     drawdepth: Mobs
     sprite: _CE/Mobs/shadow_eater.rsi

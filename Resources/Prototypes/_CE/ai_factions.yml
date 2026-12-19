@@ -1,18 +1,10 @@
 - type: npcFaction
   id: CEImperial
   hostile:
-  - CEHostileEveryone
-  - CEStoneCrabs
+  - CEMonsters
 
+# All monsters: allies to each other, hostile to the players
 - type: npcFaction
-  id: CEHostileEveryone
+  id: CEMonsters
   hostile:
   - CEImperial
-  - CEStoneCrabs
-
-# Ore crabs and ore spiders: allies to each other, hostile to everyone else
-- type: npcFaction
-  id: CEStoneCrabs
-  hostile:
-  - CEImperial
-  - CEHostileEveryone
