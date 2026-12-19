@@ -12,6 +12,26 @@
     cost: 1
     exploreRadius: 8
 
+# Explorer of the mushroom folk: heads only for mycelium while there is some around.
+- type: GOAPBehavior
+  id: MyceliumExplorer
+  goals:
+  - desiredState:
+      Exploring: true
+    priority: 0
+  actions:
+  - !type:CEGOAPExploreAction
+    effects:
+      Exploring: true
+    cost: 1
+    exploreRadius: 8
+    arriveRange: 0.5
+    conditions:
+    - !type:TileIs
+      tiles:
+      - CEMycelium
+      - CEMyceliumLight
+
 # Walks up to the nearest conscious enemy and attacks it in melee.
 # Attacks need Rested, so a tired agent can't plan EnemyDead and falls back to staying safe:
 # runs from the enemy while it is near, stands still to recover once away, and bites only when cornered.

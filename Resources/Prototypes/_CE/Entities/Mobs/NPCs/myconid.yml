@@ -16,7 +16,7 @@
       40: Dead
   - type: CEGOAP
     behaviors:
-    - Explorer
+    - MyceliumExplorer
   - type: NpcFactionMember
     factions:
     - CEMonsters
