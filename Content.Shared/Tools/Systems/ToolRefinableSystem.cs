@@ -144,9 +144,9 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         if (ev.Cancelled)
             return;
 
-        if (component.RefineResult.Count == 0)
-            Log.Warning($"Attempted to refine {ToPrettyString(ent)}, but no spawns were supplied. Refining should leave results.");
-        else
+        // CrystallEdge: corpses have no results of their own, their loot drops on destruction
+        if (component.RefineResult.Count > 0)
+        // CrystallEdge end
         {
             // TODO: Use RandomPredicted https://github.com/space-wizards/RobustToolbox/pull/5849
             var rndSeed = SharedRandomExtensions.HashCodeCombine((int)_gameTiming.CurTick.Value, args.User.Id, uid.Id);

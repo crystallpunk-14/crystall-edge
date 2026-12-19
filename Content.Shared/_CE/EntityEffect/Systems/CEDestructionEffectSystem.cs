@@ -28,6 +28,10 @@ public sealed partial class CEDestructionEffectSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnDestructed(Entity<CEDestructionEffectComponent> ent, ref DestructionEventArgs args)
     {
+        // Gibbing followed by destruction, as in tool refining, raises the event twice.
+        if (EntityManager.IsQueuedForDeletion(ent))
+            return;
+
         var effectArgs = new CEEntityEffectArgs(
             EntityManager,
             ent.Owner,

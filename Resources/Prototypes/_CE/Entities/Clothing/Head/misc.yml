@@ -11,6 +11,8 @@
     sprite: _CE/Clothing/Head/Generic/amanita_helmet.rsi
   - type: Clothing
     sprite: _CE/Clothing/Head/Generic/amanita_helmet.rsi
+  - type: CEStatusEffectClothing
+    statusEffect: CEStatusEffectPoisonImmunity
   - type: ToolRefinable
     refineResult:
     - id: CEFoodAgaric

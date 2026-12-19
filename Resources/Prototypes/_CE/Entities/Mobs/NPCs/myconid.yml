@@ -84,11 +84,18 @@
   - type: CEInnateSkills
     skills:
     - PoisonImmunity # its own cloud must not harm it
-  - type: ToolRefinable # only works on the corpse
-    refineResult:
-    - id: CEFoodAgaric
-      amount: 1
-      maxAmount: 2
+  - type: ToolRefinable # only works on the corpse; the loot drops on its destruction
+    refineResult: []
+  - type: CEDestructionEffect
+    effects:
+    - !type:SpawnEntityTable
+      table: !type:AllSelector
+        children:
+        - id: CEFoodAgaric
+          amount: !type:RangeNumberSelector
+            range: 1, 2
+        - id: CEClothingHeadAmanitaHelmet
+          prob: 0.05
   - type: Destructible
     thresholds:
     - trigger:
@@ -98,11 +105,6 @@
       - !type:PlaySoundBehavior
         sound:
           collection: gib
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          CEFoodAgaric:
-            min: 1
-            max: 2
       - !type:DoActsBehavior
         acts: ["Destruction"]
 
