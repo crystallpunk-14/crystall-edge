@@ -1,3 +1,4 @@
+using Content.Shared._CE.Projectiles;
 using Content.Shared.Damage.Components;
 using Content.Shared.Projectiles;
 using Content.Shared.Standing;
@@ -28,7 +29,8 @@ public sealed partial class RequireProjectileTargetSystem : EntitySystem
 
         var other = args.OtherEntity;
         if (TryComp(other, out ProjectileComponent? projectile) &&
-            CompOrNull<TargetedProjectileComponent>(other)?.Target != ent)
+            CompOrNull<TargetedProjectileComponent>(other)?.Target != ent &&
+            !HasComp<CEHitsDownedProjectileComponent>(other)) // CrystallEdge: some projectiles hit lying targets too
         {
             // Prevents shooting out of while inside of crates
             var shooter = projectile.Shooter;

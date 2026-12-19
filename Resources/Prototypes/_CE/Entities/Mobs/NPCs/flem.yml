@@ -1,7 +1,8 @@
-# A fish on two legs. Harmless: it only wanders around.
+# A fish on two legs: wanders the water and spits bubbles at whoever it sees.
 - type: entity
   parent:
   - CEMobSimple
+  - CEMobCombat
   - CEMobGOAPBase
   - BaseSlicingRefinable
   id: CEMobFlem
@@ -15,9 +16,43 @@
       30: Dead
   - type: CEGOAP
     behaviors:
+    - Skirmisher
     - WaterExplorer
+    targets:
+      Enemy: !type:CEGOAPSelectorNearestKnown
+        conditions:
+        - !type:InEnemyFaction
+        - !type:Incapacitated
+          inverted: true
+    actions:
+    - !type:CEGOAPUseAction
+      actionPrototype: CEActionFlemBubble
+      target: Enemy
+      range: 7
+      effects:
+        EnemyDead: true
+      cost: 1
+    # Paddling about while the next bubble recharges; cheaper than Skirmisher's standing still
+    - !type:CEGOAPExploreAction
+      preconditions:
+        EnemyNear: false
+      effects:
+        Safe: true
+      cost: 0.5
+      exploreRadius: 3
+      arriveRange: 0.5
+      minIdleTime: 0.2
+      maxIdleTime: 0.6
+      conditions:
+      - !type:TileHasEntity
+        entities:
+        - CEWaterFloorEntity
+        - FloorWaterEntity
+  # Forgets whoever it has lost sight of, so it doesn't spit at memories
   - type: CEGOAPEyesPerceptor
-    components: []
+    memoryDuration: 2 # a bit longer than the 1.5 s between looks
+  - type: CEGOAPPainPerceptor
+    memoryDuration: 2
   - type: NpcFactionMember
     factions:
     - CEMonsters
@@ -27,13 +62,29 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: alive
+    - map: ["attack"]
+      state: attack
+      visible: false
+  # The open mouth replaces the body. The body is hidden by color:
+  # DamageStateVisuals turns the base layer's visibility back on.
   - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CEAnimationAppearanceVisuals.Key:
+        enum.DamageStateVisualLayers.Base:
+          attack: { color: "#ffffff00" }
+          default: { color: "#ffffff" }
+        attack:
+          attack: { visible: true }
+          default: { visible: false }
   - type: DamageStateVisuals
     states:
       Alive:
         Base: alive
       Dead:
         Base: dead
+  - type: CESpawnAnimation
+    animation: FlemSurface
   - type: MovementSpeedModifier
     baseSprintSpeed: 1.5
   # The myconid waddle, twice as slow
@@ -92,3 +143,435 @@
           collection: gib
       - !type:DoActsBehavior
         acts: ["Destruction"]
+
+- type: entityEffectAnimation
+  id: FlemSurface
+  movementSpeed: 0
+  duration: 1.7
+  events:
+    0:
+    - !type:UserAnimation
+      colorAnimation:
+      - time: 0
+        color: "#ffffff00"
+      - time: 0.55
+        color: "#ffffff00"
+      - time: 0.65
+        color: "#ffffff"
+      offsetAnimation:
+      - time: 0
+        offset: 0, -0.4
+      - time: 0.6
+        offset: 0, -0.4
+      - time: 0.9
+        offset: 0, 1
+        easing: QuadOut
+      - time: 1.15
+        offset: 0, 0
+        easing: QuadIn
+      - time: 1.3
+        offset: 0, 0.2
+        easing: QuadOut
+      - time: 1.45
+        offset: 0, 0
+        easing: QuadIn
+      scaleAnimation:
+      - time: 0
+        scale: 0.8, 0.3
+      - time: 0.6
+        scale: 0.8, 0.3
+      - time: 0.75
+        scale: 0.7, 1.4
+        easing: QuadOut
+      - time: 0.95
+        scale: 1, 1
+      - time: 1.15
+        scale: 1.4, 0.6
+        easing: QuadIn
+      - time: 1.3
+        scale: 0.85, 1.15
+        easing: QuadOut
+      - time: 1.45
+        scale: 1.15, 0.85
+      - time: 1.6
+        scale: 1, 1
+        easing: QuadOut
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.6
+        rotation: 0
+      - time: 0.75
+        rotation: 90
+      - time: 0.9
+        rotation: 180
+      - time: 1.0
+        rotation: 270
+      - time: 1.15
+        rotation: 360
+      - time: 1.16
+        rotation: 0
+      - time: 1.3
+        rotation: -12
+        easing: QuadOut
+      - time: 1.45
+        rotation: 10
+        easing: QuadInOut
+      - time: 1.6
+        rotation: 0
+        easing: QuadInOut
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEEffectWaterConsume
+    0.6:
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEEffectWaterSplash
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/Fluids/watersplash.ogg
+        params:
+          variation: 0.15
+    1.15:
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEEffectWaterSplashArea
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/Fluids/splat.ogg
+        params:
+          variation: 0.15
+
+#MARK: Water bubble
+
+- type: entity
+  id: CEActionFlemBubble
+  name: Water bubble
+  description: You spit a slow, heavy bubble of water.
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 8
+  - type: Sprite
+    sprite: _CE/Effects/water_bubble.rsi
+    layers:
+    - state: bubble
+      map: ["enum.ActionVisuals.Icon"]
+  - type: TargetAction
+    range: 8
+    checkCanAccess: false
+  - type: CEActionRequireLineOfSight
+  - type: WorldTargetAction
+    event: !type:CEWorldTargetActionAnimationEvent
+      animation: FlemSpit
+
+- type: entityEffectAnimation
+  id: FlemSpit
+  movementSpeed: 0
+  duration: 1.5
+  events:
+    0:
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0
+        scale: 1, 1
+      - time: 0.25
+        scale: 1.2, 0.75
+        easing: QuadOut
+      - time: 0.3
+        scale: 1.2, 0.75
+      - time: 0.35
+        scale: 1.2, 0.75
+      - time: 0.4
+        scale: 1.2, 0.75
+      - time: 0.45
+        scale: 1.2, 0.75
+      - time: 0.5
+        scale: 1.2, 0.75
+      - time: 0.55
+        scale: 1.2, 0.75
+      - time: 0.6
+        scale: 1.2, 0.75
+      - time: 0.65
+        scale: 1.2, 0.75
+      - time: 0.7
+        scale: 1.2, 0.75
+      - time: 0.75
+        scale: 1.2, 0.75
+      - time: 0.8
+        scale: 1.2, 0.75
+      - time: 0.85
+        scale: 1.2, 0.75
+      - time: 0.95
+        scale: 0.85, 1.2
+        easing: QuadOut
+      - time: 1.25
+        scale: 0.95, 1.05
+      - time: 1.45
+        scale: 1, 1
+        easing: QuadInOut
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0
+      - time: 0.25
+        offset: 0, -0.1
+        easing: QuadOut
+      - time: 0.3
+        offset: 0.05, -0.1
+      - time: 0.35
+        offset: -0.05, -0.1
+      - time: 0.4
+        offset: 0.05, -0.1
+      - time: 0.45
+        offset: -0.05, -0.1
+      - time: 0.5
+        offset: 0.05, -0.1
+      - time: 0.55
+        offset: -0.05, -0.1
+      - time: 0.6
+        offset: 0.05, -0.1
+      - time: 0.65
+        offset: -0.05, -0.1
+      - time: 0.7
+        offset: 0.05, -0.1
+      - time: 0.75
+        offset: -0.05, -0.1
+      - time: 0.8
+        offset: 0.05, -0.1
+      - time: 0.85
+        offset: 0, -0.1
+      - time: 0.95
+        offset: 0, 0.1
+        easing: QuadOut
+      - time: 1.25
+        offset: 0, 0.02
+      - time: 1.45
+        offset: 0, 0
+        easing: QuadInOut
+    0.85:
+    - !type:SetTimedAppearance # the mouth opens with the shot and closes once straightened up
+      key: attack
+      duration: 0.6
+    - !type:ShootProjectile
+      prototype: CEProjectileWaterBubble
+      projectileSpeed: 5.25
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/Fluids/watersplash.ogg
+        params:
+          variation: 0.1
+
+# Bursts on whatever it touches, from any damage (arrows, bolts, beams) and at the end of its way.
+- type: entity
+  id: CEProjectileWaterBubble
+  name: water bubble
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CE/Effects/water_bubble.rsi
+    layers:
+    - state: bubble
+      shader: unshaded
+  - type: PointLight
+    color: "#1e90ff"
+    radius: 2
+    energy: 2
+  - type: Physics
+    bodyType: Dynamic
+    bodyStatus: InAir
+    linearDamping: 0
+    angularDamping: 0
+  - type: Fixtures
+    fixtures:
+      projectile: # what the bubble itself runs into
+        shape: !type:PhysShapeCircle
+          radius: 0.35
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+      body: # what arrows (BulletImpassable) and beams (Opaque) run into
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        hard: true
+        layer:
+        - BulletImpassable
+        - Opaque
+  - type: Projectile
+    damage:
+      types: {}
+  - type: CEHitsDownedProjectile # too big to fly over the lying
+  - type: CEProjectile
+    hitEffects: # hitting something is just one more way to pop it
+    - !type:Damage
+      effectTarget: Used
+      colorFlash: false
+      damage:
+        types:
+          Blunt: 1
+  - type: Damageable
+  - type: Injurable # without it damage is not stored and the bubble never pops
+  - type: CEShiny # drips left behind while flying
+    effect: CEEffectWaterDrip
+    radius: 0.25
+    minFrequency: 0.08
+    maxFrequency: 0.16
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: TimedDespawn
+    lifetime: 4
+  - type: CEDestructionEffect
+    effects:
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEEffectWaterSplashArea
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/Fluids/splat.ogg
+        params:
+          variation: 0.1
+    - !type:AreaEffect
+      range: 1.5
+      affectCaster: true
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:Damage
+        damage:
+          types:
+            Blunt: 5
+      - !type:Knockdown
+        duration: 1.5
+    - !type:AreaEffect
+      range: 1.5
+      affectCaster: true
+      whitelist:
+        components:
+        - MobState
+        - Item
+      effects:
+      - !type:ThrowFrom
+        origin: User # the bubble
+        distance: 2
+        throwPower: 6
+
+#MARK: Water VFX
+
+- type: entity
+  id: CEEffectWaterDrip
+  name: water drip
+  suffix: VFX
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  save: false
+  components:
+  - type: Transform
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CE/Effects/water_drip.rsi
+    layers:
+    - state: effect
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 1.5
+
+# Water swirling up where a flem is about to surface
+- type: entity
+  id: CEEffectWaterConsume
+  name: water swirl
+  suffix: VFX
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  save: false
+  components:
+  - type: Transform
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CE/Effects/water_consume.rsi
+    layers:
+    - state: effect
+      shader: unshaded
+  - type: PointLight
+    color: "#155aee"
+    radius: 1.5
+  - type: TimedDespawn
+    lifetime: 1.4
+
+- type: entity
+  id: CEEffectWaterSplash
+  name: water splash
+  suffix: VFX, small
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  save: false
+  components:
+  - type: Transform
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CE/Effects/water_splash.rsi
+    layers:
+    - state: effect
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 1.4
+
+# Splashes over the whole area the bubble hits
+- type: entity
+  id: CEEffectWaterSplashArea
+  name: water splash
+  suffix: VFX
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  save: false
+  components:
+  - type: Transform
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CE/Effects/water_splash.rsi
+    layers:
+    - state: effect
+      shader: unshaded
+      offset: 0, 0
+    - state: effect
+      shader: unshaded
+      offset: 1.1, 0
+    - state: effect
+      shader: unshaded
+      offset: -1.1, 0
+    - state: effect
+      shader: unshaded
+      offset: 0, 1.1
+    - state: effect
+      shader: unshaded
+      offset: 0, -1.1
+    - state: effect
+      shader: unshaded
+      offset: 0.75, 0.75
+    - state: effect
+      shader: unshaded
+      offset: -0.75, 0.75
+    - state: effect
+      shader: unshaded
+      offset: 0.75, -0.75
+    - state: effect
+      shader: unshaded
+      offset: -0.75, -0.75
+  - type: PointLight
+    color: "#1e90ff"
+    radius: 3
+    energy: 3
+  - type: TimedDespawn
+    lifetime: 1.4

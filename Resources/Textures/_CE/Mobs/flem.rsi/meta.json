@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-4.0",
-    "copyright": "Created by Frogoo (discord)",
+    "copyright": "Created by Frogoo (discord). attack by TheShuEd",
     "size": {
         "x": 32,
         "y": 32
@@ -13,6 +13,10 @@
         },
         {
             "name": "dead"
+        },
+        {
+            "name": "attack",
+            "directions": 4
         }
     ]
 }
