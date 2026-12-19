@@ -2413,3 +2413,13 @@
   id: 1191
   time: '2026-12-16T12:40:47.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/651
+- author: TheShuEd
+  changes:
+  - message: The monster spawn system outside the city has been revamped. Now, mobs
+      are not spawned just once when the map is generated; instead, they can spawn
+      around players continuously based on spawn budgets and disappear when players
+      are not nearby.
+    type: Tweak
+  id: 1192
+  time: '2026-12-19T08:59:58.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/653
