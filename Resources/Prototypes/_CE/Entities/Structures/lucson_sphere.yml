@@ -115,6 +115,8 @@
   components:
   - type: CEMurkSource
     intensity: -25
+  - type: CEMobSpawnSuppressor
+    radius: 25
   - type: CEMurkBoundary
     radius: 100
 
@@ -125,6 +127,8 @@
   components:
   - type: CEMurkSource
     intensity: -35
+  - type: CEMobSpawnSuppressor
+    radius: 35
   - type: CEMurkBoundary
     radius: 140
 
@@ -135,6 +139,8 @@
   components:
   - type: CEMurkSource
     intensity: -50
+  - type: CEMobSpawnSuppressor
+    radius: 50
   - type: CEMurkBoundary
     radius: 200
 
@@ -145,6 +151,8 @@
   components:
   - type: CEMurkSource
     intensity: -75
+  - type: CEMobSpawnSuppressor
+    radius: 75
   - type: CEMurkBoundary
     radius: 300
 
@@ -155,5 +163,7 @@
   components:
   - type: CEMurkSource
     intensity: -100
+  - type: CEMobSpawnSuppressor
+    radius: 100
   - type: CEMurkBoundary
     radius: 400
