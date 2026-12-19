@@ -18,6 +18,20 @@
     - CEMycelium
     - CEMyceliumLight
 
+- type: mobSpawn
+  id: MyconidLumishroom
+  parent: Myconid
+  entity: CEMobMyconidLumishroom
+  weight: 0.25
+  maxPack: 1
+  cost: 0.5
+  conditions: # replaces the parent's list, so mycelium is repeated
+  - !type:Roofed
+  - !type:TileIs
+    tiles:
+    - CEMycelium
+    - CEMyceliumLight
+
 # Living stone: only on bare ground under a roof, mostly the caves.
 - type: mobSpawn
   id: OreCreatureBase

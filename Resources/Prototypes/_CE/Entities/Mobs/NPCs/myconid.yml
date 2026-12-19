@@ -5,7 +5,8 @@
   - CEMobCombat
   - CEMobGOAPBase
   - BaseSlicingRefinable
-  id: CEMobMyconid
+  id: CEMobMyconidBase
+  abstract: true
   name: myconid
   description: A mushroom on little legs. Poisonous.
   categories: [ ForkFiltered ]
@@ -24,14 +25,6 @@
         - !type:InEnemyFaction
         - !type:Incapacitated
           inverted: true
-    actions:
-    - !type:CEGOAPUseAction
-      actionPrototype: CEActionMyconidPoisonCloud
-      target: Enemy
-      range: 1.5
-      effects:
-        EnemyDead: true
-      cost: 1
   # Peaceful until it, or a fellow monster in sight, gets hit
   # Its memory holds only attackers: the eyes look for nothing, so it never starts a fight
   - type: CEGOAPEyesPerceptor
@@ -130,6 +123,23 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
 
+#MARK: Fly agaric myconid
+
+- type: entity
+  parent: CEMobMyconidBase
+  id: CEMobMyconid
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEGOAP
+    actions:
+    - !type:CEGOAPUseAction
+      actionPrototype: CEActionMyconidPoisonCloud
+      target: Enemy
+      range: 1.5
+      effects:
+        EnemyDead: true
+      cost: 1
+
 #MARK: Poison cloud
 
 # The Silva cloud, recharging much faster.
@@ -219,3 +229,107 @@
         path: /Audio/Effects/pop_high.ogg
         params:
           variation: 0.1
+
+#MARK: Lumishroom myconid
+
+# Same creature, but glowing, and its cloud gets you drunk.
+- type: entity
+  parent: CEMobMyconidBase
+  id: CEMobMyconidLumishroom
+  name: lumishroom myconid
+  description: A glowing mushroom on little legs. Smells of strong drink.
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEGOAP
+    actions:
+    - !type:CEGOAPUseAction
+      actionPrototype: CEActionMyconidLumishroomCloud
+      target: Enemy
+      range: 1.5
+      effects:
+        EnemyDead: true
+      cost: 1
+  - type: Sprite
+    sprite: _CE/Mobs/myconid_lumishroom.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: lumishroom
+    - map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      state: lumishroom_cap
+      shader: unshaded
+    - map: ["sprout"]
+      state: head
+      shader: unshaded
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.CEAnimationAppearanceVisuals.Key:
+        enum.DamageStateVisualLayers.Base:
+          sprout: { color: "#ffffff00" }
+          default: { color: "#ffffff" }
+        enum.DamageStateVisualLayers.BaseUnshaded:
+          sprout: { color: "#ffffff00" }
+          default: { color: "#ffffff" }
+        sprout:
+          sprout: { visible: true }
+          default: { visible: false }
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: lumishroom
+        BaseUnshaded: lumishroom_cap
+      Dead:
+        Base: dead
+        BaseUnshaded: dead_cap
+  - type: PointLight
+    color: "#36c98f"
+    radius: 2
+    energy: 1.5
+    castShadows: false
+  - type: CEDestructionEffect
+    effects:
+    - !type:SpawnEntityTable
+      table: !type:AllSelector
+        children:
+        - id: CEFoodLumishroom
+          amount: !type:RangeNumberSelector
+            range: 1, 2
+
+- type: entity
+  parent: CEActionMyconidPoisonCloud
+  id: CEActionMyconidLumishroomCloud
+  name: Lumishroom cloud
+  description: You release a cloud of lumishroom sap around yourself.
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Nature/Farm/lumishroom.rsi
+    layers:
+    - state: grown-1
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CEInstantActionAnimationEvent
+      animation: MyconidLumishroomCloud
+
+- type: entityEffectAnimation
+  id: MyconidLumishroomCloud
+  movementSpeed: 1
+  duration: 0.4
+  events:
+    0:
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0
+        scale: 1, 1
+      - time: 0.2
+        scale: 1.2, 0.8
+      - time: 0.3
+        scale: 1.2, 0.8
+      - time: 0.4
+        scale: 1, 1
+    0.3:
+    - !type:ReagentCloud
+      effectTarget: User
+      reagents:
+      - ReagentId: CELumishroomSap
+        Quantity: 10

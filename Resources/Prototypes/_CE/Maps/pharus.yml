@@ -39,6 +39,7 @@
           - OreSpiderCoal
           - OreSpiderGold
           - Myconid
+          - MyconidLumishroom
         - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:

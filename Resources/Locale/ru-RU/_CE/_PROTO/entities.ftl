@@ -5925,6 +5925,8 @@ ent-CEMobRat = крыса
 
 ent-CEMobMyconid = миконид
     .desc = Гриб на ножках. Ядовитый
+ent-CEMobMyconidLumishroom = люмигрибной миконид
+    .desc = Светящийся гриб на ножках. Пахнет водкой
 
 ent-CEMobShadowEaterBase = shadow eater
     .desc = A being of darkness that feeds on the shadows of living creatures.
