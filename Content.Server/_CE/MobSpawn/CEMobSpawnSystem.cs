@@ -1,7 +1,9 @@
 using System.Numerics;
+using Content.Server._CE.GOAP;
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._CE.EntityEffect;
+using Content.Shared._CE.GOAP.Components;
 using Content.Shared._CE.MobSpawn;
 using Content.Shared._CE.Murk;
 using Content.Shared._CE.ZLevels.Core.Components;
@@ -30,6 +32,8 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private CEGOAPSystem _goap = default!;
+    [Dependency] private CEGOAPSleepingSystem _goapSleeping = default!;
 
     /// <summary>
     /// The station whose z-network holds the entity, with its spawn settings.
@@ -82,7 +86,10 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
         if (!TryFindPosition(station, spawn, grid, players, origin, station.Comp.MinDistance, station.Comp.MaxDistance, out var first))
             return 0;
 
-        SpawnMob(spawn, first);
+        var aware = _random.NextFloat() < spawn.AwareChance;
+        var known = aware ? GetPlayersAround(players, center, station.Comp.ClusterRadius) : new List<EntityUid>();
+
+        SpawnMob(station.Comp, spawn, first, known);
         var spawned = 1;
         var anchor = _transform.ToMapCoordinates(first).Position;
 
@@ -91,16 +98,53 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
             if (!TryFindPosition(station, spawn, grid, players, anchor, 0f, station.Comp.PackSpread, out var coords))
                 continue;
 
-            SpawnMob(spawn, coords);
+            SpawnMob(station.Comp, spawn, coords, known);
             spawned++;
         }
 
         return spawned;
     }
 
-    private void SpawnMob(CEMobSpawnPrototype spawn, EntityCoordinates coords)
+    /// <summary>
+    /// Spawns a mob that stays awake and remembers where the <paramref name="known"/> players are.
+    /// </summary>
+    private void SpawnMob(
+        CEStationMobSpawnComponent station,
+        CEMobSpawnPrototype spawn,
+        EntityCoordinates coords,
+        List<EntityUid> known)
     {
-        EnsureComp<CESpawnedMobComponent>(Spawn(spawn.Entity, coords));
+        var mob = Spawn(spawn.Entity, coords);
+        EnsureComp<CESpawnedMobComponent>(mob).LastPlayerNearby = _timing.CurTime;
+
+        if (!TryComp<CEGOAPComponent>(mob, out var goap))
+            return;
+
+        // Born out of sight, it would fall asleep right away.
+        goap.Dormant = false;
+        _goapSleeping.WakeMob(mob);
+
+        foreach (var player in known)
+        {
+            _goap.Remember((mob, goap), player, Transform(player).Coordinates, station.AwareMemory);
+        }
+    }
+
+    private List<EntityUid> GetPlayersAround(
+        List<(EntityUid Uid, EntityUid Map, Vector2 Position)> players,
+        EntityCoordinates center,
+        float radius)
+    {
+        var result = new List<EntityUid>();
+        var map = _transform.GetMap(center);
+        var position = _transform.ToMapCoordinates(center).Position;
+        foreach (var player in players)
+        {
+            if (player.Map == map && Vector2.DistanceSquared(player.Position, position) <= radius * radius)
+                result.Add(player.Uid);
+        }
+
+        return result;
     }
 
     /// <summary>

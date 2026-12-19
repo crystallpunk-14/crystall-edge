@@ -13,16 +13,15 @@ public sealed partial class CEStationMobSpawnComponent : Component
 
     /// <summary>
     /// No mob appears closer than this to any living player, measured in plane across all z-levels.
-    /// Must stay beyond the corner of the screen.
     /// </summary>
     [DataField]
-    public float MinDistance = 14f;
+    public float MinDistance = 10f;
 
     /// <summary>
     /// How far from the player a pack may appear.
     /// </summary>
     [DataField]
-    public float MaxDistance = 22f;
+    public float MaxDistance = 15f;
 
     /// <summary>
     /// How far from the first mob of a pack the others may appear.
@@ -89,4 +88,19 @@ public sealed partial class CEStationMobSpawnComponent : Component
     /// </summary>
     [DataField]
     public float MinSpendShare = 0.3f;
+
+    /// <summary>
+    /// How long a mob that appeared aware remembers where the players were.
+    /// </summary>
+    [DataField]
+    public TimeSpan AwareMemory = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    /// A living spawned mob with no player within this distance for <see cref="DespawnDelay"/> is removed.
+    /// </summary>
+    [DataField]
+    public float DespawnDistance = 35f;
+
+    [DataField]
+    public TimeSpan DespawnDelay = TimeSpan.FromSeconds(30);
 }

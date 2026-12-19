@@ -3,6 +3,7 @@ using Content.Shared._CE.DayCycle;
 using Content.Shared.CCVar;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Configuration;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -23,9 +24,6 @@ public sealed partial class CEMobSpawnSystem
     {
         base.Update(frameTime);
 
-        if (!_cfg.GetCVar(CCVars.CEMobSpawnEnabled))
-            return;
-
         var query = EntityQueryEnumerator<CEStationMobSpawnComponent>();
         while (query.MoveNext(out var uid, out var station))
         {
@@ -33,7 +31,29 @@ public sealed partial class CEMobSpawnSystem
                 continue;
 
             station.NextUpdate = _timing.CurTime + station.UpdateInterval;
-            UpdateDirector((uid, station));
+            DespawnAbandoned(station);
+
+            if (_cfg.GetCVar(CCVars.CEMobSpawnEnabled))
+                UpdateDirector((uid, station));
+        }
+    }
+
+    /// <summary>
+    /// Removes living spawned mobs that every player has left behind. Corpses stay.
+    /// </summary>
+    private void DespawnAbandoned(CEStationMobSpawnComponent station)
+    {
+        var players = GetPlayers();
+        var query = EntityQueryEnumerator<CESpawnedMobComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var mob, out var xform))
+        {
+            if (_mobState.IsDead(uid) || HasComp<ActorComponent>(uid) || xform.MapUid is not { } map)
+                continue;
+
+            if (PlayerTooClose(players, map, _transform.GetWorldPosition(xform), station.DespawnDistance))
+                mob.LastPlayerNearby = _timing.CurTime;
+            else if (_timing.CurTime - mob.LastPlayerNearby >= station.DespawnDelay)
+                QueueDel(uid);
         }
     }
 
