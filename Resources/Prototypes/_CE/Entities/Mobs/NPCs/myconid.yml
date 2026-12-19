@@ -26,6 +26,23 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: myconid
+    - map: ["sprout"]
+      state: head
+      visible: false
+  # Only the cap shows while it sprouts. The body is hidden by color:
+  # DamageStateVisuals turns the base layer's visibility back on.
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CEAnimationAppearanceVisuals.Key:
+        enum.DamageStateVisualLayers.Base:
+          sprout: { color: "#ffffff00" }
+          default: { color: "#ffffff" }
+        sprout:
+          sprout: { visible: true }
+          default: { visible: false }
+  - type: CESpawnAnimation
+    animation: MyconidSprout
   - type: DamageStateVisuals
     states:
       Alive:
@@ -34,28 +51,6 @@
         Base: dead
   - type: MovementSpeedModifier
     baseSprintSpeed: 2
-  # Base idle sway; the zero rotation straightens the sprite after a tilted step.
-  - type: CEIdleAnimation
-    animation:
-      scaleAnimation:
-      - time: 0
-        scale: 1.01, 0.99
-      - time: 2
-        scale: 0.99, 1.01
-      - time: 4
-        scale: 1.01, 0.99
-      offsetAnimation:
-      - time: 0
-        offset: 0, 0
-      - time: 2
-        offset: 0, 0.01
-      - time: 4
-        offset: 0, 0
-      rotationAnimation:
-      - time: 0
-        rotation: 0
-      - time: 4
-        rotation: 0
   # Waddles, rocking from side to side
   - type: CEWalkingAnimation
     animation:
@@ -110,3 +105,82 @@
             max: 2
       - !type:DoActsBehavior
         acts: ["Destruction"]
+
+#MARK: Sprouting
+
+# The cap swells out of the soil, then the whole myconid hops out.
+- type: entityEffectAnimation
+  id: MyconidSprout
+  movementSpeed: 0
+  duration: 2.4
+  events:
+    0:
+    - !type:SetTimedAppearance
+      key: sprout
+      duration: 1.5
+    - !type:UserAnimation
+      colorAnimation:
+      - time: 0
+        color: "#ffffff00"
+      - time: 1.2
+        color: "#ffffff"
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/plant_rustle.ogg
+        params:
+          variation: 0.1
+    1.5:
+    - !type:UserAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0, -0.3
+      - time: 0.25
+        offset: 0, 0.6
+        easing: QuadOut
+      - time: 0.45
+        offset: 0, 0
+        easing: QuadIn
+      - time: 0.6
+        offset: 0, 0.15
+        easing: QuadOut
+      - time: 0.75
+        offset: 0, 0
+        easing: QuadIn
+      scaleAnimation:
+      - time: 0
+        scale: 1.2, 0.7
+      - time: 0.15
+        scale: 0.8, 1.25
+        easing: QuadOut
+      - time: 0.45
+        scale: 1.25, 0.75
+        easing: QuadIn
+      - time: 0.75
+        scale: 1, 1
+        easing: QuadOut
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.25
+        rotation: -15
+        easing: QuadOut
+      - time: 0.45
+        rotation: 10
+        easing: QuadInOut
+      - time: 0.6
+        rotation: -5
+        easing: QuadInOut
+      - time: 0.75
+        rotation: 0
+        easing: QuadInOut
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEDustTileEffect
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/pop_high.ogg
+        params:
+          variation: 0.1

@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Client._CE.EntityEffect.Effects;
 using Content.Shared._CE.AnimationController;
 using Robust.Client.GameObjects;
@@ -14,6 +15,18 @@ internal sealed partial class CELoopAnimationStateComponent : Component
     /// Null means the loop is stopped (one-shot running, or no animation defined).
     /// </summary>
     public CELoopAnimationData? PlayingAnimation;
+
+    /// <summary>
+    /// The last loop that touched the sprite. Unlike <see cref="PlayingAnimation"/> survives restarts and one-shots,
+    /// so its leftover pose can be undone once another loop, or none, takes over.
+    /// </summary>
+    public CELoopAnimationData? PosedBy;
+
+    // The sprite as it was before any loop.
+    public Vector2 Offset;
+    public Vector2 Scale;
+    public Angle Rotation;
+    public Color Color;
 }
 
 public sealed partial class CEClientAnimationControllerSystem : EntitySystem
@@ -21,6 +34,7 @@ public sealed partial class CEClientAnimationControllerSystem : EntitySystem
     private const string LoopKey = "ce-controller-loop";
 
     [Dependency] private AnimationPlayerSystem _animPlayer = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     private void RestartLoop(Entity<CEAnimationControllerComponent> ent, CELoopAnimationStateComponent? state = null, bool ignoreOneShot = false)
     {
@@ -35,11 +49,46 @@ public sealed partial class CEClientAnimationControllerSystem : EntitySystem
         state.PlayingAnimation = anim;
 
         _animPlayer.Stop(ent.Owner, LoopKey);
+        ResetPose(ent, state, anim);
 
         if (anim == null)
             return;
 
         _animPlayer.Play(ent, CEAnimationTrackBuilders.BuildLoopAnimation(anim), LoopKey);
+    }
+
+    /// <summary>
+    /// A stopped loop leaves the sprite mid-pose: puts back what the previous one animated.
+    /// </summary>
+    private void ResetPose(EntityUid uid, CELoopAnimationStateComponent state, CELoopAnimationData? next)
+    {
+        if (state.PosedBy == next || !TryComp<SpriteComponent>(uid, out var sprite))
+            return;
+
+        if (state.PosedBy is not { } previous)
+        {
+            state.Offset = sprite.Offset;
+            state.Scale = sprite.Scale;
+            state.Rotation = sprite.Rotation;
+            state.Color = sprite.Color;
+        }
+        else
+        {
+            if (previous.OffsetAnimation.Count > 0)
+                _sprite.SetOffset((uid, sprite), state.Offset);
+
+            if (previous.ScaleAnimation.Count > 0)
+                _sprite.SetScale((uid, sprite), state.Scale);
+
+            if (previous.RotationAnimation.Count > 0)
+                _sprite.SetRotation((uid, sprite), state.Rotation);
+
+            if (previous.ColorAnimation.Count > 0)
+                _sprite.SetColor((uid, sprite), state.Color);
+        }
+
+        // With no next loop the sprite is clean again, and the next start remembers it anew.
+        state.PosedBy = next;
     }
 
     [SubscribeLocalEvent]
