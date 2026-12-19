@@ -32,6 +32,19 @@
     - CEMycelium
     - CEMyceliumLight
 
+# Fish on legs: only in water.
+- type: mobSpawn
+  id: Flem
+  entity: CEMobFlem
+  weight: 1
+  maxPack: 6
+  awareChance: 0
+  conditions:
+  - !type:TileHasEntity
+    entities:
+    - CEWaterFloorEntity
+    - FloorWaterEntity
+
 # Living stone: only on bare ground under a roof, mostly the caves.
 - type: mobSpawn
   id: OreCreatureBase

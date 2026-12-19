@@ -494,6 +494,14 @@ CEMurkShield: null
 # 2026-12-16
 CEBowlIronTreasure: null
 
+# 2026-12-19
+CEFoodMeatFlemHead: CEClothingHeadFlem
+CEFoodMeatFlemHeadCooked: CEClothingHeadFlem
+CEFoodMeatFlemTorso: CEClothingOuterClothingFlem
+CEFoodMeatFlemTorsoCooked: CEClothingOuterClothingFlem
+CEFoodMeatFlemTorsoCut: null
+CEFoodMeatFlemTorsoCookedCut: null
+
 # CrystallEdge migration zone end
 
 

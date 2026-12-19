@@ -3,6 +3,8 @@ using Content.Server._CE.GOAP.Steering;
 using Content.Shared._CE.GOAP;
 using Content.Shared._CE.GOAP.Components;
 using Content.Shared._CE.EntityEffect;
+using Content.Shared.Maps;
+using Content.Shared.Physics;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -57,6 +59,7 @@ public sealed partial class CEGOAPExploreActionSystem : CEGOAPActionSystem<CEGOA
     [Dependency] private CEGOAPSteeringSystem _steering = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TurfSystem _turf = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -137,7 +140,8 @@ public sealed partial class CEGOAPExploreActionSystem : CEGOAPActionSystem<CEGOA
         _preferred.Clear();
         foreach (var tile in _mapSystem.GetTilesIntersecting(gridUid, grid, new Circle(worldPos, action.ExploreRadius)))
         {
-            if (_mapSystem.AnchoredEntityCount(gridUid, grid, tile.GridIndices) > 0)
+            // Not "anything anchored": water and other floors to walk on are anchored entities too.
+            if (_turf.IsTileBlocked(tile, CollisionGroup.MobMask))
                 continue;
 
             var coords = _mapSystem.GridTileToLocal(gridUid, grid, tile.GridIndices);

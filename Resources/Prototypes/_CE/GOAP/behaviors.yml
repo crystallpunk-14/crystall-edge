@@ -32,6 +32,26 @@
       - CEMycelium
       - CEMyceliumLight
 
+# Explorer of the fish folk: heads only for water while there is some around.
+- type: GOAPBehavior
+  id: WaterExplorer
+  goals:
+  - desiredState:
+      Exploring: true
+    priority: 0
+  actions:
+  - !type:CEGOAPExploreAction
+    effects:
+      Exploring: true
+    cost: 1
+    exploreRadius: 8
+    arriveRange: 0.5
+    conditions:
+    - !type:TileHasEntity
+      entities:
+      - CEWaterFloorEntity
+      - FloorWaterEntity
+
 # Uses its abilities on the enemy and keeps away while they recharge. Bites only when cornered.
 # The agent defines who the Enemy slot is, and the ability actions reaching for EnemyDead.
 - type: GOAPBehavior

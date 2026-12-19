@@ -1,0 +1,94 @@
+# A fish on two legs. Harmless: it only wanders around.
+- type: entity
+  parent:
+  - CEMobSimple
+  - CEMobGOAPBase
+  - BaseSlicingRefinable
+  id: CEMobFlem
+  name: flem
+  description: An odd looking fish standing on two stubby legs.
+  categories: [ ForkFiltered ]
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      30: Dead
+  - type: CEGOAP
+    behaviors:
+    - WaterExplorer
+  - type: CEGOAPEyesPerceptor
+    components: []
+  - type: NpcFactionMember
+    factions:
+    - CEMonsters
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _CE/Mobs/flem.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: alive
+  - type: Appearance
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 1.5
+  # The myconid waddle, twice as slow
+  - type: CEWalkingAnimation
+    animation:
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.4
+        rotation: -12
+        easing: QuadOut
+      - time: 1.2
+        rotation: 12
+        easing: QuadInOut
+      - time: 1.6
+        rotation: 0
+        easing: QuadIn
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0
+      - time: 0.4
+        offset: 0, 0.05
+        easing: QuadOut
+      - time: 0.8
+        offset: 0, 0
+        easing: QuadIn
+      - time: 1.2
+        offset: 0, 0.05
+        easing: QuadOut
+      - time: 1.6
+        offset: 0, 0
+        easing: QuadIn
+  - type: ToolRefinable # only works on the corpse; the loot drops on its destruction
+    refineResult: []
+  - type: CEDestructionEffect
+    effects:
+    - !type:SpawnEntityTable
+      table: !type:AllSelector
+        children:
+        - id: CEFoodMeatFlemLeg
+          amount: !type:RangeNumberSelector
+            range: 1, 2
+        - !type:GroupSelector
+          prob: 0.025
+          children:
+          - id: CEClothingHeadFlem
+          - id: CEClothingOuterClothingFlem
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: gib
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
