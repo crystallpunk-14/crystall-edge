@@ -16,7 +16,29 @@
       40: Dead
   - type: CEGOAP
     behaviors:
+    - Skirmisher
     - MyceliumExplorer
+    targets:
+      Enemy: !type:CEGOAPSelectorNearestKnown
+        conditions:
+        - !type:InEnemyFaction
+        - !type:Incapacitated
+          inverted: true
+    actions:
+    - !type:CEGOAPUseAction
+      actionPrototype: CEActionMyconidPoisonCloud
+      target: Enemy
+      range: 1.5
+      effects:
+        EnemyDead: true
+      cost: 1
+  # Peaceful until it, or a fellow monster in sight, gets hit
+  # Its memory holds only attackers: the eyes look for nothing, so it never starts a fight
+  - type: CEGOAPEyesPerceptor
+    components: []
+  - type: CEGOAPPainPerceptor
+    memoryDuration: 30
+    allyRange: 8
   - type: NpcFactionMember
     factions:
     - CEMonsters
@@ -95,7 +117,7 @@
           amount: !type:RangeNumberSelector
             range: 1, 2
         - id: CEClothingHeadAmanitaHelmet
-          prob: 0.05
+          prob: 0.025
   - type: Destructible
     thresholds:
     - trigger:
@@ -107,6 +129,17 @@
           collection: gib
       - !type:DoActsBehavior
         acts: ["Destruction"]
+
+#MARK: Poison cloud
+
+# The Silva cloud, recharging much faster.
+- type: entity
+  parent: CEActionPoisonCloud
+  id: CEActionMyconidPoisonCloud
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  components:
+  - type: Action
+    useDelay: 20
 
 #MARK: Sprouting
 

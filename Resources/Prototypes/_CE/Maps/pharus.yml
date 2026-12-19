@@ -38,6 +38,7 @@
           - OreCrabGold
           - OreSpiderCoal
           - OreSpiderGold
+          - Myconid
         - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:

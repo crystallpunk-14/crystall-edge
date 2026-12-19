@@ -6,6 +6,18 @@
   weight: 0.5
   maxPack: 5
 
+# Walking mushrooms: only on mycelium. Never aware of players: knowing one would mean fighting it.
+- type: mobSpawn
+  id: Myconid
+  entity: CEMobMyconid
+  maxPack: 3
+  awareChance: 0
+  conditions:
+  - !type:TileIs
+    tiles:
+    - CEMycelium
+    - CEMyceliumLight
+
 # Living stone: only on bare ground under a roof, mostly the caves.
 - type: mobSpawn
   id: OreCreatureBase

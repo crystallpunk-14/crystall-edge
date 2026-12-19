@@ -32,6 +32,56 @@
       - CEMycelium
       - CEMyceliumLight
 
+# Uses its abilities on the enemy and keeps away while they recharge. Bites only when cornered.
+# The agent defines who the Enemy slot is, and the ability actions reaching for EnemyDead.
+- type: GOAPBehavior
+  id: Skirmisher
+  sensors:
+  - !type:CEGOAPHasTargetSensorEntry
+    conditionKey: HasEnemy
+    target: Enemy
+  - !type:CEGOAPRangeToTargetSensorEntry
+    conditionKey: EnemyNear
+    target: Enemy
+    range: 4
+  goals:
+  - desiredState:
+      EnemyDead: true
+    preconditions:
+      HasEnemy: true
+    priority: 1
+  - desiredState:
+      Safe: true
+    preconditions:
+      HasEnemy: true
+    priority: 0.9
+  actions:
+  - !type:CEGOAPFleeAction
+    target: Enemy
+    preconditions:
+      EnemyNear: true
+    effects:
+      Safe: true
+    cost: 1
+  # Waiting out the recharge once away.
+  - !type:CEGOAPIdleAction
+    preconditions:
+      EnemyNear: false
+    effects:
+      Safe: true
+    cost: 1
+  # Flee can't execute while cornered, so this is the fallback.
+  - !type:CEGOAPMeleeAttackAction
+    target: Enemy
+    range: 1
+    preconditions:
+      EnemyNear: true
+    effects:
+      Safe: true
+    cost: 5
+    useType: Primary
+    angleVariation: 5
+
 # Walks up to the nearest conscious enemy and attacks it in melee.
 # Attacks need Rested, so a tired agent can't plan EnemyDead and falls back to staying safe:
 # runs from the enemy while it is near, stands still to recover once away, and bites only when cornered.
