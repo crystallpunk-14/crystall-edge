@@ -1,10 +1,11 @@
-using System.Numerics;
 using Content.Shared.EntityTable;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.Prototypes;
 using Content.Shared.Stacks;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -24,10 +25,10 @@ public sealed partial class SpawnEntityTable : CEEntityEffectBase<SpawnEntityTab
     public EntityTableSelector Table = default!;
 
     /// <summary>
-    /// How far from each other the spawned entities may land, in tiles along each axis.
+    /// Fastest the spawned entities fly apart, each in a random direction. Zero just drops them.
     /// </summary>
     [DataField]
-    public float Scatter = 0.2f;
+    public float Speed = 2.5f;
 }
 
 public sealed partial class CESpawnEntityTableEffectSystem : CEEntityEffectSystem<SpawnEntityTable>
@@ -38,6 +39,7 @@ public sealed partial class CESpawnEntityTableEffectSystem : CEEntityEffectSyste
     [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
     protected override void Effect(ref CEEntityEffectEvent<SpawnEntityTable> args)
     {
@@ -56,26 +58,23 @@ public sealed partial class CESpawnEntityTableEffectSystem : CEEntityEffectSyste
             // Stackable loot drops as one stack.
             if (_proto.Index(id).HasComponent<StackComponent>(EntityManager.ComponentFactory))
             {
-                _stack.SetCount((Spawn(source, id, args.Effect.Scatter), null), count);
+                _stack.SetCount((Spawn(source, id, args.Effect.Speed), null), count);
                 continue;
             }
 
             for (var i = 0; i < count; i++)
             {
-                Spawn(source, id, args.Effect.Scatter);
+                Spawn(source, id, args.Effect.Speed);
             }
         }
     }
 
-    private EntityUid Spawn(EntityUid source, EntProtoId id, float scatter)
+    private EntityUid Spawn(EntityUid source, EntProtoId id, float speed)
     {
         var spawned = SpawnNextToOrDrop(id, source);
 
-        if (!_container.IsEntityInContainer(spawned))
-        {
-            var offset = new Vector2(_random.NextFloat(-scatter, scatter), _random.NextFloat(-scatter, scatter));
-            TransformSystem.SetCoordinates(spawned, Transform(spawned).Coordinates.Offset(offset));
-        }
+        if (speed > 0f && !_container.IsEntityInContainer(spawned) && HasComp<PhysicsComponent>(spawned))
+            _physics.SetLinearVelocity(spawned, _random.NextVector2(speed * 0.8f, speed));
 
         return spawned;
     }
