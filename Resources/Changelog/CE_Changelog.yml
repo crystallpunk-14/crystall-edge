@@ -2423,3 +2423,40 @@
   id: 1192
   time: '2026-12-19T08:59:58.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/653
+- author: TheShuEd
+  changes:
+  - message: Added myconids mobs
+    type: Add
+  - message: Added lumishroom myconids. Full of vodka
+    type: Add
+  - message: Added flems.
+    type: Add
+  - message: Added the flem hat and the flem costume, rare drops from flems.
+    type: Add
+  - message: The murk shield generator is back. While powered, it keeps the murk and
+      monsters away from a small area around it. It can be crafted or bought.
+    type: Add
+  - message: Added the Adventurers trade list, available to the Guild and the Governor.
+    type: Add
+  - message: Weapons, arrows, bolts and the quiver are now sold only through the Adventurers
+      trade list.
+    type: Tweak
+  - message: Flem heads and torsos are no longer food. Flem legs can still be eaten.
+    type: Tweak
+  - message: The amanita helmet now grants poison immunity and is no longer sold at
+      the market.
+    type: Tweak
+  - message: Monsters no longer fight each other.
+    type: Tweak
+  - message: Gold ore crabs now appear less often.
+    type: Tweak
+  - message: The safe zone around the sphere now opens only half as far during the
+      day.
+    type: Tweak
+  - message: Lumishroom sap now also gets you drunk when injected or inhaled.
+    type: Tweak
+  - message: Dead creatures no longer keep playing idle and walking animations.
+    type: Fix
+  id: 1193
+  time: '2026-12-19T12:32:00.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/654
